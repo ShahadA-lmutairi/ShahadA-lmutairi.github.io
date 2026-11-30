@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shahad Almutairi – Energy Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@500;700&display=swap">
+<style>
+/* VOICE: corporate and calm, like a consulting firm's profile of a senior candidate
+   IDEA: an energy company's annual report – a cover, a key-figures strip, then ruled sections
+   PICTURE: fine-line one-line diagram on the cover: four feeders charging a solar hub
+   COLOUR and TYPE: deep petrol cover, white pages, mint rules, one solar-yellow accent; Plus Jakarta Sans throughout
+   LAYOUT: label column + content column per section, hairline rules, no heavy cards */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0a1a1d);--alt:light-dark(#f2f6f5,#0f2428);--ink:light-dark(#0c2328,#e8f0ee);
+--mute:light-dark(#52676b,#9db2b0);--line:light-dark(#dbe4e2,#21393d);--accent:light-dark(#137a67,#52c7ab);
+--petrol:#0c2328;--sun:#f2c14e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 "Plus Jakarta Sans","IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;line-height:1.1;text-wrap:balance;margin:0;letter-spacing:-.025em}
+h2{font-size:clamp(28px,3.2vw,38px)}h3{font-size:21px;line-height:1.25}
+a{color:var(--accent);text-underline-offset:3px}
+.ar{font-family:"IBM Plex Sans Arabic",sans-serif}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--sun);color:#2b2000;padding:8px 12px;z-index:9}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,18px)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:4px 22px;flex-wrap:wrap;min-height:60px}
+nav b{font-family:"Plus Jakarta Sans";font-size:16px;margin-right:auto}
+nav a{color:var(--mute);text-decoration:none;font-size:14.5px;padding:10px 0}nav a:hover{color:var(--ink)}
+
+.cover{background:radial-gradient(900px 520px at 82% 35%,#174047 0,transparent 65%),var(--petrol);color:#eaf3f1}
+.cover .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,60px);align-items:center;padding-block:clamp(48px,7vw,96px)}
+.for{font-size:14.5px;color:#a9c8c1;border-left:2px solid var(--sun);padding-left:12px;margin-bottom:22px}
+.cover h1{font-size:clamp(42px,6vw,68px);color:#fff;letter-spacing:-.035em}
+.arname{font-size:24px;color:var(--sun);margin-top:10px}
+.role{font-size:18px;color:var(--sun);margin:14px 0 18px;font-weight:600}
+.cover p{font-size:18px;color:#d7e6e2;max-width:54ch;margin:0 0 26px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:8px;font-weight:600;text-decoration:none;font-size:15.5px}
+.btn.p{background:var(--sun);color:#2b2000}.btn.s{border:1px solid #4d7a7f;color:#fff}
+.diagram svg{width:100%;height:auto;display:block}
+.flow{stroke-dasharray:4 12;animation:run 1.8s linear infinite}
+@keyframes run{to{stroke-dashoffset:-32}}
+@media(prefers-reduced-motion:reduce){.flow{animation:none}html{scroll-behavior:auto}}
+
+.figs{background:var(--petrol);border-top:1px solid #23474d;color:#fff}
+.figs .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.figs div.f{padding:24px 18px 26px 0;border-right:1px solid #23474d;margin-right:18px}
+.figs div.f:last-child{border:0}
+.figs b{display:block;font-family:"Plus Jakarta Sans";font-size:clamp(28px,3vw,36px);color:var(--sun);line-height:1.1}
+.figs span{font-size:14.5px;color:#b5cfc9}
+
+section.sec{padding:clamp(48px,6vw,84px) 0;border-bottom:1px solid var(--line)}
+section.sec.alt{background:var(--alt)}
+.row{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+.label{font-size:14.5px;color:var(--accent);font-weight:600;margin-bottom:10px}
+.lead{font-size:18px;color:var(--mute);max-width:66ch;margin:14px 0 0}
+.note{font-size:14px;color:var(--mute);margin-top:14px}
+
+.spa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 40px;margin-top:26px;border-top:1px solid var(--line)}
+.spa div{padding:16px 0;border-bottom:1px solid var(--line)}
+.spa b{display:block;font-family:"Plus Jakarta Sans";font-size:17px}
+.spa span{color:var(--mute);font-size:15.5px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px;font-size:15px;color:var(--mute)}
+.meta strong{color:var(--ink);font-weight:600}
+
+.method{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:24px;border-top:2px solid var(--ink)}
+.method div{padding:14px 14px 14px 0}
+.method b{font-family:"Plus Jakarta Sans";font-size:17px;display:block}.method span{font-size:15px;color:var(--mute)}
+.prop{margin-top:44px;padding-top:34px;border-top:1px solid var(--line)}
+.ph{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:32px}
+.ph p{margin:12px 0 0}
+.kick{font-size:14px;font-weight:600;color:var(--accent)}
+dl.facts{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:0;font-size:15px;align-content:start;border-left:1px solid var(--line);padding-left:22px}
+dl.facts dt{font-weight:600}dl.facts dd{margin:0;color:var(--mute)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 10px}
+.tools input{flex:1 1 260px;min-height:46px;font:16px "Plus Jakarta Sans",sans-serif;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.chip{min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:14.5px "Plus Jakarta Sans",sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.count{font-size:14px;color:var(--mute)}
+.terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0 24px;max-height:430px;overflow:auto;margin-top:8px;border-top:1px solid var(--line)}
+.term{padding:12px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}
+.term .en{font-weight:600;font-size:15.5px}.term .arw{font-size:18px;direction:rtl;text-align:right;font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:500}
+.term small{grid-column:1/-1;color:var(--mute);font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:10px}
+th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13.5px;color:var(--mute);font-weight:600;border-bottom:2px solid var(--ink)}
+td.t{white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:36px;margin-top:24px}
+h4{font-family:"Plus Jakarta Sans";font-size:17px;margin:0}
+ul.clean,ol.clean{margin:10px 0 0;padding-left:20px}ul.clean li,ol.clean li{margin:6px 0}
+.bar{display:grid;grid-template-columns:10.5em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:15px;margin:9px 0}
+.bar i{display:block;height:10px;border-radius:2px;background:var(--accent)}
+.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.concepts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;margin-top:44px;padding-top:30px;border-top:1px solid var(--line)}
+.concepts p{margin:8px 0 0;color:var(--mute)}
+
+.items>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;padding:20px 0;border-bottom:1px solid var(--line)}
+.items>div:first-child{border-top:2px solid var(--ink)}
+.items .when{color:var(--mute);font-size:15px;white-space:nowrap}
+.items p{grid-column:1/-1;margin:2px 0 0;color:var(--mute)}
+.tags{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.tags span{font-size:13px;background:var(--alt);border:1px solid var(--line);border-radius:4px;padding:1px 8px}
+.items a{font-size:15px}
+.certs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink)}
+.certs div{padding:18px 16px 18px 0}
+.certs b{font-family:"Plus Jakarta Sans";font-size:28px;color:var(--accent);display:block;line-height:1.1}
+.certs span{font-size:14.5px;color:var(--mute)}
+.time{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.time li{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:16px;padding:13px 0;border-bottom:1px solid var(--line)}
+.time b{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+.contact{background:var(--petrol);color:#eaf3f1;padding:clamp(52px,7vw,90px) 0}
+.contact h2{color:#fff;max-width:20ch}.contact .lead{color:#b9d2cc}
+.pts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:32px;border-top:1px solid #2c5156;padding-top:22px}
+.pts b{font-family:"Plus Jakarta Sans";font-size:18px;color:#fff;display:block}.pts span{color:#b9d2cc;font-size:15.5px}
+.reach{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:34px;padding-top:22px;border-top:1px solid #2c5156;font-size:15.5px}
+.reach small{display:block;color:#8fb0a9;font-size:13.5px}
+.reach a{color:var(--sun);overflow-wrap:anywhere}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:26px;border-top:2px solid var(--ink)}
+.why div{padding-top:16px}.why b{font-family:"Plus Jakarta Sans";font-size:17px;display:block;margin-bottom:4px}.why span{color:var(--mute);font-size:15.5px}
+.plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink)}
+.plan>div{padding:18px 22px 6px 0;border-right:1px solid var(--line);margin-right:22px}.plan>div:last-child{border:0;margin:0}
+.plan .d{font-size:14px;font-weight:700;color:var(--accent)}.plan h3{font-size:19px;margin:4px 0 6px}
+.plan ul{margin:0;padding-left:18px;color:var(--mute);font-size:15.5px}.plan li{margin:5px 0}
+.rep{border:1px solid var(--line);border-radius:6px;background:var(--bg);margin-top:12px}
+.rep div{display:grid;grid-template-columns:2em minmax(0,1fr);gap:8px;padding:11px 14px;border-bottom:1px solid var(--line);font-size:15px}
+.rep div:last-child{border:0}.rep i{font-style:normal;color:var(--accent);font-weight:700}
+.rep .h{background:var(--ink);color:var(--bg);font-weight:700;display:block;border-radius:5px 5px 0 0}
+.brief{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;margin-top:26px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+.brief article{padding:clamp(20px,3vw,34px)}.brief article+article{border-left:1px solid var(--line)}
+.brief .lang{font-size:13.5px;font-weight:700;color:var(--accent)}
+.brief h3{font-size:22px;margin:8px 0 6px}.brief .dl{font-size:14px;color:var(--mute);margin-bottom:12px}
+.brief p{margin:0 0 12px;font-size:16px}
+.brief [dir=rtl]{font-family:"IBM Plex Sans Arabic",sans-serif;text-align:right}
+.brief [dir=rtl] h3{font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:700;letter-spacing:0;line-height:1.4}
+.brief [dir=rtl] p{font-size:17px;line-height:1.9}
+.src{font-size:14px;color:var(--mute);margin-top:14px}.src a{margin-right:14px}
+/* motion */
+.prog{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--sun);transform-origin:0 50%;transform:scaleX(0);z-index:10}
+nav a[aria-current=true]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--sun)}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.8s ease-out infinite}
+.pulse.b{animation-delay:1.4s}
+@keyframes pulse{0%{transform:scale(.7);opacity:.8}100%{transform:scale(1.9);opacity:0}}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.cover .wrap>div:first-child>*{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+.cover .wrap>div:first-child>*:nth-child(2){animation-delay:.08s}.cover .wrap>div:first-child>*:nth-child(3){animation-delay:.16s}
+.cover .wrap>div:first-child>*:nth-child(4){animation-delay:.24s}.cover .wrap>div:first-child>*:nth-child(5){animation-delay:.32s}
+.diagram{animation:rise 1s .3s cubic-bezier(.2,.7,.2,1) both}
+html.anim .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+html.anim .rv.in{opacity:1;transform:none}
+.items>div,.certs div,.plan>div,.why div{transition:transform .25s ease,background .25s ease}
+.items>div:hover{transform:translateX(6px)}
+.certs div:hover,.plan>div:hover,.why div:hover{transform:translateY(-4px)}
+.btn{transition:transform .2s ease,box-shadow .2s ease}.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.term{transition:background .2s}.term:hover{background:var(--alt)}
+@media(prefers-reduced-motion:reduce){.pulse,.cover .wrap>div:first-child>*,.diagram{animation:none}html.anim .rv{opacity:1;transform:none;transition:none}.items>div:hover,.certs div:hover,.plan>div:hover,.why div:hover,.btn:hover{transform:none}}
+.fit{width:100%;margin-top:22px}.fit td:first-child{font-weight:600;width:28%}
+.fit .ok{display:inline-block;width:20px;height:20px;border-radius:50%;background:var(--accent);color:var(--bg);font-size:13px;text-align:center;line-height:20px;margin-right:8px;font-weight:700}
+.skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 28px;border-top:2px solid var(--ink)}
+.skills div{padding:16px 0;border-bottom:1px solid var(--line)}
+.skills b{font-family:"Plus Jakarta Sans";font-size:16px;display:block;margin-bottom:8px}
+.skills .tags span{display:inline-block;margin:0 4px 6px 0}
+.term .ex{grid-column:1/-1;font-size:14px;color:var(--mute);margin-top:4px;line-height:1.5}
+.term .ex [dir=rtl]{display:block;text-align:right;font-family:"IBM Plex Sans Arabic",sans-serif;font-size:15px}
+.cp{grid-column:1/-1;justify-self:start;min-height:34px;padding:0 12px;margin-top:6px;border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--accent);font:600 13px "Plus Jakarta Sans",sans-serif;cursor:pointer}
+.terms{max-height:520px}
+.tpl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:26px}
+.tpl>div{border:1px solid var(--line);border-radius:6px;padding:18px 20px;background:var(--bg)}
+.tpl .k{font-size:13.5px;font-weight:700;color:var(--accent);margin-bottom:6px}
+.tpl p{margin:0 0 8px;font-size:15px}.tpl [dir=rtl]{font-family:"IBM Plex Sans Arabic",sans-serif;text-align:right;font-size:16px;line-height:1.8}
+.tpl .wide{grid-column:1/-1}
+footer{background:#071416;color:#8fb0a9;font-size:14px;padding:22px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}footer a{color:#cfe3de}
+
+@media(max-width:900px){.tpl{grid-template-columns:minmax(0,1fr)}.skills{grid-template-columns:repeat(2,minmax(0,1fr))}.brief{grid-template-columns:minmax(0,1fr)}.brief article+article{border-left:0;border-top:1px solid var(--line)}nav{position:static}.cover .wrap,.row,.ph,.two{grid-template-columns:minmax(0,1fr)}
+.figs .wrap,.certs,.method,.reach{grid-template-columns:repeat(2,minmax(0,1fr))}.figs div.f:nth-child(2){border:0}
+.spa{grid-template-columns:minmax(0,1fr)}dl.facts{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:16px}}
+@media(max-width:600px){.skills{grid-template-columns:minmax(0,1fr)}.fit td:first-child{width:auto}.why,.plan,.pts,.concepts{grid-template-columns:minmax(0,1fr)}.plan>div{border-right:0;margin-right:0;border-bottom:1px solid var(--line)}.time li{grid-template-columns:minmax(0,1fr);gap:0}
+.items>div{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:8em minmax(0,1fr) 3em}.figs div.f{padding-right:10px;margin-right:10px}
+table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mute);font-weight:600}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="prog" id="prog" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+<nav aria-label="Main"><div class="wrap"><b>Shahad Almutairi</b>
+<a href="#why">Why energy</a><a href="#fit">Criteria</a><a href="#spa">SPA diploma</a><a href="#proposals">Proposals for SELA</a><a href="#experience">Experience</a><a href="#bridge">SELA Bridge</a><a href="#brief">Writing sample</a><a href="#plan">First 90 days</a><a href="#certifications">Certifications</a><a href="#journey">Journey</a><a href="#contact">Contact</a></div></nav>
+
+<header class="cover" id="home"><div class="wrap">
+<div>
+<div class="for">Portfolio prepared for the Saudi Energy Leaders Assembly (SELA) · 2026 membership</div>
+<h1>Shahad Almutairi</h1>
+<div class="role">Program Management · Strategic Communication · Data Governance</div>
+<p>I help programs run on plan and help ideas reach people clearly in Arabic and English. PMP-certified, with PMO experience on a national program and a full year of in-person training in strategic and institutional communication at the Saudi Press Agency.</p>
+<div class="btns"><a class="btn p" href="#proposals">My proposals for SELA</a><a class="btn s" href="https://www.linkedin.com/in/shahad-almutairi-pmp%C2%AE-cgs%C2%AE-cdmp%E2%84%A2-90832518a">LinkedIn profile ↗</a><a class="btn s" href="Shahad_Almutairi_CV.pdf" target="_blank" rel="noopener">Full resume (PDF) ↗</a></div>
+</div>
+<div class="diagram" aria-hidden="true">
+<svg viewBox="0 0 520 420">
+<defs><radialGradient id="hub" cx="45%" cy="40%"><stop offset="0" stop-color="#ffe49a"/><stop offset=".65" stop-color="#f2c14e"/><stop offset="1" stop-color="#b98918"/></radialGradient></defs>
+<g stroke="#1f4a50" stroke-width="1">
+<path d="M0 70H520M0 140H520M0 210H520M0 280H520M0 350H520M120 0V420M240 0V420M360 0V420M480 0V420" opacity=".55"/></g>
+<g fill="none" stroke="#3b6d72" stroke-width="1.6">
+<path id="a" d="M206 70 C 290 70, 310 180, 382 200"/><path id="b" d="M206 160 C 285 160, 310 196, 376 208"/>
+<path id="c" d="M206 250 C 285 250, 310 222, 376 220"/><path id="d" d="M206 340 C 290 340, 310 238, 382 230"/></g>
+<g fill="none" stroke="#f2c14e" stroke-width="1.8" class="flow"><use href="#a"/><use href="#b"/><use href="#c"/><use href="#d"/></g>
+<g font-family="Plus Jakarta Sans,sans-serif" font-size="19" font-weight="700" fill="#eaf3f1">
+<circle cx="206" cy="70" r="5" fill="#f2c14e"/><text x="192" y="76" text-anchor="end">Program delivery</text>
+<circle cx="206" cy="160" r="5" fill="#f2c14e"/><text x="192" y="166" text-anchor="end">Strategic comms</text>
+<circle cx="206" cy="250" r="5" fill="#f2c14e"/><text x="192" y="256" text-anchor="end">Arabic ⇄ English</text>
+<circle cx="206" cy="340" r="5" fill="#f2c14e"/><text x="192" y="346" text-anchor="end">Data governance</text></g>
+<circle cx="436" cy="214" r="74" fill="none" stroke="#2c5a60" stroke-width="1.2"/>
+<circle cx="436" cy="214" r="58" fill="none" stroke="#3b6d72" stroke-width="1.2" stroke-dasharray="3 6"/>
+<circle class="pulse" cx="436" cy="214" r="42" fill="none" stroke="#f2c14e" stroke-width="2"/><circle class="pulse b" cx="436" cy="214" r="42" fill="none" stroke="#f2c14e" stroke-width="2"/>
+<circle cx="436" cy="214" r="42" fill="url(#hub)"/>
+<text x="436" y="318" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="19" font-weight="700" fill="#f2c14e">Energy sector</text>
+</svg>
+</div>
+</div></header>
+
+<div class="figs" aria-label="Key figures"><div class="wrap">
+<div class="f"><b data-to="4">4</b><span>professional certifications: PMP, CDMP, CGS, GAFM</span></div>
+<div class="f"><b data-to="1" data-suf=" year">1 year</b><span>full-time, in-person diploma at the Saudi Press Agency</span></div>
+<div class="f"><b data-to="4.53" data-dec="2" data-suf="/5">4.53/5</b><span>Master's GPA, Applied Linguistics</span></div>
+<div class="f"><b data-to="3">3</b><span>countries of in-person international training</span></div>
+</div></div>
+
+<main id="main">
+<section class="sec" id="why"><div class="wrap row">
+<div><div class="label">Motivation</div><h2>Why energy</h2></div>
+<div>
+<p class="lead" style="margin-top:0;color:var(--ink)">Energy is where much of Saudi Vision 2030 is being delivered, and its biggest projects succeed or fail on planning, data and communication. That is exactly where my experience sits. I want to grow inside the energy community, learn from its engineers and leaders, and contribute from day one.</p>
+<div class="why">
+<div><b>Projects need delivery</b><span>Large energy programs depend on the same PMO discipline I practiced on the national census.</span></div>
+<div><b>Knowledge needs clarity</b><span>Energy ideas must reach decision-makers and the public clearly, in Arabic and English.</span></div>
+<div><b>Communities need data</b><span>A growing member network needs reliable data to plan programs and measure impact.</span></div>
+</div>
+</div>
+</div></section>
+
+<section class="sec alt" id="fit"><div class="wrap row">
+<div><div class="label">At a glance</div><h2>How I meet SELA's criteria</h2></div>
+<div>
+<p class="lead" style="margin-top:0">Each of SELA's published membership criteria, with the evidence on this page.</p>
+<table class="fit stack"><thead><tr><th>Criterion</th><th>My evidence</th></tr></thead><tbody>
+<tr><td>Education</td><td>Master of Applied Linguistics (GPA 4.53/5) and a one-year postgraduate diploma at the Saudi Press Agency. My degree is not in energy; I bring delivery, data and communication skills the sector needs.</td></tr>
+<tr><td>Professional experience</td><td>PMO Specialist on the Saudi Population Census Program, GASTAT. PMP, CDMP, CGS and GAFM certified.</td></tr>
+<tr><td>Interest in energy</td><td>Bilingual energy glossary prototype, energy news brief, and four proposals for SELA on this page.</td></tr>
+<tr><td>Leadership and initiative</td><td>Built LinguAlyzer from idea to web app and native iOS app on my own initiative.</td></tr>
+<tr><td>Arabic and English</td><td>Native Arabic, professional English, MA in Applied Linguistics, in-person training in the UK and USA.</td></tr>
+<tr><td>Availability</td><td>Committed to a full year, with a clear plan for my first 90 days.</td></tr>
+</tbody></table>
+</div>
+</div></section>
+
+<section class="sec" id="spa"><div class="wrap row">
+<div><div class="label">Currently</div><h2>Saudi Press Agency</h2></div>
+<div>
+<h3>Postgraduate Diploma in International Communication &amp; Diplomatic Protocol</h3>
+<div class="meta"><span><strong>Saudi Press Agency (SPA)</strong>, Riyadh</span><span><strong>2026 – present</strong></span><span><strong>One year</strong>, full-time, in person</span></div>
+<p class="lead">An intensive professional program at the Kingdom's official news agency, training communicators to represent institutions locally and internationally.</p>
+<div class="spa">
+<div><b>Strategic communication</b><span>Planning messages around goals, audiences and channels</span></div>
+<div><b>Institutional communication</b><span>Corporate voice, internal and external communication</span></div>
+<div><b>News writing &amp; editing</b><span>Leads, headlines, press releases, editorial accuracy</span></div>
+<div><b>International communication</b><span>Communicating with international audiences and media</span></div>
+<div><b>Diplomatic protocol</b><span>Official events, delegations, titles and etiquette</span></div>
+<div><b>Institutional excellence</b><span>Quality, performance and continuous improvement</span></div>
+</div>
+<p class="note">For SELA, this means event coverage, bilingual statements and protocol for senior guests, handled to an official standard.</p>
+</div>
+</div></section>
+
+<section class="sec alt" id="proposals"><div class="wrap">
+<div class="row"><div><div class="label">Proposals</div><h2>What I would build for SELA</h2></div>
+<div><p class="lead" style="margin-top:0">SELA brings together 800+ members, runs 15+ events and offers 20+ training opportunities. These four ideas use my skills to support that growth, each designed with the same method.</p>
+<div class="method"><div><b>Plan</b><span>PMP scope, schedule, owners</span></div><div><b>Govern</b><span>CDMP data rules and roles</span></div><div><b>Communicate</b><span>Strategic, Arabic and English</span></div><div><b>Measure</b><span>Clear success indicators</span></div></div>
+<p class="note">These are my own unfunded proposals. They have not been delivered, and they are not affiliated with or endorsed by SELA.</p></div></div>
+
+<article class="prop" id="lexicon">
+<div class="ph"><div><div class="kick">Knowledge</div><h3>SELA Energy Lexicon – one shared language for energy</h3>
+<p>Energy talks, reports and posts often mix Arabic and English, and one term gets translated three different ways. I propose a living bilingual termbase for SELA, managed in SDL Trados MultiTerm and published as a searchable glossary. Below is a working prototype: every term has an example sentence in both languages and a copy button.</p></div>
+<dl class="facts"><dt>Format</dt><dd>Web glossary + Trados termbase</dd><dt>For</dt><dd>Members, speakers, content team</dd><dt>Launch</dt><dd>Six weeks, 150 reviewed terms</dd><dt>Review</dt><dd>Every term checked by a member specialist</dd><dt>Measures</dt><dd>Terms added, searches, use in SELA content</dd></dl></div>
+<div class="tools"><input id="q" type="search" placeholder="Search in English or Arabic…" aria-label="Search terms"><span id="chips" style="display:flex;gap:8px;flex-wrap:wrap"></span></div>
+<div class="count" id="count" aria-live="polite"></div>
+<div class="terms" id="terms"></div>
+<p class="note">Prototype set. Terms would be validated with SELA's engineers before publishing.</p>
+</article>
+
+<article class="prop" id="dialogue">
+<div class="ph"><div><div class="kick">Events &amp; communication</div><h3>SELA Energy Dialogue – a repeatable event and communication kit</h3>
+<p>A standard kit makes every session easier to deliver and easier to share: one run sheet with owners, backup plans, protocol for senior guests, the same short survey, and a bilingual summary written to news standards within 48 hours.</p></div>
+<dl class="facts"><dt>Format</dt><dd>90-minute talk, Q&amp;A and networking</dd><dt>Size</dt><dd>60–120 members, in person or hybrid</dd><dt>Language</dt><dd>Arabic and English, bilingual host</dd><dt>Cadence</dt><dd>Monthly</dd><dt>Output</dt><dd>Bilingual news summary + one-page report</dd></dl></div>
+<div class="two">
+<div><h4>Run sheet</h4><table class="stack"><thead><tr><th>Time</th><th>Step</th><th>Owner</th></tr></thead><tbody id="run"></tbody></table></div>
+<div><h4>Risks and backups</h4><table class="stack"><thead><tr><th>Risk</th><th>Backup plan</th></tr></thead><tbody id="risk"></tbody></table>
+<h4 style="margin-top:24px">Success measures</h4>
+<ul class="clean"><li>Satisfaction score from a three-question survey</li><li>Attendance against registrations</li><li>New member connections made at the event</li><li>Reach of the bilingual summary</li></ul></div>
+</div>
+<h4 style="margin-top:34px">Ready-to-use templates</h4>
+<div class="tpl">
+<div class="wide"><div class="k">Suggested first session</div><p style="font-size:17px;font-weight:600">Energy security and the transition: what the WPC Energy Congress in Riyadh means for young Saudi professionals</p><p style="color:var(--mute)">A 30-minute talk by a member who attended, followed by open Q&amp;A. It builds on the Congress held in Riyadh in October 2026.</p></div>
+<div><div class="k">Event announcement · English</div><p>SELA Energy Dialogue: Energy security and the transition.</p><p>Join us for an expert talk, open Q&amp;A in Arabic and English, and networking with members from across the energy sector. Seats are limited, so register early.</p></div>
+<div lang="ar" dir="rtl"><div class="k">إعلان الفعالية · العربية</div><p>حوار صلة للطاقة: أمن الطاقة والتحوّل.</p><p>ندعوكم لحضور محاضرة متخصصة تعقبها جلسة أسئلة مفتوحة باللغتين العربية والإنجليزية، ولقاء تواصلي مع أعضاء من مختلف قطاعات الطاقة. المقاعد محدودة، فبادروا بالتسجيل.</p></div>
+<div class="wide"><div class="k">Post-event summary · structure</div><ol class="clean" style="margin-top:4px"><li>Headline that states the main takeaway</li><li>Lead: who spoke, on what, and when</li><li>Three key points from the talk</li><li>One short quote from the speaker</li><li>Attendance and satisfaction score</li><li>Date and topic of the next session</li></ol></div>
+</div>
+<p class="note">Sample wording, written for this portfolio.</p>
+</article>
+
+<article class="prop" id="bridge">
+<div class="ph"><div><div class="kick">Talent</div><h3>SELA Bridge – a fast track into energy for members from other fields</h3>
+<p>SELA is open to everyone interested in energy, not only engineers. Members from management, communication, finance or law bring skills the sector needs, but they often lack a quick way in. I know this gap first-hand: I come to energy from project management and communication. SELA Bridge is a short, practical track that turns new members from other fields into confident contributors, using SELA's own mentoring and volunteering programs.</p></div>
+<dl class="facts"><dt>Format</dt><dd>Four sessions over two months</dd><dt>For</dt><dd>New members from non-engineering backgrounds</dd><dt>Cohort</dt><dd>20–25 members</dd><dt>Speakers</dt><dd>Experienced members as volunteers</dd><dt>Measures</dt><dd>Completion, confidence survey before and after, event participation</dd></dl></div>
+<table class="stack" style="margin-top:24px"><thead><tr><th>Session</th><th>Focus</th><th>Format</th></tr></thead><tbody>
+<tr><td class="t">Energy 101</td><td>How oil, gas, power and renewables connect, with the SELA Energy Lexicon as a guide</td><td>Talk and glossary</td></tr>
+<tr><td class="t">The Saudi landscape</td><td>Key entities and programs: the Ministry of Energy, the National Renewable Energy Program, the Saudi Green Initiative and the circular carbon economy</td><td>Member panel</td></tr>
+<tr><td class="t">Inside an energy site</td><td>See how a plant or control room works day to day</td><td>Field visit</td></tr>
+<tr><td class="t">Mentoring kickoff</td><td>Each newcomer paired with an experienced member for the rest of the year</td><td>Mentor matching</td></tr>
+</tbody></table>
+<p class="note">Site partners and speakers are suggestions, not confirmed.</p>
+</article>
+
+
+
+<div class="concepts" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+<div><h3>Member data, done right</h3><p>Using the DAMA-DMBOK framework from my CDMP: one clean member record, consent rules in line with Saudi PDPL, and a one-page quarterly insights report for leadership.</p></div>
+<div><h3>Energy in two languages</h3><p>A weekly bilingual post series that explains one energy term or one SELA event, written with the news editing skills from my SPA training.</p></div>
+<div><h3>Energy, explained simply</h3><p>Short plain-language explainers so members from finance, policy and communication backgrounds can join the conversation.</p></div>
+</div>
+</div></section>
+
+<section class="sec" id="brief"><div class="wrap">
+<div class="row"><div><div class="label">Writing sample</div><h2>Energy news brief</h2></div>
+<div><p class="lead" style="margin-top:0">A bilingual news brief written to Saudi Press Agency standards, showing how I would cover energy events for SELA. Written for this portfolio from published reports.</p></div></div>
+<div class="brief">
+<article lang="en"><div class="lang">English</div>
+<h3>Riyadh hosts 25th WPC Energy Congress, with SELA at the KAPSARC pavilion</h3>
+<div class="dl">Riyadh, October 2026</div>
+<p>Saudi Arabia hosted the 25th WPC Energy Congress in Riyadh from 11 to 15 October 2026, the first time the Kingdom has hosted the event in its 93-year history. The Saudi Energy Leaders Assembly (SELA) was among the platforms featured at the KAPSARC pavilion.</p>
+<p>His Royal Highness Prince Abdulaziz bin Salman, Minister of Energy, opened the Congress on 12 October alongside WPC Energy President Pedro Miras, under the theme "Pathways to an Energy Future for All."</p>
+<p>The Congress recorded the highest attendance in its history, with more than 33,000 visitors from 135 countries and 489 media representatives.</p>
+<p>KAPSARC took part as a National Partner, with a pavilion built around five hubs: oil, transportation, clean energy, AI and collaboration. It also hosted the KAPSARC School of Public Policy and SELA as platforms for policy education, leadership development and knowledge exchange.</p>
+<p>The Congress was held as part of Riyadh Energy Week, alongside the 17th Clean Energy Ministerial and the 11th Mission Innovation ministerial meeting.</p>
+</article>
+<article lang="ar" dir="rtl"><div class="lang">العربية</div>
+<h3>الرياض تستضيف مؤتمر البترول العالمي الخامس والعشرين بمشاركة النادي السعودي لرواد الطاقة</h3>
+<div class="dl">الرياض، أكتوبر 2026</div>
+<p>استضافت المملكة العربية السعودية مؤتمر البترول العالمي في نسخته الخامسة والعشرين في الرياض خلال الفترة من 11 إلى 15 أكتوبر 2026، وذلك للمرة الأولى في تاريخ المؤتمر الممتد 93 عامًا، وكان النادي السعودي لرواد الطاقة (صلة) من بين المنصات المشاركة في جناح مركز الملك عبدالله للدراسات والبحوث البترولية (كابسارك).</p>
+<p>وافتتح صاحب السمو الملكي الأمير عبدالعزيز بن سلمان بن عبدالعزيز، وزير الطاقة، المؤتمر في 12 أكتوبر إلى جانب رئيس مؤتمر البترول العالمي بيدرو ميراس، تحت شعار «مسارات نحو مستقبل طاقة للجميع».</p>
+<p>وسجّل المؤتمر أعلى حضور في تاريخه، باستقطابه أكثر من 33 ألف زائر من 135 دولة، بمشاركة 489 ممثلًا لوسائل الإعلام.</p>
+<p>وشارك كابسارك شريكًا وطنيًا للمؤتمر بجناح ضمّ خمسة محاور: النفط، والنقل، والطاقة النظيفة، والذكاء الاصطناعي، والتعاون، إلى جانب كلية كابسارك للسياسات العامة والنادي السعودي لرواد الطاقة، بوصفهما منصتين للتعليم في مجال السياسات وتطوير القيادات وتبادل المعرفة.</p>
+<p>وعُقد المؤتمر ضمن فعاليات «أسبوع الطاقة في الرياض»، بالتزامن مع الاجتماع الوزاري السابع عشر للطاقة النظيفة، والاجتماع الوزاري الحادي عشر لمبادرة «مهمة الابتكار».</p>
+</article>
+</div>
+<p class="src">Sources: <a href="https://www.spa.gov.sa/en/N2699167">Saudi Press Agency</a><a href="https://wpcenergy2026.org/">WPC Energy Congress</a><a href="https://www.webull.com/news/15725331841950720">KAPSARC release</a></p>
+</div></section>
+
+<section class="sec alt" id="plan"><div class="wrap row">
+<div><div class="label">Commitment</div><h2>My first 90 days at SELA</h2></div>
+<div>
+<p class="lead" style="margin-top:0">SELA asks members to commit for a year. This is how I would start, including the volunteering and mentoring programs that membership offers.</p>
+<div class="plan" style="margin-top:24px">
+<div><div class="d">Days 1–30</div><h3>Listen and learn</h3><ul><li>Attend every SELA event and meet members across specialties</li><li>Join SELA's volunteering program and choose a role</li><li>Learn the assembly's goals and current initiatives</li></ul></div>
+<div><div class="d">Days 31–60</div><h3>Contribute</h3><ul><li>Volunteer at events: bilingual welcome, protocol, coverage</li><li>Write bilingual summaries of SELA sessions</li><li>Share a first draft of the Energy Lexicon with the team</li></ul></div>
+<div><div class="d">Days 61–90</div><h3>Deliver</h3><ul><li>Help run one event end to end with the event kit</li><li>Propose a simple member data plan to the team</li><li>Join a mentoring track and set goals for the year</li></ul></div>
+</div>
+</div>
+</div></section>
+
+<section class="sec" id="experience"><div class="wrap row">
+<div><div class="label">Experience</div><h2>Selected work</h2></div>
+<div class="items">
+<div><h3>PMO Specialist – Saudi Population Census Program</h3><span class="when">2023</span>
+<p>General Authority for Statistics (GASTAT). Supported the program PMO with follow-up, status reporting and risk tracking on a national-scale program.</p>
+<div class="tags"><span>PMO</span><span>Reporting</span><span>Risk tracking</span><span>Governance</span></div></div>
+<div><h3>LinguAlyzer – translation quality-check tool</h3><span class="when">2026</span>
+<p>Reviews Arabic translations against English sources for terminology, numbers, placeholders, punctuation and spacing. Built as a live web app, then rebuilt as a native iOS/iPadOS app.</p>
+<div class="tags"><span>Python</span><span>Streamlit</span><span>Swift</span><span>SwiftUI</span></div>
+<a href="https://github.com/ShahadA-lmutairi">View code on GitHub ↗</a></div>
+</div>
+</div></section>
+
+<section class="sec alt" id="skills"><div class="wrap row">
+<div><div class="label">Toolkit</div><h2>Skills and tools</h2></div>
+<div class="skills">
+<div><b>Project management</b><div class="tags"><span>PMO governance</span><span>Planning</span><span>Status reporting</span><span>Risk tracking</span><span>Stakeholders</span></div></div>
+<div><b>Communication</b><div class="tags"><span>Strategic communication</span><span>Institutional communication</span><span>News editing</span><span>Protocol</span></div></div>
+<div><b>Data</b><div class="tags"><span>Data governance</span><span>DAMA-DMBOK</span><span>Power BI</span><span>Python</span><span>Excel</span></div></div>
+<div><b>Language and tech</b><div class="tags"><span>Arabic–English translation</span><span>SDL Trados</span><span>MultiTerm</span><span>Swift</span><span>AI tools</span></div></div>
+</div>
+</div></section>
+
+<section class="sec" id="certifications"><div class="wrap row">
+<div><div class="label">Credentials</div><h2>Certifications</h2></div>
+<div>
+<div class="certs">
+<div><b>PMP</b><span>Project Management Institute · 2025</span></div>
+<div><b>CDMP</b><span>Associate · DAMA International · 2026</span></div>
+<div><b>CGS</b><span>Certified Governance Specialist · Governance Academy · 2025</span></div>
+<div><b>GAFM</b><span>Fellow · Global Academy of Finance &amp; Management · 2025</span></div>
+</div>
+<h4 style="margin-top:26px">Training certificates</h4>
+<ul class="clean" style="color:var(--mute)"><li>Institutional Excellence – SIDF Academy, 2026</li><li>Power BI – Tuwaiq Academy, 2025</li><li>AI Programs – IBM, 2026</li><li>AI Fundamentals &amp; AI Productivity – SDAIA, 2026</li><li>Pre-Agentic AI Bootcamp – eYouth &amp; IBM SkillsBuild, 2026</li></ul>
+</div>
+</div></section>
+
+<section class="sec alt" id="journey"><div class="wrap row">
+<div><div class="label">Timeline</div><h2>Journey</h2></div>
+<ol class="time" id="time"></ol>
+</div></section>
+</main>
+
+<section class="contact" id="contact"><div class="wrap">
+<h2>Ready to help Saudi energy talent plan, connect and communicate</h2>
+<p class="lead">I'm committed to a full year of SELA programs, events and volunteering.</p>
+<div class="pts">
+<div><b>Delivery discipline</b><span>PMP certified, with PMO experience on a national program.</span></div>
+<div><b>Strategic communication</b><span>One year of full-time training at the Saudi Press Agency.</span></div>
+<div><b>Data you can trust</b><span>CDMP and governance certified, ready to organize member data.</span></div>
+</div>
+<div class="reach">
+<div><small>Location</small>Riyadh, Saudi Arabia</div>
+<div><small>Email</small><a href="mailto:xok.xsh@gmail.com">xok.xsh@gmail.com</a></div>
+<div><small>Phone / WhatsApp</small>+966 50 541 0802</div>
+<div><small>LinkedIn</small><a href="https://www.linkedin.com/in/shahad-almutairi-pmp%C2%AE-cgs%C2%AE-cdmp%E2%84%A2-90832518a">Shahad Almutairi ↗</a></div>
+</div>
+</div></section>
+<footer><div class="wrap"><span>© 2026 Shahad Almutairi</span><a href="#home">Back to top</a></div></footer>
+
+<script>{
+const T=[
+["Energy transition","تحوّل الطاقة","Policy","","The energy transition needs both new technology and skilled people.","يتطلب تحوّل الطاقة تقنيات جديدة وكفاءات مؤهلة."],
+["Energy mix","مزيج الطاقة","Policy","","Many countries are adding more renewables to their energy mix.","تضيف دول كثيرة مزيدًا من الطاقة المتجددة إلى مزيج الطاقة لديها."],
+["Net zero","الحياد الصفري","Policy","Standard Saudi usage","The company set a net zero target for its operations.","حددت الشركة هدفًا للوصول إلى الحياد الصفري في عملياتها."],
+["Saudi Green Initiative","مبادرة السعودية الخضراء","Policy","","The Saudi Green Initiative includes large tree-planting goals.","تتضمن مبادرة السعودية الخضراء أهدافًا واسعة لزراعة الأشجار."],
+["National Renewable Energy Program (NREP)","البرنامج الوطني للطاقة المتجددة","Policy","","New solar projects were tendered under the National Renewable Energy Program.","طُرحت مشاريع طاقة شمسية جديدة ضمن البرنامج الوطني للطاقة المتجددة."],
+["Energy efficiency","كفاءة الطاقة","Policy","","Better building insulation improves energy efficiency.","يُسهم العزل الجيد للمباني في رفع كفاءة الطاقة."],
+["Renewable energy","الطاقة المتجددة","Renewables","","Renewable energy projects need strong grid connections.","تحتاج مشاريع الطاقة المتجددة إلى ربط قوي بالشبكة."],
+["Solar photovoltaic (PV)","الطاقة الشمسية الكهروضوئية","Renewables","Keep “PV” in technical text","The PV plant produces electricity only during daylight.","تُنتج محطة الطاقة الشمسية الكهروضوئية الكهرباء في ساعات النهار فقط."],
+["Concentrated solar power (CSP)","الطاقة الشمسية المركّزة","Renewables","","CSP plants can store heat and generate power after sunset.","تستطيع محطات الطاقة الشمسية المركّزة تخزين الحرارة وتوليد الكهرباء بعد الغروب."],
+["Wind farm","مزرعة رياح","Renewables","","The wind farm is connected to the national grid.","ترتبط مزرعة الرياح بالشبكة الوطنية."],
+["Installed capacity","القدرة المركّبة","Power","","The plant has an installed capacity of 300 megawatts.","تبلغ القدرة المركّبة للمحطة 300 ميغاواط."],
+["Energy storage","تخزين الطاقة","Power","","Battery storage helps balance solar output.","يساعد التخزين بالبطاريات على موازنة إنتاج الطاقة الشمسية."],
+["Power grid","الشبكة الكهربائية","Power","","Upgrading the power grid reduces outages.","يُقلّل تحديث الشبكة الكهربائية من الانقطاعات."],
+["Demand-side management","إدارة جانب الطلب","Power","","Demand-side management shifts use away from peak hours.","تُسهم إدارة جانب الطلب في نقل الاستهلاك بعيدًا عن ساعات الذروة."],
+["Power purchase agreement (PPA)","اتفاقية شراء الطاقة","Power","","The developer signed a 25-year power purchase agreement.","وقّع المطوّر اتفاقية شراء طاقة مدتها 25 عامًا."],
+["Independent power producer (IPP)","منتج الطاقة المستقل","Power","","The project is owned and operated by an independent power producer.","يملك المشروع ويشغّله منتج طاقة مستقل."],
+["Circular carbon economy","الاقتصاد الدائري للكربون","Carbon","Saudi-promoted framework","The circular carbon economy is built on four Rs: reduce, reuse, recycle and remove.","يقوم الاقتصاد الدائري للكربون على أربعة مبادئ: التخفيض، وإعادة الاستخدام، والتدوير، والإزالة."],
+["Green hydrogen","الهيدروجين الأخضر","Carbon","","Green hydrogen is produced using renewable electricity.","يُنتَج الهيدروجين الأخضر باستخدام الكهرباء المولّدة من مصادر متجددة."],
+["Blue hydrogen","الهيدروجين الأزرق","Carbon","","Blue hydrogen is made from natural gas with carbon capture.","يُنتَج الهيدروجين الأزرق من الغاز الطبيعي مع احتجاز الكربون."],
+["Carbon capture, utilization and storage (CCUS)","احتجاز الكربون واستخدامه وتخزينه","Carbon","Keep the acronym CCUS","CCUS keeps carbon dioxide out of the atmosphere.","تمنع تقنيات احتجاز الكربون واستخدامه وتخزينه وصول ثاني أكسيد الكربون إلى الغلاف الجوي."],
+["Greenhouse gas emissions","انبعاثات الغازات الدفيئة","Carbon","","The report tracks greenhouse gas emissions every year.","يرصد التقرير انبعاثات الغازات الدفيئة سنويًا."],
+["Liquefied natural gas (LNG)","الغاز الطبيعي المسال","Oil & gas","","LNG is shipped by sea in special tankers.","يُنقل الغاز الطبيعي المسال بحرًا عبر ناقلات مخصصة."],
+["Upstream","قطاع التنقيب والإنتاج","Oil & gas","","Upstream activities include exploration and drilling.","يشمل قطاع التنقيب والإنتاج أعمال الاستكشاف والحفر."],
+["Downstream","قطاع التكرير والتسويق","Oil & gas","","Downstream covers refining and selling fuels.","يشمل قطاع التكرير والتسويق تكرير الوقود وبيعه."],
+["Barrels per day","برميل يومياً","Oil & gas","","The field produces thousands of barrels per day.","يُنتج الحقل آلاف البراميل يوميًا."],
+["Refinery","مصفاة","Oil & gas","","The refinery turns crude oil into fuels.","تحوّل المصفاة النفط الخام إلى أنواع مختلفة من الوقود."],
+["Petrochemicals","البتروكيماويات","Oil & gas","","Petrochemicals are used to make plastics.","تُستخدم البتروكيماويات في صناعة البلاستيك."]];
+const cats=["All","Policy","Renewables","Power","Carbon","Oil & gas"];let cat="All";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const chips=document.getElementById("chips"),q=document.getElementById("q"),box=document.getElementById("terms"),cnt=document.getElementById("count");
+chips.innerHTML=cats.map(c=>`<button class="chip" type="button" data-c="${esc(c)}" aria-pressed="${c==="All"}">${esc(c)}</button>`).join("");
+function render(){const s=q.value.trim().toLowerCase();
+const r=T.filter(t=>(cat==="All"||t[2]===cat)&&(!s||t[0].toLowerCase().includes(s)||t[1].includes(s)));
+cnt.textContent=r.length+" of "+T.length+" terms";
+box.innerHTML=r.length?r.map(t=>`<div class="term"><div class="en">${esc(t[0])}</div><div class="arw" lang="ar">${esc(t[1])}</div><small>${esc(t[2])}${t[3]?" · "+esc(t[3]):""}</small><div class="ex">${esc(t[4])}<span lang="ar" dir="rtl">${esc(t[5])}</span></div><button class="cp" type="button" data-i="${T.indexOf(t)}">Copy term</button></div>`).join(""):`<p class="count">No term found. Try another word.</p>`}
+chips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cat=b.dataset.c;chips.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b));render()});
+q.addEventListener("input",render);render();
+box.addEventListener("click",async e=>{const b=e.target.closest(".cp");if(!b)return;const t=T[+b.dataset.i];
+ try{await navigator.clipboard.writeText(t[0]+" — "+t[1]);b.textContent="Copied ✓"}catch(err){b.textContent=t[1]}
+ setTimeout(()=>{b.textContent="Copy term"},1600)});
+const run=[["17:00","Crew call, room and AV check","Event lead"],["17:30","Protocol briefing for senior guests","Protocol lead"],["17:45","Registration and bilingual welcome desk","Host team"],["18:00","Opening and SELA introduction","Bilingual host"],["18:10","Expert talk","Speaker"],["18:40","Moderated Q&A in Arabic and English","Moderator"],["19:00","Networking","All"],["19:30","Close, QR survey shared","Event lead"],["+48 h","Bilingual news summary published","Communication team"]];
+document.getElementById("run").innerHTML=run.map(r=>`<tr><td class="t">${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join("");
+const risk=[["Speaker cancels late","Standby member speaker on the same topic"],["Low turnout","Reminders 48 h and 3 h before, hybrid link"],["Language gap in Q&A","Bilingual moderator rephrases questions"],["Tech failure","Offline slides, spare mic and laptop"]];
+document.getElementById("risk").innerHTML=risk.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("");
+const time=[["2020","BA, English Language & Translation – Qassim University"],["2023","PMO Specialist – Saudi Population Census Program, GASTAT"],["Jan 2026","Master of Applied Linguistics – Qassim University, GPA 4.53/5.00"],["2026 – now","Postgraduate Diploma in International Communication & Diplomatic Protocol – Saudi Press Agency, one year full-time"],["Apr–May 2026","Corpus Linguistics – Lancaster University, UK"],["Jun–Jul 2026","Video Games & Digital Content Localization – Middlebury Institute, USA"],["2026","Japan Game Business Bootcamp – Saudi Digital Academy with JCCME, Tokyo"],["Nov 2026","AI Foundation Program – Apple Academy, in person"]];
+document.getElementById("time").innerHTML=time.map(t=>`<li><b>${esc(t[0])}</b><span>${esc(t[1])}</span></li>`).join("");
+/* motion */
+const R=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const prog=document.getElementById("prog");
+addEventListener("scroll",()=>{const h=document.documentElement;const m=h.scrollHeight-h.clientHeight;prog.style.transform=`scaleX(${m>0?h.scrollTop/m:0})`},{passive:true});
+const navA=[...document.querySelectorAll("nav a[href^='#']")];
+if("IntersectionObserver" in window){
+ const secObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)navA.forEach(a=>a.setAttribute("aria-current",a.getAttribute("href")==="#"+e.target.id))})},{rootMargin:"-45% 0px -50% 0px"});
+ navA.forEach(a=>{const t=document.querySelector(a.getAttribute("href"));if(t)secObs.observe(t)});
+ if(!R){
+  document.documentElement.classList.add("anim");
+  const els=document.querySelectorAll("section.sec .row>div,.prop,.brief,.concepts>div,.plan>div,.why>div,.certs>div,.items>div,.time li,.spa>div,.pts>div,.method>div");
+  els.forEach((el,i)=>{el.classList.add("rv");const sib=el.parentElement?[...el.parentElement.children].indexOf(el):0;el.style.transitionDelay=Math.min(sib,6)*70+"ms"});
+  const rvObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");rvObs.unobserve(e.target)}})},{threshold:.12});
+  els.forEach(el=>rvObs.observe(el));
+  const nums=document.querySelectorAll("[data-to]");
+  const numObs=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;numObs.unobserve(e.target);const el=e.target,to=+el.dataset.to,d=+(el.dataset.dec||0),suf=el.dataset.suf||"";const t0=performance.now();
+   const step=t=>{const k=Math.min(1,(t-t0)/1400),v=to*(1-Math.pow(1-k,3));el.textContent=v.toFixed(d)+suf;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)})},{threshold:.6});
+  nums.forEach(n=>numObs.observe(n));
+ }
+}
+}</script>
+</body>
+</html>
