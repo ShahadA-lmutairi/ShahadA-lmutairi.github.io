@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>document.documentElement.classList.add("js")</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shahad Almutairi – Bedaya Portfolio</title>
@@ -51,8 +52,8 @@ p{max-width:72ch}
 .btn.p{background:#fff;color:var(--navy);border-color:#fff}
 .ledger{border-top:2px solid var(--or)}
 .ledger dl{margin:0}
-.ledger div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.16);font-size:14.5px}
-.ledger dt{color:#b9c6da}.ledger dd{margin:0;text-align:right;font-weight:500}
+.ledger dl>div{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr);gap:16px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.16);font-size:14.5px}
+.ledger dt{color:#b9c6da}.ledger dd{text-wrap:balance}.ledger dd{margin:0;text-align:right;font-weight:500}
 .chart{margin-top:26px}
 .chart h3{font-size:14px;font-weight:500;color:#d0dae9}
 .rowb{display:grid;grid-template-columns:3.2em minmax(0,1fr) 3em;align-items:center;gap:12px;margin:10px 0;font-size:13.5px}
@@ -121,11 +122,63 @@ footer{font-size:13px;color:var(--mut);border-top:1px solid var(--line)}
 .cols.six>div:nth-child(3n){border-right:0;margin-right:0}
 @media(max-width:900px){.cols.six{grid-template-columns:repeat(2,minmax(0,1fr))}.cols.six>div:nth-child(3n){border-right:1px solid var(--line);margin-right:22px}.cols.six>div:nth-child(2n){border-right:0;margin-right:0}}
 @media(max-width:560px){.cols.six{grid-template-columns:minmax(0,1fr)}.cols.six>div{border-right:0!important;margin-right:0!important}}
+
+/* ---- motion & polish ---- */
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--or);z-index:20}
+.cover{position:relative;overflow:hidden}
+.cover .hero{position:relative;z-index:1}
+.lines{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:.55;pointer-events:none}
+.lines path{fill:none;stroke-width:1.4;stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 3.2s ease forwards}
+.lines path:nth-child(2){animation-delay:.4s}.lines path:nth-child(3){animation-delay:.8s}
+.lines .dot{animation:pulse 2.6s ease-in-out infinite}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pulse{0%,100%{opacity:.35;transform:scale(1)}50%{opacity:1;transform:scale(1.6)}}
+.glow{position:absolute;width:520px;height:520px;right:-160px;top:-200px;border-radius:50%;background:radial-gradient(circle,rgba(239,108,31,.22),transparent 65%);animation:float 9s ease-in-out infinite;z-index:0}
+@keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(-40px,30px)}}
+.hero h1,.hero .over,.hero .lead,.hero .btns,.hero .ledger{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.hero .over{animation-delay:.05s}.hero h1{animation-delay:.15s}.hero .lead{animation-delay:.3s}.hero .btns{animation-delay:.45s}.hero .ledger{animation-delay:.55s}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(36px,5vw,64px);border-top:1px solid rgba(255,255,255,.18);position:relative;z-index:1}
+.stats div{padding:22px 18px 4px 0}
+.stats b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:clamp(30px,4vw,46px);line-height:1;font-weight:600;color:#fff;white-space:nowrap;font-variant-numeric:tabular-nums}
+.stats span{display:block;margin-top:8px;font-size:13.5px;color:#b9c6da}
+.stats div::before{content:"";display:block;width:0;height:2px;background:var(--or);margin-bottom:16px;transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+.stats.in div::before{width:36px}
+@media(max-width:720px){.lines{opacity:.28}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.btn{transition:background .25s,color .25s,transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.btn .ar{display:inline-block;margin-left:8px;transition:transform .25s}
+.btn:hover .ar{transform:translateX(4px)}
+.btn:not(.p):hover{background:rgba(255,255,255,.1)}
+.scroll a.on{color:#fff;border-bottom-color:var(--or)}
+.cols>div,.pillars div,.case{transition:transform .35s ease,background .35s}
+.cols>div{position:relative}
+.cols>div::after{content:"";position:absolute;left:0;top:-1px;height:2px;width:0;background:var(--or);transition:width .45s ease}
+.cols>div:hover::after{width:calc(100% - 22px)}
+.cols>div:hover{transform:translateY(-4px)}
+.pillars div:hover{transform:translateX(6px)}
+tbody tr{transition:background .25s}
+tbody tr:hover{background:light-dark(#f1f5fb,#111d31)}
+.fill{width:0;transition:width 1.4s cubic-bezier(.2,.7,.2,1)}
+.js .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js .reveal.in{opacity:1;transform:none}
+.timeline{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:30px 0 6px}
+.timeline::before{content:"";position:absolute;left:0;right:0;top:9px;height:2px;background:var(--line)}
+.timeline .bar2{position:absolute;left:0;top:9px;height:2px;width:0;background:var(--or);transition:width 2.2s cubic-bezier(.2,.7,.2,1)}
+.timeline.in .bar2{width:100%}
+.timeline div{position:relative;padding-top:30px;font-size:14px}
+.timeline div::before{content:"";position:absolute;top:2px;left:0;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--navy);transition:background .4s,border-color .4s;transition-delay:var(--d,0s)}
+.timeline.in div::before{background:var(--or);border-color:var(--or)}
+.timeline b{display:block;font-size:13px;color:var(--mut);font-weight:500}
+.timeline span{font-weight:600}
+@media(max-width:560px){.timeline{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px}.timeline::before,.timeline .bar2{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.lines path{stroke-dashoffset:0}.js .reveal{opacity:1;transform:none}.fill{width:var(--w)!important}.stats div::before{width:36px}}
 @media print{header.top,.btns{display:none}.cover,.end{background:#fff;color:#000}.band{padding:24px 0}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body id="home">
+<div class="progress" id="prog"></div>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="bar">
 <span class="brand">Shahad Almutairi</span>
@@ -134,13 +187,20 @@ footer{font-size:13px;color:var(--mut);border-top:1px solid var(--line)}
 </nav></div></header>
 
 <main id="main">
-<section class="band cover"><div class="wrap hero">
+<section class="band cover"><span class="glow"></span>
+<svg class="lines" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true">
+<path d="M0 470 C180 440 260 380 420 390 S700 300 860 250 S1080 170 1200 120" stroke="rgba(239,108,31,.75)"/>
+<path d="M0 520 C200 500 320 460 480 450 S760 390 920 350 S1100 300 1200 270" stroke="rgba(255,255,255,.28)"/>
+<path d="M0 560 C220 550 360 530 540 515 S820 480 980 455 S1120 430 1200 420" stroke="rgba(255,255,255,.14)"/>
+<circle class="dot" cx="1200" cy="120" r="5" fill="#ef6c1f" style="transform-origin:1200px 120px"/>
+</svg>
+<div class="wrap hero">
 <div>
 <p class="over"><span>Application portfolio</span><b>Bedaya Graduate Trainee Program · Emirates NBD KSA</b></p>
 <h1>Shahad Almutairi</h1>
 <p class="lead">Graduate of a one-year, full-time postgraduate diploma at the Saudi Press Agency, with further training in programme management and data governance. Seeking to build a long-term career in Saudi banking.</p>
 <div class="btns">
-<a class="btn p" href="Shahad_Almutairi_CV.pdf">Download CV</a>
+<a class="btn p" href="Shahad_Almutairi_CV.pdf">Download CV<span class="ar">→</span></a>
 <a class="btn" href="https://www.linkedin.com/in/shahad-almutairi-pmp%C2%AE-cgs%C2%AE-cdmp%E2%84%A2-90832518a">LinkedIn</a>
 <a class="btn" href="#contact">Contact</a>
 </div>
@@ -161,7 +221,14 @@ footer{font-size:13px;color:var(--mut);border-top:1px solid var(--line)}
 <p class="small">Orange line: 70% Vision 2030 target. Source: SAMA, via Arab News (2025).</p>
 </div>
 </aside>
-</div></section>
+</div>
+<div class="wrap stats reveal" id="stats">
+<div><b data-to="12" data-dec="0">0</b><span>Months of full-time training at the Saudi Press Agency</span></div>
+<div><b data-to="4" data-dec="0">0</b><span>Professional certifications: PMP, CDMP, CGS, GAFM</span></div>
+<div><b data-to="4.53" data-dec="2">0</b><span>Master's GPA out of 5, Qassim University</span></div>
+<div><b data-to="3" data-dec="0">0</b><span>Countries of in-person international training</span></div>
+</div>
+</section>
 
 <section class="band" id="summary"><div class="wrap sum">
 <div class="letter">
@@ -310,6 +377,12 @@ footer{font-size:13px;color:var(--mut);border-top:1px solid var(--line)}
 <section class="band" id="plan"><div class="wrap">
 <p class="num-h"><span>08</span><small>Programme plan</small></p>
 <h2>Twelve-month plan and success measures</h2>
+<div class="timeline reveal" id="tl"><i class="bar2"></i>
+<div style="--d:.2s"><b>Months 1–3</b><span>Foundation</span></div>
+<div style="--d:.8s"><b>Months 4–6</b><span>Contribution</span></div>
+<div style="--d:1.4s"><b>Months 7–9</b><span>Delivery</span></div>
+<div style="--d:2s"><b>Months 10–12</b><span>Transition</span></div>
+</div>
 <table class="stack">
 <thead><tr><th style="width:14%">Period</th><th style="width:18%">Focus</th><th style="width:36%">Key activities</th><th>Success measure</th></tr></thead>
 <tbody>
@@ -389,7 +462,22 @@ footer{font-size:13px;color:var(--mut);border-top:1px solid var(--line)}
 
 <script>{
 const B=[["2023",70],["2024",79]],T=70;
-document.getElementById('bars').innerHTML=B.map(b=>`<div class="rowb"><span>${b[0]}</span><div class="track"><div class="fill" style="width:${b[1]}%"></div><div class="tgt" style="left:${T}%"></div></div><span class="v">${b[1]}%</span></div>`).join('');
+document.getElementById('bars').innerHTML=B.map(b=>`<div class="rowb"><span>${b[0]}</span><div class="track"><div class="fill" style="--w:${b[1]}%" data-w="${b[1]}"></div><div class="tgt" style="left:${T}%"></div></div><span class="v">${b[1]}%</span></div>`).join('');
+
+const io=('IntersectionObserver' in window)?new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);if(e.target.id==='stats')count();}}},{threshold:.15}):null;
+const targets=[];
+document.querySelectorAll('main section .wrap > *:not(.stats):not(.timeline), .cols>div, .case, .pillars div, tbody tr').forEach((el,i)=>{if(!el.closest('.cover')){el.classList.add('reveal');}});
+document.querySelectorAll('.cols>div,.pillars div').forEach(el=>{const sib=[...el.parentElement.children].indexOf(el);el.style.setProperty('--d',(sib*0.08)+'s')});
+document.querySelectorAll('tbody tr').forEach(el=>{const i=[...el.parentElement.children].indexOf(el);el.style.setProperty('--d',(i*0.06)+'s')});
+document.querySelectorAll('.reveal').forEach(el=>io?io.observe(el):el.classList.add('in'));
+if(!io)count();
+function count(){for(const b of document.querySelectorAll('#stats b')){const to=+b.dataset.to,dec=+b.dataset.dec,t0=performance.now(),D=1600;const step=t=>{const p=Math.min(1,(t-t0)/D),e=1-Math.pow(1-p,3);b.textContent=(to*e).toFixed(dec);if(p<1)requestAnimationFrame(step)};if(matchMedia('(prefers-reduced-motion: reduce)').matches)b.textContent=to.toFixed(dec);else requestAnimationFrame(step)}}
+setTimeout(()=>{for(const f of document.querySelectorAll('.fill'))f.style.width=f.dataset.w+'%'},900);
+const prog=document.getElementById('prog');
+const links=[...document.querySelectorAll('.scroll a')];
+const secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+const onScroll=()=>{const h=document.documentElement;const p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);prog.style.width=(p*100)+'%';let cur=null;for(const s of secs){if(s.getBoundingClientRect().top<140)cur=s.id}links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur))};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
 }</script>
 </body>
 </html>
