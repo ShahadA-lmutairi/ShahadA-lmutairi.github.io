@@ -117,11 +117,11 @@ footer{font-size:13px;color:var(--mut);border-top:1px solid var(--line)}
 .facts{margin:0;border-top:2px solid var(--navy)}
 .facts div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
 .facts dt{color:var(--mut)}.facts dd{margin:0;font-weight:600;text-align:right}
-.cols.six{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:14px}
+.cols.three{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:14px}
 .cols.six>div{padding-bottom:22px}
 .cols.six>div:nth-child(3n){border-right:0;margin-right:0}
-@media(max-width:900px){.cols.six{grid-template-columns:repeat(2,minmax(0,1fr))}.cols.six>div:nth-child(3n){border-right:1px solid var(--line);margin-right:22px}.cols.six>div:nth-child(2n){border-right:0;margin-right:0}}
-@media(max-width:560px){.cols.six{grid-template-columns:minmax(0,1fr)}.cols.six>div{border-right:0!important;margin-right:0!important}}
+@media(max-width:900px){.cols.three{grid-template-columns:repeat(2,minmax(0,1fr))}.cols.six>div:nth-child(3n){border-right:1px solid var(--line);margin-right:22px}.cols.six>div:nth-child(2n){border-right:0;margin-right:0}}
+@media(max-width:560px){.cols.three{grid-template-columns:minmax(0,1fr)}.cols.six>div{border-right:0!important;margin-right:0!important}}
 
 /* ---- motion & polish ---- */
 .progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--or);z-index:20}
@@ -270,6 +270,8 @@ main .reveal.in h2::after,main h2.in::after,.no-io main h2::after{transform:scal
 .pbi-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:22px}
 .pbi-meta p{margin:0;color:var(--mut);font-size:15px}
 @media(max-width:820px){.pbi-meta{grid-template-columns:minmax(0,1fr)}}
+.cols.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.cols.c3>div:nth-child(3){border-right:0;margin-right:0}
+@media(max-width:900px){.cols.c3{grid-template-columns:minmax(0,1fr)}.cols.c3>div{border-right:0;margin-right:0;border-bottom:1px solid var(--line);padding-bottom:18px}}
 @media print{header.top,.btns{display:none}.cover,.end{background:#fff;color:#000}.band{padding:24px 0}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -327,44 +329,42 @@ main .reveal.in h2::after,main h2.in::after,.no-io main h2::after{transform:scal
 <p class="num-h"><span>02</span><small>Flagship training</small></p>
 <div class="spa-head">
 <div>
-<h2>Saudi Press Agency: a year of full-time professional training</h2>
-<p class="lead">Postgraduate Diploma in International Communication &amp; Diplomatic Protocol, undertaken full-time and in person at the Kingdom's official news agency in Riyadh. This year shaped how I write, communicate and represent an institution.</p>
+<h2>Saudi Press Agency: a full year of newsroom and communication training</h2>
+<p class="lead">A full-time, in-person postgraduate program at the Kingdom's official news agency. Over three semesters it moved from bilingual media foundations to live newsroom operations, then to official, corporate and crisis communication.</p>
 </div>
 <dl class="facts">
-<div><dt>Duration</dt><dd>12 months</dd></div>
+<div><dt>Duration</dt><dd>3 semesters · 44 weeks</dd></div>
 <div><dt>Mode</dt><dd>Full-time, in person</dd></div>
+<div><dt>Courses</dt><dd>17 courses + capstone</dd></div>
 <div><dt>Institution</dt><dd>Saudi Press Agency</dd></div>
-<div><dt>Year</dt><dd>2026</dd></div>
 </dl>
 </div>
-<h3 style="margin-top:34px">Areas of training</h3>
-<div class="cols six">
-<div><span class="k">01</span><h3>Strategic communication</h3><p>Planning messages around an institution's goals and audiences.</p></div>
-<div><span class="k">02</span><h3>Institutional communication</h3><p>Internal and corporate communication that speaks with one voice.</p></div>
-<div><span class="k">03</span><h3>News writing &amp; editing</h3><p>Leads, headlines, attribution and accuracy, practised on real news articles.</p></div>
-<div><span class="k">04</span><h3>International communication</h3><p>Communicating across cultures, media systems and languages.</p></div>
-<div><span class="k">05</span><h3>Diplomatic protocol</h3><p>Formal etiquette and procedures for official meetings and events.</p></div>
-<div><span class="k">06</span><h3>Institutional excellence</h3><p>Quality, performance and continuous improvement in organisations.</p></div>
+<h3 style="margin-top:34px">Program structure</h3>
+<div class="cols c3">
+<div><span class="k">Semester 1 · Weeks 1–14</span><h3>Media foundations</h3><p>Global media systems and editorial ethics, advanced journalistic English and Arabic, political and economic news translation, communication skills, and AI tools inside a supervised editorial workflow.</p></div>
+<div><span class="k">Semester 2 · Weeks 15–29</span><h3>Newsroom operations</h3><p>Timed news translation, newsroom simulation, international communication, consecutive and conference interpreting, panel moderation, and corporate spokesperson and media relations.</p></div>
+<div><span class="k">Semester 3 · Weeks 30–44</span><h3>Official communication</h3><p>The Kingdom's global media posture, diplomatic and government communication, crisis communication, quality management, and a capstone project.</p></div>
 </div>
 <div class="two" style="margin-top:40px">
 <div>
 <h3>What I produced during the year</h3>
 <ul class="comp" style="columns:1">
-<li>Press releases and news stories written to agency standards</li>
-<li>Editorial reviews of published articles, identifying errors in leads, attribution and structure</li>
-<li>Arabic–English translation of news and official content</li>
-<li>Formal reports and documents prepared to strict formatting rules</li>
+<li>News stories and press releases written to agency standards in Arabic and English</li>
+<li>Editorial reviews of published articles, finding errors in leads, headlines and attribution</li>
+<li>Timed translations of political and economic news with controlled terminology</li>
+<li>Interpreting, moderation and spokesperson practice in simulated media events</li>
 </ul>
 </div>
 <div>
 <h3>Why it matters to a bank</h3>
 <table class="stack" style="margin-top:12px">
-<thead><tr><th>SPA training</th><th>Banking application</th></tr></thead>
+<thead><tr><th>SPA course</th><th>Banking application</th></tr></thead>
 <tbody>
-<tr><td class="h">Institutional communication</td><td>Clear internal and customer communication</td></tr>
-<tr><td class="h">News writing &amp; editing</td><td>Accurate announcements, reports and press material</td></tr>
-<tr><td class="h">Diplomatic protocol</td><td>Professional conduct with senior leaders, regulators and partners</td></tr>
-<tr><td class="h">Institutional excellence</td><td>Process quality and continuous improvement</td></tr>
+<tr><td class="h">Corporate Spokesperson &amp; Media Relations</td><td>Handling inquiries and public-facing responses for a corporate media office</td></tr>
+<tr><td class="h">Political &amp; Economic News Translation</td><td>Accurate Arabic–English wording for markets, policy and official statements</td></tr>
+<tr><td class="h">Quality Management</td><td>Revision discipline, process control and measurable quality standards</td></tr>
+<tr><td class="h">Crisis Communication</td><td>Fast, disciplined messaging when customers or media need clear answers</td></tr>
+<tr><td class="h">Diplomatic &amp; Government Communication</td><td>Professional conduct with regulators, partners and senior leaders</td></tr>
 </tbody></table>
 </div>
 </div>
