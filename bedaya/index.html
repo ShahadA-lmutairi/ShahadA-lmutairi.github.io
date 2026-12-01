@@ -212,6 +212,55 @@ main .reveal.in h2::after,main h2.in::after,.no-io main h2::after{transform:scal
 .vchart .tgt{background:var(--or)}
 @media(max-width:600px){.name{font-size:clamp(58px,17vw,90px)}main h2::after{display:none}.btns.c{flex-direction:column;gap:10px}.rosette{opacity:.16}}
 @media (prefers-reduced-motion:reduce){.name span{color:#f3b27a;background:none}}
+
+.wtools{margin:22px 0 14px}
+.tg{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px Inter,Arial,sans-serif;cursor:pointer;border-radius:999px}
+.tg .sw{width:34px;height:20px;border-radius:10px;background:var(--line);position:relative;transition:background .25s}
+.tg .sw::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:#fff;transition:transform .25s}
+.tg[aria-pressed=true] .sw{background:var(--or)}.tg[aria-pressed=true] .sw::after{transform:translateX(14px)}
+.brief{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+@media(max-width:860px){.brief{grid-template-columns:minmax(0,1fr)}}
+.paper{background:var(--bg);border:1px solid var(--line);border-top:4px solid var(--navy);padding:clamp(20px,3vw,32px);box-shadow:0 18px 40px -24px rgba(10,42,87,.35)}
+.paper p{font-size:16px;margin:0 0 12px}
+.paper.ar{font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;line-height:1.9}
+.paper.ar .hd{font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;font-size:21px;line-height:1.5}
+.dl{font-size:12.5px!important;letter-spacing:.14em;text-transform:uppercase;color:var(--or);font-weight:600}
+.paper.ar .dl{letter-spacing:0}
+.hd{font-family:"Source Serif 4",Georgia,serif;font-size:23px;line-height:1.25;margin:0 0 14px}
+.paper mark{background:transparent;color:inherit;transition:background .35s,box-shadow .35s;border-radius:2px}
+.notes-on .paper mark{background:rgba(239,108,31,.16);box-shadow:0 2px 0 var(--or);cursor:help}
+.notes-on .paper mark::before{content:attr(data-i);display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;margin-right:6px;border-radius:50%;background:var(--or);color:#fff;font:600 11px Inter,sans-serif;vertical-align:2px}
+.nlist{margin-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.nlist[hidden],.tip[hidden]{display:none}
+.nlist div{border-left:3px solid var(--or);padding:6px 12px;font-size:14.5px;color:var(--mut);background:var(--bg)}
+.nlist b{color:var(--ink);margin-right:6px}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+@media(max-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tile{background:var(--navy);color:#fff;padding:18px 18px 16px;border-radius:4px;position:relative;overflow:hidden}
+.tile::after{content:"";position:absolute;right:-30px;bottom:-30px;width:90px;height:90px;border-radius:50%;border:14px solid rgba(239,108,31,.18)}
+.tile small{display:block;color:#b9c6da;font-size:13px}
+.tile b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:clamp(26px,3vw,34px);margin:6px 0 4px;white-space:nowrap}
+.tile .up{color:#8fe0b0;font-size:13px}.tile .mid{color:#f3c79a;font-size:13px}
+.dash{margin-top:16px;border:1px solid var(--line);background:var(--bg);padding:clamp(16px,2.5vw,28px);border-radius:4px}
+.dhead{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.dhead h3{margin:0}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{min-height:38px;padding:0 16px;border:0;background:transparent;color:var(--mut);font:500 14px Inter,sans-serif;border-radius:999px;cursor:pointer}
+.seg button.on{background:var(--navy);color:#fff}
+#dfig{min-height:300px;margin-top:10px}
+#dsvg text{font:12.5px Inter,Arial,sans-serif;fill:var(--mut)}
+#dsvg .val{fill:var(--ink);font-weight:600;font-size:13.5px}
+#dsvg .bar{fill:var(--navy);transition:opacity .2s;cursor:pointer}
+:root[data-theme=dark] #dsvg .bar{fill:#6f97d1}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #dsvg .bar{fill:#6f97d1}}
+#dsvg .bar.last{fill:var(--or)}
+#dsvg .bar:hover{opacity:.8}
+#dsvg .bar{transform-box:fill-box;transform-origin:50% 100%;animation:grow .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+#dsvg .tline{stroke:var(--or);stroke-dasharray:5 4;stroke-width:1.5}
+#dsvg .grid{stroke:var(--line)}
+.tip{position:absolute;pointer-events:none;background:var(--navy2);color:#fff;font-size:13px;padding:8px 10px;border-radius:4px;white-space:nowrap;transform:translate(-50%,-110%)}
+.insight{margin:12px 0 0;padding:12px 14px;background:var(--soft);border-left:3px solid var(--or);font-size:15px}
 @media print{header.top,.btns{display:none}.cover,.end{background:#fff;color:#000}.band{padding:24px 0}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -222,7 +271,7 @@ main .reveal.in h2::after,main h2.in::after,.no-io main h2::after{transform:scal
 <header class="top"><div class="bar">
 <span class="brand">Shahad Almutairi</span>
 <nav class="scroll" aria-label="Sections">
-<a href="#summary">Summary</a><a href="#spa">Saudi Press Agency</a><a href="#why">Why Emirates NBD</a><a href="#fit">Eligibility</a><a href="#value">Value</a><a href="#cases">Case studies</a><a href="#rotations">Rotations</a><a href="#plan">12-month plan</a><a href="#credentials">Credentials</a><a href="#contact">Contact</a>
+<a href="#summary">Summary</a><a href="#spa">Saudi Press Agency</a><a href="#writing">Writing sample</a><a href="#dashboard">Dashboard</a><a href="#why">Why Emirates NBD</a><a href="#fit">Eligibility</a><a href="#value">Value</a><a href="#cases">Case studies</a><a href="#rotations">Rotations</a><a href="#plan">12-month plan</a><a href="#credentials">Credentials</a><a href="#contact">Contact</a>
 </nav></div></header>
 
 <main id="main">
@@ -312,8 +361,61 @@ main .reveal.in h2::after,main h2.in::after,.no-io main h2::after{transform:scal
 </div>
 </div></section>
 
+<section class="band alt" id="writing"><div class="wrap">
+<p class="num-h"><span>03</span><small>Writing sample</small></p>
+<h2>A bilingual news brief on Saudi banking</h2>
+<p class="lead">A short brief written in Saudi Press Agency style from public SAMA data. Turn on the editor's notes to see the techniques behind it.</p>
+<div class="wtools"><button class="tg" id="notes" aria-pressed="false" type="button"><span class="sw"></span>Show editor's notes</button></div>
+<div class="brief" id="brief">
+<article class="paper" lang="en">
+<p class="dl">Riyadh · Economy</p>
+<h3 class="hd"><mark data-n="Headline: the key figure first, active verb, under 12 words.">E-payments reach 79% of Saudi retail payments in 2024</mark></h3>
+<p><mark data-n="Lead: who, what, when in one sentence, with the source named.">The Saudi Central Bank (SAMA) announced that electronic payments made up 79% of total retail payments in the Kingdom in 2024, up from 70% in 2023.</mark></p>
+<p><mark data-n="Supporting figure: gives scale and confirms the trend.">The number of non-cash electronic payment transactions rose to 12.6 billion in 2024, compared with 10.8 billion the year before,</mark> <mark data-n="Attribution: every figure is tied to its source.">according to SAMA.</mark></p>
+<p><mark data-n="Context: links the news to Vision 2030 so readers see why it matters.">Raising the share of e-payments is one of the objectives of the Financial Sector Development Program, a Vision 2030 realization program.</mark></p>
+<p>SAMA said it will continue working with its partners to support economic activity and further reduce reliance on cash.</p>
+<p><mark data-n="Background: earlier figures placed at the end, as in an inverted pyramid.">The share of e-payments stood at 62% in 2022 and 57% in 2021.</mark></p>
+</article>
+<article class="paper ar" lang="ar" dir="rtl">
+<p class="dl">الرياض · اقتصاد</p>
+<h3 class="hd">المدفوعات الإلكترونية تستحوذ على 79% من مدفوعات التجزئة في المملكة خلال 2024</h3>
+<p>أعلن البنك المركزي السعودي (ساما) أن حصة المدفوعات الإلكترونية بلغت 79% من إجمالي مدفوعات قطاع التجزئة في المملكة خلال عام 2024، مقارنةً بـ70% في عام 2023.</p>
+<p>وأوضح البنك أن عدد عمليات الدفع الإلكترونية غير النقدية ارتفع إلى 12.6 مليار عملية في عام 2024، مقابل 10.8 مليارات عملية في العام السابق.</p>
+<p>وتُعد زيادة حصة المدفوعات الإلكترونية أحد مستهدفات برنامج تطوير القطاع المالي، أحد برامج تحقيق رؤية المملكة 2030.</p>
+<p>وأكد البنك المركزي مواصلة العمل مع شركائه لدعم النشاط الاقتصادي وتقليل الاعتماد على التعاملات النقدية.</p>
+<p>وكانت حصة المدفوعات الإلكترونية قد بلغت 62% في عام 2022، و57% في عام 2021.</p>
+</article>
+</div>
+<div class="nlist" id="nlist" hidden></div>
+<p class="note">Writing sample by Shahad Almutairi, based on public SAMA announcements (2022–2025). Not published by any outlet.</p>
+</div></section>
+
+<section class="band" id="dashboard"><div class="wrap">
+<p class="num-h"><span>04</span><small>Data sample</small></p>
+<h2>Saudi payments dashboard</h2>
+<p class="lead">An interactive dashboard I built from public SAMA and FSDP figures, showing how I turn data into a clear story for decision-makers.</p>
+<div class="tiles">
+<div class="tile reveal"><small>E-payment share, 2024</small><b>79%</b><span class="up">▲ 9 pts vs 2023</span></div>
+<div class="tile reveal"><small>Non-cash transactions, 2024</small><b>12.6 bn</b><span class="up">▲ 16.7% vs 2023</span></div>
+<div class="tile reveal"><small>Banking sector assets, 2024</small><b>SAR 4.49 tn</b><span class="up">131% of FSDP target</span></div>
+<div class="tile reveal"><small>SME loans, share of lending</small><b>9.4%</b><span class="mid">94% of 2024 goal</span></div>
+</div>
+<div class="dash reveal">
+<div class="dhead">
+<h3 id="dtitle">E-payment share of retail payments</h3>
+<div class="seg" role="tablist">
+<button type="button" class="on" data-m="share" role="tab" aria-selected="true">Share %</button>
+<button type="button" data-m="tx" role="tab" aria-selected="false">Transactions</button>
+</div>
+</div>
+<div class="fig" id="dfig"><svg id="dsvg" role="img" aria-label="Chart"></svg><div class="tip" id="tip" hidden></div></div>
+<p class="insight" id="dins"></p>
+</div>
+<p class="note">Sources: SAMA announcements for 2021–2024 e-payment shares and transaction counts; FSDP 2024 Annual Report via Saudi Gazette for assets and SME lending.</p>
+</div></section>
+
 <section class="band alt" id="why"><div class="wrap">
-<p class="num-h"><span>03</span><small>Why Emirates NBD KSA</small></p>
+<p class="num-h"><span>05</span><small>Why Emirates NBD KSA</small></p>
 <h2>A bank growing with the Kingdom</h2>
 <p class="lead">Emirates NBD was the first non-Saudi bank to establish a significant branch network in Saudi Arabia. I want to begin my career in an institution that is still building its presence here.</p>
 <div class="cols">
@@ -325,7 +427,7 @@ main .reveal.in h2::after,main h2.in::after,.no-io main h2::after{transform:scal
 </div></section>
 
 <section class="band" id="fit"><div class="wrap">
-<p class="num-h"><span>04</span><small>Eligibility</small></p>
+<p class="num-h"><span>06</span><small>Eligibility</small></p>
 <h2>Alignment with the Bedaya criteria</h2>
 <table class="stack">
 <thead><tr><th style="width:30%">Criterion</th><th>Evidence</th></tr></thead>
@@ -339,7 +441,7 @@ main .reveal.in h2::after,main h2.in::after,.no-io main h2::after{transform:scal
 </div></section>
 
 <section class="band alt" id="value"><div class="wrap">
-<p class="num-h"><span>05</span><small>Value proposition</small></p>
+<p class="num-h"><span>07</span><small>Value proposition</small></p>
 <h2>Contribution to the bank's priorities</h2>
 <div class="vchart reveal">
 <p class="lead" style="margin:0">Saudi banking is expanding and digitising quickly: digital channels now account for 79% of retail payments, above the Vision 2030 target.</p>
@@ -356,7 +458,7 @@ main .reveal.in h2::after,main h2.in::after,.no-io main h2::after{transform:scal
 </div></section>
 
 <section class="band" id="cases"><div class="wrap">
-<p class="num-h"><span>06</span><small>Case studies</small></p>
+<p class="num-h"><span>08</span><small>Case studies</small></p>
 <h2>Selected experience</h2>
 <article class="case">
 <header><h3>PMO Specialist, Saudi Population Census Program</h3><span>GASTAT · 2023 · 4 months</span></header>
@@ -379,7 +481,7 @@ main .reveal.in h2::after,main h2.in::after,.no-io main h2::after{transform:scal
 </div></section>
 
 <section class="band alt" id="rotations"><div class="wrap">
-<p class="num-h"><span>07</span><small>Rotation preferences</small></p>
+<p class="num-h"><span>09</span><small>Rotation preferences</small></p>
 <h2>Proposed development path</h2>
 <p class="lead">My intended destination after Bedaya is a role in PMO or Strategy & Transformation. The rotations below would prepare me for it.</p>
 <table class="stack">
@@ -394,7 +496,7 @@ main .reveal.in h2::after,main h2.in::after,.no-io main h2::after{transform:scal
 </div></section>
 
 <section class="band" id="plan"><div class="wrap">
-<p class="num-h"><span>08</span><small>Programme plan</small></p>
+<p class="num-h"><span>10</span><small>Programme plan</small></p>
 <h2>Twelve-month plan and success measures</h2>
 <div class="timeline reveal" id="tl"><i class="bar2"></i>
 <div style="--d:.2s"><b>Months 1–3</b><span>Foundation</span></div>
@@ -413,7 +515,7 @@ main .reveal.in h2::after,main h2.in::after,.no-io main h2::after{transform:scal
 </div></section>
 
 <section class="band alt" id="credentials"><div class="wrap">
-<p class="num-h"><span>09</span><small>Credentials</small></p>
+<p class="num-h"><span>11</span><small>Credentials</small></p>
 <h2>Qualifications and competencies</h2>
 <div class="two">
 <div>
@@ -454,7 +556,7 @@ main .reveal.in h2::after,main h2.in::after,.no-io main h2::after{transform:scal
 </div></section>
 
 <section class="band end" id="contact"><div class="wrap">
-<p class="num-h"><span>10</span><small style="color:#93a6c3">Contact</small></p>
+<p class="num-h"><span>12</span><small style="color:#93a6c3">Contact</small></p>
 <h2>Thank you for your consideration</h2>
 <p class="lead">I would welcome the opportunity to discuss my application with the Bedaya selection team. References are available on request.</p>
 <div class="contact">
@@ -494,6 +596,26 @@ function count(){for(const b of document.querySelectorAll('#stats b')){const to=
 
 {const g=document.getElementById('ros');if(g){let h='';for(let i=0;i<72;i++){h+=`<ellipse rx="280" ry="${96+ (i%2)*14}" transform="rotate(${i*2.5})"/>`}for(let i=0;i<48;i++){h+=`<ellipse rx="150" ry="52" transform="rotate(${i*3.75})" style="opacity:.7"/>`}g.innerHTML=h;}}
 document.querySelectorAll('main h2').forEach(h=>{if(io){io.observe(h)}else h.classList.add('in')});
+
+{const box=document.getElementById('brief'),btn=document.getElementById('notes'),nl=document.getElementById('nlist');
+const ms=[...box.querySelectorAll('mark')];ms.forEach((m,i)=>m.dataset.i=i+1);
+nl.innerHTML=ms.map((m,i)=>{const t=m.dataset.n.split(':');return `<div><b>${i+1}. ${t[0]}</b>${t.slice(1).join(':').trim()}</div>`}).join('');
+btn.addEventListener('click',()=>{const on=btn.getAttribute('aria-pressed')!=='true';btn.setAttribute('aria-pressed',on);box.classList.toggle('notes-on',on);nl.hidden=!on;btn.lastChild.textContent=on?"Hide editor's notes":"Show editor's notes"});}
+{const D={share:{t:'E-payment share of retail payments',u:'%',y:['2021','2022','2023','2024'],v:[57,62,70,79],tg:[55,60,null,null],max:100,ins:'E-payments have beaten every FSDP target since 2021. At 79% in 2024 the share is already above the 70% goal, so the next challenge for banks is quality and trust in digital channels, not adoption.'},
+tx:{t:'Non-cash electronic transactions (billions)',u:' bn',y:['2022','2023','2024'],v:[8.7,10.8,12.6],tg:[null,null,null],max:14,ins:'Transactions grew from 8.7 to 12.6 billion in two years, about 45% in total. Rising volume means more data, more customer contact and a bigger need for clear reporting.'}};
+let mode='share';const svg=document.getElementById('dsvg'),fig=document.getElementById('dfig'),tip=document.getElementById('tip');
+const draw=()=>{const d=D[mode],W=fig.clientWidth,H=fig.clientHeight,pl=W<520?8:36,pr=8,pt=28,pb=30,iw=W-pl-pr,ih=H-pt-pb,n=d.v.length,bw=Math.min(90,iw/n*.5);
+let g='';[0,.25,.5,.75,1].forEach(f=>{const y=pt+ih*(1-f);g+=`<line class="grid" x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}"/>`;if(W>=520)g+=`<text x="${pl-6}" y="${y+4}" text-anchor="end">${Math.round(d.max*f)}</text>`});
+d.v.forEach((v,i)=>{const cx=pl+iw*(i+.5)/n,h=ih*v/d.max,y=pt+ih-h;g+=`<rect class="bar${i===n-1?' last':''}" data-i="${i}" x="${cx-bw/2}" y="${y}" width="${bw}" height="${h}" rx="2" style="animation-delay:${i*.12}s"/>`;
+g+=`<text class="val" x="${cx}" y="${y-8}" text-anchor="middle">${v}${d.u}</text><text x="${cx}" y="${H-8}" text-anchor="middle">${d.y[i]}</text>`;
+if(d.tg[i]!=null){const ty=pt+ih*(1-d.tg[i]/d.max);g+=`<line class="tline" x1="${cx-bw/2-8}" x2="${cx+bw/2+8}" y1="${ty}" y2="${ty}"/>`}});
+if(mode==='share'){const ty=pt+ih*(1-70/d.max);g+=`<line class="tline" x1="${pl+iw*2/n}" x2="${W-pr}" y1="${ty}" y2="${ty}"/><text x="${W-pr}" y="${ty-6}" text-anchor="end" style="fill:var(--or)">70% target</text>`}
+svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=g;
+document.getElementById('dtitle').textContent=d.t;document.getElementById('dins').textContent=d.ins;};
+const ro=new ResizeObserver(draw);ro.observe(fig);
+svg.addEventListener('pointermove',e=>{const r=e.target.closest('.bar');if(!r){tip.hidden=true;return}const d=D[mode],i=+r.dataset.i,fb=fig.getBoundingClientRect(),rb=r.getBoundingClientRect();let t=`${d.y[i]}: ${d.v[i]}${d.u}`;if(i>0)t+=` (${d.v[i]>d.v[i-1]?'+':''}${(mode==='share'?(d.v[i]-d.v[i-1])+' pts':(((d.v[i]/d.v[i-1])-1)*100).toFixed(1)+'%')})`;if(d.tg[i]!=null)t+=` · target ${d.tg[i]}%`;tip.textContent=t;tip.style.left=(rb.left-fb.left+rb.width/2)+'px';tip.style.top=(rb.top-fb.top)+'px';tip.hidden=false});
+svg.addEventListener('pointerleave',()=>tip.hidden=true);
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.m;document.querySelectorAll('.seg button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});tip.hidden=true;draw()}));}
 setTimeout(()=>{for(const f of document.querySelectorAll('.fill'))f.style.width=f.dataset.w+'%'},900);
 const prog=document.getElementById('prog');
 const links=[...document.querySelectorAll('.scroll a')];
