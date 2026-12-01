@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shahad Almutairi – Bedaya Portfolio</title>
+<meta name="description" content="Candidate portfolio of Shahad Almutairi for the Bedaya Graduate Trainee Program at Emirates NBD KSA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Inter:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: executive, restrained, like an investment bank's client report
+   IDEA: a candidate dossier presented to a selection committee
+   PICTURE: flat navy cover with a key-facts ledger and one market chart
+   COLOUR and TYPE: navy and white, orange only as fine rules; Source Serif headings, Inter text
+   LAYOUT: cover, executive summary, numbered sections, ledgers and tables */
+:root{color-scheme:light dark;--navy:#0a2a57;--navy2:#061a38;--or:#ef6c1f;--bg:light-dark(#ffffff,#0a111e);--ink:light-dark(#0e1a2b,#e7ecf3);--mut:light-dark(#566176,#a3afc2);--line:light-dark(#e1e5eb,#1f2b40);--soft:light-dark(#f5f7fa,#0f1828);--acc:light-dark(#0a2a57,#9dbbe6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+a{color:var(--acc);text-underline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;color:#000;padding:8px;z-index:9}
+.serif,h1,h2{font-family:"Source Serif 4",Georgia,serif;font-weight:600}
+header.top{background:var(--navy2);color:#fff}
+@media(min-width:900px){header.top{position:sticky;top:0;z-index:5}}
+.bar{display:flex;align-items:center;gap:16px;max-width:1200px;margin:0 auto;padding:0 max(5vw,16px)}
+.brand{font-weight:600;white-space:nowrap;padding:15px 0;font-size:15px}
+.scroll{display:flex;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+.scroll a{flex:none;text-decoration:none;color:#b9c6da;padding:15px 11px;font-size:13.5px;border-bottom:2px solid transparent}
+.scroll a:hover{color:#fff;border-bottom-color:var(--or)}
+@media(max-width:780px){.bar{flex-wrap:wrap;gap:0}.brand{padding-bottom:0}.scroll{margin-left:-11px;width:calc(100% + 11px)}}
+a:focus-visible,.btn:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+.band{padding:clamp(44px,6vw,88px) max(5vw,16px)}
+.wrap{max-width:1200px;margin:0 auto}
+.alt{background:var(--soft)}
+.cover{background:var(--navy);color:#fff;padding-top:clamp(48px,7vw,96px)}
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+@media(max-width:920px){.hero{grid-template-columns:minmax(0,1fr)}}
+.over{font-size:13.5px;color:#c5d1e3;margin:0 0 18px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.18);display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.over b{color:#fff;font-weight:600}
+h1{font-size:clamp(34px,4.6vw,50px);line-height:1.08;margin:0 0 18px;text-wrap:balance}
+h2{font-size:clamp(27px,3vw,34px);line-height:1.15;margin:0 0 12px;text-wrap:balance}
+h3{font-size:17px;margin:0 0 6px;font-weight:600}
+.cover .lead{color:#d0dae9}
+.lead{font-size:18px;color:var(--mut);max-width:64ch;margin-top:0}
+p{max-width:72ch}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 0}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border:1px solid rgba(255,255,255,.5);text-decoration:none;color:#fff;font-size:14.5px;font-weight:500;letter-spacing:.01em}
+.btn.p{background:#fff;color:var(--navy);border-color:#fff}
+.ledger{border-top:2px solid var(--or)}
+.ledger dl{margin:0}
+.ledger div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.16);font-size:14.5px}
+.ledger dt{color:#b9c6da}.ledger dd{margin:0;text-align:right;font-weight:500}
+.chart{margin-top:26px}
+.chart h3{font-size:14px;font-weight:500;color:#d0dae9}
+.rowb{display:grid;grid-template-columns:3.2em minmax(0,1fr) 3em;align-items:center;gap:12px;margin:10px 0;font-size:13.5px}
+.track{position:relative;height:16px;background:rgba(255,255,255,.1)}
+.fill{height:100%;background:#fff}
+.tgt{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--or)}
+.rowb .v{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.small{font-size:12.5px;color:#9fb0c9;margin:6px 0 0}
+.num-h{display:flex;align-items:baseline;gap:14px;margin:0 0 6px}
+.num-h span{font-family:"Source Serif 4",Georgia,serif;color:var(--or);font-size:18px;font-weight:600}
+.num-h small{font-size:13px;color:var(--mut);text-transform:none}
+.sum{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+@media(max-width:860px){.sum{grid-template-columns:minmax(0,1fr)}}
+.letter p{font-size:17px;max-width:62ch}
+.sign{margin-top:22px;font-family:"Source Serif 4",Georgia,serif;font-size:20px}
+.sign small{display:block;font-family:Inter,Arial,sans-serif;font-size:13.5px;color:var(--mut)}
+.pillars{border-top:1px solid var(--ink)}
+.pillars div{padding:18px 0;border-bottom:1px solid var(--line)}
+.pillars b{display:block;font-size:16px;margin-bottom:4px}
+.pillars p{margin:0;color:var(--mut);font-size:15px}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:28px;border-top:1px solid var(--ink)}
+.cols>div{padding:22px 22px 6px 0;margin-right:22px;border-right:1px solid var(--line)}
+.cols>div:last-child{border-right:0;margin-right:0}
+.cols p{color:var(--mut);font-size:15px;margin:0}
+.k{display:block;font-size:12.5px;color:var(--or);font-weight:600;margin-bottom:8px;letter-spacing:.02em}
+@media(max-width:900px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.cols>div:nth-child(2){border-right:0;margin-right:0}}
+@media(max-width:560px){.cols{grid-template-columns:minmax(0,1fr)}.cols>div{border-right:0;margin-right:0;border-bottom:1px solid var(--line);padding-bottom:18px}}
+table{width:100%;border-collapse:collapse;margin-top:26px;font-size:15px;background:var(--bg)}
+th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{font-weight:600;font-size:13.5px;color:var(--mut);border-bottom:1px solid var(--ink);background:transparent}
+td.h{font-weight:600;color:var(--ink)}
+td{color:var(--ink)}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.note{font-size:13.5px;color:var(--mut);margin-top:16px}
+[lang=ar]{font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;direction:rtl}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.case{border-top:1px solid var(--ink);margin-top:28px;padding-top:18px}
+.case header{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+.case header span{font-size:13.5px;color:var(--mut)}
+.star{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:12px}
+.star b{display:block;font-size:12.5px;color:var(--or);margin-bottom:4px;letter-spacing:.02em}
+.star p{margin:0;font-size:15px;color:var(--mut)}
+@media(max-width:820px){.star{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:480px){.star{grid-template-columns:minmax(0,1fr)}}
+.comp{columns:2;column-gap:32px;padding:0;margin:14px 0 0;list-style:none}
+.comp li{break-inside:avoid;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+@media(max-width:480px){.comp{columns:1}}
+.end{background:var(--navy2);color:#fff}
+.end .lead{color:#c9d5e8}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:24px;margin-top:28px;border-top:1px solid rgba(255,255,255,.2);padding-top:22px}
+.contact small{display:block;color:#93a6c3;font-size:12.5px;margin-bottom:2px}
+.end a{color:#fff}
+footer{font-size:13px;color:var(--mut);border-top:1px solid var(--line)}
+.src{padding-left:18px;margin:8px 0 18px}.src li{margin:3px 0}
+.fine{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-weight:400}.stack td:empty{display:none}}
+.spa{background:var(--bg);border-top:4px solid var(--or)}
+.spa-head{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:end}
+@media(max-width:860px){.spa-head{grid-template-columns:minmax(0,1fr)}}
+.facts{margin:0;border-top:2px solid var(--navy)}
+.facts div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+.facts dt{color:var(--mut)}.facts dd{margin:0;font-weight:600;text-align:right}
+.cols.six{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:14px}
+.cols.six>div{padding-bottom:22px}
+.cols.six>div:nth-child(3n){border-right:0;margin-right:0}
+@media(max-width:900px){.cols.six{grid-template-columns:repeat(2,minmax(0,1fr))}.cols.six>div:nth-child(3n){border-right:1px solid var(--line);margin-right:22px}.cols.six>div:nth-child(2n){border-right:0;margin-right:0}}
+@media(max-width:560px){.cols.six{grid-template-columns:minmax(0,1fr)}.cols.six>div{border-right:0!important;margin-right:0!important}}
+@media print{header.top,.btns{display:none}.cover,.end{background:#fff;color:#000}.band{padding:24px 0}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body id="home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="bar">
+<span class="brand">Shahad Almutairi</span>
+<nav class="scroll" aria-label="Sections">
+<a href="#summary">Summary</a><a href="#spa">Saudi Press Agency</a><a href="#why">Why Emirates NBD</a><a href="#fit">Eligibility</a><a href="#value">Value</a><a href="#cases">Case studies</a><a href="#rotations">Rotations</a><a href="#plan">12-month plan</a><a href="#credentials">Credentials</a><a href="#contact">Contact</a>
+</nav></div></header>
+
+<main id="main">
+<section class="band cover"><div class="wrap hero">
+<div>
+<p class="over"><span>Application portfolio</span><b>Bedaya Graduate Trainee Program · Emirates NBD KSA</b></p>
+<h1>Shahad Almutairi</h1>
+<p class="lead">Graduate of a one-year, full-time postgraduate diploma at the Saudi Press Agency, with further training in programme management and data governance. Seeking to build a long-term career in Saudi banking.</p>
+<div class="btns">
+<a class="btn p" href="Shahad_Almutairi_CV.pdf">Download CV</a>
+<a class="btn" href="https://www.linkedin.com/in/shahad-almutairi-pmp%C2%AE-cgs%C2%AE-cdmp%E2%84%A2-90832518a">LinkedIn</a>
+<a class="btn" href="#contact">Contact</a>
+</div>
+</div>
+<aside class="ledger" aria-label="Key facts">
+<dl>
+<div><dt>Postgraduate diploma</dt><dd>Saudi Press Agency · 12 months, full-time</dd></div>
+<div><dt>Master's degree</dt><dd>MA, Applied Linguistics</dd></div>
+<div><dt>Academic standing</dt><dd>GPA 4.53 / 5</dd></div>
+<div><dt>Certifications</dt><dd>PMP® · CDMP · CGS · GAFM</dd></div>
+<div><dt>Work experience</dt><dd>4 months, PMO, GASTAT</dd></div>
+<div><dt>Languages</dt><dd>Arabic · English</dd></div>
+<div><dt>Location</dt><dd>Riyadh</dd></div>
+</dl>
+<div class="chart">
+<h3>Digital share of Saudi retail payments</h3>
+<div id="bars"></div>
+<p class="small">Orange line: 70% Vision 2030 target. Source: SAMA, via Arab News (2025).</p>
+</div>
+</aside>
+</div></section>
+
+<section class="band" id="summary"><div class="wrap sum">
+<div class="letter">
+<p class="num-h"><span>01</span><small>Executive summary</small></p>
+<h2>Statement of interest</h2>
+<p>I am applying to the Bedaya Graduate Trainee Program because it offers what I am looking for at this stage of my career: structured exposure to a leading bank, a learning plan built around clear goals, and the chance to contribute to real strategic work.</p>
+<p>The core of my preparation is a full year of intensive, in-person training at the Saudi Press Agency in strategic, institutional and international communication. Alongside it, I have built skills that banks depend on: project control through the PMP and data governance through the CDMP. My short PMO assignment on the Saudi Population Census Program showed me how large programmes are governed in practice.</p>
+<p>I would bring discipline, accuracy and a strong willingness to learn to Emirates NBD KSA, and I am committed to growing with the bank as it expands in the Kingdom.</p>
+<p class="sign">Shahad Almutairi<small>Riyadh, December 2026</small></p>
+</div>
+<div>
+<h3 style="margin-bottom:12px">Three reasons to consider my application</h3>
+<div class="pillars">
+<div><b>Institutional communication, trained at SPA</b><p>A year of full-time training at the Kingdom's national news agency in official writing, editing, protocol and institutional excellence.</p></div>
+<div><b>Delivery discipline</b><p>PMP-certified, with hands-on PMO experience in status reporting, risk tracking and follow-up.</p></div>
+<div><b>Data and governance literacy</b><p>CDMP and Certified Governance Specialist training, with practical Power BI and Python skills.</p></div>
+</div>
+</div>
+</div></section>
+
+<section class="band spa" id="spa"><div class="wrap">
+<p class="num-h"><span>02</span><small>Flagship training</small></p>
+<div class="spa-head">
+<div>
+<h2>Saudi Press Agency: a year of full-time professional training</h2>
+<p class="lead">Postgraduate Diploma in International Communication &amp; Diplomatic Protocol, undertaken full-time and in person at the Kingdom's official news agency in Riyadh. This year shaped how I write, communicate and represent an institution.</p>
+</div>
+<dl class="facts">
+<div><dt>Duration</dt><dd>12 months</dd></div>
+<div><dt>Mode</dt><dd>Full-time, in person</dd></div>
+<div><dt>Institution</dt><dd>Saudi Press Agency</dd></div>
+<div><dt>Year</dt><dd>2026</dd></div>
+</dl>
+</div>
+<h3 style="margin-top:34px">Areas of training</h3>
+<div class="cols six">
+<div><span class="k">01</span><h3>Strategic communication</h3><p>Planning messages around an institution's goals and audiences.</p></div>
+<div><span class="k">02</span><h3>Institutional communication</h3><p>Internal and corporate communication that speaks with one voice.</p></div>
+<div><span class="k">03</span><h3>News writing &amp; editing</h3><p>Leads, headlines, attribution and accuracy, practised on real news articles.</p></div>
+<div><span class="k">04</span><h3>International communication</h3><p>Communicating across cultures, media systems and languages.</p></div>
+<div><span class="k">05</span><h3>Diplomatic protocol</h3><p>Formal etiquette and procedures for official meetings and events.</p></div>
+<div><span class="k">06</span><h3>Institutional excellence</h3><p>Quality, performance and continuous improvement in organisations.</p></div>
+</div>
+<div class="two" style="margin-top:40px">
+<div>
+<h3>What I produced during the year</h3>
+<ul class="comp" style="columns:1">
+<li>Press releases and news stories written to agency standards</li>
+<li>Editorial reviews of published articles, identifying errors in leads, attribution and structure</li>
+<li>Arabic–English translation of news and official content</li>
+<li>Formal reports and documents prepared to strict formatting rules</li>
+</ul>
+</div>
+<div>
+<h3>Why it matters to a bank</h3>
+<table class="stack" style="margin-top:12px">
+<thead><tr><th>SPA training</th><th>Banking application</th></tr></thead>
+<tbody>
+<tr><td class="h">Institutional communication</td><td>Clear internal and customer communication</td></tr>
+<tr><td class="h">News writing &amp; editing</td><td>Accurate announcements, reports and press material</td></tr>
+<tr><td class="h">Diplomatic protocol</td><td>Professional conduct with senior leaders, regulators and partners</td></tr>
+<tr><td class="h">Institutional excellence</td><td>Process quality and continuous improvement</td></tr>
+</tbody></table>
+</div>
+</div>
+</div></section>
+
+<section class="band alt" id="why"><div class="wrap">
+<p class="num-h"><span>03</span><small>Why Emirates NBD KSA</small></p>
+<h2>A bank growing with the Kingdom</h2>
+<p class="lead">Emirates NBD was the first non-Saudi bank to establish a significant branch network in Saudi Arabia. I want to begin my career in an institution that is still building its presence here.</p>
+<div class="cols">
+<div><span class="k">Presence</span><h3>National network</h3><p>Branches across Riyadh, Jeddah, Al-Khobar, Makkah and Madinah, including King Abdullah Financial District, for a network of 19.</p></div>
+<div><span class="k">Offering</span><h3>Full-service bank</h3><p>Retail, private, business and wholesale banking, with corporate finance advisory and project finance through Emirates NBD Capital KSA.</p></div>
+<div><span class="k">Vision 2030</span><h3>National contribution</h3><p>Expansion aligned with Vision 2030, and support for SME financing through the Kafalah programme.</p></div>
+<div><span class="k">Bedaya</span><h3>Development model</h3><p>Customised rotations, an individual learning plan and regular check-ins provide the structure I am seeking.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="fit"><div class="wrap">
+<p class="num-h"><span>04</span><small>Eligibility</small></p>
+<h2>Alignment with the Bedaya criteria</h2>
+<table class="stack">
+<thead><tr><th style="width:30%">Criterion</th><th>Evidence</th></tr></thead>
+<tbody>
+<tr><td class="h">Bachelor's degree or higher</td><td>BA in English Language & Translation (Qassim University, 2020); MA in Applied Linguistics (GPA 4.53/5); Postgraduate Diploma, Saudi Press Agency (2026).</td></tr>
+<tr><td class="h">No or very limited experience</td><td>A single four-month assignment as PMO Specialist on the Saudi Population Census Program, GASTAT (2023).</td></tr>
+<tr><td class="h">Ambition</td><td>Four professional certifications completed independently; in-person training in Japan, the United Kingdom and the United States.</td></tr>
+<tr><td class="h">Readiness for challenge</td><td>Designed and built LinguAlyzer, a translation quality tool, first as a web application and later as a native iOS application.</td></tr>
+<tr><td class="h">Commitment to learning</td><td>Recent programmes with SDAIA, IBM, Tuwaiq Academy and SIDF Academy in data, AI and institutional excellence.</td></tr>
+</tbody></table>
+</div></section>
+
+<section class="band alt" id="value"><div class="wrap">
+<p class="num-h"><span>05</span><small>Value proposition</small></p>
+<h2>Contribution to the bank's priorities</h2>
+<p class="lead">Saudi banking is expanding and digitising quickly: digital channels now account for 79% of retail payments, above the Vision 2030 target.</p>
+<table class="stack">
+<thead><tr><th style="width:24%">Priority</th><th style="width:36%">Requirement</th><th>My contribution</th></tr></thead>
+<tbody>
+<tr><td class="h">Network expansion</td><td>Coordinated planning and tracking across parallel projects.</td><td>PMP methods and PMO experience on a national programme.</td></tr>
+<tr><td class="h">Digital banking</td><td>Reliable reporting and well-tested customer journeys.</td><td>Power BI and Python; practical experience building and testing an application.</td></tr>
+<tr><td class="h">Governance & compliance</td><td>Trusted data, defined ownership and sound documentation.</td><td>CDMP (DAMA-DMBOK) and Certified Governance Specialist training.</td></tr>
+<tr><td class="h">Customers & SMEs</td><td>Clear, consistent communication in Arabic and English.</td><td>Linguistics expertise and formal institutional communication training.</td></tr>
+</tbody></table>
+</div></section>
+
+<section class="band" id="cases"><div class="wrap">
+<p class="num-h"><span>06</span><small>Case studies</small></p>
+<h2>Selected experience</h2>
+<article class="case">
+<header><h3>PMO Specialist, Saudi Population Census Program</h3><span>GASTAT · 2023 · 4 months</span></header>
+<div class="star">
+<div><b>Situation</b><p>A national programme requiring close coordination across many teams and workstreams.</p></div>
+<div><b>Task</b><p>Support the programme PMO in tracking progress, actions and risks.</p></div>
+<div><b>Action</b><p>Prepared status updates, followed up on open actions and maintained the risk log.</p></div>
+<div><b>Result</b><p>Gave programme leadership a timely, accurate view of progress throughout the assignment.</p></div>
+</div>
+</article>
+<article class="case">
+<header><h3>LinguAlyzer, translation quality-control tool</h3><span>Independent project · 2026</span></header>
+<div class="star">
+<div><b>Situation</b><p>Errors in figures and terminology frequently pass unnoticed in Arabic translations.</p></div>
+<div><b>Task</b><p>Design a tool that detects these errors automatically.</p></div>
+<div><b>Action</b><p>Built a web application in Python and Streamlit, then a native iOS version in SwiftUI.</p></div>
+<div><b>Result</b><p>A working tool that checks terminology, numbers, placeholders and formatting. <a href="https://github.com/ShahadA-lmutairi">View on GitHub</a></p></div>
+</div>
+</article>
+</div></section>
+
+<section class="band alt" id="rotations"><div class="wrap">
+<p class="num-h"><span>07</span><small>Rotation preferences</small></p>
+<h2>Proposed development path</h2>
+<p class="lead">My intended destination after Bedaya is a role in PMO or Strategy & Transformation. The rotations below would prepare me for it.</p>
+<table class="stack">
+<thead><tr><th style="width:26%">Rotation</th><th style="width:37%">Learning objective</th><th>Expected contribution</th></tr></thead>
+<tbody>
+<tr><td class="h">Strategy & Transformation / PMO</td><td>How the bank sets priorities and governs strategic initiatives.</td><td>Status reporting, risk logs and action tracking.</td></tr>
+<tr><td class="h">Retail & Digital Banking</td><td>Products, customer journeys and branch operations.</td><td>Journey testing and review of Arabic customer content.</td></tr>
+<tr><td class="h">Data & Management Information</td><td>Data sources, reporting cycles and controls.</td><td>Data quality checks and Power BI reporting.</td></tr>
+<tr><td class="h">Risk & Compliance</td><td>KYC, AML and SAMA regulatory requirements.</td><td>Documentation, checklists and evidence management.</td></tr>
+</tbody></table>
+<p class="note">Indicative preferences only. Final rotations are determined by Emirates NBD KSA.</p>
+</div></section>
+
+<section class="band" id="plan"><div class="wrap">
+<p class="num-h"><span>08</span><small>Programme plan</small></p>
+<h2>Twelve-month plan and success measures</h2>
+<table class="stack">
+<thead><tr><th style="width:14%">Period</th><th style="width:18%">Focus</th><th style="width:36%">Key activities</th><th>Success measure</th></tr></thead>
+<tbody>
+<tr><td class="h">Months 1–3</td><td>Foundation</td><td>Products, Islamic banking, policies, systems and mandatory compliance training.</td><td>Training completed; learning objectives agreed with line manager.</td></tr>
+<tr><td class="h">Months 4–6</td><td>Contribution</td><td>Ownership of defined tasks in each rotation; support for reporting and follow-up.</td><td>Deliverables on time; positive feedback at each check-in.</td></tr>
+<tr><td class="h">Months 7–9</td><td>Delivery</td><td>Lead one process improvement; build a reporting dashboard for the team.</td><td>Improvement adopted and presented to management.</td></tr>
+<tr><td class="h">Months 10–12</td><td>Transition</td><td>Concentrate on the target function; participate in graduate and community initiatives.</td><td>Readiness for a permanent role, with a documented handover.</td></tr>
+</tbody></table>
+</div></section>
+
+<section class="band alt" id="credentials"><div class="wrap">
+<p class="num-h"><span>09</span><small>Credentials</small></p>
+<h2>Qualifications and competencies</h2>
+<div class="two">
+<div>
+<table>
+<thead><tr><th>Professional certification</th><th>Issuing body</th><th class="num">Year</th></tr></thead>
+<tbody>
+<tr><td class="h">PMP®</td><td>Project Management Institute</td><td class="num">2025</td></tr>
+<tr><td class="h">CDMP (Associate)</td><td>DAMA International</td><td class="num">2026</td></tr>
+<tr><td class="h">Certified Governance Specialist</td><td>Governance Academy</td><td class="num">2025</td></tr>
+<tr><td class="h">GAFM Fellow</td><td>Global Academy of Finance & Management</td><td class="num">2025</td></tr>
+</tbody></table>
+<table>
+<thead><tr><th>Education</th><th>Institution</th></tr></thead>
+<tbody>
+<tr><td class="h">Postgraduate Diploma, International Communication & Diplomatic Protocol</td><td>Saudi Press Agency, 2026</td></tr>
+<tr><td class="h">MA, Applied Linguistics (GPA 4.53/5)</td><td>Qassim University, 2026</td></tr>
+<tr><td class="h">BA, English Language & Translation</td><td>Qassim University, 2020</td></tr>
+</tbody></table>
+</div>
+<div>
+<h3 style="margin-top:26px">Core competencies</h3>
+<ul class="comp">
+<li>Programme & PMO governance</li><li>Status reporting</li><li>Risk & issue management</li><li>Stakeholder follow-up</li><li>Data governance (DAMA-DMBOK)</li><li>Power BI & Excel</li><li>Python</li><li>Process documentation</li><li>Institutional communication</li><li>Arabic–English translation</li>
+</ul>
+<h3 style="margin-top:28px">Additional training</h3>
+<ul class="comp" style="columns:1">
+<li>Power BI · Tuwaiq Academy · 2025</li>
+<li>AI Fundamentals & AI Productivity · SDAIA · 2026</li>
+<li>AI Programs · IBM · 2026</li>
+<li>Institutional Excellence · SIDF Academy · 2026</li>
+<li>Corpus Linguistics · Lancaster University, UK · 2026</li>
+<li>Video Games & Digital Content Localization · Middlebury Institute, USA · 2026</li>
+<li>Japan Game Business Bootcamp · Saudi Digital Academy & JCCME, Tokyo · 2026</li>
+<li>AI Foundation Program · Apple Academy · 2026</li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section class="band end" id="contact"><div class="wrap">
+<p class="num-h"><span>10</span><small style="color:#93a6c3">Contact</small></p>
+<h2>Thank you for your consideration</h2>
+<p class="lead">I would welcome the opportunity to discuss my application with the Bedaya selection team. References are available on request.</p>
+<div class="contact">
+<div><small>Location</small>Riyadh, Saudi Arabia</div>
+<div><small>Email</small><a href="mailto:xok.xsh@gmail.com">xok.xsh@gmail.com</a></div>
+<div><small>Phone / WhatsApp</small><span style="white-space:nowrap">+966 50 541 0802</span></div>
+<div><small>LinkedIn</small><a href="https://www.linkedin.com/in/shahad-almutairi-pmp%C2%AE-cgs%C2%AE-cdmp%E2%84%A2-90832518a">Shahad Almutairi</a></div>
+</div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+<b>Sources</b>
+<ol class="src">
+<li><a href="https://saudigazette.com.sa/article/543543">Saudi Gazette, Emirates NBD expands branch network in KSA</a></li>
+<li><a href="https://www.emiratesnbd.com/en/media-center/emirates-nbd-expands-its-presence-in-the-saudi-market-with-the-official-opening-of-2-new-branches-in">Emirates NBD, branches in Makkah and Madinah</a></li>
+<li><a href="https://gulfnews.com/business/banking/uaes-emirates-nbd-launches-new-branch-in-saudi-arabias-king-abdullah-financial-district-1.103753899">Gulf News, KAFD branch opening</a></li>
+<li><a href="https://www.emiratesnbd.com/en/media-center/emirates-nbd-plans-further-expansion-in-ksa">Emirates NBD, expansion in KSA and Kafalah</a></li>
+<li><a href="https://arabianbusiness.com/industries/banking-finance/394313-emirates-nbd-expands-operations-in-saudi-arabia">Arabian Business, Emirates NBD KSA services</a></li>
+<li><a href="https://www.arabnews.pk/node/2614849">Arab News, SAMA bulletin on digital payments</a></li>
+</ol>
+<div class="fine"><span>© 2026 Shahad Almutairi. Personal application portfolio; not an official Emirates NBD publication.</span><a href="#home">Back to top</a></div>
+</div></footer>
+
+<script>{
+const B=[["2023",70],["2024",79]],T=70;
+document.getElementById('bars').innerHTML=B.map(b=>`<div class="rowb"><span>${b[0]}</span><div class="track"><div class="fill" style="width:${b[1]}%"></div><div class="tgt" style="left:${T}%"></div></div><span class="v">${b[1]}%</span></div>`).join('');
+}</script>
+</body>
+</html>
