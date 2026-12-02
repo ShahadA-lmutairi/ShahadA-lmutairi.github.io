@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shahad Almutairi · Advisory Portfolio · KPMG Graduate Internship Program</title>
+<meta name="description" content="Shahad Almutairi: PMP-certified graduate (Master's GPA 4.53/5) applying to the KPMG Graduate Internship Program, Advisory track: project management, risk and governance.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Noto+Naskh+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{
+--navy:#0b1d2e;--navy2:#12304a;--ink:#1a2530;--muted:#5d6b78;--line:#e3e7ec;--bg:#fafbfc;--card:#fff;
+--gold:#c39a5e;--gold2:#f5eee3;--teal:#1f7a84;--teal2:#e6f2f3;--ok:#2e7d4f;--okbg:#e6f4ec;--amb:#a8650a;--ambbg:#fcf1de;--red:#b03636;--redbg:#f9e4e4;
+--serif:"Source Serif 4",Georgia,"Times New Roman",serif;--sans:Inter,"Segoe UI",Roboto,Arial,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--bg);line-height:1.65;font-size:16px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--teal);text-decoration:none}
+.wrap{max-width:1140px;margin:auto;padding:0 24px}
+/* progress + nav */
+#prog{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--gold),#e8c98f);z-index:50}
+nav{position:fixed;top:0;left:0;right:0;z-index:40;transition:background .3s,box-shadow .3s}
+nav.solid{background:rgba(255,255,255,.94);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
+nav .in{max-width:1140px;margin:auto;padding:14px 24px;display:flex;align-items:center;gap:22px;overflow-x:auto;white-space:nowrap}
+nav .brand{font-family:var(--serif);font-weight:700;font-size:19px;color:#fff;margin-right:auto}
+nav .brand span{color:var(--gold)}
+nav a.l{font-size:13.5px;color:#c9d4de;font-weight:500;position:relative}
+nav a.l:after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:0;background:var(--gold);transition:width .25s}
+nav a.l:hover:after,nav a.l.act:after{width:100%}
+nav.solid .brand{color:var(--navy)}nav.solid a.l{color:var(--muted)}nav.solid a.l.act{color:var(--navy)}
+nav a.cta{font-size:13.5px;font-weight:600;background:var(--gold);color:var(--navy);padding:8px 15px;border-radius:7px}
+/* hero */
+header{position:relative;min-height:100vh;display:flex;align-items:center;background:linear-gradient(155deg,#08182a 0%,var(--navy) 45%,var(--navy2) 100%);color:#fff;overflow:hidden;padding:110px 0 60px}
+#net{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+.glow{position:absolute;width:620px;height:620px;border-radius:50%;filter:blur(90px);opacity:.35;pointer-events:none}
+.glow.a{background:#1f7a84;top:-180px;right:-120px;animation:float 14s ease-in-out infinite}
+.glow.b{background:#c39a5e;bottom:-260px;left:-160px;opacity:.18;animation:float 18s ease-in-out infinite reverse}
+@keyframes float{50%{transform:translate(40px,30px) scale(1.08)}}
+.hero{position:relative;z-index:2;display:grid;grid-template-columns:1.35fr 1fr;gap:56px;align-items:center;width:100%}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:#e0c79f;font-weight:600}
+.eyebrow:before{content:"";width:30px;height:1px;background:var(--gold)}
+header h1{font-family:var(--serif);font-size:clamp(38px,5.6vw,64px);line-height:1.06;margin:18px 0 20px;font-weight:700;letter-spacing:-.8px}
+header h1 .rot{color:#e6c995;display:inline-block;min-width:4ch;border-right:3px solid var(--gold);padding-right:6px;animation:caret 1s steps(1) infinite}
+@keyframes caret{50%{border-color:transparent}}
+header .lead{font-size:18.5px;color:#cbd6e0;max-width:620px;margin:0}
+.btns{margin-top:32px;display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:8px;font-weight:600;font-size:15px;transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.p{background:var(--gold);color:var(--navy);box-shadow:0 10px 30px -10px rgba(195,154,94,.7)}
+.btn.s{border:1px solid rgba(255,255,255,.3);color:#fff}.btn.s:hover{background:rgba(255,255,255,.08)}
+/* profile card */
+.pcard{position:relative;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:28px;backdrop-filter:blur(8px);transform-style:preserve-3d;transition:transform .15s ease-out}
+.avatar{position:relative;width:92px;height:92px;border-radius:50%;margin-bottom:16px;background:linear-gradient(135deg,var(--gold),#8a6a3a);display:grid;place-items:center;font-family:var(--serif);font-size:34px;font-weight:700;color:var(--navy);box-shadow:0 0 0 4px rgba(255,255,255,.08),0 0 0 9px rgba(195,154,94,.18)}
+.avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%}
+.avatar:after{content:"";position:absolute;inset:-9px;border-radius:50%;border:2px solid transparent;border-top-color:var(--gold);animation:spin 3.5s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pcard h3{margin:0;font-family:var(--serif);font-size:24px}
+.pcard .role{color:#aebccb;font-size:14px;margin-bottom:16px}
+.pcard .row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid rgba(255,255,255,.1);font-size:14px}
+.pcard .row span:first-child{color:#9fb0c1}.pcard .row span:last-child{font-weight:600;text-align:right}
+.live{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:#9fe0c0;background:rgba(46,125,79,.18);padding:4px 10px;border-radius:20px;margin-bottom:14px}
+.live i{width:8px;height:8px;border-radius:50%;background:#4ade80;animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(74,222,128,.7)}100%{box-shadow:0 0 0 10px rgba(74,222,128,0)}}
+.kpis{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);margin-top:60px;border-top:1px solid rgba(255,255,255,.14)}
+.kpi{padding:24px 18px 0 0}
+.kpi b{display:block;font-family:var(--serif);font-size:42px;line-height:1;color:#fff}
+.kpi>span{font-size:13.5px;color:#a8b8c8}
+.scroll{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:2;width:24px;height:38px;border:2px solid rgba(255,255,255,.35);border-radius:14px}
+.scroll:after{content:"";position:absolute;left:50%;top:7px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--gold);animation:wheel 1.8s infinite}
+@keyframes wheel{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(12px)}}
+/* marquee */
+.marq{background:var(--navy);color:#cbd6e0;overflow:hidden;border-top:1px solid rgba(255,255,255,.08);padding:16px 0}
+.marq .tr{display:flex;gap:46px;width:max-content;animation:mq 38s linear infinite;font-size:14px;letter-spacing:.4px}
+.marq .tr span{display:flex;align-items:center;gap:46px;white-space:nowrap}
+.marq .tr span:after{content:"◆";color:var(--gold);font-size:9px}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* sections */
+section{padding:96px 0;position:relative}
+section.alt{background:#fff}
+.sh{display:grid;grid-template-columns:230px 1fr;gap:32px;margin-bottom:40px}
+.num{font-family:var(--serif);font-size:15px;color:var(--gold);font-weight:600;padding-top:10px;border-top:2px solid var(--gold);align-self:start}
+h2{font-family:var(--serif);font-size:clamp(29px,3.6vw,42px);line-height:1.12;margin:0 0 12px;color:var(--navy);letter-spacing:-.4px}
+.sub{color:var(--muted);font-size:17px;max-width:720px;margin:0}
+.grid{display:grid;gap:22px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px;box-shadow:0 1px 2px rgba(11,29,46,.04);transition:transform .25s,box-shadow .25s,border-color .25s}
+.card.hov:hover{transform:translateY(-6px);box-shadow:0 22px 40px -20px rgba(11,29,46,.25);border-color:#d5dbe2}
+.card h3{font-size:19px;margin:0 0 8px;color:var(--navy);line-height:1.3}
+.card p{margin:8px 0;color:#3a4652}
+.label{font-size:11.5px;letter-spacing:1.3px;text-transform:uppercase;font-weight:700;color:var(--teal)}
+.ico{width:54px;height:54px;border-radius:14px;background:var(--gold2);display:grid;place-items:center;margin-bottom:16px}
+.ico svg{width:28px;height:28px;stroke:var(--gold);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tags{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:11.5px;font-weight:600;background:var(--teal2);color:var(--teal);padding:3px 10px;border-radius:20px}
+.pull{font-family:var(--serif);font-size:clamp(21px,2.6vw,28px);line-height:1.45;color:var(--navy);border-left:3px solid var(--gold);padding:4px 0 4px 26px;margin:0 0 40px;max-width:900px}
+/* reveal */
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+.d1{transition-delay:.1s!important}.d2{transition-delay:.2s!important}.d3{transition-delay:.3s!important}
+/* tables */
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:640px}
+th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#f3f5f8;font-size:11.5px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);font-weight:700}
+tr:last-child td{border-bottom:none}
+tbody tr{transition:background .2s}tbody tr:hover{background:#fafcfd}
+.c{text-align:center}
+.chk{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--okbg);color:var(--ok);font-weight:800;font-size:12px;transform:scale(0);transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.in .chk{transform:scale(1)}
+.pill{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:20px;white-space:nowrap}
+.g{background:var(--okbg);color:var(--ok)}.a{background:var(--ambbg);color:var(--amb)}.r{background:var(--redbg);color:var(--red)}.n{background:#eef1f4;color:var(--muted)}
+.meter{height:8px;background:#e9edf1;border-radius:4px;overflow:hidden;min-width:110px}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),#35a3ad);border-radius:4px;transition:width 1.4s cubic-bezier(.2,.7,.2,1)}
+/* ideas */
+.idea{position:relative;overflow:hidden;background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;border-radius:16px;padding:30px;transition:transform .3s}
+.idea:hover{transform:translateY(-6px)}
+.idea:before{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(195,154,94,.35),transparent 70%);top:-90px;right:-90px;transition:transform .6s}
+.idea:hover:before{transform:scale(1.4)}
+.idea .no{font-family:var(--serif);font-size:54px;line-height:1;color:rgba(195,154,94,.55);font-weight:700}
+.idea h3{color:#fff;font-family:var(--serif);font-size:23px;margin:10px 0 8px}
+.idea p{color:#c4d0db;font-size:14.8px;margin:6px 0}
+.idea .imp{margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.12);display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:13.5px}
+.idea .imp b{color:var(--gold);font-weight:700}
+.idea .imp span{color:#dfe7ee}
+/* case */
+.steps{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;position:relative}
+.steps div{padding:22px;border-right:1px solid var(--line);position:relative}
+.steps div:last-child{border-right:none}
+.steps b{display:block;font-family:var(--serif);color:var(--gold);font-size:24px}
+.steps h4{margin:4px 0 6px;font-size:15px;color:var(--navy)}
+.steps p{margin:0;font-size:13.5px;color:var(--muted)}
+.steps .line{position:absolute;bottom:0;left:0;height:3px;width:0;background:var(--gold);transition:width 2.2s ease}
+.in .steps .line,.steps.in .line{width:100%}
+.issue{background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px;margin-top:22px}
+.tree svg{width:100%;height:auto;display:block}
+.tree .lnk{stroke:#c9d2db;stroke-width:2;fill:none;stroke-dasharray:400;stroke-dashoffset:400;transition:stroke-dashoffset 1.6s ease}
+.tree.in .lnk{stroke-dashoffset:0}
+/* tabs */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tabs button{border:1px solid var(--line);background:#fff;padding:10px 17px;border-radius:9px;cursor:pointer;font:inherit;font-size:14px;font-weight:500;color:var(--muted);transition:all .2s}
+.tabs button:hover{border-color:var(--navy);color:var(--navy)}
+.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.panel{display:none}.panel.on{display:block;animation:fade .4s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.doc{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 20px 40px -30px rgba(11,29,46,.35)}
+.dochead{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:20px 24px;border-bottom:1px solid var(--line);background:#fbfcfd}
+.dochead h4{margin:0;font-family:var(--serif);font-size:20px;color:var(--navy)}
+.dochead .meta{font-size:13px;color:var(--muted)}
+.dots{display:flex;gap:6px;align-items:center}.dots i{width:10px;height:10px;border-radius:50%;background:#e3e7ec}
+.docbody{padding:22px 24px}
+.callout{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.callout div{border-radius:10px;padding:16px 18px;font-size:14.5px}
+.callout .d{background:var(--ambbg)}.callout .rec{background:var(--teal2)}
+.dash{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.dash .t{border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.dash .t span{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
+.dash .t b{display:block;font-family:var(--serif);font-size:30px;color:var(--navy)}
+.dash .t small{font-size:12.5px}
+.up{color:var(--ok)}.dn{color:var(--red)}
+.draw{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 2.4s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.ar{direction:rtl;text-align:right;font-family:"Noto Naskh Arabic",Tahoma,sans-serif;line-height:1.95}
+/* heatmap */
+.hm{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start}
+.hgrid{display:grid;grid-template-columns:repeat(5,52px);grid-template-rows:repeat(5,52px);gap:4px}
+.hgrid div{border-radius:6px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:3px;font-size:10.5px;font-weight:700}
+.hgrid b{background:#fff;color:var(--navy);border-radius:4px;padding:1px 4px;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .2s}
+.hgrid b:hover,.hgrid b.on{transform:scale(1.25);background:var(--navy);color:#fff}
+.hax{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
+#hinfo{border:1px solid var(--line);border-radius:10px;padding:16px;min-height:120px;font-size:14.5px;background:#fbfcfd}
+/* radar */
+.radar-wrap{display:grid;grid-template-columns:340px 1fr;gap:26px;align-items:center}
+.radar .area{transform-origin:170px 170px;transform:scale(0);transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
+.radar.in .area{transform:scale(1)}
+.radar .tgt{transform-origin:170px 170px;transform:scale(0);transition:transform 1.4s .4s cubic-bezier(.2,.8,.2,1)}
+.radar.in .tgt{transform:scale(1)}
+/* star */
+.star{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.star dl{margin:12px 0 0;display:grid;grid-template-columns:28px 1fr;gap:7px 10px;font-size:14.5px}
+.star dt{font-family:var(--serif);font-weight:700;color:var(--gold)}
+.star dd{margin:0;color:#3a4652}
+/* gantt */
+.gantt{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;overflow-x:auto}
+.gh,.gr{display:grid;grid-template-columns:210px repeat(6,1fr);align-items:center;min-width:700px}
+.gh div{font-size:11.5px;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);font-weight:700;padding:0 0 10px;text-align:center;border-left:1px dashed var(--line)}
+.gh div:first-child{text-align:left;border:none}
+.gr{border-top:1px solid var(--line);min-height:56px}
+.gr .nm{font-size:14px;font-weight:600;color:var(--navy);padding-right:12px}
+.gr .nm small{display:block;font-weight:400;color:var(--muted);font-size:12.5px}
+.gb{height:30px;border-radius:7px;display:flex;align-items:center;padding:0 10px;font-size:12px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;transform-origin:left;transform:scaleX(0);transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.gantt.in .gb{transform:scaleX(1)}
+.gb.t1{background:var(--navy)}.gb.t2{background:var(--teal)}.gb.t3{background:var(--gold);color:var(--navy)}.gb.t4{background:#6b7c8d}
+.ms{font-size:12px;color:var(--muted);margin-top:14px}
+/* creds */
+.cred{display:flex;gap:16px;align-items:flex-start;padding:16px 0;border-bottom:1px solid var(--line)}
+.cred:last-of-type{border-bottom:none}
+.badge{flex:0 0 auto;min-width:64px;text-align:center;font-weight:800;font-size:13px;color:var(--navy);background:var(--gold2);border:1px solid #ead9bf;border-radius:9px;padding:9px 6px}
+.cred h4{margin:0;font-size:15.5px;color:var(--navy)}.cred p{margin:2px 0 0;font-size:14px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-size:13.5px;border:1px solid var(--line);background:#fff;padding:6px 13px;border-radius:20px;transition:all .2s}
+.chips span:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* map */
+.map svg{width:100%;height:auto}
+.map .route{fill:none;stroke:var(--gold);stroke-width:1.6;stroke-dasharray:5 6;animation:dash 30s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-600}}
+.map .pin{fill:var(--gold)}.map .ring{fill:none;stroke:var(--gold);stroke-width:1.5;animation:ring 2.4s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes ring{0%{transform:scale(.5);opacity:1}100%{transform:scale(2.6);opacity:0}}
+/* contact */
+.contact{position:relative;overflow:hidden;background:linear-gradient(155deg,#08182a,var(--navy2));color:#fff;border-radius:20px;padding:54px;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
+.contact:before{content:"";position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(31,122,132,.45),transparent 70%);right:-200px;top:-200px}
+.contact>*{position:relative}
+.contact h2{color:#fff}.contact p{color:#cbd6e0}
+.ci{display:grid;gap:12px}
+.ci a,.ci div{display:flex;justify-content:space-between;gap:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);padding:14px 16px;border-radius:11px;color:#fff;font-size:15px;transition:background .2s,transform .2s}
+.ci a:hover{background:rgba(255,255,255,.12);transform:translateX(4px)}
+.ci span{color:#a8b8c8}
+footer{padding:34px 0 50px;color:var(--muted);font-size:13px;text-align:center}
+.disc{font-size:13px;color:var(--muted);font-style:italic;margin-top:14px}
+
+/* ===== v4 polish ===== */
+#loader{position:fixed;inset:0;z-index:100;background:#08182a;display:grid;place-items:center;transition:opacity .7s ease,visibility .7s}
+#loader.done{opacity:0;visibility:hidden}
+#loader .m{font-family:var(--serif);font-size:54px;color:#fff;letter-spacing:6px;position:relative;padding:18px 30px}
+#loader .m span{color:var(--gold)}
+#loader .m:before,#loader .m:after{content:"";position:absolute;left:0;height:2px;background:var(--gold);animation:ld 1s ease forwards}
+#loader .m:before{top:0}#loader .m:after{bottom:0;right:0;left:auto}
+@keyframes ld{from{width:0}to{width:100%}}
+#loader small{display:block;text-align:center;font-family:var(--sans);font-size:11px;letter-spacing:3px;color:#9fb0c1;margin-top:10px;text-transform:uppercase}
+.sky{position:absolute;left:0;right:0;bottom:0;z-index:1;pointer-events:none;line-height:0}
+.sky svg{width:100%;height:auto;display:block}
+.sky .win{fill:#e6c995;opacity:.15;animation:tw 4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.85}}
+header{padding-bottom:190px!important}
+.btn{position:relative;overflow:hidden}
+.btn.p:after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(110deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 3.6s ease-in-out infinite}
+@keyframes shine{0%,60%{left:-80%}100%{left:140%}}
+.card.hov{position:relative}
+.card.hov:before{content:"";position:absolute;inset:-1px;border-radius:15px;padding:1px;background:linear-gradient(135deg,var(--gold),transparent 40%,transparent 60%,var(--teal));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .3s}
+.card.hov:hover:before{opacity:1}
+.band{position:relative;overflow:hidden;background:linear-gradient(160deg,#08182a,#12304a);color:#fff;padding:110px 0 190px;text-align:center}
+.band .q{font-family:var(--serif);font-size:clamp(24px,3.4vw,40px);line-height:1.3;max-width:900px;margin:0 auto;position:relative;z-index:2}
+.band .q em{font-style:normal;color:#e6c995}
+.band .by{position:relative;z-index:2;margin-top:18px;color:#9fb0c1;font-size:14px;letter-spacing:2px;text-transform:uppercase}
+.band .sky{opacity:.9}
+.band .sky svg{transform:translateY(var(--py,0px))}
+.bignum{position:absolute;right:3%;top:30px;font-family:var(--serif);font-size:180px;font-weight:700;color:rgba(11,29,46,.035);line-height:1;pointer-events:none;user-select:none}
+.ideas-bg{background:radial-gradient(800px 300px at 50% 0,rgba(195,154,94,.08),transparent),var(--bg)}
+.sec-title-line{display:block;width:60px;height:3px;background:var(--gold);margin:14px 0 0;transform-origin:left;transform:scaleX(0);transition:transform .9s .2s}
+.in .sec-title-line{transform:scaleX(1)}
+
+.g5{grid-template-columns:repeat(5,1fr)}
+.val{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s}
+.val:hover{transform:translateY(-6px);box-shadow:0 22px 40px -22px rgba(11,29,46,.3)}
+.val:after{content:"";position:absolute;left:0;top:0;height:4px;width:100%;background:linear-gradient(90deg,var(--gold),var(--teal));transform:scaleX(0);transform-origin:left;transition:transform .5s}
+.val:hover:after,.val.in:after{transform:scaleX(1)}
+.val .vn{font-family:var(--serif);font-size:22px;color:var(--navy);font-weight:700;margin:2px 0}
+.val .vt{font-size:13px;color:var(--gold);font-weight:600;margin-bottom:10px}
+.val p{font-size:14px;color:#3a4652;margin:0}
+.trend{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px;display:grid;grid-template-rows:auto auto 1fr;transition:transform .3s,box-shadow .3s}
+.trend:hover{transform:translateY(-6px);box-shadow:0 22px 40px -22px rgba(11,29,46,.3)}
+.trend .tg{display:inline-block;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#fff;background:var(--navy);padding:4px 10px;border-radius:4px;margin-bottom:12px;justify-self:start}
+.trend h3{font-family:var(--serif);font-size:21px;color:var(--navy);margin:0 0 10px;line-height:1.25}
+.trend dl{margin:0;display:grid;gap:10px;font-size:14px}
+.trend dt{font-weight:700;color:var(--teal);font-size:11.5px;letter-spacing:1px;text-transform:uppercase}
+.trend dd{margin:2px 0 0;color:#3a4652}
+.avatar{width:118px!important;height:118px!important}
+.langsw{font-size:13px;font-weight:700;border:1px solid rgba(255,255,255,.35);color:#fff;padding:6px 12px;border-radius:7px;font-family:"Noto Naskh Arabic",Tahoma,sans-serif}
+nav.solid .langsw{border-color:var(--line);color:var(--navy)}
+@media(max-width:1000px){.g5{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.g5{grid-template-columns:1fr}nav a.cta{display:none}}
+@media(max-width:920px){
+.hero,.sh,.contact,.radar-wrap,.hm{grid-template-columns:1fr}.sh{gap:12px}
+.g2,.g3,.star,.callout{grid-template-columns:1fr}
+.kpis,.dash{grid-template-columns:repeat(2,1fr)}
+.steps{grid-template-columns:1fr}.steps div{border-right:none;border-bottom:1px solid var(--line)}
+section{padding:66px 0}.contact{padding:30px}
+nav a.l{display:none}
+.radar svg{max-width:340px;margin:auto;display:block}
+}
+@media(max-width:920px){.bignum{font-size:110px}.band{padding:80px 0 130px}}
+@media(prefers-reduced-motion:reduce){#loader{display:none}*,*:before,*:after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}.gb{transform:none}.chk{transform:none}}
+@media print{nav,.tabs,#prog,.scroll,#net,.marq{display:none}.panel{display:block!important}.js .rv{opacity:1;transform:none}header{min-height:auto}}
+</style>
+</head>
+<body>
+<div id="loader"><div><div class="m">S<span>.</span>A</div><small>Advisory Portfolio</small></div></div>
+<div id="prog"></div>
+
+<nav id="nav"><div class="in">
+<a class="brand" href="#top">Shahad Almutairi<span>.</span></a>
+<a class="l" href="#value">Value</a><a class="l" href="#ideas">Ideas</a><a class="l" href="#case">Case</a><a class="l" href="#work">Deliverables</a><a class="l" href="#star">Evidence</a><a class="l" href="#values">Values</a><a class="l" href="#trends">Trends</a><a class="l" href="#plan">Plan</a><a class="l" href="#creds">Credentials</a>
+<a class="langsw" href="ar.html" lang="ar">العربية</a><a class="cta" href="Shahad_Almutairi_CV_KPMG.pdf" target="_blank">Download CV</a>
+</div></nav>
+
+<header id="top">
+<canvas id="net"></canvas><div class="glow a"></div><div class="glow b"></div>
+<div class="wrap">
+<div class="hero">
+<div>
+<div class="eyebrow">KPMG Graduate Internship Program · Advisory</div>
+<h1>I help organizations turn plans into <span class="rot" id="rot">delivery</span></h1>
+<p class="lead">PMP-certified master's graduate with PMO practice on a national program and certified knowledge in governance and data management. I want to help KPMG Advisory clients deliver on time, manage risk early, and report clearly in Arabic and English.</p>
+<div class="btns">
+<a class="btn p" href="Shahad_Almutairi_CV_KPMG.pdf" target="_blank">Download CV ↓</a>
+<a class="btn s" href="#ideas">My ideas for KPMG</a>
+<a class="btn s" href="#work">Work samples</a>
+</div>
+</div>
+<div class="pcard" id="tilt">
+<div class="live"><i></i> Available · Riyadh, Jeddah or Khobar</div>
+<div class="avatar">SA<img src="photo.jpg" alt="Shahad Almutairi" onerror="this.remove()"></div>
+<h3>Shahad Almutairi</h3>
+<div class="role">PMP® · CDMP · CGS · M.A. Applied Linguistics</div>
+<div class="row"><span>Preferred track</span><span>Advisory: PM, Risk &amp; Governance</span></div>
+<div class="row"><span>Second choice</span><span>Central Services &amp; Markets</span></div>
+<div class="row"><span>Master's GPA</span><span>4.53 / 5</span></div>
+<div class="row"><span>Languages</span><span>Arabic (native) · English</span></div>
+</div>
+</div>
+<div class="kpis">
+<div class="kpi"><b><span class="cnt" data-to="4.53" data-dec="2">0</span></b><span>Master's GPA out of 5<br>(program minimum: 4)</span></div>
+<div class="kpi"><b><span class="cnt" data-to="4">0</span></b><span>Professional certifications<br>in PM, data &amp; governance</span></div>
+<div class="kpi"><b><span class="cnt" data-to="3">0</span></b><span>Countries of in-person<br>training: Japan, UK, USA</span></div>
+<div class="kpi"><b><span class="cnt" data-to="5">0</span></b><span>Sample client deliverables<br>in this portfolio</span></div>
+</div>
+</div>
+<div class="sky" data-sky="hero" style="opacity:.55"></div>
+<a class="scroll" href="#value" aria-label="Scroll down"></a>
+</header>
+
+<div class="marq"><div class="tr" id="mq">
+<span>Project Management Professional (PMP)®</span><span>Certified Data Management Professional (CDMP)</span><span>Certified Governance Specialist (CGS)</span><span>GAFM Fellow</span><span>Saudi Population Census Program · GASTAT</span><span>Saudi Press Agency</span><span>Lancaster University</span><span>Middlebury Institute</span><span>JCCME Tokyo</span><span>SDAIA</span><span>Apple Academy</span><span>Tuwaiq Academy</span>
+</div></div>
+
+<!-- 01 VALUE -->
+<section id="value" class="alt"><div class="bignum">01</div><div class="wrap">
+<div class="sh rv"><div class="num">01 · Value</div><div>
+<h2>What I bring to an Advisory team</h2><span class="sec-title-line"></span>
+<p class="sub">Three strengths, each backed by a certification and by practical experience.</p></div></div>
+<p class="pull rv">"A strong project team needs someone who keeps the plan honest, the data clean, and the message clear. That is the role I want to grow into at KPMG."</p>
+<div class="grid g3">
+<div class="card hov rv"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 15l3-3 3 2 4-5"/><path d="M3 8h18"/></svg></div><div class="label">Project &amp; PMO delivery</div><h3>I keep programs visible and on track</h3><p>PMP-certified. On the Saudi Census PMO I tracked KPIs, actions and risks across workstreams and prepared status and executive reports for leadership.</p><div class="tags"><span>PMP</span><span>Status reporting</span><span>RAID</span></div></div>
+<div class="card hov rv d1"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div><div class="label">Governance, risk &amp; data</div><h3>I turn frameworks into practical steps</h3><p>CGS and CDMP certified. I can assess an organization against DAMA-DMBOK, find the gaps, and write a short, prioritized roadmap with Saudi PDPL in mind.</p><div class="tags"><span>CGS</span><span>CDMP</span><span>DAMA-DMBOK</span><span>Power BI</span></div></div>
+<div class="card hov rv d2"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 5h9v7H8l-4 3z"/><path d="M11 12h5l4 3V8h-7"/></svg></div><div class="label">Bilingual communication</div><h3>I write for decision-makers in two languages</h3><p>Degrees in English &amp; translation, plus a full-time diploma at the Saudi Press Agency in institutional communication and protocol. My reports are short, accurate and ready to send.</p><div class="tags"><span>Arabic</span><span>English</span><span>Executive summaries</span></div></div>
+</div>
+</div></section>
+
+<!-- 02 IDEAS -->
+<section id="ideas" class="ideas-bg"><div class="bignum">02</div><div class="wrap">
+<div class="sh rv"><div class="num">02 · Ideas</div><div>
+<h2>Three ideas I would bring to KPMG</h2><span class="sec-title-line"></span>
+<p class="sub">Practical proposals built on my mix of PMO, data governance, AI tools and Arabic–English expertise. They are my own suggestions, not KPMG initiatives.</p></div></div>
+<div class="grid g3">
+<div class="idea rv"><div class="no">01</div><div class="label" style="color:#e0c79f">Bilingual PMO toolkit</div><h3>"PMO Starter Kit" in Arabic &amp; English</h3><p>A ready set of templates for new client programs: status report, RAID log, KPI dictionary, steering committee pack and meeting minutes, all fully bilingual.</p><div class="imp"><b>Why</b><span>Many Saudi clients need Arabic deliverables with the same quality as English.</span><b>Impact</b><span>Faster PMO setup and consistent quality across engagements.</span></div></div>
+<div class="idea rv d1"><div class="no">02</div><div class="label" style="color:#e0c79f">AI-assisted reporting</div><h3>From tracker to executive summary</h3><p>Use approved generative AI tools to draft weekly bilingual summaries straight from the project tracker, with a consultant reviewing every line before it goes to the client.</p><div class="imp"><b>Why</b><span>Teams spend hours each week rewriting the same updates.</span><b>Impact</b><span>More time for analysis; human review protects quality and confidentiality.</span></div></div>
+<div class="idea rv d2"><div class="no">03</div><div class="label" style="color:#e0c79f">Consulting termbase</div><h3>One Arabic voice for every deliverable</h3><p>A shared Arabic–English glossary of governance, risk, audit and data terms, managed in a terminology tool such as SDL Trados MultiTerm and used by all teams.</p><div class="imp"><b>Why</b><span>The same term is often translated in different ways across reports.</span><b>Impact</b><span>Consistent, professional Arabic and fewer review rounds.</span></div></div>
+</div>
+</div></section>
+
+<!-- 03 FIT -->
+<section id="fit" class="alt"><div class="bignum">03</div><div class="wrap">
+<div class="sh rv"><div class="num">03 · Eligibility</div><div>
+<h2>Every requirement, matched with evidence</h2><span class="sec-title-line"></span>
+<p class="sub">Taken directly from the program announcement, so the screening team can check my fit at a glance.</p></div></div>
+<div class="tw rv"><table>
+<thead><tr><th style="width:30%">Program requirement</th><th>My evidence</th><th class="c" style="width:70px">Met</th></tr></thead><tbody>
+<tr><td><b>Bachelor's or master's degree</b> before joining</td><td>BA English Language &amp; Translation (Qassim University, 2017–2020); MA Applied Linguistics (Qassim University, 2023–2026)</td><td class="c"><span class="chk">✓</span></td></tr>
+<tr><td><b>Minimum GPA</b> 3/4 or 4/5</td><td>Master's GPA <b>4.53 / 5</b></td><td class="c"><span class="chk">✓</span></td></tr>
+<tr><td><b>No prior full-time work experience</b></td><td>One <b>4-month temporary project contract</b> only (GASTAT Census PMO, Mar – Jul 2023). No permanent full-time employment.</td><td class="c"><span class="chk">✓</span></td></tr>
+<tr><td><b>Fluent Arabic and English</b></td><td>Native Arabic. Professional English used daily in study and work. Bilingual writing and translation at the Saudi Press Agency.</td><td class="c"><span class="chk">✓</span></td></tr>
+<tr><td><b>Cultural awareness</b>, diverse environment</td><td>In-person programs in Tokyo, Lancaster (UK) and Monterey (USA). Diploma in International Communication &amp; Diplomatic Protocol.</td><td class="c"><span class="chk">✓</span></td></tr>
+<tr><td><b>Online tests, interviews, assessment centers</b></td><td>Available on short notice, online or in person, in any of the three cities.</td><td class="c"><span class="chk">✓</span></td></tr>
+</tbody></table></div>
+
+<div class="grid g2" style="margin-top:34px">
+<div class="card rv"><div class="label">Fit by track</div><h3 style="font-family:var(--serif);font-size:22px">Where I add the most value</h3>
+<div style="display:grid;gap:16px;margin-top:16px">
+<div><div style="display:flex;justify-content:space-between;font-size:14.5px"><b>Advisory <span class="pill g">1st choice</span></b><span>95%</span></div><div class="meter"><i data-w="95"></i></div></div>
+<div><div style="display:flex;justify-content:space-between;font-size:14.5px"><b>Central Services &amp; Markets <span class="pill n">2nd</span></b><span>80%</span></div><div class="meter"><i data-w="80"></i></div></div>
+<div><div style="display:flex;justify-content:space-between;font-size:14.5px"><b>Tax</b><span>40%</span></div><div class="meter"><i data-w="40"></i></div></div>
+<div><div style="display:flex;justify-content:space-between;font-size:14.5px"><b>Audit</b><span>25%</span></div><div class="meter"><i data-w="25"></i></div></div>
+</div><p class="disc">My own self-assessment against the fields listed for each track.</p></div>
+<div class="card rv d1 map"><div class="label">International exposure</div><h3 style="font-family:var(--serif);font-size:22px">Trained in person on three continents</h3>
+<svg viewBox="0 0 520 260" aria-label="Map of training locations">
+<g fill="#eef1f4"><ellipse cx="120" cy="105" rx="92" ry="58"/><ellipse cx="150" cy="200" rx="40" ry="48"/><ellipse cx="270" cy="85" rx="40" ry="32"/><ellipse cx="280" cy="170" rx="46" ry="58"/><ellipse cx="380" cy="100" rx="96" ry="54"/><ellipse cx="450" cy="210" rx="40" ry="24"/></g>
+<path class="route" d="M330 128 Q250 40 262 72 M330 128 Q220 10 96 102 M330 128 Q400 40 446 98"/>
+<g><circle class="ring" cx="330" cy="128" r="7"/><circle class="pin" cx="330" cy="128" r="5.5"/><text x="314" y="152" font-size="12" font-weight="700" fill="#0b1d2e">Riyadh</text></g>
+<g><circle class="ring" cx="262" cy="72" r="6"/><circle class="pin" cx="262" cy="72" r="4.5"/><text x="210" y="60" font-size="11.5" fill="#0b1d2e">Lancaster, UK</text></g>
+<g><circle class="ring" cx="96" cy="102" r="6"/><circle class="pin" cx="96" cy="102" r="4.5"/><text x="48" y="90" font-size="11.5" fill="#0b1d2e">Monterey, USA</text></g>
+<g><circle class="ring" cx="446" cy="98" r="6"/><circle class="pin" cx="446" cy="98" r="4.5"/><text x="420" y="86" font-size="11.5" fill="#0b1d2e">Tokyo</text></g>
+</svg>
+<p style="font-size:14px;color:var(--muted);margin:4px 0 0">Middlebury Institute (USA) · Lancaster University (UK) · Saudi Digital Academy &amp; JCCME (Japan), all in 2026.</p></div>
+</div>
+</div></section>
+
+<!-- 04 CASE -->
+<section id="case"><div class="bignum">04</div><div class="wrap">
+<div class="sh rv"><div class="num">04 · Case study</div><div>
+<h2>PMO support on the Saudi Population Census Program</h2><span class="sec-title-line"></span>
+<p class="sub">General Authority for Statistics (GASTAT) · Temporary project contract · March – July 2023</p></div></div>
+<div class="steps rv">
+<div><b>01</b><h4>Context</h4><p>A national program with many workstreams in parallel, fixed deadlines, and teams reporting in different formats.</p></div>
+<div><b>02</b><h4>Challenge</h4><p>Leadership needed one reliable view of progress, risks and open actions every reporting cycle.</p></div>
+<div><b>03</b><h4>My role</h4><p>Track KPIs, actions and risks; validate data; prepare status and executive reports; keep governance documents current.</p></div>
+<div><b>04</b><h4>Approach</h4><p>One format for all updates, data checked before reporting, and every action followed up with its owner until closed.</p></div>
+<div><b>05</b><h4>Result</h4><p>Consistent, data-checked reporting for program management, with a maintained risk log and action tracker.</p></div>
+<span class="line"></span>
+</div>
+
+<div class="issue rv">
+<div class="label">How I structure a problem</div>
+<h3 style="font-family:var(--serif);color:var(--navy);font-size:22px;margin:6px 0 16px">Issue tree: "Why is program reporting not supporting decisions?"</h3>
+<div class="tree" id="tree"><svg viewBox="0 0 1000 270" font-family="Inter,Arial">
+<path class="lnk" d="M250 135 C300 135 300 45 350 45"/><path class="lnk" d="M250 135 H350"/><path class="lnk" d="M250 135 C300 135 300 225 350 225"/>
+<path class="lnk" d="M590 45 H640"/><path class="lnk" d="M590 135 H640"/><path class="lnk" d="M590 225 H640"/>
+<rect x="10" y="85" width="240" height="100" rx="12" fill="#0b1d2e"/>
+<text x="30" y="128" fill="#fff" font-family="Georgia,serif" font-size="18">Reporting does not support</text><text x="30" y="154" fill="#fff" font-family="Georgia,serif" font-size="18">timely decisions</text>
+<g font-size="15" font-weight="700" fill="#0b1d2e">
+<rect x="350" y="20" width="240" height="50" rx="8" fill="#e6f2f3"/><rect x="350" y="20" width="4" height="50" fill="#1f7a84"/><text x="368" y="51">1. Data is not reliable</text>
+<rect x="350" y="110" width="240" height="50" rx="8" fill="#e6f2f3"/><rect x="350" y="110" width="4" height="50" fill="#1f7a84"/><text x="368" y="141">2. Formats are not consistent</text>
+<rect x="350" y="200" width="240" height="50" rx="8" fill="#e6f2f3"/><rect x="350" y="200" width="4" height="50" fill="#1f7a84"/><text x="368" y="231">3. Actions are not closed</text></g>
+<g font-size="13.5" fill="#3a4652">
+<rect x="640" y="20" width="350" height="50" rx="8" fill="#f4f6f8"/><text x="656" y="50">Different KPI definitions · no validation step</text>
+<rect x="640" y="110" width="350" height="50" rx="8" fill="#f4f6f8"/><text x="656" y="140">Each team reports differently · hard to compare</text>
+<rect x="640" y="200" width="350" height="50" rx="8" fill="#f4f6f8"/><text x="656" y="230">Unclear owners and dates · no follow-up rhythm</text></g>
+</svg></div>
+</div>
+
+<div class="grid g3" style="margin-top:22px">
+<div class="card hov rv"><span class="label">Lesson 1</span><h3 style="font-family:var(--serif);font-size:28px;margin-top:6px">One view</h3><p>One template and one set of KPI definitions turn many updates into one picture leaders can read in minutes.</p></div>
+<div class="card hov rv d1"><span class="label">Lesson 2</span><h3 style="font-family:var(--serif);font-size:28px;margin-top:6px">Data first</h3><p>A report is only as strong as its numbers. Checking data before reporting protects credibility and saves rework.</p></div>
+<div class="card hov rv d2"><span class="label">Lesson 3</span><h3 style="font-family:var(--serif);font-size:28px;margin-top:6px">Close the loop</h3><p>Every action needs an owner, a date and a follow-up. That is what moves a program, not the meeting itself.</p></div>
+</div>
+</div></section>
+
+<div class="band" id="band"><div class="wrap">
+<p class="q rv">Vision 2030 is driving <em>large transformation programs</em> across the Kingdom. They succeed with <em>clear plans</em>, <em>early risk control</em> and <em>trusted data</em>.</p>
+<div class="by rv d1">That is where I want to contribute</div>
+</div><div class="sky" data-sky="band"></div></div>
+
+<!-- 05 WORK -->
+<section id="work" class="alt"><div class="bignum">05</div><div class="wrap">
+<div class="sh rv"><div class="num">05 · Deliverables</div><div>
+<h2>Sample client deliverables</h2><span class="sec-title-line"></span>
+<p class="sub">Five interactive samples prepared for this application. The client "Al-Noor Holding" and all figures are fictional.</p></div></div>
+
+<div class="tabs rv">
+<button class="on" data-t="p1">Status report</button><button data-t="p2">Risk heat map</button><button data-t="p3">KPI dashboard</button><button data-t="p4">Data maturity radar</button><button data-t="p5">Bilingual summary</button>
+</div>
+
+<div class="panel on" id="p1"><div class="doc">
+<div class="dochead"><div><h4>Weekly Program Status Report: ERP Implementation</h4><div class="meta">Steering Committee · Week 14 of 30 · Overall status: <span class="pill a">Amber</span></div></div><div class="dots"><i></i><i></i><i></i></div></div>
+<div class="docbody"><div class="tw" style="border:none"><table>
+<thead><tr><th>Workstream</th><th>Progress</th><th>Status</th><th>Key point this week</th><th>Next milestone</th></tr></thead><tbody>
+<tr><td><b>Finance module</b></td><td><div class="meter"><i data-w="62"></i></div>62%</td><td><span class="pill g">On track</span></td><td>Chart of accounts mapping approved</td><td>Wk 16 · Config sign-off</td></tr>
+<tr><td><b>HR &amp; payroll</b></td><td><div class="meter"><i data-w="41"></i></div>41%</td><td><span class="pill a">At risk</span></td><td>Payroll test data late by one week</td><td>Wk 16 · Start UAT</td></tr>
+<tr><td><b>Data migration</b></td><td><div class="meter"><i data-w="28"></i></div>28%</td><td><span class="pill r">Delayed</span></td><td>12% of vendor records fail quality checks</td><td>Wk 18 · Mock load 2</td></tr>
+<tr><td><b>Change &amp; training</b></td><td><div class="meter"><i data-w="35"></i></div>35%</td><td><span class="pill g">On track</span></td><td>Arabic &amp; English training plan final</td><td>Wk 20 · Train-the-trainer</td></tr>
+</tbody></table></div>
+<div class="callout">
+<div class="d"><b>Decision needed</b><br>Approve two extra weeks for vendor data cleansing, or go live with a reduced vendor list and clean the rest after go-live.</div>
+<div class="rec"><b>PMO recommendation</b><br>Approve the extension. It protects the payments process, and the go-live date still holds if HR testing starts by week 16.</div>
+</div></div></div></div>
+
+<div class="panel" id="p2"><div class="doc">
+<div class="dochead"><div><h4>Risk Heat Map &amp; RAID Extract</h4><div class="meta">Impact × likelihood · tap a risk ID to see the details</div></div><div class="dots"><i></i><i></i><i></i></div></div>
+<div class="docbody"><div class="hm">
+<div><div style="display:flex;gap:8px;align-items:center"><div class="hax" style="writing-mode:vertical-rl;transform:rotate(180deg)">Impact →</div><div class="hgrid" id="hgrid"></div></div><div class="hax" style="margin:8px 0 0 30px">Likelihood →</div></div>
+<div id="hinfo"></div>
+</div></div></div></div>
+
+<div class="panel" id="p3"><div class="doc">
+<div class="dochead"><div><h4>Program KPI Dashboard</h4><div class="meta">Power BI-style view for the Steering Committee · Week 14</div></div><div class="dots"><i></i><i></i><i></i></div></div>
+<div class="docbody">
+<div class="dash">
+<div class="t"><span>Overall progress</span><b>42%</b><small class="dn">▼ 3 pts vs plan</small></div>
+<div class="t"><span>Milestones on time</span><b>11/14</b><small class="up">79%</small></div>
+<div class="t"><span>Open high risks</span><b>2</b><small class="up">▼ 1 vs last week</small></div>
+<div class="t"><span>Actions overdue</span><b>4</b><small class="dn">▲ 1 vs last week</small></div>
+</div>
+<svg viewBox="0 0 720 240" width="100%" role="img" aria-label="Planned versus actual progress, weeks 1 to 14" id="chart">
+<defs><linearGradient id="ga" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#1f7a84" stop-opacity=".25"/><stop offset="1" stop-color="#1f7a84" stop-opacity="0"/></linearGradient></defs>
+<g font-family="Inter,Arial" font-size="11" fill="#5d6b78">
+<line x1="40" y1="200" x2="700" y2="200" stroke="#e3e7ec"/><line x1="40" y1="150" x2="700" y2="150" stroke="#f0f2f5"/><line x1="40" y1="100" x2="700" y2="100" stroke="#f0f2f5"/><line x1="40" y1="50" x2="700" y2="50" stroke="#f0f2f5"/>
+<text x="10" y="204">0%</text><text x="6" y="154">15%</text><text x="6" y="104">30%</text><text x="6" y="54">45%</text>
+<text x="40" y="220">Wk 1</text><text x="330" y="220">Wk 7</text><text x="660" y="220">Wk 14</text></g>
+<path d="M40,197 L91,191 141,185 192,177 243,170 294,162 344,153 395,144 446,136 497,127 547,118 598,99 649,80 700,60 L700,200 L40,200Z" fill="url(#ga)"/>
+<polyline class="draw" fill="none" stroke="#c39a5e" stroke-width="2.5" stroke-dasharray="6 4" points="40,197 91,191 141,185 192,177 243,170 294,162 344,153 395,144 446,134 497,124 547,113 598,102 649,91 700,50" style="stroke-dasharray:6 4;animation:none"/>
+<polyline class="draw" fill="none" stroke="#1f7a84" stroke-width="3" points="40,197 91,191 141,185 192,177 243,170 294,162 344,153 395,144 446,136 497,127 547,118 598,99 649,80 700,60"/>
+<line x1="446" y1="40" x2="446" y2="200" stroke="#b03636" stroke-dasharray="3 3"/><text x="452" y="50" font-size="11" fill="#b03636" font-family="Inter,Arial">Data migration starts</text>
+<circle cx="700" cy="60" r="5" fill="#1f7a84"/>
+<g font-family="Inter,Arial" font-size="12"><rect x="560" y="14" width="14" height="3" fill="#1f7a84"/><text x="580" y="19" fill="#1a2530">Actual</text><rect x="630" y="14" width="14" height="3" fill="#c39a5e"/><text x="650" y="19" fill="#1a2530">Plan</text></g>
+</svg>
+<p class="disc" style="margin-top:6px">Insight: the gap with the plan opened in week 9, when data migration started. Fixing vendor data quality is the main lever to close it.</p>
+</div></div></div>
+
+<div class="panel" id="p4"><div class="doc">
+<div class="dochead"><div><h4>Data Governance Maturity Assessment</h4><div class="meta">DAMA-DMBOK knowledge areas · 1 (initial) to 5 (optimized)</div></div><div class="dots"><i></i><i></i><i></i></div></div>
+<div class="docbody"><div class="radar-wrap">
+<svg class="radar" id="radar" viewBox="-40 -5 420 350" font-family="Inter,Arial"></svg>
+<div><div class="tw" style="border:none"><table style="min-width:0">
+<thead><tr><th>Area</th><th>Now → Target</th><th>Priority action</th></tr></thead><tbody>
+<tr><td><b>Governance</b></td><td>2 → 4</td><td>Data council; named owners for key data <span class="pill r">P1</span></td></tr>
+<tr><td><b>Data quality</b></td><td>2 → 4</td><td>Rules for critical fields; weekly dashboard <span class="pill r">P1</span></td></tr>
+<tr><td><b>Security &amp; privacy</b></td><td>3 → 4</td><td>Classify personal data in line with Saudi PDPL <span class="pill r">P1</span></td></tr>
+<tr><td><b>Master data</b></td><td>2 → 4</td><td>Single vendor master with approvals <span class="pill a">P2</span></td></tr>
+<tr><td><b>Metadata</b></td><td>1 → 3</td><td>Bilingual business glossary <span class="pill a">P2</span></td></tr>
+<tr><td><b>Architecture</b></td><td>2 → 3</td><td>Map key systems and data flows <span class="pill n">P3</span></td></tr>
+</tbody></table></div></div>
+</div></div></div></div>
+
+<div class="panel" id="p5"><div class="doc">
+<div class="dochead"><div><h4>Bilingual Executive Summary</h4><div class="meta">One message, written natively for each reader, not word-for-word translation</div></div><div class="dots"><i></i><i></i><i></i></div></div>
+<div class="docbody"><div class="grid g2">
+<div><div class="label">English</div><p><b>Status: Amber.</b> The program is 42% complete, three points behind plan. Finance and training are on track. Data migration is delayed because 12% of vendor records fail quality checks.</p><p><b>Ask:</b> approve a two-week data cleansing extension. The go-live date holds if HR testing starts by week 16.</p></div>
+<div class="ar"><div class="label" style="letter-spacing:0">العربية</div><p><b>الحالة: تحت المتابعة.</b> بلغت نسبة الإنجاز ٤٢٪، بتأخر ثلاث نقاط عن الخطة. تسير أعمال المالية والتدريب وفق المخطط، بينما تأخر نقل البيانات لعدم اجتياز ١٢٪ من سجلات الموردين لفحوصات الجودة.</p><p><b>المطلوب:</b> اعتماد تمديد أعمال تنقية البيانات أسبوعين، مع بقاء موعد التشغيل كما هو إذا بدأ اختبار الموارد البشرية بحلول الأسبوع السادس عشر.</p></div>
+</div></div></div></div>
+</div></section>
+
+<!-- 06 STAR -->
+<section id="star"><div class="bignum">06</div><div class="wrap">
+<div class="sh rv"><div class="num">06 · Evidence</div><div>
+<h2>How I work, in real examples</h2><span class="sec-title-line"></span>
+<p class="sub">Short STAR examples (Situation, Task, Action, Result) linked to what the program looks for.</p></div></div>
+<div class="star">
+<div class="card hov rv"><div class="label">Ownership &amp; accountability</div><h3>Keeping actions moving on a national program</h3><dl>
+<dt>S</dt><dd>Census PMO with many workstreams and open actions.</dd>
+<dt>T</dt><dd>Make sure agreed actions were followed up and reported.</dd>
+<dt>A</dt><dd>Kept an action and risk tracker, followed up with owners, and flagged overdue items in status reports.</dd>
+<dt>R</dt><dd>Leadership had a clear, current view of open actions and risks.</dd></dl>
+<div class="tags"><span>Integrity</span><span>Excellence</span></div></div>
+<div class="card hov rv d1"><div class="label">Quality under pressure</div><h3>Writing to agency standards at the Saudi Press Agency</h3><dl>
+<dt>S</dt><dd>Full-time diploma working with real news and official content.</dd>
+<dt>T</dt><dd>Produce accurate, well-attributed content in Arabic and English.</dd>
+<dt>A</dt><dd>Wrote and edited press releases and stories, translated official content, and followed strict formatting rules.</dd>
+<dt>R</dt><dd>Content reviewed for accuracy, attribution and structure before publishing.</dd></dl>
+<div class="tags"><span>Excellence</span><span>Bilingual</span></div></div>
+<div class="card hov rv"><div class="label">Learning agility</div><h3>Building a working tool from zero</h3><dl>
+<dt>S</dt><dd>Translators lose time on manual checks of numbers and terms.</dd>
+<dt>T</dt><dd>Create a tool to automate common quality checks.</dd>
+<dt>A</dt><dd>Taught myself Python/Streamlit and SwiftUI, and built LinguAlyzer as a web app and a native iOS app.</dd>
+<dt>R</dt><dd>A working tool that checks terminology, numbers, placeholders and punctuation, published on GitHub.</dd></dl>
+<div class="tags"><span>Courage</span><span>Digital skills</span></div></div>
+<div class="card hov rv d1"><div class="label">Diverse environments</div><h3>Learning across three countries</h3><dl>
+<dt>S</dt><dd>In-person programs in Japan, the UK and the USA in 2026.</dd>
+<dt>T</dt><dd>Learn quickly and work with international peers and instructors.</dd>
+<dt>A</dt><dd>Joined team activities at JCCME (Tokyo), Lancaster University and the Middlebury Institute.</dd>
+<dt>R</dt><dd>Comfortable in multicultural teams and with different working styles.</dd></dl>
+<div class="tags"><span>Together</span><span>Cultural awareness</span></div></div>
+</div>
+</div></section>
+
+<!-- VALUES -->
+<section id="values"><div class="bignum">07</div><div class="wrap">
+<div class="sh rv"><div class="num">07 · Values</div><div>
+<h2>How I live KPMG's values</h2><span class="sec-title-line"></span>
+<p class="sub">KPMG's five global values, each matched with real behavior from my study and work.</p></div></div>
+<div class="grid g5">
+<div class="val rv"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/></svg></div><div class="vn">Integrity</div><div class="vt">We do what is right.</div><p>I report numbers as they are. At the Census PMO I checked data before it went into reports, and I flagged delays early instead of hiding them.</p></div>
+<div class="val rv d1"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 1-5 4.8 1.2 7L12 18l-6.2 3.3L7 14.3 2 9.5l7-1z"/></svg></div><div class="vn">Excellence</div><div class="vt">We never stop learning and improving.</div><p>Master's GPA 4.53/5, four professional certifications, and continuous training in AI, data and communication, most of it in 2025 and 2026.</p></div>
+<div class="val rv d2"><div class="ico"><svg viewBox="0 0 24 24"><path d="M5 19l14-14M13 5h6v6"/></svg></div><div class="vn">Courage</div><div class="vt">We think and act boldly.</div><p>I taught myself Python and SwiftUI to build LinguAlyzer from zero, and I travelled to three countries to learn in new environments.</p></div>
+<div class="val rv d3"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2 20c0-3 3-5 6-5s6 2 6 5M10 20c0-3 3-5 6-5s6 2 6 5"/></svg></div><div class="vn">Together</div><div class="vt">We respect each other and draw strength from our differences.</div><p>I worked with cross-functional teams in a national program and with international peers in Japan, the UK and the USA.</p></div>
+<div class="val rv"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div><div class="vn">For Better</div><div class="vt">We do what matters.</div><p>I want my work to support national programs that serve people, like the Census, and to make Arabic content clear and accessible.</p></div>
+</div>
+<p class="disc">Value statements as published by KPMG. Examples are my own.</p>
+</div></section>
+
+<!-- TRENDS -->
+<section id="trends" class="alt"><div class="bignum">08</div><div class="wrap">
+<div class="sh rv"><div class="num">08 · Market awareness</div><div>
+<h2>Saudi Advisory trends I follow</h2><span class="sec-title-line"></span>
+<p class="sub">Four topics shaping the work of Advisory clients in the Kingdom, and how my skills connect to each one.</p></div></div>
+<div class="grid g2">
+<div class="trend rv"><span class="tg">Data privacy</span><h3>Personal Data Protection Law (PDPL) is now enforced</h3><dl>
+<dt>What is happening</dt><dd>The PDPL came into force on 14 September 2023, and organizations had until 14 September 2024 to comply. SDAIA oversees enforcement.</dd>
+<dt>What clients need</dt><dd>Data inventories, classification of personal data, privacy policies, and clear governance of who owns which data.</dd>
+<dt>How I can help</dt><dd>CDMP knowledge of data governance and quality, plus experience writing clear bilingual policies and reports.</dd></dl></div>
+<div class="trend rv d1"><span class="tg">Data governance</span><h3>Government entities are building data management offices</h3><dl>
+<dt>What is happening</dt><dd>Public entities are adopting national data management standards and setting up data offices, owners and stewards.</dd>
+<dt>What clients need</dt><dd>Maturity assessments, roadmaps, data catalogs and business glossaries, often in Arabic and English.</dd>
+<dt>How I can help</dt><dd>DAMA-DMBOK assessment skills and terminology management for bilingual glossaries.</dd></dl></div>
+<div class="trend rv"><span class="tg">Transformation</span><h3>Vision 2030 programs need strong PMOs</h3><dl>
+<dt>What is happening</dt><dd>Large national programs run many workstreams at once, with high expectations for reporting to leadership.</dd>
+<dt>What clients need</dt><dd>PMO setup, KPI frameworks, risk management and steering committee reporting.</dd>
+<dt>How I can help</dt><dd>PMP certification and hands-on PMO practice from the Saudi Population Census Program.</dd></dl></div>
+<div class="trend rv d1"><span class="tg">AI adoption</span><h3>Organizations are moving from AI pilots to real use</h3><dl>
+<dt>What is happening</dt><dd>Saudi organizations are investing in AI skills and tools, with SDAIA leading the national data and AI agenda.</dd>
+<dt>What clients need</dt><dd>AI use cases with clear value, data readiness, and governance for responsible use.</dd>
+<dt>How I can help</dt><dd>Training from SDAIA, Apple Academy and IBM, and practical experience building AI-assisted tools.</dd></dl></div>
+</div>
+<p class="disc">Further reading: <a href="https://kpmg.com/sa/en/insights/ai-and-technology/the-path-toward-robust-personal-data-protection-compliance.html" target="_blank">KPMG Saudi Arabia, "The path toward robust personal data protection compliance"</a>.</p>
+</div></section>
+
+<!-- 07 PLAN -->
+<section id="plan"><div class="bignum">09</div><div class="wrap">
+<div class="sh rv"><div class="num">09 · Plan</div><div>
+<h2>My roadmap for the six-month program</h2><span class="sec-title-line"></span>
+<p class="sub">How I would learn fast, add value to the engagement team, and build toward a full-time role.</p></div></div>
+<div class="gantt rv" id="gantt">
+<div class="gh"><div>Workstream</div><div>Month 1</div><div>Month 2</div><div>Month 3</div><div>Month 4</div><div>Month 5</div><div>Month 6</div></div>
+<div class="gr"><div class="nm">Learn the firm<small>Methods, tools, quality standards</small></div><div class="gb t1" style="grid-column:2/4;transition-delay:.1s">Onboarding &amp; mentor goals</div></div>
+<div class="gr"><div class="nm">Own the basics<small>Status reports, RAID, minutes</small></div><div class="gb t2" style="grid-column:3/8;transition-delay:.3s">Routine deliverables, on time, right first time</div></div>
+<div class="gr"><div class="nm">Data &amp; reporting<small>Data checks, Power BI updates</small></div><div class="gb t2" style="grid-column:3/8;transition-delay:.45s;opacity:.85">Dashboards and data quality checks</div></div>
+<div class="gr"><div class="nm">Add analysis<small>Assessment, findings</small></div><div class="gb t3" style="grid-column:5/7;transition-delay:.6s">Support a maturity or process review</div></div>
+<div class="gr"><div class="nm">Reflect &amp; grow<small>Feedback, next goals</small></div><div class="gb t4" style="grid-column:7/8;transition-delay:.8s">Feedback</div></div>
+<div class="ms">◆ Expected outputs: learning plan agreed (Month 1) · first-time-right deliverables (Months 2–6) · one analysis used in a client deliverable (Month 5) · clear case for a full-time role (Month 6)</div>
+</div>
+</div></section>
+
+<!-- 08 CREDS -->
+<section id="creds" class="alt"><div class="bignum">10</div><div class="wrap">
+<div class="sh rv"><div class="num">10 · Credentials</div><div>
+<h2>Education, certifications and training</h2></div></div>
+<div class="grid g2">
+<div class="card rv"><div class="label">Education</div>
+<div class="cred"><div class="badge">PG Dip</div><div><h4>International Communication &amp; Diplomatic Protocol</h4><p>Saudi Press Agency, Riyadh · Apr 2026 – Apr 2027 · full-time, in person</p></div></div>
+<div class="cred"><div class="badge">MA</div><div><h4>Applied Linguistics · GPA 4.53 / 5</h4><p>Qassim University · Aug 2023 – Mar 2026</p></div></div>
+<div class="cred"><div class="badge">BA</div><div><h4>English Language &amp; Translation</h4><p>Qassim University · Sep 2017 – Dec 2020</p></div></div>
+<div class="label" style="margin-top:18px">International training (in person)</div>
+<div class="cred"><div class="badge">USA</div><div><h4>Video Games &amp; Digital Content Localization</h4><p>Middlebury Institute of International Studies · Jun – Jul 2026</p></div></div>
+<div class="cred"><div class="badge">UK</div><div><h4>Corpus Linguistics</h4><p>Lancaster University · Apr – May 2026</p></div></div>
+<div class="cred"><div class="badge">JP</div><div><h4>Japan Game Business Bootcamp</h4><p>Saudi Digital Academy &amp; JCCME, Tokyo · 2026</p></div></div>
+</div>
+<div class="card rv d1"><div class="label">Professional certifications</div>
+<div class="cred"><div class="badge">PMP®</div><div><h4>Project Management Professional</h4><p>Project Management Institute (PMI) · 2025</p></div></div>
+<div class="cred"><div class="badge">CDMP</div><div><h4>Certified Data Management Professional, Associate</h4><p>DAMA International · 2026</p></div></div>
+<div class="cred"><div class="badge">CGS</div><div><h4>Certified Governance Specialist</h4><p>Governance Academy · 2025</p></div></div>
+<div class="cred"><div class="badge">GAFM</div><div><h4>Fellow</h4><p>Global Academy of Finance &amp; Management · 2025</p></div></div>
+<div class="label" style="margin-top:18px">Training &amp; bootcamps</div>
+<p style="font-size:14.5px;color:#3a4652;margin:8px 0">AI Foundation Program, Apple Academy (in person, 2026) · AI Fundamentals &amp; AI Productivity, SDAIA (in person, 2026) · Institutional Excellence, SIDF Academy (2026) · Power BI, Tuwaiq Academy (2025) · AI Programs, IBM (2026) · Pre-Agentic AI Bootcamp, eYouth &amp; IBM SkillsBuild (online, 2026)</p>
+</div>
+</div>
+<div class="card rv" style="margin-top:22px"><div class="label" style="margin-bottom:12px">Skills &amp; tools</div><div class="chips">
+<span>PMO governance</span><span>Status &amp; executive reporting</span><span>KPI tracking</span><span>RAID management</span><span>Stakeholder coordination</span><span>DAMA-DMBOK</span><span>Data quality</span><span>Saudi PDPL basics</span><span>Power BI &amp; DAX</span><span>Excel</span><span>Python</span><span>Institutional communication</span><span>Arabic–English translation</span><span>SDL Trados</span><span>AI productivity tools</span>
+</div></div>
+</div></section>
+
+<!-- CONTACT -->
+<section style="padding-top:20px"><div class="wrap">
+<div class="contact rv">
+<div><div class="eyebrow">Next step</div><h2 style="margin-top:14px">Ready for the tests, interviews and assessment center.</h2><p>Based in Riyadh, open to Riyadh, Jeddah or Khobar, and available for the full-time six-month program.</p></div>
+<div class="ci">
+<a href="mailto:xok.xsh@gmail.com"><span>Email</span>xok.xsh@gmail.com</a>
+<div><span>Phone / WhatsApp</span>+966 50 541 0802</div>
+<a href="https://www.linkedin.com/in/shahad-almutairi-pmp%C2%AE-cgs%C2%AE-cdmp%E2%84%A2-90832518a" target="_blank"><span>LinkedIn</span>Shahad Almutairi →</a>
+<a href="https://github.com/ShahadA-lmutairi" target="_blank"><span>GitHub</span>ShahadA-lmutairi →</a>
+<a href="Shahad_Almutairi_CV_KPMG.pdf" target="_blank"><span>CV</span>Download PDF ↓</a>
+</div>
+</div>
+</div></section>
+
+<footer><div class="wrap">Personal portfolio by Shahad Almutairi, prepared for an application to the KPMG Graduate Internship Program. Not affiliated with or endorsed by KPMG. Ideas are personal proposals; work samples use a fictional client and illustrative figures.</div></footer>
+
+<script>
+(function(){
+var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* nav + progress */
+var nav=document.getElementById('nav'),prog=document.getElementById('prog'),links=[].slice.call(document.querySelectorAll('nav a.l'));
+function onScroll(){var y=window.scrollY,h=document.documentElement.scrollHeight-innerHeight;prog.style.width=(h>0?y/h*100:0)+'%';nav.classList.toggle('solid',y>60);
+links.forEach(function(a){var s=document.querySelector(a.getAttribute('href'));if(s){var r=s.getBoundingClientRect();a.classList.toggle('act',r.top<140&&r.bottom>140)}})}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+/* rotating word */
+var words=['delivery','governance','results','clear reports'],wi=0,rot=document.getElementById('rot');
+if(!reduce)setInterval(function(){wi=(wi+1)%words.length;var w=words[wi],i=0;rot.textContent='';var t=setInterval(function(){rot.textContent=w.slice(0,++i);if(i>=w.length)clearInterval(t)},70)},2800);
+/* counters */
+function count(el){var to=parseFloat(el.dataset.to),dec=+(el.dataset.dec||0),st=null;function f(ts){if(!st)st=ts;var p=Math.min((ts-st)/1600,1),e=1-Math.pow(1-p,3);el.textContent=(to*e).toFixed(dec);if(p<1)requestAnimationFrame(f)}reduce?el.textContent=to.toFixed(dec):requestAnimationFrame(f)}
+/* reveal */
+function fill(root){root.querySelectorAll('.meter i').forEach(function(m){m.style.width=m.dataset.w+'%'})}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');fill(e.target);e.target.querySelectorAll&&e.target.querySelectorAll('.cnt').forEach(count);io.unobserve(e.target)}})},{threshold:.15});
+document.querySelectorAll('.val,.rv,#tree,#gantt,#radar,.kpis,.doc').forEach(function(el){io.observe(el)});
+/* tabs */
+document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){
+document.querySelectorAll('.tabs button').forEach(function(x){x.classList.remove('on')});
+document.querySelectorAll('.panel').forEach(function(x){x.classList.remove('on')});
+b.classList.add('on');var p=document.getElementById(b.dataset.t);p.classList.add('on');fill(p);
+p.querySelectorAll('.draw').forEach(function(d){d.style.animation='none';d.offsetWidth;d.style.animation=''});
+var r=p.querySelector('#radar');if(r){r.classList.remove('in');setTimeout(function(){r.classList.add('in')},50)}})});
+/* tilt */
+var card=document.getElementById('tilt');
+if(!reduce&&matchMedia('(hover:hover)').matches){card.addEventListener('mousemove',function(e){var r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform='perspective(800px) rotateY('+x*10+'deg) rotateX('+(-y*10)+'deg)'});card.addEventListener('mouseleave',function(){card.style.transform=''})}
+/* marquee duplicate */
+var mq=document.getElementById('mq');mq.innerHTML+=mq.innerHTML;
+/* network canvas */
+var cv=document.getElementById('net'),cx=cv.getContext('2d'),pts=[],W,H;
+function size(){W=cv.width=cv.offsetWidth*devicePixelRatio;H=cv.height=cv.offsetHeight*devicePixelRatio;pts=[];var n=Math.min(70,Math.floor(W*H/(26000*devicePixelRatio*devicePixelRatio)));for(var i=0;i<n;i++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35*devicePixelRatio,vy:(Math.random()-.5)*.35*devicePixelRatio})}
+function draw(){cx.clearRect(0,0,W,H);var d=150*devicePixelRatio;for(var i=0;i<pts.length;i++){var p=pts[i];p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+for(var j=i+1;j<pts.length;j++){var q=pts[j],dx=p.x-q.x,dy=p.y-q.y,dd=Math.sqrt(dx*dx+dy*dy);if(dd<d){cx.strokeStyle='rgba(195,154,94,'+(1-dd/d)*.35+')';cx.lineWidth=devicePixelRatio;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(q.x,q.y);cx.stroke()}}
+cx.fillStyle='rgba(230,201,149,.8)';cx.beginPath();cx.arc(p.x,p.y,1.8*devicePixelRatio,0,7);cx.fill()}
+if(!reduce)requestAnimationFrame(draw)}
+size();draw();addEventListener('resize',size);
+
+/* loader */
+addEventListener('load',function(){setTimeout(function(){document.getElementById('loader').classList.add('done')},reduce?0:900)});
+setTimeout(function(){document.getElementById('loader').classList.add('done')},3500);
+/* skyline */
+function sky(el,seed){var r=seed,rnd=function(){r=(r*9301+49297)%233280;return r/233280};
+var W=1600,H=260,out='<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="bg'+seed+'" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#1b3a57"/><stop offset="1" stop-color="#0a1a2b"/></linearGradient><linearGradient id="fg'+seed+'" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#11263b"/><stop offset="1" stop-color="#07131f"/></linearGradient></defs>';
+var x=0,back='',front='',wins='';
+while(x<W){var w=40+rnd()*70,h=50+rnd()*90;back+='<rect x="'+x+'" y="'+(H-h-40)+'" width="'+w+'" height="'+(h+40)+'" fill="url(#bg'+seed+')"/>';x+=w+6}
+x=0;var land=[[560,'kc'],[1040,'tw']];
+while(x<W){var w=36+rnd()*60,h=30+rnd()*80;var y=H-h;
+ if(Math.abs(x-560)<80||Math.abs(x-1040)<60){x+=w;continue}
+ front+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="url(#fg'+seed+')"/>';
+ for(var wy=y+10;wy<H-8;wy+=14)for(var wx=x+7;wx<x+w-8;wx+=12)if(rnd()<.22)wins+='<rect class="win" x="'+wx.toFixed(0)+'" y="'+wy.toFixed(0)+'" width="4" height="6" style="animation-delay:'+(rnd()*4).toFixed(2)+'s"/>';
+ x+=w+4}
+/* landmark: tower with sky-bridge opening */
+var kc='<path d="M520 260 L520 120 Q560 40 600 120 L600 260 Z" fill="url(#fg'+seed+')"/><path d="M538 120 Q560 72 582 120 L582 128 L538 128 Z" fill="#12304a"/><rect x="536" y="118" width="48" height="5" fill="#c39a5e" opacity=".8"/>';
+/* landmark: slender tower with spire */
+var tw='<path d="M1020 260 L1024 110 L1040 70 L1056 110 L1060 260Z" fill="url(#fg'+seed+')"/><line x1="1040" y1="70" x2="1040" y2="30" stroke="#c39a5e" stroke-width="2"/><circle cx="1040" cy="28" r="3" fill="#e6c995"><animate attributeName="opacity" values="1;.2;1" dur="2s" repeatCount="indefinite"/></circle>';
+el.innerHTML=out+back+'<g>'+front+kc+tw+'</g>'+wins+'</svg>'}
+document.querySelectorAll('[data-sky]').forEach(function(el,i){sky(el,7+i*13)});
+/* parallax band */
+var band=document.getElementById('band'),bsk=band&&band.querySelector('.sky svg');
+if(bsk&&!reduce)addEventListener('scroll',function(){var r=band.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){bsk.style.setProperty('--py',((r.top)*-0.08).toFixed(1)+'px')}},{passive:true});
+/* heat map */
+var risks=[
+{id:'R-07',l:4,i:5,t:'Risk',d:'Vendor master data quality may delay go-live.',o:'Data lead',a:'Cleansing sprint; daily quality report to PMO',due:'Wk 16'},
+{id:'R-11',l:3,i:4,t:'Risk',d:'Key users not available in the Ramadan testing window.',o:'PMO',a:'Move UAT cycle 2 earlier; confirm backup testers',due:'Wk 15'},
+{id:'R-14',l:2,i:4,t:'Risk',d:'Bank payment file format arrives late (dependency D-02).',o:'Finance lead',a:'Formal request sent; escalate after 5 days',due:'Wk 17'},
+{id:'R-03',l:3,i:2,t:'Risk',d:'Payroll rules change before go-live (assumption A-03).',o:'HR lead',a:'Written confirmation from HR policy team',due:'Wk 15'},
+{id:'R-09',l:2,i:2,t:'Risk',d:'Low attendance at Arabic training sessions.',o:'Change lead',a:'Short recorded modules; manager reminders',due:'Wk 20'}];
+var hg=document.getElementById('hgrid'),info=document.getElementById('hinfo');
+function col(l,i){var s=l*i;return s>=15?'#e9a3a3':s>=8?'#f5cf8f':'#b9dfc5'}
+for(var im=5;im>=1;im--)for(var lk=1;lk<=5;lk++){var c=document.createElement('div');c.style.background=col(lk,im);risks.forEach(function(r){if(r.l===lk&&r.i===im){var b=document.createElement('b');b.textContent=r.id;b.onclick=function(){show(r,b)};c.appendChild(b)}});hg.appendChild(c)}
+function show(r,b){hg.querySelectorAll('b').forEach(function(x){x.classList.remove('on')});b.classList.add('on');var s=r.l*r.i,lv=s>=15?'<span class="pill r">High</span>':s>=8?'<span class="pill a">Medium</span>':'<span class="pill g">Low</span>';
+info.innerHTML='<div class="label">'+r.t+' '+r.id+' · score '+s+'</div><p style="margin:6px 0"><b>'+r.d+'</b></p><p style="margin:4px 0">Rating: '+lv+' &nbsp; Owner: <b>'+r.o+'</b></p><p style="margin:4px 0">Mitigation: '+r.a+'</p><p style="margin:4px 0;color:#5d6b78">Due: '+r.due+'</p>'}
+show(risks[0],hg.querySelector('b'));
+/* radar */
+var rd=document.getElementById('radar'),ax=['Governance','Data quality','Security & privacy','Master data','Metadata','Architecture'],now=[2,2,3,2,1,2],tg=[4,4,4,4,3,3],C=170,R=115,ns='http://www.w3.org/2000/svg';
+function pt(i,v){var a=-Math.PI/2+i*2*Math.PI/ax.length;return[C+Math.cos(a)*R*v/5,C+Math.sin(a)*R*v/5]}
+function el(t,at){var e=document.createElementNS(ns,t);for(var k in at)e.setAttribute(k,at[k]);rd.appendChild(e);return e}
+for(var lv=1;lv<=5;lv++)el('polygon',{points:ax.map(function(_,i){return pt(i,lv).join(',')}).join(' '),fill:lv%2?'#f7f9fa':'#fff',stroke:'#e3e7ec'});
+ax.forEach(function(a,i){var p=pt(i,5);el('line',{x1:C,y1:C,x2:p[0],y2:p[1],stroke:'#e3e7ec'});var q=pt(i,6.15),t=el('text',{x:q[0],y:q[1]+4,'text-anchor':'middle','font-size':'11.5','font-weight':'600',fill:'#0b1d2e'});t.textContent=a});
+el('polygon',{class:'tgt',points:tg.map(function(v,i){return pt(i,v).join(',')}).join(' '),fill:'rgba(195,154,94,.12)',stroke:'#c39a5e','stroke-width':2,'stroke-dasharray':'5 4'});
+el('polygon',{class:'area',points:now.map(function(v,i){return pt(i,v).join(',')}).join(' '),fill:'rgba(31,122,132,.28)',stroke:'#1f7a84','stroke-width':2.5});
+var lg=el('text',{x:10,y:330,'font-size':'11.5',fill:'#5d6b78'});lg.innerHTML='<tspan fill="#1f7a84" font-weight="700">■ Current</tspan>   <tspan fill="#c39a5e" font-weight="700">▢ 12-month target</tspan>';
+})();
+</script>
+</body>
+</html>

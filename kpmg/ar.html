@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>شهد المطيري · ملف أعمال استشاري · برنامج KPMG لتدريب الخريجين</title>
+<meta content="شهد المطيري: خريجة ماجستير حاصلة على PMP (معدل 4.53 من 5) متقدمة لبرنامج KPMG لتدريب الخريجين، مسار الاستشارات: إدارة المشاريع والمخاطر والحوكمة." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@500;600;700&family=Noto+Naskh+Arabic:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{
+--navy:#0b1d2e;--navy2:#12304a;--ink:#1a2530;--muted:#5d6b78;--line:#e3e7ec;--bg:#fafbfc;--card:#fff;
+--gold:#c39a5e;--gold2:#f5eee3;--teal:#1f7a84;--teal2:#e6f2f3;--ok:#2e7d4f;--okbg:#e6f4ec;--amb:#a8650a;--ambbg:#fcf1de;--red:#b03636;--redbg:#f9e4e4;
+--serif:"Source Serif 4",Georgia,"Times New Roman",serif;--sans:Inter,"Segoe UI",Roboto,Arial,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--bg);line-height:1.65;font-size:16px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--teal);text-decoration:none}
+.wrap{max-width:1140px;margin:auto;padding:0 24px}
+/* progress + nav */
+#prog{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--gold),#e8c98f);z-index:50}
+nav{position:fixed;top:0;left:0;right:0;z-index:40;transition:background .3s,box-shadow .3s}
+nav.solid{background:rgba(255,255,255,.94);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
+nav .in{max-width:1140px;margin:auto;padding:14px 24px;display:flex;align-items:center;gap:22px;overflow-x:auto;white-space:nowrap}
+nav .brand{font-family:var(--serif);font-weight:700;font-size:19px;color:#fff;margin-right:auto}
+nav .brand span{color:var(--gold)}
+nav a.l{font-size:13.5px;color:#c9d4de;font-weight:500;position:relative}
+nav a.l:after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:0;background:var(--gold);transition:width .25s}
+nav a.l:hover:after,nav a.l.act:after{width:100%}
+nav.solid .brand{color:var(--navy)}nav.solid a.l{color:var(--muted)}nav.solid a.l.act{color:var(--navy)}
+nav a.cta{font-size:13.5px;font-weight:600;background:var(--gold);color:var(--navy);padding:8px 15px;border-radius:7px}
+/* hero */
+header{position:relative;min-height:100vh;display:flex;align-items:center;background:linear-gradient(155deg,#08182a 0%,var(--navy) 45%,var(--navy2) 100%);color:#fff;overflow:hidden;padding:110px 0 60px}
+#net{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+.glow{position:absolute;width:620px;height:620px;border-radius:50%;filter:blur(90px);opacity:.35;pointer-events:none}
+.glow.a{background:#1f7a84;top:-180px;right:-120px;animation:float 14s ease-in-out infinite}
+.glow.b{background:#c39a5e;bottom:-260px;left:-160px;opacity:.18;animation:float 18s ease-in-out infinite reverse}
+@keyframes float{50%{transform:translate(40px,30px) scale(1.08)}}
+.hero{position:relative;z-index:2;display:grid;grid-template-columns:1.35fr 1fr;gap:56px;align-items:center;width:100%}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:#e0c79f;font-weight:600}
+.eyebrow:before{content:"";width:30px;height:1px;background:var(--gold)}
+header h1{font-family:var(--serif);font-size:clamp(38px,5.6vw,64px);line-height:1.06;margin:18px 0 20px;font-weight:700;letter-spacing:-.8px}
+header h1 .rot{color:#e6c995;display:inline-block;min-width:4ch;border-right:3px solid var(--gold);padding-right:6px;animation:caret 1s steps(1) infinite}
+@keyframes caret{50%{border-color:transparent}}
+header .lead{font-size:18.5px;color:#cbd6e0;max-width:620px;margin:0}
+.btns{margin-top:32px;display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:8px;font-weight:600;font-size:15px;transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.p{background:var(--gold);color:var(--navy);box-shadow:0 10px 30px -10px rgba(195,154,94,.7)}
+.btn.s{border:1px solid rgba(255,255,255,.3);color:#fff}.btn.s:hover{background:rgba(255,255,255,.08)}
+/* profile card */
+.pcard{position:relative;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:28px;backdrop-filter:blur(8px);transform-style:preserve-3d;transition:transform .15s ease-out}
+.avatar{position:relative;width:92px;height:92px;border-radius:50%;margin-bottom:16px;background:linear-gradient(135deg,var(--gold),#8a6a3a);display:grid;place-items:center;font-family:var(--serif);font-size:34px;font-weight:700;color:var(--navy);box-shadow:0 0 0 4px rgba(255,255,255,.08),0 0 0 9px rgba(195,154,94,.18)}
+.avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%}
+.avatar:after{content:"";position:absolute;inset:-9px;border-radius:50%;border:2px solid transparent;border-top-color:var(--gold);animation:spin 3.5s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pcard h3{margin:0;font-family:var(--serif);font-size:24px}
+.pcard .role{color:#aebccb;font-size:14px;margin-bottom:16px}
+.pcard .row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid rgba(255,255,255,.1);font-size:14px}
+.pcard .row span:first-child{color:#9fb0c1}.pcard .row span:last-child{font-weight:600;text-align:right}
+.live{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:#9fe0c0;background:rgba(46,125,79,.18);padding:4px 10px;border-radius:20px;margin-bottom:14px}
+.live i{width:8px;height:8px;border-radius:50%;background:#4ade80;animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(74,222,128,.7)}100%{box-shadow:0 0 0 10px rgba(74,222,128,0)}}
+.kpis{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);margin-top:60px;border-top:1px solid rgba(255,255,255,.14)}
+.kpi{padding:24px 18px 0 0}
+.kpi b{display:block;font-family:var(--serif);font-size:42px;line-height:1;color:#fff}
+.kpi>span{font-size:13.5px;color:#a8b8c8}
+.scroll{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:2;width:24px;height:38px;border:2px solid rgba(255,255,255,.35);border-radius:14px}
+.scroll:after{content:"";position:absolute;left:50%;top:7px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--gold);animation:wheel 1.8s infinite}
+@keyframes wheel{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(12px)}}
+/* marquee */
+.marq{background:var(--navy);color:#cbd6e0;overflow:hidden;border-top:1px solid rgba(255,255,255,.08);padding:16px 0}
+.marq .tr{display:flex;gap:46px;width:max-content;animation:mq 38s linear infinite;font-size:14px;letter-spacing:.4px}
+.marq .tr span{display:flex;align-items:center;gap:46px;white-space:nowrap}
+.marq .tr span:after{content:"◆";color:var(--gold);font-size:9px}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* sections */
+section{padding:96px 0;position:relative}
+section.alt{background:#fff}
+.sh{display:grid;grid-template-columns:230px 1fr;gap:32px;margin-bottom:40px}
+.num{font-family:var(--serif);font-size:15px;color:var(--gold);font-weight:600;padding-top:10px;border-top:2px solid var(--gold);align-self:start}
+h2{font-family:var(--serif);font-size:clamp(29px,3.6vw,42px);line-height:1.12;margin:0 0 12px;color:var(--navy);letter-spacing:-.4px}
+.sub{color:var(--muted);font-size:17px;max-width:720px;margin:0}
+.grid{display:grid;gap:22px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px;box-shadow:0 1px 2px rgba(11,29,46,.04);transition:transform .25s,box-shadow .25s,border-color .25s}
+.card.hov:hover{transform:translateY(-6px);box-shadow:0 22px 40px -20px rgba(11,29,46,.25);border-color:#d5dbe2}
+.card h3{font-size:19px;margin:0 0 8px;color:var(--navy);line-height:1.3}
+.card p{margin:8px 0;color:#3a4652}
+.label{font-size:11.5px;letter-spacing:1.3px;text-transform:uppercase;font-weight:700;color:var(--teal)}
+.ico{width:54px;height:54px;border-radius:14px;background:var(--gold2);display:grid;place-items:center;margin-bottom:16px}
+.ico svg{width:28px;height:28px;stroke:var(--gold);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tags{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:11.5px;font-weight:600;background:var(--teal2);color:var(--teal);padding:3px 10px;border-radius:20px}
+.pull{font-family:var(--serif);font-size:clamp(21px,2.6vw,28px);line-height:1.45;color:var(--navy);border-left:3px solid var(--gold);padding:4px 0 4px 26px;margin:0 0 40px;max-width:900px}
+/* reveal */
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+.d1{transition-delay:.1s!important}.d2{transition-delay:.2s!important}.d3{transition-delay:.3s!important}
+/* tables */
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:640px}
+th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#f3f5f8;font-size:11.5px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);font-weight:700}
+tr:last-child td{border-bottom:none}
+tbody tr{transition:background .2s}tbody tr:hover{background:#fafcfd}
+.c{text-align:center}
+.chk{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--okbg);color:var(--ok);font-weight:800;font-size:12px;transform:scale(0);transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.in .chk{transform:scale(1)}
+.pill{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:20px;white-space:nowrap}
+.g{background:var(--okbg);color:var(--ok)}.a{background:var(--ambbg);color:var(--amb)}.r{background:var(--redbg);color:var(--red)}.n{background:#eef1f4;color:var(--muted)}
+.meter{height:8px;background:#e9edf1;border-radius:4px;overflow:hidden;min-width:110px}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),#35a3ad);border-radius:4px;transition:width 1.4s cubic-bezier(.2,.7,.2,1)}
+/* ideas */
+.idea{position:relative;overflow:hidden;background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;border-radius:16px;padding:30px;transition:transform .3s}
+.idea:hover{transform:translateY(-6px)}
+.idea:before{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(195,154,94,.35),transparent 70%);top:-90px;right:-90px;transition:transform .6s}
+.idea:hover:before{transform:scale(1.4)}
+.idea .no{font-family:var(--serif);font-size:54px;line-height:1;color:rgba(195,154,94,.55);font-weight:700}
+.idea h3{color:#fff;font-family:var(--serif);font-size:23px;margin:10px 0 8px}
+.idea p{color:#c4d0db;font-size:14.8px;margin:6px 0}
+.idea .imp{margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.12);display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:13.5px}
+.idea .imp b{color:var(--gold);font-weight:700}
+.idea .imp span{color:#dfe7ee}
+/* case */
+.steps{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;position:relative}
+.steps div{padding:22px;border-right:1px solid var(--line);position:relative}
+.steps div:last-child{border-right:none}
+.steps b{display:block;font-family:var(--serif);color:var(--gold);font-size:24px}
+.steps h4{margin:4px 0 6px;font-size:15px;color:var(--navy)}
+.steps p{margin:0;font-size:13.5px;color:var(--muted)}
+.steps .line{position:absolute;bottom:0;left:0;height:3px;width:0;background:var(--gold);transition:width 2.2s ease}
+.in .steps .line,.steps.in .line{width:100%}
+.issue{background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px;margin-top:22px}
+.tree svg{width:100%;height:auto;display:block}
+.tree .lnk{stroke:#c9d2db;stroke-width:2;fill:none;stroke-dasharray:400;stroke-dashoffset:400;transition:stroke-dashoffset 1.6s ease}
+.tree.in .lnk{stroke-dashoffset:0}
+/* tabs */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tabs button{border:1px solid var(--line);background:#fff;padding:10px 17px;border-radius:9px;cursor:pointer;font:inherit;font-size:14px;font-weight:500;color:var(--muted);transition:all .2s}
+.tabs button:hover{border-color:var(--navy);color:var(--navy)}
+.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.panel{display:none}.panel.on{display:block;animation:fade .4s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.doc{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 20px 40px -30px rgba(11,29,46,.35)}
+.dochead{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:20px 24px;border-bottom:1px solid var(--line);background:#fbfcfd}
+.dochead h4{margin:0;font-family:var(--serif);font-size:20px;color:var(--navy)}
+.dochead .meta{font-size:13px;color:var(--muted)}
+.dots{display:flex;gap:6px;align-items:center}.dots i{width:10px;height:10px;border-radius:50%;background:#e3e7ec}
+.docbody{padding:22px 24px}
+.callout{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.callout div{border-radius:10px;padding:16px 18px;font-size:14.5px}
+.callout .d{background:var(--ambbg)}.callout .rec{background:var(--teal2)}
+.dash{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.dash .t{border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.dash .t span{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
+.dash .t b{display:block;font-family:var(--serif);font-size:30px;color:var(--navy)}
+.dash .t small{font-size:12.5px}
+.up{color:var(--ok)}.dn{color:var(--red)}
+.draw{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 2.4s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.ar{direction:rtl;text-align:right;font-family:"Noto Naskh Arabic",Tahoma,sans-serif;line-height:1.95}
+/* heatmap */
+.hm{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start}
+.hgrid{display:grid;grid-template-columns:repeat(5,52px);grid-template-rows:repeat(5,52px);gap:4px}
+.hgrid div{border-radius:6px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:3px;font-size:10.5px;font-weight:700}
+.hgrid b{background:#fff;color:var(--navy);border-radius:4px;padding:1px 4px;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .2s}
+.hgrid b:hover,.hgrid b.on{transform:scale(1.25);background:var(--navy);color:#fff}
+.hax{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
+#hinfo{border:1px solid var(--line);border-radius:10px;padding:16px;min-height:120px;font-size:14.5px;background:#fbfcfd}
+/* radar */
+.radar-wrap{display:grid;grid-template-columns:340px 1fr;gap:26px;align-items:center}
+.radar .area{transform-origin:170px 170px;transform:scale(0);transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
+.radar.in .area{transform:scale(1)}
+.radar .tgt{transform-origin:170px 170px;transform:scale(0);transition:transform 1.4s .4s cubic-bezier(.2,.8,.2,1)}
+.radar.in .tgt{transform:scale(1)}
+/* star */
+.star{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.star dl{margin:12px 0 0;display:grid;grid-template-columns:28px 1fr;gap:7px 10px;font-size:14.5px}
+.star dt{font-family:var(--serif);font-weight:700;color:var(--gold)}
+.star dd{margin:0;color:#3a4652}
+/* gantt */
+.gantt{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;overflow-x:auto}
+.gh,.gr{display:grid;grid-template-columns:210px repeat(6,1fr);align-items:center;min-width:700px}
+.gh div{font-size:11.5px;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);font-weight:700;padding:0 0 10px;text-align:center;border-left:1px dashed var(--line)}
+.gh div:first-child{text-align:left;border:none}
+.gr{border-top:1px solid var(--line);min-height:56px}
+.gr .nm{font-size:14px;font-weight:600;color:var(--navy);padding-right:12px}
+.gr .nm small{display:block;font-weight:400;color:var(--muted);font-size:12.5px}
+.gb{height:30px;border-radius:7px;display:flex;align-items:center;padding:0 10px;font-size:12px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;transform-origin:left;transform:scaleX(0);transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.gantt.in .gb{transform:scaleX(1)}
+.gb.t1{background:var(--navy)}.gb.t2{background:var(--teal)}.gb.t3{background:var(--gold);color:var(--navy)}.gb.t4{background:#6b7c8d}
+.ms{font-size:12px;color:var(--muted);margin-top:14px}
+/* creds */
+.cred{display:flex;gap:16px;align-items:flex-start;padding:16px 0;border-bottom:1px solid var(--line)}
+.cred:last-of-type{border-bottom:none}
+.badge{flex:0 0 auto;min-width:64px;text-align:center;font-weight:800;font-size:13px;color:var(--navy);background:var(--gold2);border:1px solid #ead9bf;border-radius:9px;padding:9px 6px}
+.cred h4{margin:0;font-size:15.5px;color:var(--navy)}.cred p{margin:2px 0 0;font-size:14px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-size:13.5px;border:1px solid var(--line);background:#fff;padding:6px 13px;border-radius:20px;transition:all .2s}
+.chips span:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* map */
+.map svg{width:100%;height:auto}
+.map .route{fill:none;stroke:var(--gold);stroke-width:1.6;stroke-dasharray:5 6;animation:dash 30s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-600}}
+.map .pin{fill:var(--gold)}.map .ring{fill:none;stroke:var(--gold);stroke-width:1.5;animation:ring 2.4s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes ring{0%{transform:scale(.5);opacity:1}100%{transform:scale(2.6);opacity:0}}
+/* contact */
+.contact{position:relative;overflow:hidden;background:linear-gradient(155deg,#08182a,var(--navy2));color:#fff;border-radius:20px;padding:54px;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
+.contact:before{content:"";position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(31,122,132,.45),transparent 70%);right:-200px;top:-200px}
+.contact>*{position:relative}
+.contact h2{color:#fff}.contact p{color:#cbd6e0}
+.ci{display:grid;gap:12px}
+.ci a,.ci div{display:flex;justify-content:space-between;gap:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);padding:14px 16px;border-radius:11px;color:#fff;font-size:15px;transition:background .2s,transform .2s}
+.ci a:hover{background:rgba(255,255,255,.12);transform:translateX(4px)}
+.ci span{color:#a8b8c8}
+footer{padding:34px 0 50px;color:var(--muted);font-size:13px;text-align:center}
+.disc{font-size:13px;color:var(--muted);font-style:italic;margin-top:14px}
+
+/* ===== v4 polish ===== */
+#loader{position:fixed;inset:0;z-index:100;background:#08182a;display:grid;place-items:center;transition:opacity .7s ease,visibility .7s}
+#loader.done{opacity:0;visibility:hidden}
+#loader .m{font-family:var(--serif);font-size:54px;color:#fff;letter-spacing:6px;position:relative;padding:18px 30px}
+#loader .m span{color:var(--gold)}
+#loader .m:before,#loader .m:after{content:"";position:absolute;left:0;height:2px;background:var(--gold);animation:ld 1s ease forwards}
+#loader .m:before{top:0}#loader .m:after{bottom:0;right:0;left:auto}
+@keyframes ld{from{width:0}to{width:100%}}
+#loader small{display:block;text-align:center;font-family:var(--sans);font-size:11px;letter-spacing:3px;color:#9fb0c1;margin-top:10px;text-transform:uppercase}
+.sky{position:absolute;left:0;right:0;bottom:0;z-index:1;pointer-events:none;line-height:0}
+.sky svg{width:100%;height:auto;display:block}
+.sky .win{fill:#e6c995;opacity:.15;animation:tw 4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.85}}
+header{padding-bottom:190px!important}
+.btn{position:relative;overflow:hidden}
+.btn.p:after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(110deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 3.6s ease-in-out infinite}
+@keyframes shine{0%,60%{left:-80%}100%{left:140%}}
+.card.hov{position:relative}
+.card.hov:before{content:"";position:absolute;inset:-1px;border-radius:15px;padding:1px;background:linear-gradient(135deg,var(--gold),transparent 40%,transparent 60%,var(--teal));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .3s}
+.card.hov:hover:before{opacity:1}
+.band{position:relative;overflow:hidden;background:linear-gradient(160deg,#08182a,#12304a);color:#fff;padding:110px 0 190px;text-align:center}
+.band .q{font-family:var(--serif);font-size:clamp(24px,3.4vw,40px);line-height:1.3;max-width:900px;margin:0 auto;position:relative;z-index:2}
+.band .q em{font-style:normal;color:#e6c995}
+.band .by{position:relative;z-index:2;margin-top:18px;color:#9fb0c1;font-size:14px;letter-spacing:2px;text-transform:uppercase}
+.band .sky{opacity:.9}
+.band .sky svg{transform:translateY(var(--py,0px))}
+.bignum{position:absolute;right:3%;top:30px;font-family:var(--serif);font-size:180px;font-weight:700;color:rgba(11,29,46,.035);line-height:1;pointer-events:none;user-select:none}
+.ideas-bg{background:radial-gradient(800px 300px at 50% 0,rgba(195,154,94,.08),transparent),var(--bg)}
+.sec-title-line{display:block;width:60px;height:3px;background:var(--gold);margin:14px 0 0;transform-origin:left;transform:scaleX(0);transition:transform .9s .2s}
+.in .sec-title-line{transform:scaleX(1)}
+
+.g5{grid-template-columns:repeat(5,1fr)}
+.val{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s}
+.val:hover{transform:translateY(-6px);box-shadow:0 22px 40px -22px rgba(11,29,46,.3)}
+.val:after{content:"";position:absolute;left:0;top:0;height:4px;width:100%;background:linear-gradient(90deg,var(--gold),var(--teal));transform:scaleX(0);transform-origin:left;transition:transform .5s}
+.val:hover:after,.val.in:after{transform:scaleX(1)}
+.val .vn{font-family:var(--serif);font-size:22px;color:var(--navy);font-weight:700;margin:2px 0}
+.val .vt{font-size:13px;color:var(--gold);font-weight:600;margin-bottom:10px}
+.val p{font-size:14px;color:#3a4652;margin:0}
+.trend{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px;display:grid;grid-template-rows:auto auto 1fr;transition:transform .3s,box-shadow .3s}
+.trend:hover{transform:translateY(-6px);box-shadow:0 22px 40px -22px rgba(11,29,46,.3)}
+.trend .tg{display:inline-block;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#fff;background:var(--navy);padding:4px 10px;border-radius:4px;margin-bottom:12px;justify-self:start}
+.trend h3{font-family:var(--serif);font-size:21px;color:var(--navy);margin:0 0 10px;line-height:1.25}
+.trend dl{margin:0;display:grid;gap:10px;font-size:14px}
+.trend dt{font-weight:700;color:var(--teal);font-size:11.5px;letter-spacing:1px;text-transform:uppercase}
+.trend dd{margin:2px 0 0;color:#3a4652}
+.avatar{width:118px!important;height:118px!important}
+.langsw{font-size:13px;font-weight:700;border:1px solid rgba(255,255,255,.35);color:#fff;padding:6px 12px;border-radius:7px;font-family:"Noto Naskh Arabic",Tahoma,sans-serif}
+nav.solid .langsw{border-color:var(--line);color:var(--navy)}
+@media(max-width:1000px){.g5{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.g5{grid-template-columns:1fr}nav a.cta{display:none}}
+
+/* ===== RTL / Arabic ===== */
+:root{--serif:"Noto Kufi Arabic","Source Serif 4",Georgia,serif;--sans:"IBM Plex Sans Arabic",Inter,Tahoma,sans-serif}
+*{letter-spacing:0!important}
+body{line-height:1.85}
+h1,h2,h3,.pull,.band .q{line-height:1.5!important}
+header h1{font-size:clamp(32px,4.6vw,54px)}
+th{text-align:right}
+.pull{border-left:none;border-right:3px solid var(--gold);padding:4px 26px 4px 0}
+nav .brand{margin-right:0;margin-left:auto}
+.bignum{right:auto;left:3%}
+header h1 .rot{border-right:none;border-left:3px solid var(--gold);padding-right:0;padding-left:6px}
+.ci a:hover{transform:translateX(-4px)}
+.val:after,.sec-title-line{transform-origin:right}
+.gb{transform-origin:right}
+.steps div{border-right:none;border-left:1px solid var(--line)}.steps div:last-child{border-left:none}
+svg{direction:ltr}
+.idea .no,.kpi b,.dash .t b,.badge{font-family:"Source Serif 4",Georgia,serif}
+.badge{font-family:var(--sans)}
+.eyebrow{font-size:13px}
+.label{font-size:12.5px}
+th{font-size:12.5px}
+.ar{font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif}
+@media(max-width:920px){.steps div{border-left:none}}
+@media(max-width:920px){
+.hero,.sh,.contact,.radar-wrap,.hm{grid-template-columns:1fr}.sh{gap:12px}
+.g2,.g3,.star,.callout{grid-template-columns:1fr}
+.kpis,.dash{grid-template-columns:repeat(2,1fr)}
+.steps{grid-template-columns:1fr}.steps div{border-right:none;border-bottom:1px solid var(--line)}
+section{padding:66px 0}.contact{padding:30px}
+nav a.l{display:none}
+.radar svg{max-width:340px;margin:auto;display:block}
+}
+@media(max-width:920px){.bignum{font-size:110px}.band{padding:80px 0 130px}}
+@media(prefers-reduced-motion:reduce){#loader{display:none}*,*:before,*:after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}.gb{transform:none}.chk{transform:none}}
+@media print{nav,.tabs,#prog,.scroll,#net,.marq{display:none}.panel{display:block!important}.js .rv{opacity:1;transform:none}header{min-height:auto}}
+</style>
+</head>
+<body>
+<div id="loader"><div><div class="m">S<span>.</span>A</div><small>ملف أعمال استشاري</small></div></div>
+<div id="prog"></div>
+<nav id="nav"><div class="in">
+<a class="brand" href="#top">شهد المطيري<span>.</span></a>
+<a class="l" href="#value">القيمة</a><a class="l" href="#ideas">الأفكار</a><a class="l" href="#case">دراسة الحالة</a><a class="l" href="#work">نماذج العمل</a><a class="l" href="#star">الشواهد</a><a class="l" href="#values">القيم</a><a class="l" href="#trends">التوجهات</a><a class="l" href="#plan">الخطة</a><a class="l" href="#creds">المؤهلات</a>
+<a class="langsw" href="index.html" lang="en">English</a><a class="cta" href="Shahad_Almutairi_CV_KPMG.pdf" target="_blank">تحميل السيرة الذاتية</a>
+</div></nav>
+<header id="top">
+<canvas id="net"></canvas><div class="glow a"></div><div class="glow b"></div>
+<div class="wrap">
+<div class="hero">
+<div>
+<div class="eyebrow">برنامج KPMG لتدريب الخريجين · الاستشارات</div>
+<h1>أساعد المنظمات على تحويل الخطط إلى <span class="rot" id="rot">إنجاز</span></h1>
+<p class="lead">خريجة ماجستير حاصلة على شهادة PMP، ولدي خبرة عملية في مكتب إدارة المشاريع (PMO) ضمن برنامج وطني، ومعرفة معتمدة في الحوكمة وإدارة البيانات. أطمح إلى مساعدة عملاء الاستشارات في KPMG على الإنجاز في الوقت المحدد، وإدارة المخاطر مبكرًا، وإعداد تقارير واضحة بالعربية والإنجليزية.</p>
+<div class="btns">
+<a class="btn p" href="Shahad_Almutairi_CV_KPMG.pdf" target="_blank">تحميل السيرة الذاتية ↓</a>
+<a class="btn s" href="#ideas">أفكاري لـ KPMG</a>
+<a class="btn s" href="#work">نماذج العمل</a>
+</div>
+</div>
+<div class="pcard" id="tilt">
+<div class="live"><i></i> متاحة · الرياض أو جدة أو الخبر</div>
+<div class="avatar">SA<img alt="شهد المطيري" onerror="this.remove()" src="photo.jpg"/></div>
+<h3>شهد المطيري</h3>
+<div class="role">PMP® · CDMP · CGS · ماجستير اللغويات التطبيقية</div>
+<div class="row"><span>المسار المفضل</span><span>الاستشارات: المشاريع والمخاطر والحوكمة</span></div>
+<div class="row"><span>الخيار الثاني</span><span>الخدمات المركزية والأسواق</span></div>
+<div class="row"><span>معدل الماجستير</span><span>4.53 من 5</span></div>
+<div class="row"><span>اللغات</span><span>العربية (اللغة الأم) · الإنجليزية</span></div>
+</div>
+</div>
+<div class="kpis">
+<div class="kpi"><b><span class="cnt" data-dec="2" data-to="4.53">0</span></b><span>معدل الماجستير من 5<br/>(الحد الأدنى للبرنامج: 4)</span></div>
+<div class="kpi"><b><span class="cnt" data-to="4">0</span></b><span>شهادات مهنية<br/>في المشاريع والبيانات والحوكمة</span></div>
+<div class="kpi"><b><span class="cnt" data-to="3">0</span></b><span>دول تدربت فيها حضوريًا:<br/>اليابان، بريطانيا، أمريكا</span></div>
+<div class="kpi"><b><span class="cnt" data-to="5">0</span></b><span>نماذج عمل استشارية<br/>في هذا الملف</span></div>
+</div>
+</div>
+<div class="sky" data-sky="hero" style="opacity:.55"></div>
+<a aria-label="Scroll down" class="scroll" href="#value"></a>
+</header>
+<div class="marq" dir="ltr"><div class="tr" id="mq">
+<span>Project Management Professional (PMP)®</span><span>Certified Data Management Professional (CDMP)</span><span>Certified Governance Specialist (CGS)</span><span>زمالة GAFM</span><span>برنامج التعداد السكاني السعودي · الهيئة العامة للإحصاء</span><span>وكالة الأنباء السعودية (واس)</span><span>جامعة لانكستر</span><span>معهد ميدلبري</span><span>JCCME طوكيو</span><span>سدايا</span><span>أكاديمية أبل</span><span>أكاديمية طويق</span>
+</div></div>
+<!-- 01 VALUE -->
+<section class="alt" id="value"><div class="bignum">01</div><div class="wrap">
+<div class="sh rv"><div class="num">01 · القيمة</div><div>
+<h2>ما أضيفه لفريق الاستشارات</h2><span class="sec-title-line"></span>
+<p class="sub">ثلاث نقاط قوة، تدعم كلًّا منها شهادة مهنية وخبرة عملية.</p></div></div>
+<p class="pull rv">«يحتاج فريق المشروع الناجح إلى من يحافظ على واقعية الخطة، ودقة البيانات، ووضوح الرسالة. وهذا هو الدور الذي أطمح إلى النمو فيه في KPMG‏.»</p>
+<div class="grid g3">
+<div class="card hov rv"><div class="ico"><svg viewbox="0 0 24 24"><rect height="16" rx="2" width="18" x="3" y="4"></rect><path d="M7 15l3-3 3 2 4-5"></path><path d="M3 8h18"></path></svg></div><div class="label">إدارة المشاريع ومكتب PMO</div><h3>أُبقي البرامج واضحة وعلى المسار الصحيح</h3><p>حاصلة على شهادة PMP. في مكتب إدارة مشاريع التعداد تابعت مؤشرات الأداء والإجراءات والمخاطر عبر مسارات العمل، وأعددت تقارير الحالة والتقارير التنفيذية للقيادة.</p><div class="tags"><span>PMP</span><span>تقارير الحالة</span><span>RAID</span></div></div>
+<div class="card hov rv d1"><div class="ico"><svg viewbox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"></path><path d="M8.5 12l2.5 2.5 4.5-5"></path></svg></div><div class="label">الحوكمة والمخاطر والبيانات</div><h3>أحوّل الأطر النظرية إلى خطوات عملية</h3><p>حاصلة على شهادتي CGS وCDMP. أستطيع تقييم المنظمة وفق إطار DAMA-DMBOK، وتحديد الفجوات، وكتابة خارطة طريق مختصرة ومرتبة حسب الأولوية مع مراعاة نظام حماية البيانات الشخصية.</p><div class="tags"><span>CGS</span><span>CDMP</span><span>DAMA-DMBOK</span><span>Power BI</span></div></div>
+<div class="card hov rv d2"><div class="ico"><svg viewbox="0 0 24 24"><path d="M4 5h9v7H8l-4 3z"></path><path d="M11 12h5l4 3V8h-7"></path></svg></div><div class="label">التواصل بلغتين</div><h3>أكتب لصنّاع القرار بلغتين</h3><p>شهادات في اللغة الإنجليزية والترجمة، ودبلوم بدوام كامل في وكالة الأنباء السعودية في الاتصال المؤسسي والمراسم. تقاريري مختصرة ودقيقة وجاهزة للإرسال.</p><div class="tags"><span>العربية</span><span>الإنجليزية</span><span>الملخصات التنفيذية</span></div></div>
+</div>
+</div></section>
+<!-- 02 IDEAS -->
+<section class="ideas-bg" id="ideas"><div class="bignum">02</div><div class="wrap">
+<div class="sh rv"><div class="num">02 · الأفكار</div><div>
+<h2>ثلاث أفكار أقدّمها لـ KPMG</h2><span class="sec-title-line"></span>
+<p class="sub">مقترحات عملية مبنية على خبرتي في مكاتب إدارة المشاريع وحوكمة البيانات وأدوات الذكاء الاصطناعي والعربية والإنجليزية. وهي مقترحات شخصية، وليست مبادرات قائمة لدى KPMG.</p></div></div>
+<div class="grid g3">
+<div class="idea rv"><div class="no">01</div><div class="label" style="color:#e0c79f">أدوات PMO ثنائية اللغة</div><h3>«حقيبة تأسيس PMO» بالعربية والإنجليزية</h3><p>مجموعة قوالب جاهزة لبرامج العملاء الجديدة: تقرير الحالة، وسجل RAID، وقاموس المؤشرات، وعرض اللجنة التوجيهية، ومحاضر الاجتماعات، وكلها بلغتين.</p><div class="imp"><b>لماذا</b><span>كثير من العملاء في السعودية يحتاجون مخرجات عربية بنفس جودة المخرجات الإنجليزية.</span><b>الأثر</b><span>تأسيس أسرع لمكاتب المشاريع وجودة موحدة في جميع المشاريع.</span></div></div>
+<div class="idea rv d1"><div class="no">02</div><div class="label" style="color:#e0c79f">تقارير بمساعدة الذكاء الاصطناعي</div><h3>من سجل المتابعة إلى الملخص التنفيذي</h3><p>استخدام أدوات الذكاء الاصطناعي التوليدي المعتمدة لصياغة ملخصات أسبوعية بلغتين مباشرة من سجل متابعة المشروع، مع مراجعة المستشار لكل سطر قبل إرساله للعميل.</p><div class="imp"><b>لماذا</b><span>تقضي الفرق ساعات كل أسبوع في إعادة كتابة التحديثات نفسها.</span><b>الأثر</b><span>وقت أكثر للتحليل، والمراجعة البشرية تحفظ الجودة والسرية.</span></div></div>
+<div class="idea rv d2"><div class="no">03</div><div class="label" style="color:#e0c79f">قاعدة مصطلحات استشارية</div><h3>صوت عربي موحد في كل المخرجات</h3><p>مسرد عربي-إنجليزي مشترك لمصطلحات الحوكمة والمخاطر والمراجعة والبيانات، يُدار بأداة مصطلحات مثل SDL Trados MultiTerm وتستخدمه جميع الفرق.</p><div class="imp"><b>لماذا</b><span>المصطلح نفسه يُترجم غالبًا بطرق مختلفة بين التقارير.</span><b>الأثر</b><span>عربية احترافية موحدة وجولات مراجعة أقل.</span></div></div>
+</div>
+</div></section>
+<!-- 03 FIT -->
+<section class="alt" id="fit"><div class="bignum">03</div><div class="wrap">
+<div class="sh rv"><div class="num">03 · الأهلية</div><div>
+<h2>كل شرط، ومعه ما يثبته</h2><span class="sec-title-line"></span>
+<p class="sub">الشروط مأخوذة من إعلان البرنامج مباشرة، ليتمكن فريق الفرز من التحقق من ملاءمتي بنظرة واحدة.</p></div></div>
+<div class="tw rv"><table>
+<thead><tr><th style="width:30%">شرط البرنامج</th><th>ما يثبته</th><th class="c" style="width:70px">متحقق</th></tr></thead><tbody>
+<tr><td><b>درجة البكالوريوس أو الماجستير</b> قبل الالتحاق</td><td>بكالوريوس اللغة الإنجليزية والترجمة (جامعة القصيم، 2017–2020)، وماجستير اللغويات التطبيقية (جامعة القصيم، 2023–2026)</td><td class="c"><span class="chk">✓</span></td></tr>
+<tr><td><b>الحد الأدنى للمعدل</b> 3 من 4 أو 4 من 5</td><td>معدل الماجستير <b>4.53 / 5</b></td><td class="c"><span class="chk">✓</span></td></tr>
+<tr><td><b>عدم وجود خبرة عمل سابقة بدوام كامل</b></td><td>عقد واحد فقط: <b>عقد مشروع مؤقت لمدة 4 أشهر</b> (مكتب إدارة مشاريع التعداد، مارس – يوليو 2023). لا توجد وظيفة دائمة بدوام كامل.</td><td class="c"><span class="chk">✓</span></td></tr>
+<tr><td><b>إجادة العربية والإنجليزية</b></td><td>العربية لغتي الأم، والإنجليزية بمستوى مهني أستخدمها يوميًا في الدراسة والعمل، وأكتب وأترجم باللغتين في وكالة الأنباء السعودية.</td><td class="c"><span class="chk">✓</span></td></tr>
+<tr><td><b>الوعي الثقافي</b>والعمل في بيئة متنوعة</td><td>برامج حضورية في طوكيو ولانكستر (بريطانيا) ومونتيري (أمريكا)، ودبلوم في الاتصال الدولي والمراسم الدبلوماسية.</td><td class="c"><span class="chk">✓</span></td></tr>
+<tr><td><b>الاختبارات الإلكترونية والمقابلات ومراكز التقييم</b></td><td>متاحة في وقت قصير، عن بُعد أو حضوريًا، في أي من المدن الثلاث.</td><td class="c"><span class="chk">✓</span></td></tr>
+</tbody></table></div>
+<div class="grid g2" style="margin-top:34px">
+<div class="card rv"><div class="label">الملاءمة حسب المسار</div><h3 style="font-family:var(--serif);font-size:22px">أين أضيف أكبر قيمة</h3>
+<div style="display:grid;gap:16px;margin-top:16px">
+<div><div style="display:flex;justify-content:space-between;font-size:14.5px"><b>الاستشارات <span class="pill g">الخيار الأول</span></b><span>95%</span></div><div class="meter"><i data-w="95"></i></div></div>
+<div><div style="display:flex;justify-content:space-between;font-size:14.5px"><b>الخدمات المركزية والأسواق <span class="pill n">الثاني</span></b><span>80%</span></div><div class="meter"><i data-w="80"></i></div></div>
+<div><div style="display:flex;justify-content:space-between;font-size:14.5px"><b>الضرائب</b><span>40%</span></div><div class="meter"><i data-w="40"></i></div></div>
+<div><div style="display:flex;justify-content:space-between;font-size:14.5px"><b>المراجعة</b><span>25%</span></div><div class="meter"><i data-w="25"></i></div></div>
+</div><p class="disc">تقييم ذاتي مني حسب التخصصات المذكورة لكل مسار.</p></div>
+<div class="card rv d1 map"><div class="label">الخبرة الدولية</div><h3 style="font-family:var(--serif);font-size:22px">تدربت حضوريًا في ثلاث قارات</h3>
+<svg aria-label="Map of training locations" viewbox="0 0 520 260">
+<g fill="#eef1f4"><ellipse cx="120" cy="105" rx="92" ry="58"></ellipse><ellipse cx="150" cy="200" rx="40" ry="48"></ellipse><ellipse cx="270" cy="85" rx="40" ry="32"></ellipse><ellipse cx="280" cy="170" rx="46" ry="58"></ellipse><ellipse cx="380" cy="100" rx="96" ry="54"></ellipse><ellipse cx="450" cy="210" rx="40" ry="24"></ellipse></g>
+<path class="route" d="M330 128 Q250 40 262 72 M330 128 Q220 10 96 102 M330 128 Q400 40 446 98"></path>
+<g><circle class="ring" cx="330" cy="128" r="7"></circle><circle class="pin" cx="330" cy="128" r="5.5"></circle><text fill="#0b1d2e" font-size="12" font-weight="700" x="314" y="152">الرياض</text></g>
+<g><circle class="ring" cx="262" cy="72" r="6"></circle><circle class="pin" cx="262" cy="72" r="4.5"></circle><text fill="#0b1d2e" font-size="11.5" x="210" y="60">لانكستر، بريطانيا</text></g>
+<g><circle class="ring" cx="96" cy="102" r="6"></circle><circle class="pin" cx="96" cy="102" r="4.5"></circle><text fill="#0b1d2e" font-size="11.5" x="48" y="90">مونتيري، أمريكا</text></g>
+<g><circle class="ring" cx="446" cy="98" r="6"></circle><circle class="pin" cx="446" cy="98" r="4.5"></circle><text fill="#0b1d2e" font-size="11.5" x="420" y="86">طوكيو</text></g>
+</svg>
+<p style="font-size:14px;color:var(--muted);margin:4px 0 0">معهد ميدلبري (أمريكا) · جامعة لانكستر (بريطانيا) · الأكاديمية الرقمية السعودية وJCCME (اليابان)، جميعها في 2026.</p></div>
+</div>
+</div></section>
+<!-- 04 CASE -->
+<section id="case"><div class="bignum">04</div><div class="wrap">
+<div class="sh rv"><div class="num">04 · دراسة الحالة</div><div>
+<h2>دعم مكتب إدارة المشاريع في برنامج التعداد السكاني السعودي</h2><span class="sec-title-line"></span>
+<p class="sub">الهيئة العامة للإحصاء · عقد مشروع مؤقت · مارس – يوليو 2023</p></div></div>
+<div class="steps rv">
+<div><b>01</b><h4>السياق</h4><p>برنامج وطني بمسارات عمل متوازية كثيرة، ومواعيد ثابتة، وفرق ترفع تقاريرها بصيغ مختلفة.</p></div>
+<div><b>02</b><h4>التحدي</h4><p>احتاجت القيادة إلى صورة واحدة موثوقة للتقدم والمخاطر والإجراءات المفتوحة في كل دورة تقارير.</p></div>
+<div><b>03</b><h4>دوري</h4><p>متابعة المؤشرات والإجراءات والمخاطر، والتحقق من البيانات، وإعداد تقارير الحالة والتقارير التنفيذية، وتحديث وثائق الحوكمة.</p></div>
+<div><b>04</b><h4>المنهجية</h4><p>صيغة موحدة لكل التحديثات، وفحص البيانات قبل رفعها، ومتابعة كل إجراء مع مسؤوله حتى إغلاقه.</p></div>
+<div><b>05</b><h4>النتيجة</h4><p>تقارير متسقة ومدققة لإدارة البرنامج، مع سجل مخاطر وسجل إجراءات محدَّثين.</p></div>
+<span class="line"></span>
+</div>
+<div class="issue rv">
+<div class="label">كيف أحلل المشكلة</div>
+<h3 style="font-family:var(--serif);color:var(--navy);font-size:22px;margin:6px 0 16px">شجرة المشكلة: «لماذا لا تدعم تقارير البرنامج اتخاذ القرار؟»</h3>
+<div class="tree" id="tree"><svg font-family="Inter,Arial" viewbox="0 0 1000 270">
+<path class="lnk" d="M250 135 C300 135 300 45 350 45"></path><path class="lnk" d="M250 135 H350"></path><path class="lnk" d="M250 135 C300 135 300 225 350 225"></path>
+<path class="lnk" d="M590 45 H640"></path><path class="lnk" d="M590 135 H640"></path><path class="lnk" d="M590 225 H640"></path>
+<rect fill="#0b1d2e" height="100" rx="12" width="240" x="10" y="85"></rect>
+<text fill="#fff" font-family="Georgia,serif" font-size="18" x="30" y="128">التقارير لا تدعم</text><text fill="#fff" font-family="Georgia,serif" font-size="18" x="30" y="154">القرار في وقته</text>
+<g fill="#0b1d2e" font-size="15" font-weight="700">
+<rect fill="#e6f2f3" height="50" rx="8" width="240" x="350" y="20"></rect><rect fill="#1f7a84" height="50" width="4" x="350" y="20"></rect><text x="368" y="51">1. البيانات غير موثوقة</text>
+<rect fill="#e6f2f3" height="50" rx="8" width="240" x="350" y="110"></rect><rect fill="#1f7a84" height="50" width="4" x="350" y="110"></rect><text x="368" y="141">2. الصيغ غير موحدة</text>
+<rect fill="#e6f2f3" height="50" rx="8" width="240" x="350" y="200"></rect><rect fill="#1f7a84" height="50" width="4" x="350" y="200"></rect><text x="368" y="231">3. الإجراءات لا تُغلق</text></g>
+<g fill="#3a4652" font-size="13.5">
+<rect fill="#f4f6f8" height="50" rx="8" width="350" x="640" y="20"></rect><text x="656" y="50">تعريفات مختلفة للمؤشرات · لا توجد خطوة تحقق</text>
+<rect fill="#f4f6f8" height="50" rx="8" width="350" x="640" y="110"></rect><text x="656" y="140">كل فريق يرفع بطريقته · المقارنة صعبة</text>
+<rect fill="#f4f6f8" height="50" rx="8" width="350" x="640" y="200"></rect><text x="656" y="230">المسؤول والموعد غير واضحين · لا متابعة منتظمة</text></g>
+</svg></div>
+</div>
+<div class="grid g3" style="margin-top:22px">
+<div class="card hov rv"><span class="label">الدرس الأول</span><h3 style="font-family:var(--serif);font-size:28px;margin-top:6px">صورة واحدة</h3><p>قالب واحد وتعريفات موحدة للمؤشرات تحوّل التحديثات الكثيرة إلى صورة واحدة يقرؤها القادة في دقائق.</p></div>
+<div class="card hov rv d1"><span class="label">الدرس الثاني</span><h3 style="font-family:var(--serif);font-size:28px;margin-top:6px">البيانات أولًا</h3><p>قوة التقرير من قوة أرقامه. فحص البيانات قبل رفعها يحمي المصداقية ويوفر إعادة العمل.</p></div>
+<div class="card hov rv d2"><span class="label">الدرس الثالث</span><h3 style="font-family:var(--serif);font-size:28px;margin-top:6px">أغلق الحلقة</h3><p>كل إجراء يحتاج مسؤولًا وموعدًا ومتابعة. هذا ما يحرّك البرنامج، لا الاجتماع نفسه.</p></div>
+</div>
+</div></section>
+<div class="band" id="band"><div class="wrap">
+<p class="q rv">تقود رؤية 2030 <em>برامج تحول كبرى</em> في أنحاء المملكة، ونجاحها يعتمد على <em>خطط واضحة</em>, <em>وإدارة مبكرة للمخاطر</em> و <em>بيانات موثوقة</em>.</p>
+<div class="by rv d1">وهنا أريد أن أُسهم</div>
+</div><div class="sky" data-sky="band"></div></div>
+<!-- 05 WORK -->
+<section class="alt" id="work"><div class="bignum">05</div><div class="wrap">
+<div class="sh rv"><div class="num">05 · نماذج العمل</div><div>
+<h2>نماذج عمل استشارية</h2><span class="sec-title-line"></span>
+<p class="sub">خمسة نماذج تفاعلية أعددتها لهذا التقديم. العميل «النور القابضة» وجميع الأرقام افتراضية.</p></div></div>
+<div class="tabs rv">
+<button class="on" data-t="p1">تقرير الحالة</button><button data-t="p2">خريطة المخاطر</button><button data-t="p3">لوحة المؤشرات</button><button data-t="p4">نضج البيانات</button><button data-t="p5">ملخص بلغتين</button>
+</div>
+<div class="panel on" id="p1"><div class="doc">
+<div class="dochead"><div><h4>تقرير الحالة الأسبوعي: تطبيق نظام تخطيط الموارد (ERP)</h4><div class="meta">اللجنة التوجيهية · الأسبوع 14 من 30 · الحالة العامة: <span class="pill a">تحت المتابعة</span></div></div><div class="dots"><i></i><i></i><i></i></div></div>
+<div class="docbody"><div class="tw" style="border:none"><table>
+<thead><tr><th>مسار العمل</th><th>التقدم</th><th>الحالة</th><th>أبرز ما في الأسبوع</th><th>المعلم القادم</th></tr></thead><tbody>
+<tr><td><b>وحدة المالية</b></td><td><div class="meter"><i data-w="62"></i></div>62%</td><td><span class="pill g">على المسار</span></td><td>اعتماد مطابقة دليل الحسابات</td><td>أسبوع 16 · اعتماد الإعدادات</td></tr>
+<tr><td><b>الموارد البشرية والرواتب</b></td><td><div class="meter"><i data-w="41"></i></div>41%</td><td><span class="pill a">معرّض للخطر</span></td><td>تأخر بيانات اختبار الرواتب أسبوعًا</td><td>أسبوع 16 · بدء اختبار المستخدمين</td></tr>
+<tr><td><b>نقل البيانات</b></td><td><div class="meter"><i data-w="28"></i></div>28%</td><td><span class="pill r">متأخر</span></td><td>12٪ من سجلات الموردين لم تجتز فحص الجودة</td><td>أسبوع 18 · التحميل التجريبي 2</td></tr>
+<tr><td><b>إدارة التغيير والتدريب</b></td><td><div class="meter"><i data-w="35"></i></div>35%</td><td><span class="pill g">على المسار</span></td><td>اعتماد خطة التدريب بالعربية والإنجليزية</td><td>أسبوع 20 · تدريب المدربين</td></tr>
+</tbody></table></div>
+<div class="callout">
+<div class="d"><b>قرار مطلوب</b><br/>اعتماد أسبوعين إضافيين لتنقية بيانات الموردين، أو التشغيل بقائمة موردين مختصرة وتنقية الباقي بعد التشغيل.</div>
+<div class="rec"><b>توصية مكتب إدارة المشاريع</b><br/>اعتماد التمديد؛ فهو يحمي عملية المدفوعات، ويبقى موعد التشغيل كما هو إذا بدأ اختبار الموارد البشرية بحلول الأسبوع 16.</div>
+</div></div></div></div>
+<div class="panel" id="p2"><div class="doc">
+<div class="dochead"><div><h4>خريطة المخاطر ومقتطف من سجل RAID</h4><div class="meta">الأثر × الاحتمالية · اضغط على رمز الخطر لعرض التفاصيل</div></div><div class="dots"><i></i><i></i><i></i></div></div>
+<div class="docbody"><div class="hm">
+<div><div dir="ltr" style="display:flex;gap:8px;align-items:center"><div class="hax" style="writing-mode:vertical-rl;transform:rotate(180deg)">الأثر ←</div><div class="hgrid" id="hgrid"></div></div><div class="hax" style="margin:8px 0 0 30px">الاحتمالية ←</div></div>
+<div id="hinfo"></div>
+</div></div></div></div>
+<div class="panel" id="p3"><div class="doc">
+<div class="dochead"><div><h4>لوحة مؤشرات البرنامج</h4><div class="meta">عرض بأسلوب Power BI للجنة التوجيهية · الأسبوع 14</div></div><div class="dots"><i></i><i></i><i></i></div></div>
+<div class="docbody">
+<div class="dash">
+<div class="t"><span>التقدم العام</span><b>42%</b><small class="dn">▼ 3 نقاط عن الخطة</small></div>
+<div class="t"><span>معالم في موعدها</span><b>11/14</b><small class="up">79%</small></div>
+<div class="t"><span>مخاطر عالية مفتوحة</span><b>2</b><small class="up">▼ 1 عن الأسبوع الماضي</small></div>
+<div class="t"><span>إجراءات متأخرة</span><b>4</b><small class="dn">▲ 1 عن الأسبوع الماضي</small></div>
+</div>
+<svg aria-label="Planned versus actual progress, weeks 1 to 14" id="chart" role="img" viewbox="0 0 720 240" width="100%">
+<defs><lineargradient id="ga" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#1f7a84" stop-opacity=".25"></stop><stop offset="1" stop-color="#1f7a84" stop-opacity="0"></stop></lineargradient></defs>
+<g fill="#5d6b78" font-family="Inter,Arial" font-size="11">
+<line stroke="#e3e7ec" x1="40" x2="700" y1="200" y2="200"></line><line stroke="#f0f2f5" x1="40" x2="700" y1="150" y2="150"></line><line stroke="#f0f2f5" x1="40" x2="700" y1="100" y2="100"></line><line stroke="#f0f2f5" x1="40" x2="700" y1="50" y2="50"></line>
+<text x="10" y="204">0%</text><text x="6" y="154">15%</text><text x="6" y="104">30%</text><text x="6" y="54">45%</text>
+<text x="40" y="220">أسبوع 1</text><text x="330" y="220">أسبوع 7</text><text x="660" y="220">أسبوع 14</text></g>
+<path d="M40,197 L91,191 141,185 192,177 243,170 294,162 344,153 395,144 446,136 497,127 547,118 598,99 649,80 700,60 L700,200 L40,200Z" fill="url(#ga)"></path>
+<polyline class="draw" fill="none" points="40,197 91,191 141,185 192,177 243,170 294,162 344,153 395,144 446,134 497,124 547,113 598,102 649,91 700,50" stroke="#c39a5e" stroke-dasharray="6 4" stroke-width="2.5" style="stroke-dasharray:6 4;animation:none"></polyline>
+<polyline class="draw" fill="none" points="40,197 91,191 141,185 192,177 243,170 294,162 344,153 395,144 446,136 497,127 547,118 598,99 649,80 700,60" stroke="#1f7a84" stroke-width="3"></polyline>
+<line stroke="#b03636" stroke-dasharray="3 3" x1="446" x2="446" y1="40" y2="200"></line><text fill="#b03636" font-family="Inter,Arial" font-size="11" x="452" y="50">بدء نقل البيانات</text>
+<circle cx="700" cy="60" fill="#1f7a84" r="5"></circle>
+<g font-family="Inter,Arial" font-size="12"><rect fill="#1f7a84" height="3" width="14" x="560" y="14"></rect><text fill="#1a2530" x="580" y="19">الفعلي</text><rect fill="#c39a5e" height="3" width="14" x="630" y="14"></rect><text fill="#1a2530" x="650" y="19">الخطة</text></g>
+</svg>
+<p class="disc" style="margin-top:6px">ملاحظة: بدأت الفجوة عن الخطة في الأسبوع 9 مع بدء نقل البيانات، ومعالجة جودة بيانات الموردين هي المفتاح لسدّها.</p>
+</div></div></div>
+<div class="panel" id="p4"><div class="doc">
+<div class="dochead"><div><h4>تقييم نضج حوكمة البيانات</h4><div class="meta">مجالات DAMA-DMBOK · من 1 (مبدئي) إلى 5 (محسَّن)</div></div><div class="dots"><i></i><i></i><i></i></div></div>
+<div class="docbody"><div class="radar-wrap">
+<svg class="radar" font-family="Inter,Arial" id="radar" viewbox="-40 -5 420 350"></svg>
+<div><div class="tw" style="border:none"><table style="min-width:0">
+<thead><tr><th>المجال</th><th>الحالي ← المستهدف</th><th>الإجراء ذو الأولوية</th></tr></thead><tbody>
+<tr><td><b>الحوكمة</b></td><td>2 → 4</td><td>مجلس بيانات وتسمية ملاك للبيانات الرئيسية <span class="pill r">P1</span></td></tr>
+<tr><td><b>جودة البيانات</b></td><td>2 → 4</td><td>قواعد للحقول الحرجة ولوحة أسبوعية <span class="pill r">P1</span></td></tr>
+<tr><td><b>الأمن والخصوصية</b></td><td>3 → 4</td><td>تصنيف البيانات الشخصية وفق نظام حماية البيانات الشخصية <span class="pill r">P1</span></td></tr>
+<tr><td><b>البيانات الرئيسية</b></td><td>2 → 4</td><td>سجل موحد للموردين مع مسار اعتماد <span class="pill a">P2</span></td></tr>
+<tr><td><b>البيانات الوصفية</b></td><td>1 → 3</td><td>مسرد أعمال بلغتين <span class="pill a">P2</span></td></tr>
+<tr><td><b>البنية</b></td><td>2 → 3</td><td>رسم الأنظمة الرئيسية وتدفقات البيانات <span class="pill n">P3</span></td></tr>
+</tbody></table></div></div>
+</div></div></div></div>
+<div class="panel" id="p5"><div class="doc">
+<div class="dochead"><div><h4>ملخص تنفيذي بلغتين</h4><div class="meta">رسالة واحدة مكتوبة بأسلوب طبيعي لكل قارئ، لا ترجمة حرفية</div></div><div class="dots"><i></i><i></i><i></i></div></div>
+<div class="docbody"><div class="grid g2">
+<div><div class="label">الإنجليزية</div><p><b>Status: Amber.</b> The program is 42% complete, three points behind plan. Finance and training are on track. Data migration is delayed because 12% of vendor records fail quality checks.</p><p><b>Ask:</b> approve a two-week data cleansing extension. The go-live date holds if HR testing starts by week 16.</p></div>
+<div class="ar"><div class="label" style="letter-spacing:0">العربية</div><p><b>الحالة: تحت المتابعة.</b> بلغت نسبة الإنجاز ٤٢٪، بتأخر ثلاث نقاط عن الخطة. تسير أعمال المالية والتدريب وفق المخطط، بينما تأخر نقل البيانات لعدم اجتياز ١٢٪ من سجلات الموردين لفحوصات الجودة.</p><p><b>المطلوب:</b> اعتماد تمديد أعمال تنقية البيانات أسبوعين، مع بقاء موعد التشغيل كما هو إذا بدأ اختبار الموارد البشرية بحلول الأسبوع السادس عشر.</p></div>
+</div></div></div></div>
+</div></section>
+<!-- 06 STAR -->
+<section id="star"><div class="bignum">06</div><div class="wrap">
+<div class="sh rv"><div class="num">06 · الشواهد</div><div>
+<h2>كيف أعمل، بأمثلة حقيقية</h2><span class="sec-title-line"></span>
+<p class="sub">أمثلة قصيرة بأسلوب STAR (الموقف، المهمة، الإجراء، النتيجة) مرتبطة بما يبحث عنه البرنامج.</p></div></div>
+<div class="star">
+<div class="card hov rv"><div class="label">تحمّل المسؤولية</div><h3>دفع الإجراءات للأمام في برنامج وطني</h3><dl>
+<dt>S</dt><dd>مكتب إدارة مشاريع التعداد بمسارات عمل كثيرة وإجراءات مفتوحة.</dd>
+<dt>T</dt><dd>التأكد من متابعة الإجراءات المتفق عليها ورفع حالتها.</dd>
+<dt>A</dt><dd>أدرت سجلًا للإجراءات والمخاطر، وتابعت مع المسؤولين، وأبرزت المتأخر منها في تقارير الحالة.</dd>
+<dt>R</dt><dd>صار لدى القيادة صورة واضحة ومحدثة للإجراءات والمخاطر المفتوحة.</dd></dl>
+<div class="tags"><span>النزاهة</span><span>التميز</span></div></div>
+<div class="card hov rv d1"><div class="label">الجودة تحت الضغط</div><h3>الكتابة بمعايير وكالة الأنباء السعودية</h3><dl>
+<dt>S</dt><dd>دبلوم بدوام كامل أتعامل فيه مع أخبار ومحتوى رسمي حقيقي.</dd>
+<dt>T</dt><dd>إنتاج محتوى دقيق وموثّق المصادر بالعربية والإنجليزية.</dd>
+<dt>A</dt><dd>كتبت وحررت بيانات صحفية وأخبارًا، وترجمت محتوى رسميًا، والتزمت بقواعد تنسيق صارمة.</dd>
+<dt>R</dt><dd>محتوى يُراجع في الدقة والإسناد والبناء قبل النشر.</dd></dl>
+<div class="tags"><span>التميز</span><span>ثنائية اللغة</span></div></div>
+<div class="card hov rv"><div class="label">سرعة التعلم</div><h3>بناء أداة عملية من الصفر</h3><dl>
+<dt>S</dt><dd>يضيع المترجمون وقتهم في الفحص اليدوي للأرقام والمصطلحات.</dd>
+<dt>T</dt><dd>إنشاء أداة تؤتمت فحوصات الجودة الشائعة.</dd>
+<dt>A</dt><dd>تعلمت ذاتيًا Python/Streamlit وSwiftUI، وبنيت LinguAlyzer كتطبيق ويب وتطبيق iOS.</dd>
+<dt>R</dt><dd>أداة تعمل فعليًا تفحص المصطلحات والأرقام والمتغيرات وعلامات الترقيم، ومنشورة على GitHub.</dd></dl>
+<div class="tags"><span>الشجاعة</span><span>المهارات الرقمية</span></div></div>
+<div class="card hov rv d1"><div class="label">بيئات متنوعة</div><h3>التعلم في ثلاث دول</h3><dl>
+<dt>S</dt><dd>برامج حضورية في اليابان وبريطانيا وأمريكا في 2026.</dd>
+<dt>T</dt><dd>التعلم بسرعة والعمل مع زملاء ومدربين دوليين.</dd>
+<dt>A</dt><dd>شاركت في أنشطة جماعية في JCCME (طوكيو) وجامعة لانكستر ومعهد ميدلبري.</dd>
+<dt>R</dt><dd>أعمل بارتياح في فرق متعددة الثقافات ومع أساليب عمل مختلفة.</dd></dl>
+<div class="tags"><span>معًا</span><span>الوعي الثقافي</span></div></div>
+</div>
+</div></section>
+<!-- VALUES -->
+<section id="values"><div class="bignum">07</div><div class="wrap">
+<div class="sh rv"><div class="num">07 · القيم</div><div>
+<h2>كيف أعيش قيم KPMG</h2><span class="sec-title-line"></span>
+<p class="sub">قيم KPMG العالمية الخمس، ولكل قيمة سلوك حقيقي من دراستي وعملي.</p></div></div>
+<div class="grid g5">
+<div class="val rv"><div class="ico"><svg viewbox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"></path></svg></div><div class="vn">النزاهة</div><div class="vt">نفعل الصواب.</div><p>أنقل الأرقام كما هي. في مكتب مشاريع التعداد كنت أتحقق من البيانات قبل إدراجها في التقارير، وأنبّه إلى التأخير مبكرًا بدل إخفائه.</p></div>
+<div class="val rv d1"><div class="ico"><svg viewbox="0 0 24 24"><path d="M12 2l3 6.5 7 1-5 4.8 1.2 7L12 18l-6.2 3.3L7 14.3 2 9.5l7-1z"></path></svg></div><div class="vn">التميز</div><div class="vt">لا نتوقف عن التعلم والتطور.</div><p>معدل ماجستير 4.53 من 5، وأربع شهادات مهنية، وتدريب مستمر في الذكاء الاصطناعي والبيانات والاتصال، أغلبه في 2025 و2026.</p></div>
+<div class="val rv d2"><div class="ico"><svg viewbox="0 0 24 24"><path d="M5 19l14-14M13 5h6v6"></path></svg></div><div class="vn">الشجاعة</div><div class="vt">نفكر ونعمل بجرأة.</div><p>تعلمت Python وSwiftUI ذاتيًا لبناء LinguAlyzer من الصفر، وسافرت إلى ثلاث دول لأتعلم في بيئات جديدة.</p></div>
+<div class="val rv d3"><div class="ico"><svg viewbox="0 0 24 24"><circle cx="8" cy="9" r="3"></circle><circle cx="16" cy="9" r="3"></circle><path d="M2 20c0-3 3-5 6-5s6 2 6 5M10 20c0-3 3-5 6-5s6 2 6 5"></path></svg></div><div class="vn">معًا</div><div class="vt">نحترم بعضنا ونستمد قوتنا من اختلافنا.</div><p>عملت مع فرق متعددة التخصصات في برنامج وطني، ومع زملاء دوليين في اليابان وبريطانيا وأمريكا.</p></div>
+<div class="val rv"><div class="ico"><svg viewbox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"></path></svg></div><div class="vn">للأفضل</div><div class="vt">نفعل ما يهم.</div><p>أريد لعملي أن يدعم البرامج الوطنية التي تخدم الناس مثل التعداد، وأن يجعل المحتوى العربي واضحًا وسهل الوصول.</p></div>
+</div>
+<p class="disc">عبارات القيم مترجمة عمّا نشرته KPMG، والأمثلة من تجربتي.</p>
+</div></section>
+<!-- TRENDS -->
+<section class="alt" id="trends"><div class="bignum">08</div><div class="wrap">
+<div class="sh rv"><div class="num">08 · الوعي بالسوق</div><div>
+<h2>توجهات الاستشارات في السعودية التي أتابعها</h2><span class="sec-title-line"></span>
+<p class="sub">أربعة موضوعات تشكّل عمل عملاء الاستشارات في المملكة، وكيف ترتبط مهاراتي بكل منها.</p></div></div>
+<div class="grid g2">
+<div class="trend rv"><span class="tg">خصوصية البيانات</span><h3>نظام حماية البيانات الشخصية أصبح نافذًا</h3><dl>
+<dt>ما الذي يحدث</dt><dd>دخل النظام حيز التنفيذ في 14 سبتمبر 2023، ومُنحت الجهات مهلة حتى 14 سبتمبر 2024 للامتثال، وتشرف سدايا على تطبيقه.</dd>
+<dt>ما يحتاجه العملاء</dt><dd>حصر البيانات، وتصنيف البيانات الشخصية، وسياسات الخصوصية، وحوكمة واضحة لملكية البيانات.</dd>
+<dt>كيف أساعد</dt><dd>معرفة CDMP في حوكمة البيانات وجودتها، وخبرة في كتابة سياسات وتقارير واضحة بلغتين.</dd></dl></div>
+<div class="trend rv d1"><span class="tg">حوكمة البيانات</span><h3>الجهات الحكومية تؤسس مكاتب لإدارة البيانات</h3><dl>
+<dt>ما الذي يحدث</dt><dd>تتبنى الجهات العامة المعايير الوطنية لإدارة البيانات، وتؤسس مكاتب البيانات وتعيّن الملاك والأمناء.</dd>
+<dt>ما يحتاجه العملاء</dt><dd>تقييمات نضج، وخرائط طريق، وفهارس بيانات، ومسارد أعمال، غالبًا بالعربية والإنجليزية.</dd>
+<dt>كيف أساعد</dt><dd>مهارات التقييم وفق DAMA-DMBOK، وإدارة المصطلحات للمسارد ثنائية اللغة.</dd></dl></div>
+<div class="trend rv"><span class="tg">التحول</span><h3>برامج رؤية 2030 تحتاج مكاتب مشاريع قوية</h3><dl>
+<dt>ما الذي يحدث</dt><dd>تدير البرامج الوطنية الكبرى مسارات عمل كثيرة في وقت واحد، مع توقعات عالية للتقارير المرفوعة للقيادة.</dd>
+<dt>ما يحتاجه العملاء</dt><dd>تأسيس مكاتب المشاريع، وأطر المؤشرات، وإدارة المخاطر، وتقارير اللجان التوجيهية.</dd>
+<dt>كيف أساعد</dt><dd>شهادة PMP وخبرة عملية في مكتب إدارة المشاريع ببرنامج التعداد السكاني السعودي.</dd></dl></div>
+<div class="trend rv d1"><span class="tg">تبني الذكاء الاصطناعي</span><h3>المنظمات تنتقل من التجارب إلى الاستخدام الفعلي للذكاء الاصطناعي</h3><dl>
+<dt>ما الذي يحدث</dt><dd>تستثمر المنظمات السعودية في مهارات وأدوات الذكاء الاصطناعي، وتقود سدايا الأجندة الوطنية للبيانات والذكاء الاصطناعي.</dd>
+<dt>ما يحتاجه العملاء</dt><dd>حالات استخدام ذات قيمة واضحة، وجاهزية البيانات، وحوكمة للاستخدام المسؤول.</dd>
+<dt>كيف أساعد</dt><dd>تدريب من سدايا وأكاديمية أبل وIBM، وخبرة عملية في بناء أدوات مدعومة بالذكاء الاصطناعي.</dd></dl></div>
+</div>
+<p class="disc">للاستزادة: <a href="https://kpmg.com/sa/en/insights/ai-and-technology/the-path-toward-robust-personal-data-protection-compliance.html" target="_blank">KPMG السعودية: «The path toward robust personal data protection compliance»</a>.</p>
+</div></section>
+<!-- 07 PLAN -->
+<section id="plan"><div class="bignum">09</div><div class="wrap">
+<div class="sh rv"><div class="num">09 · الخطة</div><div>
+<h2>خارطة طريقي لبرنامج الأشهر الستة</h2><span class="sec-title-line"></span>
+<p class="sub">كيف أتعلم بسرعة، وأضيف قيمة لفريق المشروع، وأبني طريقي نحو وظيفة دائمة.</p></div></div>
+<div class="gantt rv" id="gantt">
+<div class="gh"><div>مسار العمل</div><div>الشهر 1</div><div>الشهر 2</div><div>الشهر 3</div><div>الشهر 4</div><div>الشهر 5</div><div>الشهر 6</div></div>
+<div class="gr"><div class="nm">التعرف على الشركة<small>المنهجيات والأدوات ومعايير الجودة</small></div><div class="gb t1" style="grid-column:2/4;transition-delay:.1s">التهيئة وأهداف مع المرشد</div></div>
+<div class="gr"><div class="nm">إتقان الأساسيات<small>تقارير الحالة وسجل RAID والمحاضر</small></div><div class="gb t2" style="grid-column:3/8;transition-delay:.3s">مخرجات دورية في وقتها وصحيحة من أول مرة</div></div>
+<div class="gr"><div class="nm">البيانات والتقارير<small>فحص البيانات وتحديث Power BI</small></div><div class="gb t2" style="grid-column:3/8;transition-delay:.45s;opacity:.85">لوحات المؤشرات وفحص جودة البيانات</div></div>
+<div class="gr"><div class="nm">إضافة التحليل<small>التقييم والنتائج</small></div><div class="gb t3" style="grid-column:5/7;transition-delay:.6s">دعم تقييم نضج أو مراجعة إجراءات</div></div>
+<div class="gr"><div class="nm">المراجعة والنمو<small>التغذية الراجعة والأهداف القادمة</small></div><div class="gb t4" style="grid-column:7/8;transition-delay:.8s">التقييم</div></div>
+<div class="ms">◆ المخرجات المتوقعة: خطة تعلم معتمدة (الشهر 1) · مخرجات صحيحة من أول مرة (الأشهر 2–6) · تحليل يُستخدم في مخرج للعميل (الشهر 5) · مبررات واضحة لوظيفة دائمة (الشهر 6)</div>
+</div>
+</div></section>
+<!-- 08 CREDS -->
+<section class="alt" id="creds"><div class="bignum">10</div><div class="wrap">
+<div class="sh rv"><div class="num">10 · المؤهلات</div><div>
+<h2>التعليم والشهادات والتدريب</h2></div></div>
+<div class="grid g2">
+<div class="card rv"><div class="label">التعليم</div>
+<div class="cred"><div class="badge">دبلوم عالٍ</div><div><h4>الاتصال الدولي والمراسم الدبلوماسية</h4><p>وكالة الأنباء السعودية، الرياض · أبريل 2026 – أبريل 2027 · دوام كامل حضوري</p></div></div>
+<div class="cred"><div class="badge">ماجستير</div><div><h4>اللغويات التطبيقية · المعدل 4.53 من 5</h4><p>جامعة القصيم · أغسطس 2023 – مارس 2026</p></div></div>
+<div class="cred"><div class="badge">بكالوريوس</div><div><h4>اللغة الإنجليزية والترجمة</h4><p>جامعة القصيم · سبتمبر 2017 – ديسمبر 2020</p></div></div>
+<div class="label" style="margin-top:18px">التدريب الدولي (حضوري)</div>
+<div class="cred"><div class="badge">أمريكا</div><div><h4>Video Games &amp; Digital Content Localization</h4><p>معهد ميدلبري للدراسات الدولية · يونيو – يوليو 2026</p></div></div>
+<div class="cred"><div class="badge">بريطانيا</div><div><h4>Corpus Linguistics</h4><p>جامعة لانكستر · أبريل – مايو 2026</p></div></div>
+<div class="cred"><div class="badge">اليابان</div><div><h4>Japan Game Business Bootcamp</h4><p>الأكاديمية الرقمية السعودية وJCCME، طوكيو · 2026</p></div></div>
+</div>
+<div class="card rv d1"><div class="label">شهادات مهنية</div>
+<div class="cred"><div class="badge">PMP®</div><div><h4>محترف إدارة المشاريع (Project Management Professional)</h4><p>معهد إدارة المشاريع (PMI) · 2025</p></div></div>
+<div class="cred"><div class="badge">CDMP</div><div><h4>محترف إدارة البيانات المعتمد (CDMP)، مستوى Associate</h4><p>DAMA International · 2026</p></div></div>
+<div class="cred"><div class="badge">CGS</div><div><h4>أخصائي حوكمة معتمد (CGS)</h4><p>أكاديمية الحوكمة · 2025</p></div></div>
+<div class="cred"><div class="badge">GAFM</div><div><h4>زمالة</h4><p>الأكاديمية العالمية للمالية والإدارة · 2025</p></div></div>
+<div class="label" style="margin-top:18px">الدورات والمعسكرات</div>
+<p style="font-size:14.5px;color:#3a4652;margin:8px 0">برنامج أساسيات الذكاء الاصطناعي، أكاديمية أبل (حضوري، 2026) · أساسيات الذكاء الاصطناعي والإنتاجية، سدايا (حضوري، 2026) · التميز المؤسسي، أكاديمية صندوق التنمية الصناعية (2026) · Power BI، أكاديمية طويق (2025) · برامج الذكاء الاصطناعي، IBM (2026) · معسكر Pre-Agentic AI، eYouth وIBM SkillsBuild (عن بُعد، 2026)</p>
+</div>
+</div>
+<div class="card rv" style="margin-top:22px"><div class="label" style="margin-bottom:12px">المهارات والأدوات</div><div class="chips">
+<span>حوكمة مكاتب المشاريع</span><span>تقارير الحالة والتقارير التنفيذية</span><span>متابعة المؤشرات</span><span>إدارة سجل RAID</span><span>التنسيق مع أصحاب المصلحة</span><span>DAMA-DMBOK</span><span>جودة البيانات</span><span>أساسيات نظام حماية البيانات الشخصية</span><span>Power BI &amp; DAX</span><span>Excel</span><span>Python</span><span>الاتصال المؤسسي</span><span>الترجمة العربية-الإنجليزية</span><span>SDL Trados</span><span>أدوات الإنتاجية بالذكاء الاصطناعي</span>
+</div></div>
+</div></section>
+<!-- CONTACT -->
+<section style="padding-top:20px"><div class="wrap">
+<div class="contact rv">
+<div><div class="eyebrow">الخطوة التالية</div><h2 style="margin-top:14px">جاهزة للاختبارات والمقابلات ومركز التقييم.</h2><p>مقيمة في الرياض، ومستعدة للعمل في الرياض أو جدة أو الخبر، ومتاحة لبرنامج الأشهر الستة بدوام كامل.</p></div>
+<div class="ci">
+<a href="mailto:xok.xsh@gmail.com"><span>البريد الإلكتروني</span>xok.xsh@gmail.com</a>
+<div><span>الجوال / واتساب</span>+966 50 541 0802</div>
+<a href="https://www.linkedin.com/in/shahad-almutairi-pmp%C2%AE-cgs%C2%AE-cdmp%E2%84%A2-90832518a" target="_blank"><span>LinkedIn</span>شهد المطيري ←</a>
+<a href="https://github.com/ShahadA-lmutairi" target="_blank"><span>GitHub</span>ShahadA-lmutairi ←</a>
+<a href="Shahad_Almutairi_CV_KPMG.pdf" target="_blank"><span>السيرة الذاتية</span>تحميل PDF ↓</a>
+</div>
+</div>
+</div></section>
+<footer><div class="wrap">ملف أعمال شخصي من إعداد شهد المطيري للتقديم على برنامج KPMG لتدريب الخريجين، وغير تابع لـ KPMG ولا معتمد منها. الأفكار مقترحات شخصية، ونماذج العمل لعميل افتراضي بأرقام توضيحية.</div></footer>
+<script>
+(function(){
+var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* nav + progress */
+var nav=document.getElementById('nav'),prog=document.getElementById('prog'),links=[].slice.call(document.querySelectorAll('nav a.l'));
+function onScroll(){var y=window.scrollY,h=document.documentElement.scrollHeight-innerHeight;prog.style.width=(h>0?y/h*100:0)+'%';nav.classList.toggle('solid',y>60);
+links.forEach(function(a){var s=document.querySelector(a.getAttribute('href'));if(s){var r=s.getBoundingClientRect();a.classList.toggle('act',r.top<140&&r.bottom>140)}})}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+/* rotating word */
+var words=['إنجاز','حوكمة','نتائج','تقارير واضحة'],wi=0,rot=document.getElementById('rot');
+if(!reduce)setInterval(function(){wi=(wi+1)%words.length;var w=words[wi],i=0;rot.textContent='';var t=setInterval(function(){rot.textContent=w.slice(0,++i);if(i>=w.length)clearInterval(t)},70)},2800);
+/* counters */
+function count(el){var to=parseFloat(el.dataset.to),dec=+(el.dataset.dec||0),st=null;function f(ts){if(!st)st=ts;var p=Math.min((ts-st)/1600,1),e=1-Math.pow(1-p,3);el.textContent=(to*e).toFixed(dec);if(p<1)requestAnimationFrame(f)}reduce?el.textContent=to.toFixed(dec):requestAnimationFrame(f)}
+/* reveal */
+function fill(root){root.querySelectorAll('.meter i').forEach(function(m){m.style.width=m.dataset.w+'%'})}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');fill(e.target);e.target.querySelectorAll&&e.target.querySelectorAll('.cnt').forEach(count);io.unobserve(e.target)}})},{threshold:.15});
+document.querySelectorAll('.val,.rv,#tree,#gantt,#radar,.kpis,.doc').forEach(function(el){io.observe(el)});
+/* tabs */
+document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){
+document.querySelectorAll('.tabs button').forEach(function(x){x.classList.remove('on')});
+document.querySelectorAll('.panel').forEach(function(x){x.classList.remove('on')});
+b.classList.add('on');var p=document.getElementById(b.dataset.t);p.classList.add('on');fill(p);
+p.querySelectorAll('.draw').forEach(function(d){d.style.animation='none';d.offsetWidth;d.style.animation=''});
+var r=p.querySelector('#radar');if(r){r.classList.remove('in');setTimeout(function(){r.classList.add('in')},50)}})});
+/* tilt */
+var card=document.getElementById('tilt');
+if(!reduce&&matchMedia('(hover:hover)').matches){card.addEventListener('mousemove',function(e){var r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform='perspective(800px) rotateY('+x*10+'deg) rotateX('+(-y*10)+'deg)'});card.addEventListener('mouseleave',function(){card.style.transform=''})}
+/* marquee duplicate */
+var mq=document.getElementById('mq');mq.innerHTML+=mq.innerHTML;
+/* network canvas */
+var cv=document.getElementById('net'),cx=cv.getContext('2d'),pts=[],W,H;
+function size(){W=cv.width=cv.offsetWidth*devicePixelRatio;H=cv.height=cv.offsetHeight*devicePixelRatio;pts=[];var n=Math.min(70,Math.floor(W*H/(26000*devicePixelRatio*devicePixelRatio)));for(var i=0;i<n;i++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35*devicePixelRatio,vy:(Math.random()-.5)*.35*devicePixelRatio})}
+function draw(){cx.clearRect(0,0,W,H);var d=150*devicePixelRatio;for(var i=0;i<pts.length;i++){var p=pts[i];p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+for(var j=i+1;j<pts.length;j++){var q=pts[j],dx=p.x-q.x,dy=p.y-q.y,dd=Math.sqrt(dx*dx+dy*dy);if(dd<d){cx.strokeStyle='rgba(195,154,94,'+(1-dd/d)*.35+')';cx.lineWidth=devicePixelRatio;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(q.x,q.y);cx.stroke()}}
+cx.fillStyle='rgba(230,201,149,.8)';cx.beginPath();cx.arc(p.x,p.y,1.8*devicePixelRatio,0,7);cx.fill()}
+if(!reduce)requestAnimationFrame(draw)}
+size();draw();addEventListener('resize',size);
+
+/* loader */
+addEventListener('load',function(){setTimeout(function(){document.getElementById('loader').classList.add('done')},reduce?0:900)});
+setTimeout(function(){document.getElementById('loader').classList.add('done')},3500);
+/* skyline */
+function sky(el,seed){var r=seed,rnd=function(){r=(r*9301+49297)%233280;return r/233280};
+var W=1600,H=260,out='<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="bg'+seed+'" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#1b3a57"/><stop offset="1" stop-color="#0a1a2b"/></linearGradient><linearGradient id="fg'+seed+'" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#11263b"/><stop offset="1" stop-color="#07131f"/></linearGradient></defs>';
+var x=0,back='',front='',wins='';
+while(x<W){var w=40+rnd()*70,h=50+rnd()*90;back+='<rect x="'+x+'" y="'+(H-h-40)+'" width="'+w+'" height="'+(h+40)+'" fill="url(#bg'+seed+')"/>';x+=w+6}
+x=0;var land=[[560,'kc'],[1040,'tw']];
+while(x<W){var w=36+rnd()*60,h=30+rnd()*80;var y=H-h;
+ if(Math.abs(x-560)<80||Math.abs(x-1040)<60){x+=w;continue}
+ front+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="url(#fg'+seed+')"/>';
+ for(var wy=y+10;wy<H-8;wy+=14)for(var wx=x+7;wx<x+w-8;wx+=12)if(rnd()<.22)wins+='<rect class="win" x="'+wx.toFixed(0)+'" y="'+wy.toFixed(0)+'" width="4" height="6" style="animation-delay:'+(rnd()*4).toFixed(2)+'s"/>';
+ x+=w+4}
+/* landmark: tower with sky-bridge opening */
+var kc='<path d="M520 260 L520 120 Q560 40 600 120 L600 260 Z" fill="url(#fg'+seed+')"/><path d="M538 120 Q560 72 582 120 L582 128 L538 128 Z" fill="#12304a"/><rect x="536" y="118" width="48" height="5" fill="#c39a5e" opacity=".8"/>';
+/* landmark: slender tower with spire */
+var tw='<path d="M1020 260 L1024 110 L1040 70 L1056 110 L1060 260Z" fill="url(#fg'+seed+')"/><line x1="1040" y1="70" x2="1040" y2="30" stroke="#c39a5e" stroke-width="2"/><circle cx="1040" cy="28" r="3" fill="#e6c995"><animate attributeName="opacity" values="1;.2;1" dur="2s" repeatCount="indefinite"/></circle>';
+el.innerHTML=out+back+'<g>'+front+kc+tw+'</g>'+wins+'</svg>'}
+document.querySelectorAll('[data-sky]').forEach(function(el,i){sky(el,7+i*13)});
+/* parallax band */
+var band=document.getElementById('band'),bsk=band&&band.querySelector('.sky svg');
+if(bsk&&!reduce)addEventListener('scroll',function(){var r=band.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){bsk.style.setProperty('--py',((r.top)*-0.08).toFixed(1)+'px')}},{passive:true});
+/* heat map */
+var risks=[
+{id:'R-07',l:4,i:5,t:'خطر',d:'جودة بيانات الموردين قد تؤخر موعد التشغيل.',o:'قائد البيانات',a:'دورة تنقية مكثفة وتقرير جودة يومي لمكتب المشاريع',due:'أسبوع 16'},
+{id:'R-11',l:3,i:4,t:'خطر',d:'عدم توفر المستخدمين الرئيسيين في فترة الاختبار خلال رمضان.',o:'مكتب المشاريع',a:'تقديم الدورة الثانية من اختبار المستخدمين وتأكيد مختبرين احتياطيين',due:'أسبوع 15'},
+{id:'R-14',l:2,i:4,t:'خطر',d:'تأخر وصول صيغة ملف المدفوعات من البنك (اعتمادية D-02).',o:'قائد المالية',a:'إرسال طلب رسمي والتصعيد بعد 5 أيام',due:'أسبوع 17'},
+{id:'R-03',l:3,i:2,t:'خطر',d:'تغير قواعد الرواتب قبل التشغيل (افتراض A-03).',o:'قائد الموارد البشرية',a:'تأكيد مكتوب من فريق سياسات الموارد البشرية',due:'أسبوع 15'},
+{id:'R-09',l:2,i:2,t:'خطر',d:'ضعف حضور جلسات التدريب بالعربية.',o:'قائد التغيير',a:'وحدات قصيرة مسجلة وتذكير من المدراء',due:'أسبوع 20'}];
+var hg=document.getElementById('hgrid'),info=document.getElementById('hinfo');
+function col(l,i){var s=l*i;return s>=15?'#e9a3a3':s>=8?'#f5cf8f':'#b9dfc5'}
+for(var im=5;im>=1;im--)for(var lk=1;lk<=5;lk++){var c=document.createElement('div');c.style.background=col(lk,im);risks.forEach(function(r){if(r.l===lk&&r.i===im){var b=document.createElement('b');b.textContent=r.id;b.onclick=function(){show(r,b)};c.appendChild(b)}});hg.appendChild(c)}
+function show(r,b){hg.querySelectorAll('b').forEach(function(x){x.classList.remove('on')});b.classList.add('on');var s=r.l*r.i,lv=s>=15?'<span class="pill r">عالٍ</span>':s>=8?'<span class="pill a">متوسط</span>':'<span class="pill g">منخفض</span>';
+info.innerHTML='<div class="label">'+r.t+' '+r.id+' · الدرجة '+s+'</div><p style="margin:6px 0"><b>'+r.d+'</b></p><p style="margin:4px 0">التقييم: '+lv+' &nbsp; المسؤول: <b>'+r.o+'</b></p><p style="margin:4px 0">المعالجة: '+r.a+'</p><p style="margin:4px 0;color:#5d6b78">الموعد: '+r.due+'</p>'}
+show(risks[0],hg.querySelector('b'));
+/* radar */
+var rd=document.getElementById('radar'),ax=['الحوكمة','جودة البيانات','الأمن والخصوصية','البيانات الرئيسية','البيانات الوصفية','البنية'],now=[2,2,3,2,1,2],tg=[4,4,4,4,3,3],C=170,R=115,ns='http://www.w3.org/2000/svg';
+function pt(i,v){var a=-Math.PI/2+i*2*Math.PI/ax.length;return[C+Math.cos(a)*R*v/5,C+Math.sin(a)*R*v/5]}
+function el(t,at){var e=document.createElementNS(ns,t);for(var k in at)e.setAttribute(k,at[k]);rd.appendChild(e);return e}
+for(var lv=1;lv<=5;lv++)el('polygon',{points:ax.map(function(_,i){return pt(i,lv).join(',')}).join(' '),fill:lv%2?'#f7f9fa':'#fff',stroke:'#e3e7ec'});
+ax.forEach(function(a,i){var p=pt(i,5);el('line',{x1:C,y1:C,x2:p[0],y2:p[1],stroke:'#e3e7ec'});var q=pt(i,6.15),t=el('text',{x:q[0],y:q[1]+4,'text-anchor':'middle','font-size':'11.5','font-weight':'600',fill:'#0b1d2e'});t.textContent=a});
+el('polygon',{class:'tgt',points:tg.map(function(v,i){return pt(i,v).join(',')}).join(' '),fill:'rgba(195,154,94,.12)',stroke:'#c39a5e','stroke-width':2,'stroke-dasharray':'5 4'});
+el('polygon',{class:'area',points:now.map(function(v,i){return pt(i,v).join(',')}).join(' '),fill:'rgba(31,122,132,.28)',stroke:'#1f7a84','stroke-width':2.5});
+var lg=el('text',{x:10,y:330,'font-size':'11.5',fill:'#5d6b78'});lg.innerHTML='<tspan fill="#1f7a84" font-weight="700">■ الحالي</tspan>   <tspan fill="#c39a5e" font-weight="700">▢ المستهدف خلال 12 شهرًا</tspan>';
+})();
+</script>
+</body>
+</html>
