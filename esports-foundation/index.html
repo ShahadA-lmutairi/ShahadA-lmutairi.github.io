@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Shahad Almutairi · Specialist, International &amp; Government Relations">
+<meta property="og:description" content="Application portfolio for Esports Foundation, Riyadh: 2 years in government relations, proposals, a 2027 roadmap and work samples.">
+<meta property="og:url" content="https://shahada-lmutairi.github.io/esports-foundation/">
+<meta property="og:image" content="https://shahada-lmutairi.github.io/esports-foundation/thumb.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237b2ff7'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' fill='white' text-anchor='middle'%3ESA%3C/text%3E%3C/svg%3E">
+<title>Shahad Almutairi · IGR Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: bright, confident, official: the energy of a national esports body with the polish of a government file
+   IDEA: a federation-style candidate dossier: gradient hero, angular shards, clean white annexes
+   PICTURE: a glowing globe with routes from Riyadh inside a purple-to-teal hero, floating angular shards, a drawn trophy-and-controller scene
+   COLOUR and TYPE: white and lavender ground, royal purple lead, teal accent, deep indigo text, rose for milestones; Rajdhani + Inter
+   LAYOUT: gradient hero with player card, ticker, then white and lavender bands: context, alignment, SPA, proposals, roadmap, annexes, plan, record */
+:root{color-scheme:light;--bg:#ffffff;--paper:#ffffff;--panel:#ffffff;--soft:#f5f2ff;--ink:#1b1340;--mute:#5e5a78;--rule:#e6e0fb;
+--pu:#5b2be0;--pu2:#3a1a8c;--pu3:#2a1070;--teal:#1fc8b4;--rose:#d9468f;--hd:Rajdhani,"Arial Narrow",sans-serif;--cy:var(--pu);--blue:var(--pu);
+--grad:linear-gradient(120deg,#3a1a8c 0%,#5b2be0 50%,#1fc8b4 120%);--shadow:0 10px 30px rgba(58,26,140,.08)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--hd);font-weight:700;line-height:1.02;text-wrap:balance;margin:0;letter-spacing:.005em;color:var(--ink)}
+h2{font-size:clamp(36px,4.4vw,54px);margin-bottom:12px}h3{font-size:23px;line-height:1.15;font-weight:700}
+p{max-width:70ch}a{color:inherit}
+.band{padding:clamp(48px,6vw,92px) max(5vw,16px);position:relative}
+.band.alt{background:var(--soft)}
+.wrap{max-width:1200px;margin:0 auto}
+.lede{color:var(--mute);margin:0 0 34px;max-width:74ch;font-size:18px}
+.kick{display:inline-flex;align-items:center;gap:8px;font:600 15px Inter,sans-serif;color:var(--pu);margin-bottom:14px;padding:5px 14px 5px 12px;background:#5b2be014;border-inline-start:3px solid var(--teal)}
+.note{font-size:14px;color:var(--mute)}
+.cham{clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px))}
+nav{position:sticky;top:0;z-index:9;background:#ffffffee;backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;gap:4px 24px;align-items:center;overflow-x:auto;padding:0 max(5vw,16px);white-space:nowrap}
+nav a,nav b{flex:none}
+.tabs,nav .wrap{scrollbar-width:none}.tabs::-webkit-scrollbar,nav .wrap::-webkit-scrollbar{display:none}
+nav a{text-decoration:none;font-size:15px;color:var(--mute);padding:15px 0;border-bottom:2px solid transparent}
+nav a:hover,nav a:focus-visible{color:var(--pu);outline:none;border-color:var(--pu)}
+nav b{margin-inline-end:auto;padding-inline-end:24px;font-family:var(--hd);font-size:21px;font-weight:700;color:var(--ink)}
+nav b i{font-style:normal;color:var(--teal)}
+.prog{position:absolute;left:0;bottom:-1px;height:3px;width:0;background:linear-gradient(90deg,var(--pu),var(--teal))}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;background:var(--pu);color:#fff;font:700 16px Inter,sans-serif;text-decoration:none;border:0;cursor:pointer;clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%);transition:transform .2s,box-shadow .2s}
+.btn.ghost{background:transparent;color:var(--pu);box-shadow:inset 0 0 0 2px var(--pu)}
+.btn:hover{transform:translateY(-2px)}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+/* hero */
+.hero{background:var(--grad);color:#fff;position:relative;overflow:hidden;padding:clamp(40px,5vw,72px) max(5vw,16px) 0}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(700px 400px at 80% 20%,#ffffff22,transparent 60%),radial-gradient(500px 300px at 10% 90%,#1fc8b433,transparent 60%)}
+.shards{position:absolute;inset:0;pointer-events:none}
+.shards i{position:absolute;display:block;background:#ffffff1f;clip-path:polygon(30% 0,100% 20%,70% 100%,0 70%);animation:float 9s ease-in-out infinite}
+.shards i:nth-child(2n){background:#1fc8b433;animation-duration:11s;animation-delay:-3s}
+.shards i:nth-child(3n){clip-path:polygon(50% 0,100% 100%,0 100%);animation-duration:13s;animation-delay:-6s}
+@keyframes float{50%{transform:translateY(-18px) rotate(8deg)}}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero .eyebrow{display:inline-flex;gap:10px;align-items:center;font-size:15px;font-weight:600;color:#e9e2ff;margin-bottom:16px}
+.hero .eyebrow::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px #1fc8b455}
+.hero h1{color:#fff;font-weight:700;line-height:.9;text-transform:uppercase;letter-spacing:.01em}
+.hero h1 span{display:block;color:#8ff5e6}
+.hero .title{display:inline-block;margin:18px 0 22px;padding:9px 32px 9px 14px;background:#fff;color:var(--pu2);font:700 clamp(17px,1.8vw,20px) Inter,sans-serif;clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%);box-shadow:0 10px 30px #0003}
+.hero p{color:#efeaff;font-size:18px;margin:0 0 12px}
+.hero .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.hero .btn{background:#fff;color:var(--pu2)}.hero .btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #ffffffaa}
+.screen{position:relative;padding:14px}
+.screen::before,.screen::after{content:"";position:absolute;width:34px;height:34px;border:2px solid #8ff5e6}
+.screen::before{top:0;left:0;border-right:0;border-bottom:0}.screen::after{bottom:0;right:0;border-left:0;border-top:0}
+.screen .live{position:absolute;top:18px;right:20px;font:600 13px Inter,sans-serif;color:#fff;background:#ffffff22;border:1px solid #ffffff55;padding:2px 9px}
+.globe{width:100%;height:auto;display:block}
+.globe .lbl{font:600 13px Inter,sans-serif;fill:#fff;stroke:#3a1a8c;stroke-width:5px;paint-order:stroke}
+.arc{fill:none;stroke:#8ff5e6;stroke-width:2;stroke-dasharray:6 8;animation:flow 2.2s linear infinite;filter:drop-shadow(0 0 4px #8ff5e6aa)}
+@keyframes flow{to{stroke-dashoffset:-28}}
+.sky{display:block;width:100%;height:clamp(70px,9vw,120px);margin-top:clamp(18px,3vw,32px)}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#fff;margin:0 calc(-1*max(5vw,16px));padding:0 max(5vw,16px);color:var(--ink)}
+.figs div{padding:22px 20px;position:relative}.figs div+div{border-inline-start:1px solid var(--rule)}
+.figs div::before{content:"";position:absolute;top:0;left:20px;width:34px;height:4px;background:linear-gradient(90deg,var(--pu),var(--teal))}
+.figs strong{display:block;font-family:var(--hd);font-size:clamp(36px,4vw,52px);line-height:1;color:var(--pu);font-weight:700}
+.figs span{font-size:15px;color:var(--mute)}
+.ticker{overflow:hidden;background:var(--pu3);color:#fff;margin:0 calc(-1*max(5vw,16px));white-space:nowrap}
+.ticker .tk{display:inline-flex;animation:tick 38s linear infinite}
+.ticker span{font:700 16px Rajdhani,Inter,sans-serif;letter-spacing:.02em;padding:10px 0}
+.ticker span::after{content:"";display:inline-block;width:8px;height:8px;background:var(--teal);transform:rotate(45deg);margin:0 22px 2px}
+@keyframes tick{to{transform:translateX(-50%)}}
+/* player card */
+.idrow{display:grid;grid-template-columns:clamp(120px,14vw,170px) minmax(0,1fr);gap:clamp(16px,2.4vw,28px);align-items:end}
+.pcard{margin:0;position:relative;background:#fff;padding:6px;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px));border-top:4px solid var(--teal);box-shadow:0 14px 40px #0004}
+.pcard img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.pcard figcaption{position:absolute;left:6px;right:6px;bottom:6px;padding:4px 8px;background:var(--pu);color:#fff;font:700 12px Inter,sans-serif}
+.idrow h1{font-size:clamp(46px,5.8vw,84px)}
+/* context */
+.ctxhead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;margin-bottom:10px}
+.illo{width:100%;height:auto;display:block}
+.illo .bob{animation:float 6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.illo .bob2{animation:float 7.5s ease-in-out -2s infinite;transform-box:fill-box;transform-origin:center}
+.ctx{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative;border-top:3px solid var(--rule)}
+.ctx div{padding:22px 18px 0 0;position:relative}
+.ctx div::before{content:"";position:absolute;top:-9px;left:0;width:14px;height:14px;background:#fff;border:3px solid #b9a8f5;transform:rotate(45deg)}
+.ctx .hot::before{border-color:var(--teal);background:var(--teal);box-shadow:0 0 0 5px #1fc8b433}
+.ctx b{display:block;font-family:var(--hd);font-size:26px;font-weight:700}.ctx p{margin:6px 0 0;font-size:15px;color:var(--mute)}
+.ctx .hot b{color:var(--pu)}
+.so{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+.so div{background:#fff;padding:24px;border-top:4px solid var(--pu);box-shadow:var(--shadow);clip-path:polygon(0 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%)}
+.so div:nth-child(2){border-color:var(--teal)}.so div:nth-child(3){border-color:#8f6bff}
+.so h3{margin-bottom:8px}.so p{margin:0;color:var(--mute);font-size:16px}
+/* tables */
+table{width:100%;border-collapse:collapse;background:#fff}
+th,td{text-align:start;vertical-align:top;padding:14px 14px 14px 12px;border-bottom:1px solid var(--rule)}
+th{font:600 14px Inter,sans-serif;color:#fff;background:var(--pu2);border:0}
+th:first-child{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+tbody tr{transition:background .15s}tbody tr:hover{background:#f7f4ff}
+.fit td:first-child{font-weight:600;width:30%;color:var(--ink)}
+.tag{display:inline-block;font-size:14px;font-weight:600;padding:2px 10px;white-space:nowrap}
+.t1{background:#ece6ff;color:#4a1fc4}.t2{background:#fde5ef;color:#b0245f}.t3{background:#dcf7f3;color:#0f7f72}.t4{background:#efedf6;color:#4b4766}
+a.tag{text-decoration:none;color:var(--pu);background:transparent;padding:0;border-bottom:2px solid var(--teal)}
+/* proposals */
+.props{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);gap:22px}
+.plist{list-style:none;margin:0;padding:0}
+.pbtn{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:center;width:100%;text-align:start;background:#fff;border:0;margin-bottom:8px;padding:14px 16px;cursor:pointer;color:var(--ink);font:inherit;border-inline-start:4px solid transparent;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s}
+.pbtn:hover{transform:translateX(4px)}
+.pbtn svg{width:44px;height:44px;color:var(--pu)!important}
+.pbtn b{display:block;font-family:var(--hd);font-size:20px;font-weight:700;line-height:1.15}.pbtn small{color:var(--mute);font-size:14px}
+.pbtn[aria-pressed=true]{background:var(--grad);color:#fff;border-color:var(--teal)}
+.pbtn[aria-pressed=true] small{color:#e9e2ff}.pbtn[aria-pressed=true] svg{color:#fff!important}
+.pdet{background:#fff;padding:clamp(22px,3vw,36px);box-shadow:var(--shadow);border-top:4px solid var(--pu);clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%)}
+.pdet .kick{margin-bottom:6px}
+.pdet h3{font-size:clamp(30px,3.2vw,40px);margin:4px 0 18px}
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 32px}
+.pgrid h4{margin:0 0 6px;font:700 14px Inter,sans-serif;color:var(--pu)}.pgrid p{margin:0;color:#3d3860}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}.steps li{counter-increment:s;padding:6px 0 6px 36px;position:relative;color:#3d3860}
+.steps li::before{content:counter(s);position:absolute;left:0;top:6px;width:26px;height:26px;background:var(--grad);color:#fff;font:700 14px Inter,sans-serif;display:grid;place-items:center;clip-path:polygon(0 0,100% 0,100% 70%,70% 100%,0 100%)}
+.kpis{display:flex;flex-wrap:wrap;gap:8px}.kpis span{border:1px solid #cfc3f7;padding:4px 11px;font-size:14px;background:#f8f6ff;color:var(--pu2)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:22px;padding-top:16px;border-top:1px solid var(--rule);font-size:15px;color:var(--mute)}.meta b{color:var(--ink)}
+/* roadmap */
+.rm{min-width:780px;background:#fff;padding:18px 20px 10px;box-shadow:var(--shadow)}
+.rm-head,.rm-row{display:grid;grid-template-columns:210px minmax(0,1fr)}
+.rm-head .months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));font:600 13px Inter,sans-serif;color:var(--mute);border-bottom:2px solid var(--pu)}
+.rm-head .months span{padding:6px 0 8px 4px}
+.rm-row{border-bottom:1px solid var(--rule);align-items:center}
+.rm-row>b{font:600 16px Inter,sans-serif;padding:12px 10px 12px 0}
+.track{position:relative;height:48px;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(100%/12 - 1px),#efeafc calc(100%/12 - 1px),#efeafc calc(100%/12))}
+.bar{position:absolute;top:11px;height:26px;color:#fff;font:700 13px Inter,sans-serif;padding:0 10px;display:flex;align-items:center;white-space:nowrap;overflow:hidden;cursor:pointer;border:0;clip-path:polygon(0 0,100% 0,calc(100% - 8px) 100%,0 100%);transition:filter .15s,transform .15s}
+.bar:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.bar.w0{background:#5b2be0}.bar.w1{background:#14a898}.bar.w2{background:#8f6bff}.bar.w3{background:#3a1a8c}
+.ms{position:absolute;top:0;bottom:0;width:0;border-inline-start:2px dashed var(--rose)}
+.ms span{position:absolute;top:-4px;left:6px;font:700 12px Inter,sans-serif;color:#fff;white-space:nowrap;background:var(--rose);padding:1px 6px}
+.rm-info{margin-top:14px;padding:16px 20px;background:#fff;border-inline-start:4px solid var(--teal);min-height:56px;box-shadow:var(--shadow)}
+/* tabs */
+.tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:2px solid var(--pu)}
+.tab{flex:none;min-height:48px;padding:0 18px;background:#ece6ff;color:var(--pu2);border:0;font:600 16px Inter,sans-serif;cursor:pointer;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%)}
+.tab:hover{background:#ddd2ff}
+.tab[aria-selected=true]{background:var(--pu);color:#fff}
+.pane{padding:clamp(24px,3vw,40px) 0 0}.pane[hidden]{display:none}
+.doc{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:clamp(24px,4vw,48px)}
+.doc>div:first-child{background:#fff;padding:clamp(20px,3vw,32px);box-shadow:var(--shadow)}
+.memo-h{display:grid;grid-template-columns:6em minmax(0,1fr);gap:4px 12px;font-size:15px;padding-bottom:14px;margin-bottom:4px;border-bottom:2px solid var(--pu)}
+.memo-h span:nth-child(odd){color:var(--mute)}
+.doc dl{margin:0}.doc dt{font-family:var(--hd);font-size:21px;font-weight:700;margin-top:20px;color:var(--pu)}.doc dd{margin:4px 0 0;color:#3d3860}
+aside.side{background:#fff;padding:22px;align-self:start;border-top:4px solid var(--teal);box-shadow:var(--shadow)}aside.side h3{font-size:19px;margin-bottom:6px}
+ul{padding-inline-start:20px;margin:6px 0}li{margin:3px 0}li::marker{color:var(--teal)}
+.agenda{list-style:none;padding:0;margin:0}.agenda li{display:grid;grid-template-columns:66px minmax(0,1fr) auto;gap:14px;padding:12px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+.agenda time{font-family:var(--hd);font-weight:700;font-size:22px;white-space:nowrap;color:var(--pu)}.agenda small{color:var(--mute);font-size:14px;white-space:nowrap}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.f{min-height:40px;padding:0 16px;border:1px solid #cfc3f7;background:#fff;color:var(--pu2);font:600 15px Inter,sans-serif;cursor:pointer}
+.f[aria-pressed=true]{background:var(--pu);color:#fff;border-color:var(--pu)}
+/* map */
+.mapgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center}
+.map{width:100%;height:auto;display:block}
+.node{cursor:pointer}.node:hover circle.dot,.node.on circle.dot{r:12}
+.node text{font:600 13px Inter,sans-serif;fill:var(--ink);stroke:#fff;stroke-width:5px;paint-order:stroke}
+.node.on text{fill:var(--pu)}
+.panel{border-top:4px solid var(--pu);background:#fff;padding:24px;min-height:220px;box-shadow:var(--shadow);clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%)}
+.panel .k{display:block;font-size:14px;font-weight:600;color:var(--teal);margin-bottom:4px}
+.panel h3{font-size:28px}
+.panel dl{display:grid;grid-template-columns:8em minmax(0,1fr);gap:8px 12px;margin:14px 0 0;font-size:15px}
+.panel dt{color:var(--mute)}.panel dd{margin:0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute);margin-top:12px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:6px;vertical-align:-1px}
+/* matrix */
+.mx{position:relative;aspect-ratio:1.25;border-inline-start:2px solid var(--pu2);border-bottom:2px solid var(--pu2);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;background:#fff}
+.mx>div.q{border:1px dashed #d8cff7;padding:10px 12px;font-size:14px;font-weight:600;color:var(--mute)}
+.mx>div.q.hi{background:#f1ecff;color:var(--pu)}
+.dotb{position:absolute;transform:translate(-50%,-50%);width:32px;height:32px;border-radius:50%;border:2px solid #fff;background:#8f6bff;color:#fff;font:700 14px Inter,sans-serif;cursor:pointer;box-shadow:0 4px 10px #3a1a8c33}
+.dotb[aria-pressed=true]{background:var(--teal);box-shadow:0 0 0 6px #1fc8b433;transform:translate(-50%,-50%) scale(1.15)}
+.ax{font-size:13px;color:var(--mute);font-weight:600}
+/* dashboard */
+.kgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.kgrid div{padding:18px;background:#fff;border-top:4px solid var(--pu);box-shadow:var(--shadow)}
+.kgrid strong{display:block;font-family:var(--hd);font-size:46px;line-height:1;font-weight:700;color:var(--ink)}
+.kgrid small{color:var(--mute);font-size:14px}.up{color:#0f9a89;font-weight:700;font-size:14px;margin-top:4px}
+.dash{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:22px}
+.dash>div{background:#fff;padding:20px;box-shadow:var(--shadow)}
+.hb{display:grid;grid-template-columns:8.5em minmax(0,1fr) 2.6em;gap:10px;align-items:center;margin:10px 0;font-size:15px}
+.hb .t{height:18px;background:#f1ecff}.hb .t i{display:block;height:100%;background:linear-gradient(90deg,#3a1a8c,#5b2be0);transition:width .5s}
+.hb b{text-align:end;font-variant-numeric:tabular-nums}
+.funnel .hb .t i{background:linear-gradient(90deg,#14a898,#1fc8b4)}
+/* language */
+.ar{font-family:"IBM Plex Sans Arabic",sans-serif;direction:rtl;text-align:right;line-height:1.9}
+.lang{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);margin-top:8px}
+.gloss td.ar{font-weight:600;color:var(--pu2)}
+.proto{list-style:none;padding:0;margin:0}.proto li{padding:14px 16px;background:#fff;margin:0 0 8px;border-inline-start:4px solid var(--teal);box-shadow:var(--shadow)}.proto b{display:block;font-family:var(--hd);font-size:19px;color:var(--pu2)}
+/* plan */
+.plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.plan>div{padding:26px;background:#fff;position:relative;box-shadow:var(--shadow);clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%)}
+.plan>div::before{content:"";position:absolute;left:0;top:0;right:0;height:5px;background:linear-gradient(90deg,var(--pu),var(--teal))}
+.plan .d{font-family:var(--hd);font-size:64px;line-height:.9;font-weight:700;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}.plan .d small{font:600 16px Inter,sans-serif;color:var(--mute);margin-inline-start:6px;-webkit-text-fill-color:var(--mute)}
+.plan h3{margin:12px 0 8px;font-size:26px}.plan ul{color:#3d3860;font-size:16px}
+/* record */
+.row{display:grid;grid-template-columns:160px minmax(0,1fr);gap:26px;padding:22px 0;border-bottom:1px solid var(--rule)}
+.row:first-child{border-top:3px solid var(--pu)}
+.row .when{font-family:var(--hd);font-size:22px;font-weight:700;color:var(--pu);white-space:nowrap}.row p{margin:6px 0 0;color:var(--mute)}
+.row .rel{display:inline-block;margin-top:10px;font-size:14px;font-weight:600;color:#0f7f72;background:#dcf7f3;padding:2px 10px}
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:40px}
+.skills>div{background:#fff;padding:22px;box-shadow:var(--shadow);border-top:4px solid var(--pu)}
+.skills>div:nth-child(2){border-color:var(--teal)}.skills>div:nth-child(3){border-color:#8f6bff}
+.skills h3{margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--rule)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{background:#f5f2ff;border:1px solid #e1d8fb;padding:4px 10px;font-size:15px;color:var(--pu2)}
+footer{background:var(--grad);color:#efeaff}footer h2{color:#fff}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:30px;align-items:end}
+footer .btn{background:#fff;color:var(--pu2)}footer .note{color:#e1d8ff}
+.scroll{overflow-x:auto}html{scroll-padding-top:60px;scroll-behavior:smooth}
+/* motion */
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes wipe{from{clip-path:polygon(0 0,0 0,0 100%,0 100%)}to{clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%)}}
+.hero .eyebrow,.idrow,.hero p,.hero .btns,.screen,.figs{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+.idrow{animation-delay:.08s}.hero .title{animation:wipe .6s .35s cubic-bezier(.2,.7,.2,1) both}.hero p{animation-delay:.45s}.hero .btns{animation-delay:.55s}.screen{animation-delay:.25s}.figs{animation-delay:.65s}
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+.so div,.plan>div,.skills>div,.kgrid div,.proto li,.dash>div{transition:box-shadow .25s,transform .25s}
+.so div:hover,.plan>div:hover,.skills>div:hover,.kgrid div:hover,.dash>div:hover,.proto li:hover{box-shadow:0 18px 40px rgba(91,43,224,.18);transform:translateY(-4px)}
+.band:not(.alt):not(footer)::before{content:"";position:absolute;top:0;left:max(5vw,16px);width:90px;height:4px;background:linear-gradient(90deg,var(--pu),var(--teal))}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.arc,.shards i,.illo .bob,.illo .bob2,.ticker .tk{animation:none}.hero .eyebrow,.idrow,.hero p,.hero .btns,.screen,.figs,.hero .title{animation:none}.js .rv{opacity:1;transform:none;transition:none}}
+@media print{nav,.btns,.tabs,.filters{display:none}.pane[hidden]{display:block}}
+@media(max-width:980px){.hero .wrap,.doc,.lang,.mapgrid,.props,.dash,footer .wrap,.ctxhead{grid-template-columns:minmax(0,1fr)}
+.ctx{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 0}.so,.plan,.skills{grid-template-columns:minmax(0,1fr)}.kgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.illo{max-width:420px}}
+@media(max-width:600px){table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}
+.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start;width:auto!important}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;color:var(--mute);font-weight:600;font-size:13px}
+.stack td:empty{display:none}.row{grid-template-columns:minmax(0,1fr);gap:2px}nav b{display:none}
+.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.figs div:nth-child(3){border:0}.ctx{grid-template-columns:minmax(0,1fr)}.agenda li{grid-template-columns:56px minmax(0,1fr)}.agenda small{grid-column:2}.panel dl{grid-template-columns:minmax(0,1fr)}.pgrid{grid-template-columns:minmax(0,1fr)}.hb{grid-template-columns:6.5em minmax(0,1fr) 2.4em}.screen .live{display:none}
+.idrow{grid-template-columns:110px minmax(0,1fr);gap:14px}.idrow h1{font-size:clamp(38px,10vw,54px)}.ticker span{font-size:14px}}
+
+.contact{display:grid;gap:10px}
+.cline{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:center;text-decoration:none;background:#ffffff0f;border:1px solid #ffffff1f;border-radius:18px;padding:12px 16px;color:#fff;font-weight:600;transition:transform .2s,background .2s,box-shadow .2s}
+.cline:hover{transform:translateX(4px);background:#ffffff18;box-shadow:0 0 0 1px var(--teal)}
+.cline small{display:block;font-size:13px;font-weight:600;color:#a9acd0}
+.cline span:last-child{overflow-wrap:anywhere}
+.ci{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--grad)}.ci svg{width:24px;height:24px;color:#fff}
+footer .wrap{align-items:center}
+/* ===== deep indigo esports theme ===== */
+:root{color-scheme:dark;--bg:#0b0b2b;--paper:#1f2548;--panel:#1f2548;--soft:#0f1137;--ink:#f3f2ff;--mute:#a9acd0;--rule:#2b3263;
+--pu:#7b2ff7;--pu2:#5a1fd1;--pu3:#07071f;--teal:#5fd3c4;--rose:#e0559b;--grad:linear-gradient(120deg,#5fd3c4,#7b2ff7);--shadow:0 14px 34px rgba(0,0,0,.35)}
+body{background:radial-gradient(1000px 600px at 90% -5%,#3a1fa044,transparent 60%),var(--bg)}
+nav{background:#0b0b2bee;border-color:#1c2150}nav a:hover,nav a:focus-visible{color:var(--teal);border-color:var(--teal)}nav b{color:#fff}
+.band.alt{background:#0f1137}
+.band h2{position:relative;z-index:0;display:inline-block}
+.band h2::after{content:"";position:absolute;left:-8px;top:.55em;width:min(2.2em,50%);height:.42em;background:#5fd3c4b3;z-index:-1;border-radius:2px}
+footer.band h2::after{background:#ffffff40}
+.kick{background:#7b2ff726;color:#cdb6ff;border:0;border-radius:999px;padding:6px 16px}
+.so div,.pdet,.doc>div:first-child,aside.side,.panel,.rm,.rm-info,.kgrid div,.dash>div,.plan>div,.skills>div,.proto li,.pbtn,.mx{background:var(--panel);clip-path:none;border-radius:22px}
+.so div,.kgrid div,.skills>div,.pdet,.panel,aside.side{border-top:0;box-shadow:inset 0 3px 0 var(--teal),var(--shadow)}
+.so div:nth-child(2),.skills>div:nth-child(2){box-shadow:inset 0 3px 0 #7b2ff7,var(--shadow)}.so div:nth-child(3),.skills>div:nth-child(3){box-shadow:inset 0 3px 0 #b48cff,var(--shadow)}
+.so div:hover,.plan>div:hover,.skills>div:hover,.kgrid div:hover,.dash>div:hover,.proto li:hover{box-shadow:0 0 0 1px #5fd3c477,0 20px 44px rgba(91,43,224,.35)}
+.plan>div::before{border-radius:22px 22px 0 0}
+table{background:var(--panel);border-radius:18px;overflow:hidden}
+th{background:#2a2f63;color:#e9e8ff}tbody tr:hover{background:#262d57}
+.fit td:first-child{color:#fff}
+.pgrid p,.steps li,.doc dd,.plan ul{color:#c9cbe6}
+.t1{background:#7b2ff733;color:#cdb6ff}.t2{background:#e0559b33;color:#ffa3cf}.t3{background:#5fd3c433;color:#93f0e4}.t4{background:#ffffff14;color:#c9cbe6}
+a.tag{color:var(--teal);border-color:var(--teal)}
+.kpis span,.chips span{background:#151a40;border-color:#343c78;color:#dcdef7}
+.row .rel{background:#5fd3c422;color:#93f0e4}.row .when{color:var(--teal)}.row:first-child{border-color:var(--teal)}
+.btn{border-radius:999px;clip-path:none;background:var(--grad);color:#fff}
+.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #7b2ff7}
+.btn:hover{box-shadow:0 10px 26px #7b2ff766}
+/* hero */
+.hero{background:radial-gradient(900px 520px at 80% 15%,#4a22c455,transparent 60%),radial-gradient(600px 420px at 0 100%,#5fd3c42a,transparent 60%),#0b0b2b}
+.hero::before{background:none}
+.shards i{background:#7b2ff733}.shards i:nth-child(2n){background:#5fd3c42e}
+.hero .eyebrow{color:#c9cbe6}
+.hero h1 span{color:var(--teal)}
+.hero .title{background:var(--grad);color:#fff;border-radius:999px;clip-path:none;padding:10px 24px;box-shadow:0 10px 30px #7b2ff755;animation:rise .6s .35s cubic-bezier(.2,.7,.2,1) both}
+.hero p{color:#d6d7f0}
+.hero .btn{background:var(--grad);color:#fff}.hero .btn.ghost{background:transparent;box-shadow:inset 0 0 0 2px #ffffff66}
+.screen::before,.screen::after{border-color:var(--teal)}
+.globe .lbl{stroke:#0b0b2b}
+.pcard{background:var(--panel);clip-path:none;border-radius:20px;border-top:0;box-shadow:0 0 0 2px var(--teal),0 16px 40px #0007}
+.pcard img{border-radius:14px}.pcard figcaption{background:var(--grad);border-radius:0 0 14px 14px}
+.figs{background:#10133a;color:var(--ink)}.figs strong{color:#fff}.figs div+div{border-color:#262d57}
+.ticker{background:#07071f}
+/* tabs, filters, proposals */
+.tabs{border:0;gap:8px;padding-bottom:4px}
+.tab{background:var(--panel);color:#c9cbe6;border-radius:999px;clip-path:none}.tab:hover{background:#2a3163}
+.tab[aria-selected=true]{background:var(--grad);color:#fff}
+.f{background:transparent;border-color:#3a4380;color:#dcdef7;border-radius:999px}.f[aria-pressed=true]{background:var(--grad);border-color:transparent;color:#fff}
+.pbtn{border-inline-start:0;box-shadow:var(--shadow)}
+.pbtn[aria-pressed=true]{background:linear-gradient(120deg,#2b1e78,#4b28c9);box-shadow:0 0 0 2px var(--teal),var(--shadow)}
+.pbtn svg{color:var(--teal)!important}.pbtn[aria-pressed=true] svg{color:#fff!important}
+.pgrid h4,.doc dt,.agenda time{color:var(--teal)}
+.steps li::before{clip-path:none;border-radius:50%}
+/* data */
+.mx{border-radius:0;border-color:#4a4f8a}.mx>div.q{border-color:#2f3670}.mx>div.q.hi{background:#7b2ff71f;color:#cdb6ff}
+.dotb{background:#7b2ff7;border-color:var(--bg)}
+.hb .t{background:#151a40;border-radius:999px;overflow:hidden}.hb .t i{background:linear-gradient(90deg,#5a1fd1,#7b2ff7);border-radius:999px}
+.funnel .hb .t i{background:linear-gradient(90deg,#2fb3a5,#5fd3c4)}
+.up{color:var(--teal)}
+.rm-head .months{border-color:var(--teal)}.track{background:repeating-linear-gradient(90deg,transparent 0,transparent calc(100%/12 - 1px),#262d57 calc(100%/12 - 1px),#262d57 calc(100%/12))}
+.bar{border-radius:999px;clip-path:none}.bar.w0{background:#7b2ff7}.bar.w1{background:#2fb3a5}.bar.w2{background:#9d6bff}.bar.w3{background:#4b4fa8}
+.ms span{border-radius:4px}
+.ctx{border-color:#2b3263}.ctx div::before{background:var(--bg);border-color:#5a5fa0}
+.node text{stroke:#0f1137}
+.proto li{border-inline-start:0;box-shadow:inset 3px 0 0 var(--teal),var(--shadow)}.proto b{color:#cdb6ff}
+.gloss td.ar{color:#cdb6ff}
+footer{background:radial-gradient(700px 300px at 20% 100%,#4a22c455,transparent),#07071f}
+footer .btn{background:var(--grad);color:#fff}
+.band:not(.alt):not(footer)::before{background:linear-gradient(90deg,var(--teal),var(--pu))}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<meta name="description" content="Shahad Almutairi: candidate for Specialist, International &amp; Government Relations at Esports Foundation, Riyadh. Two years of government relations experience at GASTAT. International relations, government relations, stakeholder engagement, partnerships, MOUs, delegations, diplomatic protocol, Arabic and English, PMP.">
+<meta name="keywords" content="international relations, government relations, government relations specialist, 2 years experience, government affairs, stakeholder engagement, partnerships, MOU, delegations, official visits, bilateral meetings, diplomatic protocol, briefing notes, regulatory, Arabic, English, esports, gaming, PMP">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Shahad Almutairi","jobTitle":"Government Relations Specialist","worksFor":{"@type":"GovernmentOrganization","name":"General Authority for Statistics (GASTAT)"},"address":{"@type":"PostalAddress","addressCountry":"SA"},"knowsLanguage":["Arabic","English"],"alumniOf":[{"@type":"CollegeOrUniversity","name":"Qassim University"},{"@type":"CollegeOrUniversity","name":"Lancaster University"},{"@type":"CollegeOrUniversity","name":"Middlebury Institute of International Studies"},{"@type":"Organization","name":"Saudi Press Agency (SPA)"}],"hasCredential":["Project Management Professional (PMP)","Certified Data Management Professional (CDMP), Associate","Certified Governance Specialist (CGS)","Fellow (GAFM)"],"knowsAbout":["International relations","Government relations","Stakeholder engagement","Partnership management","MOU drafting","Delegation coordination","Diplomatic protocol","Esports and gaming"],"email":"mailto:Xok.xsh@gmail.com","telephone":"+966505410802","sameAs":["https://www.linkedin.com/in/shahad-almutairi-pmp%C2%AE-cgs%C2%AE-cdmp%E2%84%A2-90832518a"]}</script>
+</head>
+<body>
+
+<nav><div class="prog" id="prog"></div><div class="wrap"><b>Shahad Almutairi <i>·</i> IGR</b>
+<a href="#context">Context</a><a href="#fit">Role alignment</a><a href="#spa-plan">SPA training</a><a href="#proposals">Proposals</a><a href="#roadmap">2027 roadmap</a><a href="#samples">Work samples</a><a href="#language">Protocol</a><a href="#plan">90-day plan</a><a href="#record">Experience</a><a href="#contact">Contact</a></div></nav>
+
+<header class="hero"><div class="shards" id="shards" aria-hidden="true"><i style="left:4%;top:12%;width:70px;height:70px;animation-delay:-1s"></i><i style="left:46%;top:6%;width:40px;height:40px;animation-delay:-4s"></i><i style="left:58%;top:70%;width:90px;height:90px;animation-delay:-2s"></i><i style="left:88%;top:8%;width:60px;height:60px;animation-delay:-5s"></i><i style="left:30%;top:82%;width:46px;height:46px;animation-delay:-3s"></i><i style="left:94%;top:55%;width:38px;height:38px;animation-delay:-6s"></i><i style="left:70%;top:30%;width:28px;height:28px;animation-delay:-7s"></i></div><div class="wrap">
+<div>
+<div class="eyebrow">Application portfolio · Esports Foundation, Riyadh</div>
+<div class="idrow"><figure class="pcard"><img src="photo.jpg" alt="Portrait of Shahad Almutairi" width="560" height="700"><figcaption>Candidate · IGR</figcaption></figure>
+<h1>Shahad <span>Almutairi</span></h1></div>
+<div class="title">Candidate for Specialist, International &amp; Government Relations</div>
+<p>Government relations professional with two years at the General Authority for Statistics (GASTAT), training in international communication and diplomatic protocol at the Saudi Press Agency, and direct exposure to the games industry. Native Arabic, fluent English.</p>
+<p>This portfolio sets out how I would support EF's international and government engagement in 2027: proposals, a roadmap, and samples of the daily work.</p>
+<div class="btns"><a class="btn" href="#proposals">View proposals</a><a class="btn ghost" href="#samples">Work samples</a><a class="btn ghost" href="Shahad_Almutairi_CV.pdf" download>Download CV (PDF)</a></div>
+</div>
+<div class="screen"><span class="live">Riyadh · 2027</span><svg class="globe" viewBox="0 0 460 420" role="img" aria-label="Illustration: a globe with engagement routes from Riyadh to five world regions">
+<defs><radialGradient id="gg" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#2b2470"/><stop offset="1" stop-color="#0f1137"/></radialGradient>
+<clipPath id="gc"><circle cx="230" cy="210" r="170"/></clipPath></defs>
+<circle cx="230" cy="210" r="186" fill="none" stroke="#3a3f86"/>
+<circle cx="230" cy="210" r="170" fill="url(#gg)"/>
+<g clip-path="url(#gc)" fill="none" stroke="#3a3f86" stroke-width="1" id="grid"><ellipse cx="230" cy="357.2" rx="85.0" ry="10.2"/><ellipse cx="230" cy="295.0" rx="147.2" ry="17.7"/><ellipse cx="230" cy="210.0" rx="170.0" ry="20.4"/><ellipse cx="230" cy="125.0" rx="147.2" ry="17.7"/><ellipse cx="230" cy="62.8" rx="85.0" ry="10.2"/><ellipse cx="230" cy="210" rx="58.1" ry="170"/><ellipse cx="230" cy="210" rx="120.2" ry="170"/><ellipse cx="230" cy="210" rx="159.7" ry="170"/><ellipse cx="230" cy="210" rx="170.0" ry="170"/></g>
+<g clip-path="url(#gc)" fill="#4a3aa8" id="land"><path d="M175 112c20-14 52-18 78-8 12 6 10 22-4 28-16 8-30 22-50 24-20 2-38-8-40-22-2-10 6-16 16-22z" opacity=".55"/><path d="M196 178c22-10 54-8 74 6 16 12 18 40 8 66-10 26-26 50-46 56-16 4-24-14-26-34-2-20-18-30-22-50-4-20-2-36 12-44z" opacity=".55"/><path d="M262 96c40-14 98-10 132 12 22 14 26 44 10 66-14 20-40 28-60 46-18 16-44 14-58-4-12-16-30-22-36-42-8-26-14-64 12-78z" opacity=".55"/><path d="M60 120c22-14 50-10 62 8 10 16-2 34-4 54-2 24 12 48-2 66-12 14-34 4-44-16-12-24-30-46-26-72 2-18 4-32 14-40z" opacity=".45"/></g>
+<g id="arcs"><path class="arc" d="M268 196 Q234 73 200 128"/><path class="arc" d="M268 196 Q325 97 382 152"/><path class="arc" d="M268 196 Q176 123 84 178"/><path class="arc" d="M268 196 Q241 141 214 298"/><path class="arc" d="M268 196 Q301 141 334 240"/></g>
+<circle cx="268" cy="196" r="16" fill="#5fd3c4" opacity=".25"/>
+<circle cx="268" cy="196" r="7" fill="#fff"/>
+<text x="268" y="230" text-anchor="middle" class="lbl" style="font-weight:700">Riyadh</text>
+<g id="dests"><circle cx="200" cy="128" r="5" fill="#5fd3c4"/><text class="lbl" x="200" y="117" text-anchor="middle">Europe</text><circle cx="382" cy="152" r="5" fill="#5fd3c4"/><text class="lbl" x="382" y="141" text-anchor="middle">East Asia</text><circle cx="84" cy="178" r="5" fill="#5fd3c4"/><text class="lbl" x="84" y="167" text-anchor="middle">Americas</text><circle cx="214" cy="298" r="5" fill="#5fd3c4"/><text class="lbl" x="214" y="318" text-anchor="middle">Africa</text><circle cx="334" cy="240" r="5" fill="#5fd3c4"/><text class="lbl" x="334" y="260" text-anchor="middle">South Asia</text></g>
+</svg></div>
+</div>
+<svg class="sky" viewBox="0 0 1200 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true" id="skyline"><rect x="0" y="50" width="36" height="70" fill="#14164a"/><rect x="40" y="65" width="36" height="55" fill="#14164a"/><rect x="70" y="40" width="36" height="80" fill="#14164a"/><rect x="120" y="58" width="36" height="62" fill="#14164a"/><rect x="160" y="30" width="36" height="90" fill="#14164a"/><rect x="210" y="62" width="36" height="58" fill="#14164a"/><rect x="260" y="46" width="36" height="74" fill="#14164a"/><rect x="300" y="70" width="36" height="50" fill="#14164a"/><rect x="350" y="36" width="36" height="84" fill="#14164a"/><rect x="400" y="54" width="36" height="66" fill="#14164a"/><rect x="450" y="24" width="36" height="96" fill="#14164a"/><rect x="500" y="60" width="36" height="60" fill="#14164a"/><rect x="620" y="50" width="36" height="70" fill="#14164a"/><rect x="660" y="32" width="36" height="88" fill="#14164a"/><rect x="700" y="60" width="36" height="60" fill="#14164a"/><rect x="790" y="42" width="36" height="78" fill="#14164a"/><rect x="830" y="24" width="36" height="96" fill="#14164a"/><rect x="880" y="56" width="36" height="64" fill="#14164a"/><rect x="930" y="38" width="36" height="82" fill="#14164a"/><rect x="980" y="62" width="36" height="58" fill="#14164a"/><rect x="1030" y="28" width="36" height="92" fill="#14164a"/><rect x="1080" y="50" width="36" height="70" fill="#14164a"/><rect x="1130" y="36" width="36" height="84" fill="#14164a"/><rect x="1170" y="60" width="36" height="60" fill="#14164a"/><rect x="20" y="80" width="46" height="40" fill="#10133a"/><rect x="90" y="68" width="46" height="52" fill="#10133a"/><rect x="180" y="84" width="46" height="36" fill="#10133a"/><rect x="240" y="60" width="46" height="60" fill="#10133a"/><rect x="330" y="76" width="46" height="44" fill="#10133a"/><rect x="420" y="64" width="46" height="56" fill="#10133a"/><rect x="480" y="82" width="46" height="38" fill="#10133a"/><rect x="620" y="74" width="46" height="46" fill="#10133a"/><rect x="680" y="86" width="46" height="34" fill="#10133a"/><rect x="800" y="70" width="46" height="50" fill="#10133a"/><rect x="870" y="80" width="46" height="40" fill="#10133a"/><rect x="960" y="66" width="46" height="54" fill="#10133a"/><rect x="1040" y="78" width="46" height="42" fill="#10133a"/><rect x="1110" y="72" width="46" height="48" fill="#10133a"/><path d="M528 120 L548 4 L553 4 Q560 34 567 4 L572 4 L592 120 Z" fill="#10133a"/><rect x="550" y="30" width="20" height="3" fill="#10133a"/><path d="M716 120 L740 12 L764 120 Z" fill="#10133a"/><circle cx="740" cy="40" r="6" fill="#5fd3c4" opacity=".8"/><rect x="0" y="116" width="1200" height="4" fill="#10133a"/></svg>
+<div class="figs">
+<div><strong>2 yrs</strong><span>Government relations experience at GASTAT</span></div>
+<div><strong>4</strong><span>Professional certifications: PMP, CDMP, CGS, GAFM Fellow</span></div>
+<div><strong>3</strong><span>Countries of in-person training: Japan, UK, USA</span></div>
+<div><strong>4.78/5</strong><span>Bachelor's degree GPA, out of 5</span></div>
+</div>
+<div class="ticker" aria-label="Highlights"><div class="tk"><span>Riyadh 2027</span><span>Esports World Cup</span><span>Esports Nations Cup</span><span>International relations</span><span>Government relations</span><span>Stakeholder engagement</span><span>Partnerships &amp; MOUs</span><span>Delegations &amp; official visits</span><span>Diplomatic protocol</span><span>PMP · CDMP · CGS · GAFM</span><span>2 years at GASTAT</span><span aria-hidden="true">Riyadh 2027</span><span aria-hidden="true">Esports World Cup</span><span aria-hidden="true">Esports Nations Cup</span><span aria-hidden="true">International relations</span><span aria-hidden="true">Government relations</span><span aria-hidden="true">Stakeholder engagement</span><span aria-hidden="true">Partnerships &amp; MOUs</span><span aria-hidden="true">Delegations &amp; official visits</span><span aria-hidden="true">Diplomatic protocol</span><span aria-hidden="true">PMP · CDMP · CGS · GAFM</span><span aria-hidden="true">2 years at GASTAT</span></div></div>
+</header>
+
+<section class="band" id="context"><div class="wrap">
+<div class="ctxhead"><div><h2>Context: why the role matters in 2027</h2>
+<p class="lede">Both of EF's flagship events are scheduled in Riyadh in 2027. That points to a heavy year of international and government engagement.</p></div><svg class="illo" viewBox="0 0 360 260" role="img" aria-label="Illustration: an esports trophy and a game controller">
+<defs><radialGradient id="ig" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#7b2ff7" stop-opacity=".55"/><stop offset="1" stop-color="#7b2ff7" stop-opacity="0"/></radialGradient>
+<linearGradient id="cupg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5fd3c4"/><stop offset="1" stop-color="#7b2ff7"/></linearGradient></defs>
+<circle cx="180" cy="120" r="118" fill="url(#ig)"/>
+<g fill="#7b2ff7" opacity=".55"><polygon points="40,60 62,52 58,76"/><polygon points="300,40 322,58 296,66"/><polygon points="318,170 336,190 312,192"/></g>
+<g fill="#5fd3c4" opacity=".6"><polygon points="70,190 86,178 90,198"/><polygon points="256,24 268,36 250,38"/></g>
+<g class="bob">
+<path d="M126 92 Q96 96 104 124 Q112 142 136 138" fill="none" stroke="#5fd3c4" stroke-width="8" stroke-linecap="round"/>
+<path d="M234 92 Q264 96 256 124 Q248 142 224 138" fill="none" stroke="#7b2ff7" stroke-width="8" stroke-linecap="round"/>
+<path d="M122 66 L238 66 L222 148 Q180 176 138 148 Z" fill="url(#cupg)"/>
+<path d="M122 66 L238 66 L234 84 L126 84 Z" fill="#ffffff" opacity=".18"/>
+<polygon points="180,96 188,114 207,115 192,127 197,146 180,135 163,146 168,127 153,115 172,114" fill="#fff" opacity=".9"/>
+<rect x="168" y="160" width="24" height="30" fill="#5a1fd1"/>
+<rect x="138" y="188" width="84" height="20" rx="5" fill="#2b2470"/><rect x="150" y="194" width="60" height="6" rx="3" fill="#5fd3c4" opacity=".7"/>
+</g>
+<g class="bob2" transform="translate(208 176)">
+<path d="M6 26 Q6 4 30 4 L96 4 Q120 4 120 26 L126 58 Q128 74 112 74 Q100 74 92 60 L86 50 L40 50 L34 60 Q26 74 14 74 Q-2 74 0 58 Z" fill="#1f2548" stroke="#7b2ff7" stroke-width="3"/>
+<rect x="24" y="22" width="22" height="7" rx="2" fill="#5fd3c4"/><rect x="31.5" y="14.5" width="7" height="22" rx="2" fill="#5fd3c4"/>
+<circle cx="92" cy="18" r="5" fill="#e0559b"/><circle cx="104" cy="28" r="5" fill="#5fd3c4"/><circle cx="80" cy="28" r="5" fill="#b48cff"/><circle cx="92" cy="38" r="5" fill="#fff"/>
+</g>
+</svg></div>
+<div class="ctx" id="ctx"><div class=""><b>Oct 2023</b><p>Foundation launched in Riyadh alongside the Esports World Cup</p></div><div class=""><b>Feb 2026</b><p>Renamed Esports Foundation by the Council of Ministers</p></div><div class=""><b>Jul–Aug 2026</b><p>Esports World Cup held in Paris, its first edition outside Riyadh</p></div><div class="hot"><b>2027</b><p>Esports World Cup returns to Riyadh</p></div><div class="hot"><b>Nov 2027</b><p>First Esports Nations Cup in Riyadh, national teams from around the world</p></div></div>
+<div class="so">
+<div><h3>More national partners</h3><p>The Nations Cup is built on national teams. Each participating country brings a federation or partner, and often a ministry, that needs a clear point of contact and a tracked relationship.</p></div>
+<div><h3>More official engagements</h3><p>Two global events in one host city means a full calendar of delegations, courtesy calls and bilateral meetings, each needing an agenda, protocol and follow-up.</p></div>
+<div><h3>Consistent bilingual messaging</h3><p>Partners work in many languages and regulatory settings. Messaging must stay aligned with Saudi government priorities and read accurately in Arabic and English.</p></div>
+</div>
+<p class="note" style="margin-top:18px">Based on public reporting up to December 2026. Dates may change.</p>
+</div></section>
+
+
+<section class="band" id="fit"><div class="wrap">
+<h2>Role alignment</h2>
+<p class="lede">Each responsibility in the job description, matched with relevant experience and a reference to the supporting sample in this portfolio.</p>
+<div class="scroll"><table class="stack fit">
+<thead><tr><th>Responsibility</th><th>Relevant experience</th><th>Reference</th></tr></thead>
+<tbody id="fitrows"><tr><td>Act as the working-level liaison with government representatives and regulatory bodies</td><td>Two years as Government Relations Specialist at the General Authority for Statistics (GASTAT), coordinating with government entities on the Saudi Population Census Program</td><td><a class="tag t4" href="#record" data-t="record">Experience</a></td></tr><tr><td>Prepare briefings, background notes and meeting packs</td><td>News editing, strategic and institutional communication at the Saudi Press Agency; news-writing coursework</td><td><a class="tag t4" href="#samples" data-t="brief">Briefing note</a></td></tr><tr><td>Coordinate delegations, official visits and bilateral meetings</td><td>One-year, in-person diploma in International Communication &amp; Diplomatic Protocol (SPA)</td><td><a class="tag t4" href="#samples" data-t="visit">Visit plan</a></td></tr><tr><td>Draft and track partnership proposals and MOUs</td><td>PMP-certified; two years at GASTAT tracking progress, risks and reporting with government stakeholders</td><td><a class="tag t4" href="#samples" data-t="mou">MOU tracker</a></td></tr><tr><td>Maintain the stakeholder map and engagement log</td><td>CDMP data management; Power BI, SQL, Excel; built my own Power BI dashboard on Saudi e-payments</td><td><a class="tag t4" href="#samples" data-t="map">Stakeholder map</a></td></tr><tr><td>Monitor joint initiatives and report progress and risks</td><td>Two years of progress reporting on a national government programme at GASTAT; Certified Governance Specialist (CGS)</td><td><a class="tag t4" href="#samples" data-t="mou">MOU tracker</a></td></tr><tr><td>Support communication across languages and cultures</td><td>Native Arabic and fluent English; MA Applied Linguistics; two months of in-person training in video game and digital content localization at the Middlebury Institute of International Studies (USA); bilingual glossary of diplomatic and esports terms</td><td><a class="tag t4" href="#language" data-t="language">Glossary</a></td></tr><tr><td>Support participation in international forums</td><td>Three weeks in person in Tokyo with the Japanese games industry; in-person training at Lancaster University (UK) and the Middlebury Institute of International Studies (USA)</td><td><a class="tag t4" href="#samples" data-t="forum">Event brief</a></td></tr><tr><td>Exposure to esports, gaming or technology</td><td>Japan Game Business Bootcamp in Tokyo; video game localization training at the Middlebury Institute of International Studies (USA); game design coursework; AI programmes with SDAIA, Apple and IBM</td><td><a class="tag t4" href="#record" data-t="record">Experience</a></td></tr><tr><td>Contribute to EF's international engagement strategy and market plans</td><td>Six initiative proposals and a 2027 roadmap prepared for this application; market analysis from in-person industry training in Tokyo</td><td><a class="tag t4" href="#proposals" data-t="proposals">Proposals</a></td></tr><tr><td>Align messaging with government priorities, with Media &amp; PR</td><td>Trained at the national news agency on institutional communication and institutional excellence</td><td><a class="tag t4" href="#samples" data-t="forum">Event brief</a></td></tr></tbody></table></div>
+<p class="note" style="margin-top:14px">Two years of government relations experience at GASTAT, strengthened by a one-year, full-time programme in international and government relations and communication at the Saudi Press Agency.</p>
+</div></section>
+
+
+
+<section class="band alt" id="spa-plan"><div class="wrap">
+<div class="kick">Training linked to the role</div>
+<h2>How my SPA programme prepares me for this role</h2>
+<p class="lede">My one-year, full-time programme at the Saudi Press Agency trains me in international relations, government relations and communication. Each area below maps directly to a responsibility in the job description.</p>
+<div class="scroll"><table class="stack fit">
+<thead><tr><th>SPA training area</th><th>EF responsibility</th><th>What I apply</th><th>See sample</th></tr></thead>
+<tbody id="spa"><tr><td>Diplomatic protocol</td><td>Coordinate delegations, official visits and bilateral meetings</td><td>Order of precedence, receiving lines, seating, gifts and letters of appreciation</td><td><span class="tag t1">Official visit</span></td></tr><tr><td>International communication skills</td><td>Engage international stakeholders across cultures</td><td>Adapting tone and message for partners from different countries and institutions</td><td><span class="tag t1">Stakeholder map</span></td></tr><tr><td>Strategic communication</td><td>Align messaging with government priorities, with Media &amp; PR</td><td>Key messages, holding statements and joint statements for official engagements</td><td><span class="tag t1">Event brief</span></td></tr><tr><td>Institutional and corporate communication</td><td>Act as working-level liaison with government entities</td><td>Formal correspondence, official letters and institutional tone in Arabic and English</td><td><span class="tag t1">Briefing note</span></td></tr><tr><td>News writing and editing</td><td>Prepare briefings, background notes and meeting packs</td><td>Clear, accurate and well-sourced writing that leads with what matters</td><td><span class="tag t1">Briefing note</span></td></tr><tr><td>Institutional excellence</td><td>Monitor joint initiatives and report progress and risks</td><td>Performance indicators, quality standards and structured follow-up</td><td><span class="tag t1">MOU tracker</span></td></tr></tbody></table></div>
+</div></section>
+
+<section class="band alt" id="proposals"><div class="wrap">
+<div class="kick">Ideas and proposals</div>
+<h2>Six initiatives I would propose to the Director</h2>
+<p class="lede">Practical ideas for a year in which national delegations, partners and government stakeholders all converge on Riyadh. Each is sized for a specialist to drive under the Director's guidance. Select an initiative to see the full proposal.</p>
+<div class="props"><ul class="plist" id="plist"><li><button class="pbtn" data-i="0" aria-pressed="true"><svg viewBox="0 0 44 44" style="color:var(--cy)"><path d="M12 38V6M12 8h20l-4 7 4 7H12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg><span><b>1. Delegation Readiness Programme</b><small>One standard for every national delegation</small></span></button></li><li><button class="pbtn" data-i="1" aria-pressed="false"><svg viewBox="0 0 44 44" style="color:var(--cy)"><path d="M22 6 6 14l16 8 16-8zM6 22l16 8 16-8M6 30l16 8 16-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg><span><b>2. National Partner Engagement Framework</b><small>Tiered contact plans for every partner</small></span></button></li><li><button class="pbtn" data-i="2" aria-pressed="false"><svg viewBox="0 0 44 44" style="color:var(--cy)"><path d="M6 16 22 7l16 9M9 18v14M17 18v14M27 18v14M35 18v14M5 36h34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg><span><b>3. Riyadh Embassy Briefing Series</b><small>Quarterly briefings for the diplomatic community</small></span></button></li><li><button class="pbtn" data-i="3" aria-pressed="false"><svg viewBox="0 0 44 44" style="color:var(--cy)"><path d="M6 38h32M10 32V22M18 32V12M26 32V18M34 32V8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span><b>4. Stakeholder Intelligence Dashboard</b><small>One live view of relationships and risks</small></span></button></li><li><button class="pbtn" data-i="4" aria-pressed="false"><svg viewBox="0 0 44 44" style="color:var(--cy)"><path d="M22 10c-5-4-11-4-16-2v26c5-2 11-2 16 2 5-4 11-4 16-2V8c-5-2-11-2-16 2zm0 0v26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg><span><b>5. Bilingual Protocol & Terminology Playbook</b><small>Consistent Arabic and English in every document</small></span></button></li><li><button class="pbtn" data-i="5" aria-pressed="false"><svg viewBox="0 0 44 44" style="color:var(--cy)"><circle cx="22" cy="22" r="15" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M7 22h30M22 7c-6 7-6 23 0 30M22 7c6 7 6 23 0 30" fill="none" stroke="currentColor" stroke-width="2"/></svg><span><b>6. Priority Market Briefs</b><small>Short, regular notes on key markets</small></span></button></li></ul><div class="pdet" id="pdet" aria-live="polite"><div class="kick">Initiative 1 of 6</div><h3>Delegation Readiness Programme</h3><div class="pgrid"><div><h4>The challenge</h4><p>In 2027 many national delegations will arrive for the Esports Nations Cup within a few weeks. Without one standard, each visit is organised from scratch and small protocol errors become likely.</p></div><div><h4>The proposal</h4><p>A single readiness package for every delegation: a delegation profile, a named bilingual liaison, a protocol brief, a welcome pack and one shared tracker.</p></div><div><h4>How to deliver it</h4><ol class="steps"><li>Design the delegation profile and checklist with Events and Protocol</li><li>Build a pool of trained bilingual liaison officers</li><li>Pilot with two delegations around the Esports World Cup</li><li>Roll out to all delegations ahead of the Nations Cup</li></ol></div><div><h4>Expected impact</h4><p>Consistent, error-free official visits and a stronger first impression of Riyadh as host.</p><h4 style="margin-top:16px">How we measure it</h4><div class="kpis"><span>Profiles complete 30 days before arrival</span><span>Follow-up letters within 48 hours</span><span>Delegation feedback score</span></div></div></div><div class="meta"><span>Timing: <b>Jan – Nov 2027</b></span><span>Work with: <b>Events, Protocol, Security</b></span></div></div></div>
+</div></section>
+
+<section class="band" id="roadmap"><div class="wrap">
+<div class="kick">Plan</div>
+<h2>Proposed 2027 engagement roadmap</h2>
+<p class="lede">How the six initiatives could be phased around EF's two flagship events in Riyadh. Select any bar for details.</p>
+<div class="scroll"><div class="rm" id="rm"><div class="rm-head"><span></span><div class="months"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div></div><div class="rm-row"><b>1 · Delegation readiness</b><div class="track"><button class="bar w0" data-r="0" data-b="0" style="left:0.00%;width:25.00%" title="Design package">Design package</button><button class="bar w0" data-r="0" data-b="1" style="left:50.00%;width:16.67%" title="Pilot at EWC">Pilot at EWC</button><button class="bar w0" data-r="0" data-b="2" style="left:66.67%;width:25.00%" title="Full rollout for ENC">Full rollout for ENC</button><div class="ms" style="left:50.00%"><span>EWC (Jul–Aug)</span></div><div class="ms" style="left:83.33%"><span>Nations Cup (Nov)</span></div></div></div><div class="rm-row"><b>2 · Partner framework</b><div class="track"><button class="bar w1" data-r="1" data-b="0" style="left:0.00%;width:16.67%" title="Tier partners">Tier partners</button><button class="bar w1" data-r="1" data-b="1" style="left:16.67%;width:83.33%" title="Contact cadence and partner plans">Contact cadence and partner plans</button><div class="ms" style="left:50%"></div><div class="ms" style="left:83.33%"></div></div></div><div class="rm-row"><b>3 · Embassy briefings</b><div class="track"><button class="bar w2" data-r="2" data-b="0" style="left:8.33%;width:8.33%" title="Briefing 1">Briefing 1</button><button class="bar w2" data-r="2" data-b="1" style="left:33.33%;width:8.33%" title="Briefing 2">Briefing 2</button><button class="bar w2" data-r="2" data-b="2" style="left:75.00%;width:8.33%" title="Pre-ENC">Pre-ENC</button><div class="ms" style="left:50%"></div><div class="ms" style="left:83.33%"></div></div></div><div class="rm-row"><b>4 · Dashboard</b><div class="track"><button class="bar w3" data-r="3" data-b="0" style="left:0.00%;width:16.67%" title="Build">Build</button><button class="bar w3" data-r="3" data-b="1" style="left:16.67%;width:83.33%" title="Weekly reporting to the Director">Weekly reporting to the Director</button><div class="ms" style="left:50%"></div><div class="ms" style="left:83.33%"></div></div></div><div class="rm-row"><b>5 · Protocol playbook</b><div class="track"><button class="bar w0" data-r="4" data-b="0" style="left:0.00%;width:33.33%" title="Draft and approve">Draft and approve</button><button class="bar w0" data-r="4" data-b="1" style="left:33.33%;width:66.67%" title="In use and updated">In use and updated</button><div class="ms" style="left:50%"></div><div class="ms" style="left:83.33%"></div></div></div><div class="rm-row"><b>6 · Market briefs</b><div class="track"><button class="bar w1" data-r="5" data-b="0" style="left:16.67%;width:8.33%" title="East Asia">East Asia</button><button class="bar w1" data-r="5" data-b="1" style="left:41.67%;width:8.33%" title="Europe">Europe</button><button class="bar w1" data-r="5" data-b="2" style="left:66.67%;width:8.33%" title="Americas">Americas</button><button class="bar w1" data-r="5" data-b="3" style="left:91.67%;width:8.33%" title="Review">Review</button><div class="ms" style="left:50%"></div><div class="ms" style="left:83.33%"></div></div></div></div></div>
+<div class="rm-info" id="rminfo" aria-live="polite"><b>1 · Delegation readiness</b> · Pilot at EWC · Jul – Aug 2027. See Initiative 1 above for the full proposal.</div>
+<p class="note" style="margin-top:10px">Event timing based on public reporting up to December 2026: the Esports World Cup is usually held in July–August; the first Esports Nations Cup is scheduled for November 2027. Dates are indicative.</p>
+</div></section>
+
+<section class="band alt" id="samples"><div class="wrap">
+<div class="kick">Annexes</div>
+<h2>Work samples</h2>
+<p class="lede">Prepared for this application to demonstrate the day-to-day work of the role. Country and partner names are placeholders, and all figures are sample data, not real EF information.</p>
+<div class="tabs" role="tablist" id="tabs"><button class="tab" role="tab" id="t-map" aria-controls="p-map" aria-selected="true">Stakeholder map</button><button class="tab" role="tab" id="t-matrix" aria-controls="p-matrix" aria-selected="false">Priority matrix</button><button class="tab" role="tab" id="t-dash" aria-controls="p-dash" aria-selected="false">Dashboard concept</button><button class="tab" role="tab" id="t-brief" aria-controls="p-brief" aria-selected="false">Briefing note</button><button class="tab" role="tab" id="t-visit" aria-controls="p-visit" aria-selected="false">Official visit</button><button class="tab" role="tab" id="t-mou" aria-controls="p-mou" aria-selected="false">MOU tracker</button><button class="tab" role="tab" id="t-log" aria-controls="p-log" aria-selected="false">Engagement log</button><button class="tab" role="tab" id="t-forum" aria-controls="p-forum" aria-selected="false">Event brief</button></div>
+
+<div class="pane" role="tabpanel" id="p-map">
+<div class="mapgrid">
+<div>
+<svg class="map" viewBox="0 0 600 430" role="group" aria-label="Interactive stakeholder map. Select a group to see its engagement card.">
+<g fill="none" stroke="var(--rule)"><circle cx="300" cy="215" r="190"/><circle cx="300" cy="215" r="122"/><circle cx="300" cy="215" r="64"/></g>
+<g id="spokes" stroke="var(--rule)" stroke-width="1.2"><line x1="300" y1="215" x2="300.0" y2="93.0"/><line x1="300" y1="215" x2="420.1" y2="193.8"/><line x1="300" y1="215" x2="341.7" y2="329.6"/><line x1="300" y1="215" x2="135.5" y2="310.0"/><line x1="300" y1="215" x2="138.9" y2="114.3"/><line x1="300" y1="215" x2="273.6" y2="26.8"/><line x1="300" y1="215" x2="478.5" y2="280.0"/></g>
+<circle cx="300" cy="215" r="58" fill="none" stroke="#5fd3c466"/><circle cx="300" cy="215" r="48" fill="#7b2ff7"/>
+<text x="300" y="212" text-anchor="middle" fill="#fff" font-family="Rajdhani,sans-serif" font-weight="700" font-size="22">EF</text>
+<text x="300" y="231" text-anchor="middle" fill="#fff" font-size="12" font-family="Inter,sans-serif">IGR team</text>
+<g id="nodes"><g class="node" tabindex="0" role="button" data-i="0" aria-label="Ministries & government entities"><circle cx="300.0" cy="93.0" r="18" fill="transparent"/><circle class="dot" cx="300.0" cy="93.0" r="9" fill="#5fd3c4" stroke="var(--paper)" stroke-width="3"/><text x="300.0" y="77.0" text-anchor="middle">Ministries &amp; government entities</text></g><g class="node" tabindex="0" role="button" data-i="1" aria-label="Regulators"><circle cx="420.1" cy="193.8" r="18" fill="transparent"/><circle class="dot" cx="420.1" cy="193.8" r="9" fill="#5fd3c4" stroke="var(--paper)" stroke-width="3"/><text x="434.1" y="198.8" text-anchor="start">Regulators</text></g><g class="node" tabindex="0" role="button" data-i="2" aria-label="National team partners"><circle cx="341.7" cy="329.6" r="18" fill="transparent"/><circle class="dot" cx="341.7" cy="329.6" r="9" fill="#e6e8ec" stroke="var(--paper)" stroke-width="3"/><text x="341.7" y="355.6" text-anchor="middle">National team partners</text></g><g class="node" tabindex="0" role="button" data-i="3" aria-label="Embassies"><circle cx="135.5" cy="310.0" r="18" fill="transparent"/><circle class="dot" cx="135.5" cy="310.0" r="9" fill="#5fd3c4" stroke="var(--paper)" stroke-width="3"/><text x="121.5" y="315.0" text-anchor="end">Embassies</text></g><g class="node" tabindex="0" role="button" data-i="4" aria-label="Int'l sport bodies"><circle cx="138.9" cy="114.3" r="18" fill="transparent"/><circle class="dot" cx="138.9" cy="114.3" r="9" fill="#e6e8ec" stroke="var(--paper)" stroke-width="3"/><text x="124.9" y="119.3" text-anchor="end">Int'l sport bodies</text></g><g class="node" tabindex="0" role="button" data-i="5" aria-label="Publishers & clubs"><circle cx="273.6" cy="26.8" r="18" fill="transparent"/><circle class="dot" cx="273.6" cy="26.8" r="9" fill="#7c808c" stroke="var(--paper)" stroke-width="3"/><text x="273.6" y="10.8" text-anchor="middle">Publishers &amp; clubs</text></g><g class="node" tabindex="0" role="button" data-i="6" aria-label="Media & PR"><circle cx="478.5" cy="280.0" r="18" fill="transparent"/><circle class="dot" cx="478.5" cy="280.0" r="9" fill="#7c808c" stroke="var(--paper)" stroke-width="3"/><text x="492.5" y="285.0" text-anchor="start">Media &amp; PR</text></g></g>
+</svg>
+<div class="legend"><span><i style="background:#7b2ff7"></i>Government</span><span><i style="background:#5fd3c4"></i>International</span><span><i style="background:#a9acd0"></i>Industry &amp; media</span><span>Inner ring: weekly · Outer ring: monthly or event-based</span></div>
+</div>
+<div class="panel" id="panel" aria-live="polite"><span class="k">International</span><h3>National team partners</h3><dl><dt>Why they matter</dt><dd>Build and represent national teams for the Nations Cup</dd><dt>Contact rhythm</dt><dd>Weekly</dd><dt>What they need</dt><dd>Timelines, support programmes, visibility</dd></dl></div>
+</div>
+</div>
+
+<div class="pane" role="tabpanel" id="p-matrix" hidden>
+<div class="mapgrid">
+<div>
+<div class="ax" style="margin-bottom:6px">↑ Influence on EF outcomes</div>
+<div class="mx" id="mx"><div class="q">Keep satisfied</div><div class="q hi">Manage closely</div><div class="q">Monitor</div><div class="q">Keep informed</div></div>
+<div class="ax" style="text-align:end;margin-top:6px">Interest in EF's work →</div>
+</div>
+<div class="panel" id="mxinfo" aria-live="polite"><span class="k">Manage closely</span><h3>Ministries &amp; government entities</h3><p style="margin:10px 0 0">Highest priority. Regular one-to-one contact, early sight of decisions, and the Director involved directly.</p><ol style="margin:16px 0 0;font-size:15px;color:var(--mute)"><li>Ministries &amp; government entities</li><li>Regulators</li><li>National team partners</li><li>Embassies</li><li>Int'l sport bodies</li><li>Publishers &amp; clubs</li><li>Media &amp; PR</li><li>Academia &amp; research</li></ol></div>
+</div>
+</div>
+
+<div class="pane" role="tabpanel" id="p-dash" hidden>
+<h3 style="margin-bottom:6px">Engagement dashboard (concept for Initiative 4)</h3>
+<p class="note" style="margin:0 0 16px">Sample data to show the concept. Choose a period:</p>
+<div class="filters" id="periods"><button class="f" data-v="Q1" aria-pressed="false">Q1 2027 (sample)</button><button class="f" data-v="Q2" aria-pressed="true">Q2 2027 (sample)</button><button class="f" data-v="Q3" aria-pressed="false">Q3 2027 (sample)</button></div>
+<div class="kgrid" id="kpi"><div><strong>63</strong><small>Engagements logged</small><div class="up">+17 vs previous quarter</div></div><div><strong>12</strong><small>Active MOUs and agreements</small><div class="up">+3 vs previous quarter</div></div><div><strong>7</strong><small>Delegations hosted</small><div class="up">+3 vs previous quarter</div></div><div><strong>94%</strong><small>Follow-ups on time (%)</small><div class="up">+3 pts vs previous quarter</div></div></div>
+<div class="dash">
+<div><h3 style="font-size:17px;margin-bottom:8px">Engagements by region</h3><div id="reg"><div class="hb"><span>GCC & Middle East</span><div class="t"><i style="width:100.0%"></i></div><b>17</b></div><div class="hb"><span>Europe</span><div class="t"><i style="width:88.2%"></i></div><b>15</b></div><div class="hb"><span>East Asia</span><div class="t"><i style="width:76.5%"></i></div><b>13</b></div><div class="hb"><span>Americas</span><div class="t"><i style="width:52.9%"></i></div><b>9</b></div><div class="hb"><span>Africa</span><div class="t"><i style="width:35.3%"></i></div><b>6</b></div><div class="hb"><span>South Asia</span><div class="t"><i style="width:17.6%"></i></div><b>3</b></div></div></div>
+<div class="funnel"><h3 style="font-size:17px;margin-bottom:8px">Partnership pipeline</h3><div id="pipe"><div class="hb"><span>Identified</span><div class="t"><i style="width:100.0%"></i></div><b>22</b></div><div class="hb"><span>In discussion</span><div class="t"><i style="width:63.6%"></i></div><b>14</b></div><div class="hb"><span>Drafting</span><div class="t"><i style="width:36.4%"></i></div><b>8</b></div><div class="hb"><span>Signed</span><div class="t"><i style="width:27.3%"></i></div><b>6</b></div><div class="hb"><span>Executing</span><div class="t"><i style="width:22.7%"></i></div><b>5</b></div></div></div>
+</div>
+</div>
+
+<div class="pane" role="tabpanel" id="p-brief" hidden>
+<div class="doc"><div>
+<div class="memo-h"><span>To</span><span>Director, International &amp; Government Relations</span><span>From</span><span>Specialist, International &amp; Government Relations</span><span>Subject</span><span>Working visit: Country X national team partner and sports ministry</span><span>Class.</span><span>Internal</span></div>
+<dl>
+<dt>Purpose</dt><dd>To prepare the Director for a first working-level meeting with Country X's sports ministry and its national team partner, ahead of the Esports Nations Cup in Riyadh in 2027.</dd>
+<dt>Background</dt><dd>EF organises the Esports World Cup and the Esports Nations Cup, a national-team competition planned every two years. Country X has a growing player base and its ministry has publicly linked esports to its youth agenda.</dd>
+<dt>Objectives</dt><dd><ul><li>Confirm the ministry's support for the national team partner</li><li>Agree on a single point of contact on each side</li><li>Establish a joint working group with a first meeting date</li></ul></dd>
+<dt>Anticipated requests</dt><dd><ul><li>Clear timelines for qualification and travel</li><li>Support for grassroots and coaching programmes</li><li>Visibility for the country's national brand during the event</li></ul></dd>
+<dt>Suggested talking points</dt><dd><ul><li>Welcome and appreciation for the visit to Riyadh</li><li>EF's year-round cooperation with national partners</li><li>Openness to a letter of intent once the working group has met</li></ul></dd>
+</dl></div>
+<aside class="side"><h3>Protocol</h3><ul><li>Head of delegation at deputy-minister level; Director receives at the entrance</li><li>Bilingual name cards; guest seated to the host's right</li><li>Exchange of gifts at the close</li></ul>
+<h3 style="margin-top:16px">Risks</h3><ul><li>Media questions on funding. Holding line: "We held a productive working meeting and look forward to continuing the conversation."</li><li>No commitments on wildcard slots</li></ul>
+<h3 style="margin-top:16px">Annexes</h3><ul><li>Delegation biographies</li><li>Previous engagement log</li></ul></aside>
+</div></div>
+
+<div class="pane" role="tabpanel" id="p-visit" hidden>
+<div class="doc"><div><h3 style="margin-bottom:12px">One-day official visit: programme</h3><ol class="agenda" id="agenda"><li><time>09:30</time><span>Arrival and protocol welcome at the entrance</span><small>Protocol</small></li><li><time>10:00</time><span>Courtesy call with EF leadership</span><small>CEO office</small></li><li><time>10:45</time><span>Bilateral working session: national team support, timelines, knowledge exchange</span><small>IGR</small></li><li><time>12:30</time><span>Lunch hosted by the Director</span><small>IGR</small></li><li><time>14:00</time><span>Walkthrough of competition and operations plans</span><small>Events</small></li><li><time>15:15</time><span>Review of next steps and joint working group</span><small>IGR + Legal</small></li><li><time>16:00</time><span>Photo and departure</span><small>Protocol</small></li></ol></div>
+<aside class="side"><h3>Before the visit</h3><ul><li>Confirm delegates, titles and order of precedence</li><li>Arrange interpretation if required</li><li>Coordinate security and venue access</li><li>Circulate briefing note 48 hours in advance</li></ul>
+<h3 style="margin-top:16px">Within 48 hours after</h3><ul><li>Letters of appreciation in Arabic and English</li><li>Minutes and action items to internal teams</li><li>Update stakeholder map and engagement log</li></ul></aside></div>
+</div>
+
+<div class="pane" role="tabpanel" id="p-mou" hidden>
+<h3 style="margin-bottom:12px">Partnership and MOU tracker</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Partner</th><th>Instrument</th><th>Status</th><th>Next step</th><th>Due</th><th>Risk</th></tr></thead><tbody id="mou"><tr><td><b>National federation, East Asia</b></td><td>MOU: coaching &amp; talent exchange</td><td><span class="tag t1">Drafting</span></td><td>Legal review of draft 2</td><td style="white-space:nowrap">15 Jan</td><td><span class="tag t3">Low</span></td></tr><tr><td><b>International sports body</b></td><td>Letter of intent: event cooperation</td><td><span class="tag t4">Negotiating</span></td><td>Agree branding clauses</td><td style="white-space:nowrap">22 Jan</td><td><span class="tag t4">Medium</span></td></tr><tr><td><b>Embassy cultural office, Europe</b></td><td>Joint cultural programme at an EF event</td><td><span class="tag t3">Signed · executing</span></td><td>Q1 progress report</td><td style="white-space:nowrap">31 Mar</td><td><span class="tag t3">Low</span></td></tr><tr><td><b>National team partner, Latin America</b></td><td>Partner agreement: travel &amp; logistics</td><td><span class="tag t4">Negotiating</span></td><td>Confirm visa support plan</td><td style="white-space:nowrap">05 Feb</td><td><span class="tag t2">High</span></td></tr><tr><td><b>University consortium</b></td><td>Research on the esports economy</td><td><span class="tag t2">Paused</span></td><td>Confirm budget line</td><td style="white-space:nowrap">TBC</td><td><span class="tag t2">High</span></td></tr></tbody></table></div>
+<p class="note" style="margin-top:10px">Illustrative entries. Reviewed weekly with the Director; high-risk items escalated the same day.</p>
+</div>
+
+<div class="pane" role="tabpanel" id="p-log" hidden>
+<h3 style="margin-bottom:12px">Engagement log</h3>
+<div class="filters" id="filters"><button class="f" data-v="All">All</button><button class="f" data-v="Government">Government</button><button class="f" data-v="International">International</button><button class="f" data-v="Industry">Industry</button></div>
+<div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>Stakeholder</th><th>Type</th><th>Summary</th><th>Follow-up</th></tr></thead><tbody id="log"><tr><td style="white-space:nowrap">02 Dec</td><td><b>Ministry of Sport, Country X</b></td><td>Government</td><td>Call to confirm visit dates and delegation size</td><td>Send draft agenda by 05 Dec</td></tr><tr><td style="white-space:nowrap">28 Nov</td><td><b>Embassy of Country Y</b></td><td>Government</td><td>Courtesy meeting with new sports attaché</td><td>Add to monthly contact list</td></tr><tr><td style="white-space:nowrap">25 Nov</td><td><b>National federation, East Asia</b></td><td>International</td><td>Comments received on MOU draft 2</td><td>Pass to Legal</td></tr><tr><td style="white-space:nowrap">20 Nov</td><td><b>Publisher partner</b></td><td>Industry</td><td>Asked about national team event dates</td><td>Share confirmed calendar</td></tr><tr><td style="white-space:nowrap">18 Nov</td><td><b>International sports body</b></td><td>International</td><td>Panel invitation for the Director</td><td>Confirm with Director's office</td></tr></tbody></table></div>
+<p class="note" style="margin-top:10px">Illustrative entries. Filterable by stakeholder type for meeting preparation.</p>
+</div>
+
+<div class="pane" role="tabpanel" id="p-forum" hidden>
+<div class="doc"><div>
+<h3 style="margin-bottom:4px">Event brief: EF participation in an international industry forum</h3>
+<dl>
+<dt>Objective</dt><dd>Meet priority partners from two target markets, gather market intelligence, and support the Director's panel participation.</dd>
+<dt>Priority meetings</dt><dd><ul><li>Two national federations without a partner agreement</li><li>One Riyadh-based embassy sports attaché</li><li>Publishers with titles likely to feature in national competitions</li></ul></dd>
+<dt>Key messages (agreed with Media &amp; PR)</dt><dd><ul><li>Riyadh as a year-round home for global esports</li><li>EF as a long-term partner to national ecosystems</li></ul></dd>
+<dt>Reporting</dt><dd>A two-page report within three working days: meetings held, requests received, opportunities, risks and proposed next steps.</dd>
+</dl></div>
+<aside class="side"><h3>Escalate to the Director</h3><ul><li>Any request for a formal agreement</li><li>Media questions on policy or funding</li><li>Scheduling conflicts with other Saudi delegations</li></ul></aside></div>
+</div>
+
+</div></section>
+
+<section class="band" id="language"><div class="wrap">
+<h2>Protocol and terminology</h2>
+<p class="lede">The diplomatic and esports terms I use consistently in Arabic and English, and the protocol principles I apply in every official engagement.</p>
+<div class="lang">
+<div><h3 style="margin-bottom:10px">Working glossary</h3>
+<div class="scroll"><table class="gloss"><thead><tr><th>English</th><th class="ar">العربية</th><th>Context</th></tr></thead><tbody id="gloss"><tr><td>Memorandum of understanding</td><td class="ar">مذكرة تفاهم</td><td>Partnerships</td></tr><tr><td>Letter of intent</td><td class="ar">خطاب نوايا</td><td>Partnerships</td></tr><tr><td>Bilateral meeting</td><td class="ar">اجتماع ثنائي</td><td>Meetings</td></tr><tr><td>Courtesy call</td><td class="ar">زيارة مجاملة</td><td>Official visits</td></tr><tr><td>Head of delegation</td><td class="ar">رئيس الوفد</td><td>Protocol</td></tr><tr><td>Order of precedence</td><td class="ar">ترتيب الأسبقية</td><td>Protocol</td></tr><tr><td>Joint statement</td><td class="ar">بيان مشترك</td><td>Media &amp; PR</td></tr><tr><td>Holding statement</td><td class="ar">بيان مبدئي</td><td>Media &amp; PR</td></tr><tr><td>Stakeholders</td><td class="ar">الجهات ذات العلاقة</td><td>Engagement</td></tr><tr><td>National team</td><td class="ar">المنتخب الوطني</td><td>Esports</td></tr><tr><td>Esports</td><td class="ar">الرياضات الإلكترونية</td><td>Esports</td></tr><tr><td>Localization</td><td class="ar">التوطين</td><td>Games</td></tr></tbody></table></div></div>
+<div><h3 style="margin-bottom:10px">Protocol principles</h3><ul class="proto" id="proto"><li><b>Order of precedence</b>Seating, speaking order and receiving lines follow the rank of each delegate.</li><li><b>Titles and names</b>Confirmed in writing before the visit, in both languages.</li><li><b>Flags and name cards</b>Correct flags, correct order, bilingual cards on every seat.</li><li><b>Gifts</b>Appropriate to the guest's culture, exchanged at the close.</li><li><b>Follow-up</b>Thank-you letters within 48 hours, signed at the right level.</li></ul></div>
+</div>
+</div></section>
+
+
+
+<section class="band alt" id="plan"><div class="wrap">
+<div class="kick">Plan</div>
+<h2>Proposed 90-day plan</h2>
+<p class="lede">How I would build context quickly and take ownership of core responsibilities.</p>
+<div class="plan" id="plantiles"><div><div class="d">30<small>days</small></div><h3>Understand</h3><ul><li>Review all active MOUs, partner files and the stakeholder map</li><li>Meet Media &amp; PR, Legal, Events and Protocol</li><li>Attend key meetings with the Director</li><li>Learn EF's approval and escalation routes</li></ul></div><div><div class="d">60<small>days</small></div><h3>Take ownership</h3><ul><li>Run the engagement log and MOU tracker</li><li>Prepare briefing notes and meeting packs independently</li><li>Coordinate a first official visit end to end</li><li>Agree partner tiers with the Director</li></ul></div><div><div class="d">90<small>days</small></div><h3>Contribute</h3><ul><li>Present two of the proposed initiatives for approval</li><li>Deliver the first priority market brief</li><li>Launch the stakeholder dashboard</li><li>Support the 2027 delegation calendar</li></ul></div></div>
+</div></section>
+
+<section class="band" id="record"><div class="wrap">
+<h2>Experience, education and training</h2>
+<div id="tl"><div class="row"><div class="when">2021 – 2023</div><div><h3>Government Relations Specialist · General Authority for Statistics (GASTAT)</h3><p>Two years in government relations on the Saudi Population Census Program: working-level coordination with government entities, stakeholder engagement, preparing meetings and follow-up, and tracking and reporting progress within the programme management office.</p><span class="rel">Relevance: Government relations, stakeholder engagement, reporting</span></div></div><div class="row"><div class="when">2026 – 2027</div><div><h3>Postgraduate Diploma, International Communication &amp; Diplomatic Protocol · Saudi Press Agency (SPA)</h3><p>One year, full-time, in person (in progress, ends April 2027). Training in international relations, government relations and communication: diplomatic protocol, strategic and institutional communication, news editing and institutional excellence.</p><span class="rel">Relevance: International &amp; government relations, protocol, messaging</span></div></div><div class="row"><div class="when">2026</div><div><h3>Japan Game Business Bootcamp · Saudi Digital Academy with JCCME, Tokyo, Japan</h3><p>Three weeks in person, learning how the Japanese games industry works and how business relationships are built across cultures.</p><span class="rel">Relevance: International markets, gaming industry</span></div></div><div class="row"><div class="when">Jun – Jul 2026</div><div><h3>Video Games &amp; Digital Content Localization · Middlebury Institute of International Studies, Monterey, USA</h3><p>Two months of in-person training in the digital games industry: localizing and adapting video games and digital content for audiences from other cultures, and how games are designed.</p><span class="rel">Relevance: Gaming industry, international markets, cross-cultural communication</span></div></div><div class="row"><div class="when">Apr – May 2026</div><div><h3>Corpus Linguistics · Lancaster University, Lancaster, UK</h3><p>One month of in-person professional training in reading and analysing language data, in an international academic environment.</p><span class="rel">Relevance: Research and analysis, international environments</span></div></div><div class="row"><div class="when">Training</div><div><h3>Apple Academy · AI Foundation Program</h3><p>In-person programme on artificial intelligence foundations and how AI is applied in real products.</p><span class="rel">Relevance: Technology exposure</span></div></div><div class="row"><div class="when">Training</div><div><h3>SDAIA AI Bootcamps · Saudi Data &amp; AI Authority</h3><p>In-person bootcamps on data and artificial intelligence with Saudi Arabia&#39;s national data authority.</p><span class="rel">Relevance: Government entities, technology</span></div></div><div class="row"><div class="when">2023 – 2026</div><div><h3>MA Applied Linguistics · Qassim University</h3><p>GPA 4.53 / 5. Graduated March 2026.</p><span class="rel">Relevance: Language, cross-cultural communication</span></div></div><div class="row"><div class="when">2017 – 2020</div><div><h3>BA English Language &amp; Translation · Qassim University</h3><p>GPA 4.78 / 5.</p><span class="rel">Relevance: English language and communication</span></div></div></div>
+<div class="skills" id="skills"><div><h3>Professional certifications</h3><div class="chips"><span>Project Management Professional (PMP)® · PMI · 2025</span><span>Certified Data Management Professional (CDMP), Associate · DAMA International · 2026</span><span>Certified Governance Specialist (CGS) · Governance Academy · 2025</span><span>Fellow (GAFM) · Global Academy of Finance &amp; Management · 2025</span></div></div><div><h3>Core competencies</h3><div class="chips"><span>International relations</span><span>Government relations</span><span>Stakeholder engagement</span><span>Partnership management</span><span>MOU drafting and tracking</span><span>Delegation and official visit coordination</span><span>Diplomatic protocol</span><span>Briefing notes and meeting packs</span><span>Regulatory monitoring</span><span>Cross-cultural communication</span><span>Arabic (native)</span><span>English (fluent)</span></div></div><div><h3>Tools and training</h3><div class="chips"><span>Power BI</span><span>SQL</span><span>Python</span><span>Tableau</span><span>Qlik</span><span>Excel</span><span>Apple Academy AI Foundation</span><span>SDAIA AI bootcamps</span><span>IBM AI Programs (2026)</span><span>Video game localization · Middlebury Institute (USA)</span><span>Corpus linguistics · Lancaster University (UK)</span></div></div></div>
+</div></section>
+
+<footer class="band" id="contact"><div class="wrap">
+<div><h2>Contact</h2>
+<p style="margin:0">Based in Saudi Arabia and available to work on-site in Riyadh. I would welcome the opportunity to discuss these proposals in an interview.</p></div>
+<div class="contact">
+<a class="cline" href="mailto:Xok.xsh@gmail.com"><span class="ci"><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3z M3 7l9 6 9-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span><small>Email</small>Xok.xsh@gmail.com</span></a>
+<a class="cline" href="tel:+966505410802"><span class="ci"><svg viewBox="0 0 24 24"><path d="M6 3h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 4 5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span><small>Phone</small>+966 50 541 0802</span></a>
+<a class="cline" href="https://wa.me/966505410802"><span class="ci"><svg viewBox="0 0 24 24"><path d="M4 20l1.4-4A8 8 0 1 1 8 18.7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span><small>WhatsApp</small>Message me on WhatsApp</span></a>
+<a class="cline" href="Shahad_Almutairi_CV.pdf" download><span class="ci"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><small>CV</small>Download my CV (PDF)</span></a>
+<a class="cline" href="https://www.linkedin.com/in/shahad-almutairi-pmp%C2%AE-cgs%C2%AE-cdmp%E2%84%A2-90832518a"><span class="ci"><svg viewBox="0 0 24 24"><path d="M5 9v10M5 5v.5M10 19v-6a3 3 0 0 1 6 0v6M10 10v9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><span><small>LinkedIn</small>View my LinkedIn profile</span></a>
+</div>
+</div></footer>
+
+<script>{
+const $=id=>document.getElementById(id);
+/* hero globe */
+{let g='';for(const la of[-60,-30,0,30,60]){const y=210-170*Math.sin(la*Math.PI/180),rx=170*Math.cos(la*Math.PI/180);g+=`<ellipse cx="230" cy="${y.toFixed(1)}" rx="${rx.toFixed(1)}" ry="${(rx*.12).toFixed(1)}"/>`}
+for(const lo of[20,45,70,90]){g+=`<ellipse cx="230" cy="210" rx="${(170*Math.sin(lo*Math.PI/180)).toFixed(1)}" ry="170"/>`}$('grid').innerHTML=g;
+$('land').innerHTML=`<path d="M175 112c20-14 52-18 78-8 12 6 10 22-4 28-16 8-30 22-50 24-20 2-38-8-40-22-2-10 6-16 16-22z" opacity=".55"/><path d="M196 178c22-10 54-8 74 6 16 12 18 40 8 66-10 26-26 50-46 56-16 4-24-14-26-34-2-20-18-30-22-50-4-20-2-36 12-44z" opacity=".55"/><path d="M262 96c40-14 98-10 132 12 22 14 26 44 10 66-14 20-40 28-60 46-18 16-44 14-58-4-12-16-30-22-36-42-8-26-14-64 12-78z" opacity=".55"/><path d="M60 120c22-14 50-10 62 8 10 16-2 34-4 54-2 24 12 48-2 66-12 14-34 4-44-16-12-24-30-46-26-72 2-18 4-32 14-40z" opacity=".45"/>`;
+const R=[268,196],D=[["Europe",200,128],["East Asia",382,152],["Americas",84,178],["Africa",214,298],["South Asia",334,240]];
+$('arcs').innerHTML=D.map(d=>{const mx=(R[0]+d[1])/2,my=Math.min(R[1],d[2])-55;return `<path class="arc" d="M${R[0]} ${R[1]} Q${mx} ${my} ${d[1]} ${d[2]}"/>`}).join('');
+$('dests').innerHTML=D.map(d=>`<circle cx="${d[1]}" cy="${d[2]}" r="5" fill="#5fd3c4"/><text class="lbl" x="${d[1]}" y="${d[2]+(d[2]>R[1]?20:-11)}" text-anchor="middle">${d[0]}</text>`).join('');
+let s='';const far=[[0,70],[40,55],[70,80],[120,62],[160,90],[210,58],[260,74],[300,50],[350,84],[400,66],[450,96],[500,60],[620,70],[660,88],[700,60],[790,78],[830,96],[880,64],[930,82],[980,58],[1030,92],[1080,70],[1130,84],[1170,60]];
+s+=far.map(f=>`<rect x="${f[0]}" y="${120-f[1]}" width="36" height="${f[1]}" fill="#14164a"/>`).join('');
+const near=[[20,40],[90,52],[180,36],[240,60],[330,44],[420,56],[480,38],[620,46],[680,34],[800,50],[870,40],[960,54],[1040,42],[1110,48]];
+s+=near.map(f=>`<rect x="${f[0]}" y="${120-f[1]}" width="46" height="${f[1]}" fill="#10133a"/>`).join('');
+s+=`<path d="M528 120 L548 4 L553 4 Q560 34 567 4 L572 4 L592 120 Z" fill="#10133a"/><rect x="550" y="30" width="20" height="3" fill="#10133a"/><path d="M716 120 L740 12 L764 120 Z" fill="#10133a"/><circle cx="740" cy="40" r="6" fill="#5fd3c4" opacity=".8"/><rect x="0" y="116" width="1200" height="4" fill="#10133a"/>`;
+$('skyline').innerHTML=s;}
+
+/* proposals */
+const ic={flag:'<path d="M12 38V6M12 8h20l-4 7 4 7H12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>',layers:'<path d="M22 6 6 14l16 8 16-8zM6 22l16 8 16-8M6 30l16 8 16-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>',build:'<path d="M6 16 22 7l16 9M9 18v14M17 18v14M27 18v14M35 18v14M5 36h34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>',chart:'<path d="M6 38h32M10 32V22M18 32V12M26 32V18M34 32V8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>',book:'<path d="M22 10c-5-4-11-4-16-2v26c5-2 11-2 16 2 5-4 11-4 16-2V8c-5-2-11-2-16 2zm0 0v26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>',globe:'<circle cx="22" cy="22" r="15" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M7 22h30M22 7c-6 7-6 23 0 30M22 7c6 7 6 23 0 30" fill="none" stroke="currentColor" stroke-width="2"/>'};
+const PR=[
+{i:"flag",t:"Delegation Readiness Programme",s:"One standard for every national delegation",prob:"In 2027 many national delegations will arrive for the Esports Nations Cup within a few weeks. Without one standard, each visit is organised from scratch and small protocol errors become likely.",idea:"A single readiness package for every delegation: a delegation profile, a named bilingual liaison, a protocol brief, a welcome pack and one shared tracker.",steps:["Design the delegation profile and checklist with Events and Protocol","Build a pool of trained bilingual liaison officers","Pilot with two delegations around the Esports World Cup","Roll out to all delegations ahead of the Nations Cup"],impact:"Consistent, error-free official visits and a stronger first impression of Riyadh as host.",k:["Profiles complete 30 days before arrival","Follow-up letters within 48 hours","Delegation feedback score"],when:"Jan – Nov 2027",with:"Events, Protocol, Security"},
+{i:"layers",t:"National Partner Engagement Framework",s:"Tiered contact plans for every partner",prob:"National team partners and federations differ in size and importance, but they compete for the same team's time.",idea:"Group partners into three tiers, with a set contact rhythm, a named owner and a short annual plan for each tier.",steps:["Agree tiering criteria with the Director","Tier every current partner and record it in the stakeholder map","Set contact cadence and owners","Review tiers each quarter"],impact:"Time goes where it matters most, and no partner goes quiet for months.",k:["100% of partners tiered","Contact cadence met","Annual plans agreed with Tier 1"],when:"Jan – Dec 2027",with:"Director IGR, Partnerships"},
+{i:"build",t:"Riyadh Embassy Briefing Series",s:"Quarterly briefings for the diplomatic community",prob:"Embassies in Riyadh help with visas, travel and ministry contacts, but often hear about EF plans late.",idea:"A short quarterly briefing for sports and cultural attachés: EF's calendar, delegation process, visa support and contacts.",steps:["Build an embassy contact list with titles in both languages","Hold the first briefing in Q1","Share a bilingual one-page summary after each session","Run a dedicated pre-Nations Cup briefing"],impact:"Earlier visa and travel coordination, and warm diplomatic channels before they are needed.",k:["Embassies attending","Visa issues raised early","Satisfaction with briefings"],when:"Feb, May, Oct 2027",with:"Protocol, Media & PR"},
+{i:"chart",t:"Stakeholder Intelligence Dashboard",s:"One live view of relationships and risks",prob:"Engagement logs, MOU status and visit plans usually sit in separate files, so preparing a meeting pack takes too long.",idea:"A Power BI dashboard on top of the engagement log and MOU tracker, refreshed weekly for the Director.",steps:["Standardise the engagement log fields","Connect the MOU tracker and visit calendar","Build views by region, partner tier and risk","Weekly refresh and short commentary"],impact:"Faster meeting preparation and early warning on stalled partnerships. See the concept in the work samples.",k:["Weekly refresh on time","Time to prepare a meeting pack","Stalled MOUs flagged early"],when:"Jan – Feb build, then weekly",with:"Strategy, IT / Data"},
+{i:"book",t:"Bilingual Protocol & Terminology Playbook",s:"Consistent Arabic and English in every document",prob:"Letters, MOUs and statements are drafted by different people, so titles, terms and tone vary between Arabic and English versions.",idea:"A short playbook with approved terminology, title formats, letter templates and holding statements in both languages.",steps:["Collect existing letters, MOUs and statements","Agree standard terms with Legal and Media & PR","Publish templates and a glossary","Update it after each major event"],impact:"Faster drafting, fewer review rounds and a consistent institutional voice.",k:["Templates in use","Review rounds per document","Turnaround time for bilingual documents"],when:"Jan – Apr 2027, then ongoing",with:"Legal, Media & PR"},
+{i:"globe",t:"Priority Market Briefs",s:"Short, regular notes on key markets",prob:"Decisions on partners and delegations need current knowledge of each market's government, regulation and gaming landscape.",idea:"A four-page brief per priority market each quarter: key government bodies, regulation, industry players and opportunities for EF.",steps:["Agree priority markets with the Director","Start with East Asia, building on my Tokyo industry training","Use a fixed template so briefs are easy to compare","Present findings in the monthly team meeting"],impact:"Better-prepared meetings and earlier sight of risks and opportunities.",k:["Briefs delivered on schedule","Briefs used in meeting packs","Opportunities identified"],when:"Quarterly",with:"Strategy, Partnerships"}];
+let pcur=0;
+const drawP=()=>{$('plist').innerHTML=PR.map((p,i)=>`<li><button class="pbtn" data-i="${i}" aria-pressed="${i===pcur}"><svg viewBox="0 0 44 44" style="color:var(--cy)">${ic[p.i]}</svg><span><b>${i+1}. ${p.t}</b><small>${p.s}</small></span></button></li>`).join('');
+const p=PR[pcur];$('pdet').innerHTML=`<div class="kick">Initiative ${pcur+1} of ${PR.length}</div><h3>${p.t}</h3><div class="pgrid"><div><h4>The challenge</h4><p>${p.prob}</p></div><div><h4>The proposal</h4><p>${p.idea}</p></div><div><h4>How to deliver it</h4><ol class="steps">${p.steps.map(x=>`<li>${x}</li>`).join('')}</ol></div><div><h4>Expected impact</h4><p>${p.impact}</p><h4 style="margin-top:16px">How we measure it</h4><div class="kpis">${p.k.map(x=>`<span>${x}</span>`).join('')}</div></div></div><div class="meta"><span>Timing: <b>${p.when}</b></span><span>Work with: <b>${p.with}</b></span></div>`};
+drawP();
+$('plist').addEventListener('click',e=>{const b=e.target.closest('.pbtn');if(b){pcur=+b.dataset.i;drawP()}});
+
+/* roadmap */
+const MO=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const RW=[["1 · Delegation readiness",[[0,3,"Design package"],[6,8,"Pilot at EWC"],[8,11,"Full rollout for ENC"]]],["2 · Partner framework",[[0,2,"Tier partners"],[2,12,"Contact cadence and partner plans"]]],["3 · Embassy briefings",[[1,2,"Briefing 1"],[4,5,"Briefing 2"],[9,10,"Pre-ENC"]]],["4 · Dashboard",[[0,2,"Build"],[2,12,"Weekly reporting to the Director"]]],["5 · Protocol playbook",[[0,4,"Draft and approve"],[4,12,"In use and updated"]]],["6 · Market briefs",[[2,3,"East Asia"],[5,6,"Europe"],[8,9,"Americas"],[11,12,"Review"]]]];
+$('rm').innerHTML=`<div class="rm-head"><span></span><div class="months">${MO.map(m=>`<span>${m}</span>`).join('')}</div></div>`+RW.map((r,ri)=>`<div class="rm-row"><b>${r[0]}</b><div class="track">${r[1].map((b,bi)=>`<button class="bar w${ri%4}" data-r="${ri}" data-b="${bi}" style="left:${(b[0]/12*100).toFixed(2)}%;width:${((b[1]-b[0])/12*100).toFixed(2)}%" title="${b[2]}">${b[2]}</button>`).join('')}${ri===0?`<div class="ms" style="left:${(6/12*100).toFixed(2)}%"><span>EWC (Jul–Aug)</span></div><div class="ms" style="left:${(10/12*100).toFixed(2)}%"><span>Nations Cup (Nov)</span></div>`:`<div class="ms" style="left:50%"></div><div class="ms" style="left:${(10/12*100).toFixed(2)}%"></div>`}</div></div>`).join('');
+const rinfo=(ri,bi)=>{const b=RW[ri][1][bi];$('rminfo').innerHTML=`<b>${RW[ri][0]}</b> · ${b[2]} · ${MO[b[0]]} – ${MO[Math.min(b[1],12)-1]} 2027. See Initiative ${ri+1} above for the full proposal.`};
+$('rm').addEventListener('click',e=>{const b=e.target.closest('.bar');if(b)rinfo(+b.dataset.r,+b.dataset.b)});rinfo(0,1);
+
+/* matrix */
+const QS={"Manage closely":"Highest priority. Regular one-to-one contact, early sight of decisions, and the Director involved directly.","Keep satisfied":"High influence but less day-to-day interest. Short, well-timed updates and no surprises.","Keep informed":"Interested but less influential. Regular newsletters, event briefings and clear points of contact.","Monitor":"Low priority for now. Watch for changes in role or interest and review each quarter."};
+const MX=[["Ministries & government entities",82,88],["Regulators",40,80],["National team partners",88,64],["Embassies",68,58],["Int'l sport bodies",36,60],["Publishers & clubs",74,34],["Media & PR",58,26],["Academia & research",22,18]];
+const quad=(x,y)=>y>=50?(x>=50?"Manage closely":"Keep satisfied"):(x>=50?"Keep informed":"Monitor");
+let mcur=0;const drawM=()=>{$('mx').querySelectorAll('.dotb').forEach(n=>n.remove());$('mx').insertAdjacentHTML('beforeend',MX.map((m,i)=>`<button class="dotb" style="left:${m[1]}%;top:${100-m[2]}%" aria-pressed="${i===mcur}" data-i="${i}" aria-label="${m[0]}">${i+1}</button>`).join(''));
+const m=MX[mcur],q=quad(m[1],m[2]);$('mxinfo').innerHTML=`<span class="k">${q}</span><h3>${m[0].replace('&','&amp;')}</h3><p style="margin:10px 0 0">${QS[q]}</p><ol style="margin:16px 0 0;font-size:15px;color:var(--mute)">${MX.map(x=>`<li>${x[0].replace('&','&amp;')}</li>`).join('')}</ol>`};
+drawM();$('mx').addEventListener('click',e=>{const b=e.target.closest('.dotb');if(b){mcur=+b.dataset.i;drawM()}});
+
+/* dashboard */
+const PD={Q1:{k:[[46,"+12"],[9,"+2"],[4,"+4"],[91,"+3"]],r:[["GCC & Middle East",14],["Europe",11],["East Asia",9],["Americas",6],["Africa",4],["South Asia",2]],p:[["Identified",18],["In discussion",11],["Drafting",6],["Signed",4],["Executing",3]]},
+Q2:{k:[[63,"+17"],[12,"+3"],[7,"+3"],[94,"+3"]],r:[["GCC & Middle East",17],["Europe",15],["East Asia",13],["Americas",9],["Africa",6],["South Asia",3]],p:[["Identified",22],["In discussion",14],["Drafting",8],["Signed",6],["Executing",5]]},
+Q3:{k:[[88,"+25"],[15,"+3"],[19,"+12"],[96,"+2"]],r:[["GCC & Middle East",22],["Europe",21],["East Asia",18],["Americas",14],["Africa",8],["South Asia",5]],p:[["Identified",25],["In discussion",16],["Drafting",9],["Signed",8],["Executing",7]]}};
+const KL=["Engagements logged","Active MOUs and agreements","Delegations hosted","Follow-ups on time (%)"];let per="Q2";
+const drawD=()=>{const d=PD[per];$('periods').innerHTML=Object.keys(PD).map(k=>`<button class="f" data-v="${k}" aria-pressed="${k===per}">${k} 2027 (sample)</button>`).join('');
+$('kpi').innerHTML=d.k.map((k,i)=>`<div><strong>${k[0]}${i===3?'%':''}</strong><small>${KL[i]}</small><div class="up">${k[1]}${i===3?' pts':''} vs previous quarter</div></div>`).join('');
+const mxr=Math.max(...d.r.map(x=>x[1])),mxp=d.p[0][1];
+$('reg').innerHTML=d.r.map(x=>`<div class="hb"><span>${x[0]}</span><div class="t"><i style="width:${(x[1]/mxr*100).toFixed(1)}%"></i></div><b>${x[1]}</b></div>`).join('');
+$('pipe').innerHTML=d.p.map(x=>`<div class="hb"><span>${x[0]}</span><div class="t"><i style="width:${(x[1]/mxp*100).toFixed(1)}%"></i></div><b>${x[1]}</b></div>`).join('')};
+drawD();$('periods').addEventListener('click',e=>{const b=e.target.closest('.f');if(b){per=b.dataset.v;drawD()}});
+
+/* stakeholder map */
+const S=[
+{n:"Ministries & government entities",r:122,a:-90,c:"#7b2ff7",k:"Government",why:"Set national priorities and approve major events",cad:"Weekly during event build-up",ask:"Alignment with national strategy, timely updates"},
+{n:"Regulators",r:122,a:-10,c:"#7b2ff7",k:"Government",why:"Visas, permits, broadcasting and data rules",cad:"As needed, weekly near events",ask:"Complete documents, early notice"},
+{n:"National team partners",r:122,a:70,c:"#5fd3c4",k:"International",why:"Build and represent national teams for the Nations Cup",cad:"Weekly",ask:"Timelines, support programmes, visibility"},
+{n:"Embassies",r:190,a:150,c:"#7b2ff7",k:"Government",why:"Open doors with foreign governments and help with delegations",cad:"Monthly, more around visits",ask:"Advance agendas, correct protocol"},
+{n:"Int'l sport bodies",r:190,a:212,c:"#5fd3c4",k:"International",why:"Shape rules and legitimacy of esports globally",cad:"Monthly / at forums",ask:"Governance standards, joint initiatives"},
+{n:"Publishers & clubs",r:190,a:262,c:"#a9acd0",k:"Industry",why:"Own the games and the teams that compete",cad:"Event-based",ask:"Commercial terms, scheduling"},
+{n:"Media & PR",r:190,a:20,c:"#a9acd0",k:"Media",why:"Carry EF's message to the public and partners",cad:"With every major announcement",ask:"Accurate, timely, bilingual statements"}];
+let sp='',nd='';
+S.forEach((s,i)=>{const x=300+s.r*Math.cos(s.a*Math.PI/180),y=215+s.r*Math.sin(s.a*Math.PI/180);s.x=x;s.y=y;
+sp+=`<line x1="300" y1="215" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}"/>`;
+const anc=x<255?'end':x>345?'start':'middle',dx=anc==='end'?-14:anc==='start'?14:0,dy=anc==='middle'?(y<215?-16:26):5;
+nd+=`<g class="node" tabindex="0" role="button" data-i="${i}" aria-label="${s.n}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="18" fill="transparent"/><circle class="dot" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9" fill="${s.c}" stroke="var(--paper)" stroke-width="3"/><text x="${(x+dx).toFixed(1)}" y="${(y+dy).toFixed(1)}" text-anchor="${anc}">${s.n.replace('&','&amp;')}</text></g>`});
+$('spokes').innerHTML=sp;$('nodes').innerHTML=nd;
+const pick=i=>{const s=S[i];document.querySelectorAll('.node').forEach(g=>g.classList.toggle('on',+g.dataset.i===i));
+$('panel').innerHTML=`<span class="k">${s.k}</span><h3>${s.n.replace('&','&amp;')}</h3><dl><dt>Why they matter</dt><dd>${s.why}</dd><dt>Contact rhythm</dt><dd>${s.cad}</dd><dt>What they need</dt><dd>${s.ask}</dd></dl>`};
+document.querySelectorAll('.node').forEach(g=>{g.addEventListener('click',()=>pick(+g.dataset.i));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(+g.dataset.i)}})});
+pick(2);
+
+/* context */
+const C=[["Oct 2023","Foundation launched in Riyadh alongside the Esports World Cup"],["Feb 2026","Renamed Esports Foundation by the Council of Ministers"],["Jul–Aug 2026","Esports World Cup held in Paris, its first edition outside Riyadh"],["2027","Esports World Cup returns to Riyadh",1],["Nov 2027","First Esports Nations Cup in Riyadh, national teams from around the world",1]];
+$('ctx').innerHTML=C.map(c=>`<div class="${c[2]?'hot':''}"><b>${c[0]}</b><p>${c[1]}</p></div>`).join('');
+
+/* fit */
+const F=[
+["Act as the working-level liaison with government representatives and regulatory bodies","Two years as Government Relations Specialist at the General Authority for Statistics (GASTAT), coordinating with government entities on the Saudi Population Census Program","Experience","record"],
+["Prepare briefings, background notes and meeting packs","News editing, strategic and institutional communication at the Saudi Press Agency; news-writing coursework","Briefing note","brief"],
+["Coordinate delegations, official visits and bilateral meetings","One-year, in-person diploma in International Communication &amp; Diplomatic Protocol (SPA)","Visit plan","visit"],
+["Draft and track partnership proposals and MOUs","PMP-certified; two years at GASTAT tracking progress, risks and reporting with government stakeholders","MOU tracker","mou"],
+["Maintain the stakeholder map and engagement log","CDMP data management; Power BI, SQL, Excel; built my own Power BI dashboard on Saudi e-payments","Stakeholder map","map"],
+["Monitor joint initiatives and report progress and risks","Two years of progress reporting on a national government programme at GASTAT; Certified Governance Specialist (CGS)","MOU tracker","mou"],
+["Support communication across languages and cultures","Native Arabic and fluent English; MA Applied Linguistics; two months of in-person training in video game and digital content localization at the Middlebury Institute of International Studies (USA); bilingual glossary of diplomatic and esports terms","Glossary","language"],
+["Support participation in international forums","Three weeks in person in Tokyo with the Japanese games industry; in-person training at Lancaster University (UK) and the Middlebury Institute of International Studies (USA)","Event brief","forum"],
+["Exposure to esports, gaming or technology","Japan Game Business Bootcamp in Tokyo; video game localization training at the Middlebury Institute of International Studies (USA); game design coursework; AI programmes with SDAIA, Apple and IBM","Experience","record"],
+["Contribute to EF's international engagement strategy and market plans","Six initiative proposals and a 2027 roadmap prepared for this application; market analysis from in-person industry training in Tokyo","Proposals","proposals"],["Align messaging with government priorities, with Media &amp; PR","Trained at the national news agency on institutional communication and institutional excellence","Event brief","forum"]];
+$('fitrows').innerHTML=F.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td><a class="tag t4" href="#${['map','matrix','dash','brief','visit','mou','log','forum'].includes(r[3])?'samples':r[3]}" data-t="${r[3]}">${r[2]}</a></td></tr>`).join('');
+
+/* tabs */
+const SP=[
+["Diplomatic protocol","Coordinate delegations, official visits and bilateral meetings","Order of precedence, receiving lines, seating, gifts and letters of appreciation","Official visit"],
+["International communication skills","Engage international stakeholders across cultures","Adapting tone and message for partners from different countries and institutions","Stakeholder map"],
+["Strategic communication","Align messaging with government priorities, with Media &amp; PR","Key messages, holding statements and joint statements for official engagements","Event brief"],
+["Institutional and corporate communication","Act as working-level liaison with government entities","Formal correspondence, official letters and institutional tone in Arabic and English","Briefing note"],
+["News writing and editing","Prepare briefings, background notes and meeting packs","Clear, accurate and well-sourced writing that leads with what matters","Briefing note"],
+["Institutional excellence","Monitor joint initiatives and report progress and risks","Performance indicators, quality standards and structured follow-up","MOU tracker"]];
+$('spa').innerHTML=SP.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td><span class="tag t1">${r[3]}</span></td></tr>`).join('');
+const T=[["map","Stakeholder map"],["matrix","Priority matrix"],["dash","Dashboard concept"],["brief","Briefing note"],["visit","Official visit"],["mou","MOU tracker"],["log","Engagement log"],["forum","Event brief"]];
+$('tabs').innerHTML=T.map((t,i)=>`<button class="tab" role="tab" id="t-${t[0]}" aria-controls="p-${t[0]}" aria-selected="${i===0}">${t[1]}</button>`).join('');
+const open=k=>{T.forEach(t=>{$('t-'+t[0]).setAttribute('aria-selected',t[0]===k);$('p-'+t[0]).hidden=t[0]!==k})};
+T.forEach(t=>$('t-'+t[0]).addEventListener('click',()=>open(t[0])));
+$('tabs').addEventListener('keydown',e=>{const i=T.findIndex(t=>$('t-'+t[0]).getAttribute('aria-selected')==='true');let j=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:-9;if(j===-9)return;j=(j+T.length)%T.length;open(T[j][0]);$('t-'+T[j][0]).focus()});
+document.querySelectorAll('a[data-t]').forEach(a=>a.addEventListener('click',()=>{if(T.some(t=>t[0]===a.dataset.t))open(a.dataset.t)}));
+
+const A=[["09:30","Arrival and protocol welcome at the entrance","Protocol"],["10:00","Courtesy call with EF leadership","CEO office"],["10:45","Bilateral working session: national team support, timelines, knowledge exchange","IGR"],["12:30","Lunch hosted by the Director","IGR"],["14:00","Walkthrough of competition and operations plans","Events"],["15:15","Review of next steps and joint working group","IGR + Legal"],["16:00","Photo and departure","Protocol"]];
+$('agenda').innerHTML=A.map(a=>`<li><time>${a[0]}</time><span>${a[1]}</span><small>${a[2]}</small></li>`).join('');
+
+const st={d:["Drafting","t1"],n:["Negotiating","t4"],s:["Signed · executing","t3"],p:["Paused","t2"]},rk={L:["Low","t3"],M:["Medium","t4"],H:["High","t2"]};
+const M=[["National federation, East Asia","MOU: coaching &amp; talent exchange","d","Legal review of draft 2","15 Jan","L"],["International sports body","Letter of intent: event cooperation","n","Agree branding clauses","22 Jan","M"],["Embassy cultural office, Europe","Joint cultural programme at an EF event","s","Q1 progress report","31 Mar","L"],["National team partner, Latin America","Partner agreement: travel &amp; logistics","n","Confirm visa support plan","05 Feb","H"],["University consortium","Research on the esports economy","p","Confirm budget line","TBC","H"]];
+$('mou').innerHTML=M.map(m=>`<tr><td><b>${m[0]}</b></td><td>${m[1]}</td><td><span class="tag ${st[m[2]][1]}">${st[m[2]][0]}</span></td><td>${m[3]}</td><td style="white-space:nowrap">${m[4]}</td><td><span class="tag ${rk[m[5]][1]}">${rk[m[5]][0]}</span></td></tr>`).join('');
+
+const L=[["02 Dec","Ministry of Sport, Country X","Government","Call to confirm visit dates and delegation size","Send draft agenda by 05 Dec"],["28 Nov","Embassy of Country Y","Government","Courtesy meeting with new sports attaché","Add to monthly contact list"],["25 Nov","National federation, East Asia","International","Comments received on MOU draft 2","Pass to Legal"],["20 Nov","Publisher partner","Industry","Asked about national team event dates","Share confirmed calendar"],["18 Nov","International sports body","International","Panel invitation for the Director","Confirm with Director's office"]];
+const types=["All","Government","International","Industry"];let cur="All";
+const drawLog=()=>{$('log').innerHTML=L.filter(l=>cur==="All"||l[2]===cur).map(l=>`<tr><td style="white-space:nowrap">${l[0]}</td><td><b>${l[1]}</b></td><td>${l[2]}</td><td>${l[3]}</td><td>${l[4]}</td></tr>`).join('');
+$('filters').querySelectorAll('.f').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===cur))};
+$('filters').innerHTML=types.map(t=>`<button class="f" data-v="${t}">${t}</button>`).join('');
+$('filters').addEventListener('click',e=>{const b=e.target.closest('.f');if(b){cur=b.dataset.v;drawLog()}});drawLog();
+
+const G=[["Memorandum of understanding","مذكرة تفاهم","Partnerships"],["Letter of intent","خطاب نوايا","Partnerships"],["Bilateral meeting","اجتماع ثنائي","Meetings"],["Courtesy call","زيارة مجاملة","Official visits"],["Head of delegation","رئيس الوفد","Protocol"],["Order of precedence","ترتيب الأسبقية","Protocol"],["Joint statement","بيان مشترك","Media &amp; PR"],["Holding statement","بيان مبدئي","Media &amp; PR"],["Stakeholders","الجهات ذات العلاقة","Engagement"],["National team","المنتخب الوطني","Esports"],["Esports","الرياضات الإلكترونية","Esports"],["Localization","التوطين","Games"]];
+$('gloss').innerHTML=G.map(g=>`<tr><td>${g[0]}</td><td class="ar">${g[1]}</td><td>${g[2]}</td></tr>`).join('');
+
+const P=[["Order of precedence","Seating, speaking order and receiving lines follow the rank of each delegate."],["Titles and names","Confirmed in writing before the visit, in both languages."],["Flags and name cards","Correct flags, correct order, bilingual cards on every seat."],["Gifts","Appropriate to the guest's culture, exchanged at the close."],["Follow-up","Thank-you letters within 48 hours, signed at the right level."]];
+$('proto').innerHTML=P.map(p=>`<li><b>${p[0]}</b>${p[1]}</li>`).join('');
+
+const D=[["30","days","Understand",["Review all active MOUs, partner files and the stakeholder map","Meet Media &amp; PR, Legal, Events and Protocol","Attend key meetings with the Director","Learn EF's approval and escalation routes"]],["60","days","Take ownership",["Run the engagement log and MOU tracker","Prepare briefing notes and meeting packs independently","Coordinate a first official visit end to end","Agree partner tiers with the Director"]],["90","days","Contribute",["Present two of the proposed initiatives for approval","Deliver the first priority market brief","Launch the stakeholder dashboard","Support the 2027 delegation calendar"]]];
+$('plantiles').innerHTML=D.map(d=>`<div><div class="d">${d[0]}<small>${d[1]}</small></div><h3>${d[2]}</h3><ul>${d[3].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+
+const R=[
+["2021 – 2023","Government Relations Specialist · General Authority for Statistics (GASTAT)","Two years in government relations on the Saudi Population Census Program: working-level coordination with government entities, stakeholder engagement, preparing meetings and follow-up, and tracking and reporting progress within the programme management office.","Government relations, stakeholder engagement, reporting"],
+["2026 – 2027","Postgraduate Diploma, International Communication &amp; Diplomatic Protocol · Saudi Press Agency (SPA)","One year, full-time, in person (in progress, ends April 2027). Training in international relations, government relations and communication: diplomatic protocol, strategic and institutional communication, news editing and institutional excellence.","International &amp; government relations, protocol, messaging"],
+["2026","Japan Game Business Bootcamp · Saudi Digital Academy with JCCME, Tokyo, Japan","Three weeks in person, learning how the Japanese games industry works and how business relationships are built across cultures.","International markets, gaming industry"],
+["Jun – Jul 2026","Video Games &amp; Digital Content Localization · Middlebury Institute of International Studies, Monterey, USA","Two months of in-person training in the digital games industry: localizing and adapting video games and digital content for audiences from other cultures, and how games are designed.","Gaming industry, international markets, cross-cultural communication"],
+["Apr – May 2026","Corpus Linguistics · Lancaster University, Lancaster, UK","One month of in-person professional training in reading and analysing language data, in an international academic environment.","Research and analysis, international environments"],
+["Training","Apple Academy · AI Foundation Program","In-person programme on artificial intelligence foundations and how AI is applied in real products.","Technology exposure"],
+["Training","SDAIA AI Bootcamps · Saudi Data &amp; AI Authority","In-person bootcamps on data and artificial intelligence with Saudi Arabia&#39;s national data authority.","Government entities, technology"],
+["2023 – 2026","MA Applied Linguistics · Qassim University","GPA 4.53 / 5. Graduated March 2026.","Language, cross-cultural communication"],
+
+["2017 – 2020","BA English Language &amp; Translation · Qassim University","GPA 4.78 / 5.","English language and communication"]];
+$('tl').innerHTML=R.map(r=>`<div class="row"><div class="when">${r[0]}</div><div><h3>${r[1]}</h3><p>${r[2]}</p><span class="rel">Relevance: ${r[3]}</span></div></div>`).join('');
+
+const K=[["Professional certifications",["Project Management Professional (PMP)® · PMI · 2025","Certified Data Management Professional (CDMP), Associate · DAMA International · 2026","Certified Governance Specialist (CGS) · Governance Academy · 2025","Fellow (GAFM) · Global Academy of Finance &amp; Management · 2025"]],["Core competencies",["International relations","Government relations","Stakeholder engagement","Partnership management","MOU drafting and tracking","Delegation and official visit coordination","Diplomatic protocol","Briefing notes and meeting packs","Regulatory monitoring","Cross-cultural communication","Arabic (native)","English (fluent)"]],["Tools and training",["Power BI","SQL","Python","Tableau","Qlik","Excel","Apple Academy AI Foundation","SDAIA AI bootcamps","IBM AI Programs (2026)","Video game localization · Middlebury Institute (USA)","Corpus linguistics · Lancaster University (UK)"]]];
+
+$('skills').innerHTML=K.map(k=>`<div><h3>${k[0]}</h3><div class="chips">${k[1].map(s=>`<span>${s}</span>`).join('')}</div></div>`).join('');
+
+document.documentElement.classList.add('js');
+{const pr=document.getElementById('prog');const up=()=>{const h=document.documentElement;const m=h.scrollHeight-h.clientHeight;pr.style.width=(m>0?h.scrollTop/m*100:0)+'%'};addEventListener('scroll',up,{passive:true});up();}
+{const els=document.querySelectorAll('.band .wrap > *');
+ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}},{rootMargin:'0px 0px -8% 0px'});els.forEach(el=>{el.classList.add('rv');io.observe(el)})}}
+{const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ document.querySelectorAll('.figs strong').forEach(el=>{const t=el.textContent,mm=t.match(/^([\d.]+)(.*)$/);if(!mm||red)return;const end=parseFloat(mm[1]),dec=(mm[1].split('.')[1]||'').length,rest=mm[2];const t0=performance.now()+700,dur=1100;
+ const step=now=>{const k=Math.min(1,Math.max(0,(now-t0)/dur)),v=end*(1-Math.pow(1-k,3));el.textContent=v.toFixed(dec)+rest;if(k<1)requestAnimationFrame(step)};el.textContent=(0).toFixed(dec)+rest;requestAnimationFrame(step)})}
+
+{const sh=document.getElementById('shards');if(sh&&!matchMedia('(prefers-reduced-motion: reduce)').matches){addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;sh.style.transform=`translate(${x*-24}px,${y*-18}px)`},{passive:true})}}
+}</script>
+</body>
+</html>
