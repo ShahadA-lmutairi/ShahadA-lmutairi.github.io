@@ -245,13 +245,35 @@ footer{padding:30px 0 40px;font-size:12.8px;color:var(--muted);text-align:center
 .natl b{display:block;color:var(--ink);font-size:15px}.natl span{font-size:13px;color:var(--muted)}
 .natl i{white-space:nowrap;font-style:normal;font-size:11px;font-weight:800;background:var(--okbg);color:var(--ok);padding:2px 8px;border-radius:12px;margin-left:6px;vertical-align:middle}
 @media(max-width:900px){.intl-head{grid-template-columns:1fr 1fr}.trip,.natl{grid-template-columns:1fr}}
+/* spa */
+.spa{position:relative;overflow:hidden;background:linear-gradient(150deg,#0d131a,var(--ink) 55%,#22344a);color:#fff;border-radius:20px;padding:40px;display:grid;grid-template-columns:1.2fr 1fr;gap:36px}
+.spa:before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(240,168,28,.28),transparent 70%);right:-140px;top:-160px}
+.spa .ar-t{font-family:"Noto Naskh Arabic",Tahoma,serif;font-size:30px;color:var(--amber);font-weight:700;line-height:1.3}
+.spa h3{font-family:var(--head);font-size:clamp(24px,3vw,32px);margin:6px 0 10px;line-height:1.15}
+.spa .org{font-size:16px;color:#dfe6ee}.spa .org b{color:#fff}
+.spa .tags2{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.spa .tags2 span{font-size:12.5px;font-weight:800;padding:5px 12px;border-radius:20px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2)}
+.spa .tags2 span.hl{background:var(--amber);color:var(--ink);border-color:var(--amber)}
+.spa .prog{margin-top:8px}.spa .prog small{display:flex;justify-content:space-between;font-size:12.5px;color:#a9b6c4}
+.spa .pbar{height:10px;border-radius:6px;background:rgba(255,255,255,.12);overflow:hidden;margin:6px 0}
+.spa .pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--amber),#ffd27a);border-radius:6px;transition:width 1.8s ease}
+.spa.in .pbar i{width:67%}
+.mods{display:grid;gap:10px;position:relative}
+.mods div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:12px 14px}
+.mods b{display:block;font-size:14.5px}.mods span{font-size:12.8px;color:#b9c5d1}
+.mods em{font-style:normal;font-size:11px;font-weight:800;color:var(--amber);letter-spacing:.6px}
+.use{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:22px}
+.use .card{border-top:4px solid var(--amber)}
+.use .card h3{font-size:16.5px}.use .card p{font-size:14px}
+@media(max-width:900px){.spa{grid-template-columns:1fr;padding:26px}.use{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.spa .pbar i{width:67%}}
 </style>
 </head>
 <body>
 <div id="prog"></div>
 <nav id="nav"><div class="in">
  <a class="brand" href="#top">Shahad <span>Almutairi</span></a>
- <a class="l" href="#wsp">WSP</a><a class="l" href="#principles">Principles</a><a class="l" href="#future">Future Ready</a><a class="l" href="#fit">Fit</a><a class="l" href="#supervision">Supervision</a><a class="l" href="#work">Work samples</a><a class="l" href="#experience">Experience</a><a class="l" href="#intl">International</a><a class="l" href="#plan">90 days</a><a class="l" href="#creds">Credentials</a>
+ <a class="l" href="#wsp">WSP</a><a class="l" href="#principles">Principles</a><a class="l" href="#future">Future Ready</a><a class="l" href="#fit">Fit</a><a class="l" href="#supervision">Supervision</a><a class="l" href="#work">Work samples</a><a class="l" href="#experience">Experience</a><a class="l" href="#intl">International</a><a class="l" href="#spa">SPA</a><a class="l" href="#plan">90 days</a><a class="l" href="#creds">Credentials</a>
  <a class="cta" href="Shahad_Almutairi_CV_WSP.pdf" target="_blank" rel="noopener">CV (PDF)</a>
 </div></nav>
 
@@ -270,7 +292,7 @@ footer{padding:30px 0 40px;font-size:12.8px;color:var(--muted);text-align:center
    <div>
     <div class="eyebrow">Graduate (Saudi National) · WSP Middle East · Riyadh</div>
     <h1>Ready to learn construction supervision, <em>from the site up.</em></h1>
-    <p class="lead">I am a PMP-certified Saudi graduate with a 4-month Graduate Development Program (GDP) placement on a national program at GASTAT. I track progress, risks and actions, write clear reports in Arabic and English, and keep records in order. This portfolio shows how I would bring those skills to a supervision team in Riyadh.</p>
+    <p class="lead">I am a PMP-certified Saudi graduate with a 4-month Graduate Development Program (GDP) placement on a national program at GASTAT. I am completing a full-time diploma at the Saudi Press Agency, I write clear reports in Arabic and English, and I keep records in order. This portfolio shows how I would bring those skills to a supervision team in Riyadh.</p>
     <div class="btns">
      <a class="btn p" href="#wsp">Why WSP ↓</a><a class="btn s" href="#work">Work samples</a>
      <a class="btn s" href="Shahad_Almutairi_CV_WSP.pdf" target="_blank" rel="noopener">Download CV</a>
@@ -602,15 +624,44 @@ footer{padding:30px 0 40px;font-size:12.8px;color:var(--muted);text-align:center
  </div>
  <div class="label rv" style="margin-top:30px">Also in person, in Saudi Arabia</div>
  <div class="natl">
-  <div class="rv"><b>Postgraduate Diploma, International Communication &amp; Diplomatic Protocol <i>IN PERSON</i></b><span>Saudi Press Agency (SPA) · 1 year, full-time · Apr 2026 – Apr 2027</span></div>
+  <div class="rv"><b><a href="#spa" style="color:inherit">Postgraduate Diploma, International Communication &amp; Diplomatic Protocol</a> <i>IN PERSON</i></b><span>Saudi Press Agency (SPA) · 1 year, full-time · Apr 2026 – Apr 2027</span></div>
   <div class="rv"><b>AI Fundamentals &amp; AI Productivity Bootcamps <i>IN PERSON</i></b><span>Saudi Data &amp; AI Authority (SDAIA) · 2026</span></div>
   <div class="rv"><b>AI Foundation Program <i>IN PERSON</i></b><span>Apple Academy · 2026</span></div>
  </div>
 </div></section>
 
+<!-- SPA -->
+<section id="spa"><div class="wrap">
+ <div class="sh rv"><div class="num">09 · SPA DIPLOMA</div><div><h2>A full year at the Kingdom's official news agency</h2><p class="sub">My postgraduate diploma at the Saudi Press Agency (SPA) trains me to communicate the way government and major clients expect: accurate, formal, bilingual and on protocol. This is the communication a supervision consultant uses every day with its client.</p></div></div>
+ <div class="spa rv" id="spabox">
+  <div style="position:relative">
+   <div class="ar-t">وكالة الأنباء السعودية · واس</div>
+   <h3>Postgraduate Diploma in International Communication &amp; Diplomatic Protocol</h3>
+   <div class="org"><b>Saudi Press Agency (SPA)</b>, Riyadh · the official news agency of the Kingdom</div>
+   <div class="tags2"><span class="hl">IN PERSON</span><span class="hl">FULL-TIME</span><span>1 YEAR</span><span>APR 2026 – APR 2027</span><span>POSTGRADUATE</span></div>
+   <div class="prog"><small><span>Program progress</span><span>Apr 2026 → Apr 2027</span></small><div class="pbar"><i></i></div><small><span>About two-thirds complete</span><span>Expected completion: Apr 2027</span></small></div>
+   <p style="color:#c6d0da;font-size:15px;margin:18px 0 0">Built on top of a master's in applied linguistics, this diploma gives me professional training in international relations, government relations and communication, with daily practice writing, editing and translating to agency standards.</p>
+  </div>
+  <div class="mods">
+   <div><em>COMMUNICATION</em><b>Strategic &amp; institutional communication</b><span>Corporate messaging, official statements and stakeholder communication</span></div>
+   <div><em>IMC203</em><b>International Communication Skills</b><span>Communicating across cultures and with international partners</span></div>
+   <div><em>PROTOCOL</em><b>Diplomatic protocol &amp; government relations</b><span>Official visits, meetings and formal engagement with government entities</span></div>
+   <div><em>IMC102 · IMC103</em><b>News writing &amp; editing</b><span>Leads, headlines, attribution, press releases and fault-checking real news reports</span></div>
+   <div><em>EXCELLENCE</em><b>Institutional excellence</b><span>Quality and performance standards for public institutions</span></div>
+  </div>
+ </div>
+ <div class="label rv" style="margin-top:30px">How it serves a supervision team at WSP</div>
+ <div class="use">
+  <div class="card rv"><h3>Client reports</h3><p>Monthly and weekly reports written clearly for client leadership, in Arabic and English, with the facts checked before they go out.</p></div>
+  <div class="card rv"><h3>Official letters</h3><p>Formal correspondence to government clients and authorities, for example permit requests, written to the right tone and format.</p></div>
+  <div class="card rv"><h3>Visits &amp; protocol</h3><p>Support for site visits and meetings with officials: agendas, briefing notes, minutes and follow-up actions.</p></div>
+  <div class="card rv"><h3>Public notices</h3><p>Clear bilingual notices for road closures and diversions, so the community knows what to expect.</p></div>
+ </div>
+</div></section>
+
 <!-- 05 PLAN -->
-<section id="plan"><div class="wrap">
- <div class="sh rv"><div class="num">09 · FIRST 90 DAYS</div><div><h2>How I would start on the project</h2><p class="sub">A realistic plan for a graduate: learn fast, be useful early, and take on more as I earn trust.</p></div></div>
+<section id="plan" class="alt"><div class="wrap">
+ <div class="sh rv"><div class="num">10 · FIRST 90 DAYS</div><div><h2>How I would start on the project</h2><p class="sub">A realistic plan for a graduate: learn fast, be useful early, and take on more as I earn trust.</p></div></div>
  <div class="plan">
   <div class="card rv"><h3>Learn the project</h3><ul><li>Complete site HSE induction and get my site pass.</li><li>Read the contract roles, ITPs and quality plan.</li><li>Shadow inspectors across civil, MEP and HSE.</li><li>Learn the document control system and naming rules.</li></ul></div>
   <div class="card rv"><h3>Own small tasks</h3><ul><li>Keep the IR and NCR logs up to date daily.</li><li>Draft the weekly progress report for review.</li><li>Track submittals past their review target.</li><li>Prepare meeting minutes and action lists.</li></ul></div>
@@ -620,7 +671,7 @@ footer{padding:30px 0 40px;font-size:12.8px;color:var(--muted);text-align:center
 
 <!-- 06 CREDENTIALS -->
 <section id="creds"><div class="wrap">
- <div class="sh rv"><div class="num">10 · CREDENTIALS</div><div><h2>Education, certifications and training</h2></div></div>
+ <div class="sh rv"><div class="num">11 · CREDENTIALS</div><div><h2>Education, certifications and training</h2></div></div>
  <div class="grid g2">
   <div class="card rv"><div class="label">Certifications</div>
    <div class="cred"><span class="badge">PMP®</span><div><h4>Project Management Professional</h4><p>Project Management Institute (PMI) · 2025</p></div></div>
@@ -673,7 +724,7 @@ function onS(){var h=document.documentElement,p=h.scrollTop/(h.scrollHeight-h.cl
 addEventListener('scroll',onS,{passive:true});onS();
 function bars(root){(root||document).querySelectorAll('.bars .tr i').forEach(function(i){i.style.width=i.dataset.w+'%'})}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
-document.querySelectorAll('.rv,.flow,#scurve,#gantt,#tl').forEach(function(el){io.observe(el)});
+document.querySelectorAll('.rv,.flow,#scurve,#gantt,#tl,#spabox').forEach(function(el){io.observe(el)});
 /* counters */
 var done=false;function count(){if(done)return;done=true;document.querySelectorAll('[data-c]').forEach(function(b){var t=+b.dataset.c,d=+(b.dataset.d||0),s=performance.now();(function f(n){var k=Math.min((n-s)/1400,1);b.textContent=(t*(1-Math.pow(1-k,3))).toFixed(d);if(k<1)requestAnimationFrame(f)})(s)})}
 setTimeout(count,500);
