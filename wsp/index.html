@@ -180,13 +180,44 @@ footer{padding:30px 0 40px;font-size:12.8px;color:var(--muted);text-align:center
  section{padding:64px 0}.contact{padding:28px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}#line path{stroke-dashoffset:0}#line circle{opacity:1}.sc{stroke-dashoffset:0}.gb{transform:none}}
+/* wsp focus */
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:26px}
+.fact{background:var(--ink);color:#fff;border-radius:14px;padding:22px;position:relative;overflow:hidden}
+.fact:after{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle,rgba(240,168,28,.35),transparent 70%)}
+.fact b{display:block;font-family:var(--head);font-size:34px;color:var(--amber);line-height:1.1}
+.fact span{font-size:13.5px;color:#c6d0da}
+.tl{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:10px}
+.tl:before{content:"";position:absolute;left:0;right:0;top:18px;height:3px;background:#e2e6eb}
+.tl .bar{position:absolute;left:0;top:18px;height:3px;width:0;background:var(--amber);transition:width 2s ease}
+.tl.in .bar{width:100%}
+.tl div.ev{position:relative;padding:40px 14px 0 0}
+.tl div.ev:before{content:"";position:absolute;top:10px;left:0;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--amber)}
+.tl .ev small{font-weight:700;color:var(--amb);font-size:12.5px;letter-spacing:.4px}
+.tl .ev h4{margin:4px 0;font-size:15px;color:var(--ink);line-height:1.35}
+.tl .ev p{margin:0;font-size:13.3px;color:var(--muted)}
+.pr{display:grid;grid-template-columns:1fr 40px 1fr;align-items:stretch;gap:0;margin-bottom:12px}
+.pr .w{background:var(--ink);color:#fff;border-radius:12px 0 0 12px;padding:18px 20px}
+.pr .w small{color:var(--amber);font-weight:700;font-size:11.5px;letter-spacing:1px;text-transform:uppercase}
+.pr .w p{margin:4px 0 0;font-size:15px;font-weight:600;line-height:1.45}
+.pr .arr{background:var(--amber);display:grid;place-items:center;font-weight:800;color:var(--ink)}
+.pr .me{background:#fff;border:1px solid var(--line);border-left:none;border-radius:0 12px 12px 0;padding:18px 20px;font-size:14.4px;color:#3b4754}
+.pr .me b{color:var(--ink)}
+.fr{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.fr .card{border-top:4px solid var(--amber);cursor:pointer}
+.fr .card .lens{font-family:var(--head);font-size:22px;font-weight:700;color:var(--ink)}
+.fr .card .more{max-height:0;overflow:hidden;transition:max-height .5s ease}
+.fr .card.open .more{max-height:400px}
+.fr .card .tg{font-size:12.5px;color:var(--blue);font-weight:700;margin-top:8px}
+@media(max-width:900px){.facts,.fr{grid-template-columns:1fr 1fr}.tl{grid-template-columns:1fr}.tl:before,.tl .bar{display:none}.tl div.ev{padding:0 0 18px 28px}.tl div.ev:before{top:4px}.pr{grid-template-columns:1fr}.pr .w{border-radius:12px 12px 0 0}.pr .arr{padding:6px}.pr .me{border-left:1px solid var(--line);border-top:none;border-radius:0 0 12px 12px}}
+@media(max-width:520px){.facts,.fr{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.tl .bar{width:100%}}
 </style>
 </head>
 <body>
 <div id="prog"></div>
 <nav id="nav"><div class="in">
  <a class="brand" href="#top">Shahad <span>Almutairi</span></a>
- <a class="l" href="#fit">Fit</a><a class="l" href="#supervision">Supervision</a><a class="l" href="#work">Work samples</a><a class="l" href="#experience">Experience</a><a class="l" href="#plan">90 days</a><a class="l" href="#creds">Credentials</a>
+ <a class="l" href="#wsp">WSP</a><a class="l" href="#principles">Principles</a><a class="l" href="#future">Future Ready</a><a class="l" href="#fit">Fit</a><a class="l" href="#supervision">Supervision</a><a class="l" href="#work">Work samples</a><a class="l" href="#experience">Experience</a><a class="l" href="#plan">90 days</a><a class="l" href="#creds">Credentials</a>
  <a class="cta" href="Shahad_Almutairi_CV_WSP.pdf" target="_blank" rel="noopener">CV (PDF)</a>
 </div></nav>
 
@@ -207,7 +238,7 @@ footer{padding:30px 0 40px;font-size:12.8px;color:var(--muted);text-align:center
     <h1>Ready to learn construction supervision, <em>from the site up.</em></h1>
     <p class="lead">I am a PMP-certified Saudi graduate with a 4-month Graduate Development Program (GDP) placement on a national program at GASTAT. I track progress, risks and actions, write clear reports in Arabic and English, and keep records in order. This portfolio shows how I would bring those skills to a supervision team in Riyadh.</p>
     <div class="btns">
-     <a class="btn p" href="#work">See work samples ↓</a>
+     <a class="btn p" href="#wsp">Why WSP ↓</a><a class="btn s" href="#work">Work samples</a>
      <a class="btn s" href="Shahad_Almutairi_CV_WSP.pdf" target="_blank" rel="noopener">Download CV</a>
     </div>
    </div>
@@ -236,9 +267,53 @@ footer{padding:30px 0 40px;font-size:12.8px;color:var(--muted);text-align:center
  <span>Progress reporting</span><span>Inspection requests</span><span>NCR tracking</span><span>Document control</span><span>RFIs &amp; submittals</span><span>HSE awareness</span><span>Risk &amp; action logs</span><span>Arabic–English reports</span><span>PMP®</span>
 </div></div>
 
+<!-- WSP FOCUS -->
+<section id="wsp"><div class="wrap">
+ <div class="sh rv"><div class="num">01 · WSP IN THE KINGDOM</div><div><h2>Why WSP, and why this program</h2><p class="sub">Before writing this application, I studied WSP's work in Saudi Arabia, its purpose and its strategy. Here is what I learned and where I fit.</p></div></div>
+ <div class="facts rv">
+  <div class="fact"><b>69,000+</b><span>people worldwide in WSP's global team</span></div>
+  <div class="fact"><b>3,000+</b><span>professionals in WSP's Middle East business</span></div>
+  <div class="fact"><b>176 km</b><span>Riyadh Metro: six driverless lines where WSP assured system safety</span></div>
+  <div class="fact"><b>8</b><span>main Middle East offices, including Riyadh and Jeddah</span></div>
+ </div>
+ <p class="pull rv">WSP Middle East says supporting Saudization and homegrown talent is its responsibility. This graduate role is that promise in practice, and I want to be part of it.</p>
+ <div class="card rv" style="padding:30px">
+  <div class="label">WSP in Saudi Arabia · a timeline I followed</div>
+  <div class="tl" id="tl"><span class="bar"></span>
+   <div class="ev"><small>RIYADH METRO</small><h4>System safety assurance</h4><p>Safety assessors covered design, construction and operation of a 176 km network now past 200M journeys.</p></div>
+   <div class="ev"><small>MAY 2025</small><h4>Project management services, Riyadh</h4><p>Contract with Abdullah Alrajhi Holding for a large mixed-use development.</p></div>
+   <div class="ev"><small>AUG 2026</small><h4>Director of Infrastructure, Riyadh</h4><p>New regional lead for Transport &amp; Infrastructure, based in Riyadh.</p></div>
+   <div class="ev"><small>SEP 2026</small><h4>King Fahd International Airport</h4><p>Design contract for terminal expansion, facilities and access roads in Dammam.</p></div>
+   <div class="ev"><small>SEP 2026</small><h4>IJGlobal Awards</h4><p>Named Technical Adviser of the Year 2025 for the Middle East and North Africa.</p></div>
+  </div>
+ </div>
+</div></section>
+
+<!-- PRINCIPLES -->
+<section id="principles" class="alt"><div class="wrap">
+ <div class="sh rv"><div class="num">02 · GUIDING PRINCIPLES</div><div><h2>WSP's principles, and how I already work by them</h2><p class="sub">WSP's purpose is to future-proof cities and environments. Its guiding principles shape how its people work every day. Each one below is matched to something real from my background.</p></div></div>
+ <div class="pr rv"><div class="w"><small>Safety</small><p>Safety every time, with everyone, in everything we do.</p></div><div class="arr">→</div><div class="me"><b>My part:</b> I build safety into every record I design. My portfolio includes a pre-pour checklist where the pour cannot be released until safe access and edge protection are confirmed, and an HSE dashboard that tracks near misses as a positive reporting culture.</div></div>
+ <div class="pr rv"><div class="w"><small>Integrity</small><p>Honesty, integrity and transparency with colleagues and clients.</p></div><div class="arr">→</div><div class="me"><b>My part:</b> On a national census program at GASTAT, I kept stakeholder logs complete and reported progress and risks to the PMO accurately. A supervision report is only useful when it is honest.</div></div>
+ <div class="pr rv"><div class="w"><small>Future-focused</small><p>Anticipate change and challenge the status quo.</p></div><div class="arr">→</div><div class="me"><b>My part:</b> I built LinguAlyzer, a tool that automates translation quality checks, and I trained in AI with SDAIA, Apple Academy and IBM. I look for ways to turn manual checking into simple digital tools.</div></div>
+ <div class="pr rv"><div class="w"><small>Our people</small><p>Attract, develop and engage the best people.</p></div><div class="arr">→</div><div class="me"><b>My part:</b> I keep investing in myself: PMP®, CDMP, CGS, a master's with GPA 4.53/5, and in-person programs in the USA, UK and Japan. I will bring the same habit of learning to the site.</div></div>
+ <div class="pr rv"><div class="w"><small>Accountability</small><p>Act responsibly and manage the business as if it were our own.</p></div><div class="arr">→</div><div class="me"><b>My part:</b> I follow every action to closure with an owner and a date. On site, that means no IR, NCR or submittal is left without a next step.</div></div>
+</div></section>
+
+<!-- FUTURE READY -->
+<section id="future"><div class="wrap">
+ <div class="sh rv"><div class="num">03 · FUTURE READY</div><div><h2>WSP's Future Ready lenses, applied to a supervision site</h2><p class="sub">Future Ready is WSP's program for designing for tomorrow as well as today, through four lenses: Climate, Society, Technology and Resources. These are my graduate-level ideas for using each one in daily supervision work. Tap a card to open it.</p></div></div>
+ <div class="fr">
+  <div class="card rv"><div class="label">Lens 1</div><div class="lens">Climate</div><p>Riyadh's heat and rare but heavy rain affect site work.</p><div class="more"><ul style="padding-left:18px;font-size:14px;color:#3b4754"><li>Add heat-stress checks to the daily site diary in summer months.</li><li>Flag drainage and culvert inspections before the rainy season in the look-ahead.</li></ul><div class="tg">Links to: HSE dashboard</div></div></div>
+  <div class="card rv"><div class="label">Lens 2</div><div class="lens">Society</div><p>Road and utility works change how people move around the city.</p><div class="more"><ul style="padding-left:18px;font-size:14px;color:#3b4754"><li>Prepare clear bilingual (Arabic/English) notices for traffic diversions.</li><li>Log public complaints with owners and closure dates, like any other action.</li></ul><div class="tg">Links to: bilingual summary</div></div></div>
+  <div class="card rv"><div class="label">Lens 3</div><div class="lens">Technology</div><p>WSP's strategy puts digital first in project delivery.</p><div class="more"><ul style="padding-left:18px;font-size:14px;color:#3b4754"><li>Move IR/NCR and submittal logs into one live dashboard (Power BI).</li><li>Auto-flag records past the review target for the weekly report.</li></ul><div class="tg">Links to: QA/QC register</div></div></div>
+  <div class="card rv"><div class="label">Lens 4</div><div class="lens">Resources</div><p>Rework wastes material, time and money.</p><div class="more"><ul style="padding-left:18px;font-size:14px;color:#3b4754"><li>Group NCRs by root cause to show where rework repeats.</li><li>Track rejected materials so suppliers fix problems early.</li></ul><div class="tg">Links to: document control</div></div></div>
+ </div>
+ <p class="note rv">These are learning ideas from a graduate, not claims about how WSP runs its projects.</p>
+</div></section>
+
 <!-- 01 FIT -->
 <section id="fit" class="alt"><div class="wrap">
- <div class="sh rv"><div class="num">01 · ROLE FIT</div><div><h2>Every responsibility in the posting, matched to evidence</h2><p class="sub">I am not an engineer, and I don't pretend to be. The role is open to project management and business graduates, and its daily work rests on support, documentation, reporting and teamwork. That is where I can add value from day one while I learn the technical side.</p></div></div>
+ <div class="sh rv"><div class="num">04 · ROLE FIT</div><div><h2>Every responsibility in the posting, matched to evidence</h2><p class="sub">I am not an engineer, and I don't pretend to be. The role is open to project management and business graduates, and its daily work rests on support, documentation, reporting and teamwork. That is where I can add value from day one while I learn the technical side.</p></div></div>
  <div class="tw rv"><table>
   <thead><tr><th style="width:30%">What the role asks</th><th>What I bring</th><th style="width:16%">Proof</th></tr></thead>
   <tbody>
@@ -256,7 +331,7 @@ footer{padding:30px 0 40px;font-size:12.8px;color:var(--muted);text-align:center
 
 <!-- 02 SUPERVISION -->
 <section id="supervision"><div class="wrap">
- <div class="sh rv"><div class="num">02 · HOW SUPERVISION WORKS</div><div><h2>What I've learned about the supervision consultant's job</h2><p class="sub">Before applying, I studied how a supervision team protects the client: work is checked against the approved design, every check leaves a record, and nothing is closed without evidence.</p></div></div>
+ <div class="sh rv"><div class="num">05 · HOW SUPERVISION WORKS</div><div><h2>What I've learned about the supervision consultant's job</h2><p class="sub">Before applying, I studied how a supervision team protects the client: work is checked against the approved design, every check leaves a record, and nothing is closed without evidence.</p></div></div>
  <p class="pull rv">The supervision consultant is the client's eyes on site. The records it keeps are what turn an inspection into proof.</p>
  <div class="flow rv">
   <div><b>1</b><h4>Approved ITP</h4><p>Inspection &amp; test plan sets hold and witness points.</p></div>
@@ -275,7 +350,7 @@ footer{padding:30px 0 40px;font-size:12.8px;color:var(--muted);text-align:center
 
 <!-- 03 WORK SAMPLES -->
 <section id="work" class="alt"><div class="wrap">
- <div class="sh rv"><div class="num">03 · WORK SAMPLES</div><div><h2>Six deliverables a supervision graduate prepares</h2><p class="sub">Built by me on a <b>fictional</b> project, "Package N-04: Northern Corridor Interchange, Riyadh". All names and figures are illustrative.</p></div></div>
+ <div class="sh rv"><div class="num">06 · WORK SAMPLES</div><div><h2>Six deliverables a supervision graduate prepares</h2><p class="sub">Built by me on a <b>fictional</b> project, "Package N-04: Northern Corridor Interchange, Riyadh". All names and figures are illustrative.</p></div></div>
  <div class="tabs rv" id="tabs">
   <button class="on" data-p="rep">Weekly progress report</button>
   <button data-p="qa">QA/QC register</button>
@@ -433,7 +508,7 @@ footer{padding:30px 0 40px;font-size:12.8px;color:var(--muted);text-align:center
 
 <!-- 04 EXPERIENCE -->
 <section id="experience"><div class="wrap">
- <div class="sh rv"><div class="num">04 · EXPERIENCE</div><div><h2>Four months on a national program</h2><p class="sub">Government Relations Specialist, General Authority for Statistics (GASTAT), Saudi Population Census Program · Graduate Development Program (GDP) · Mar – Jul 2023 (4 months)</p></div></div>
+ <div class="sh rv"><div class="num">07 · EXPERIENCE</div><div><h2>Four months on a national program</h2><p class="sub">Government Relations Specialist, General Authority for Statistics (GASTAT), Saudi Population Census Program · Graduate Development Program (GDP) · Mar – Jul 2023 (4 months)</p></div></div>
  <div class="grid g3 star">
   <div class="card hov rv"><div class="label">Coordination</div><h3>Keeping joint work on schedule</h3><dl>
    <dt>S</dt><dd>Several teams and partner entities fed into shared deliverables.</dd>
@@ -455,7 +530,7 @@ footer{padding:30px 0 40px;font-size:12.8px;color:var(--muted);text-align:center
 
 <!-- 05 PLAN -->
 <section id="plan" class="alt"><div class="wrap">
- <div class="sh rv"><div class="num">05 · FIRST 90 DAYS</div><div><h2>How I would start on the project</h2><p class="sub">A realistic plan for a graduate: learn fast, be useful early, and take on more as I earn trust.</p></div></div>
+ <div class="sh rv"><div class="num">08 · FIRST 90 DAYS</div><div><h2>How I would start on the project</h2><p class="sub">A realistic plan for a graduate: learn fast, be useful early, and take on more as I earn trust.</p></div></div>
  <div class="plan">
   <div class="card rv"><h3>Learn the project</h3><ul><li>Complete site HSE induction and get my site pass.</li><li>Read the contract roles, ITPs and quality plan.</li><li>Shadow inspectors across civil, MEP and HSE.</li><li>Learn the document control system and naming rules.</li></ul></div>
   <div class="card rv"><h3>Own small tasks</h3><ul><li>Keep the IR and NCR logs up to date daily.</li><li>Draft the weekly progress report for review.</li><li>Track submittals past their review target.</li><li>Prepare meeting minutes and action lists.</li></ul></div>
@@ -465,7 +540,7 @@ footer{padding:30px 0 40px;font-size:12.8px;color:var(--muted);text-align:center
 
 <!-- 06 CREDENTIALS -->
 <section id="creds"><div class="wrap">
- <div class="sh rv"><div class="num">06 · CREDENTIALS</div><div><h2>Education, certifications and training</h2></div></div>
+ <div class="sh rv"><div class="num">09 · CREDENTIALS</div><div><h2>Education, certifications and training</h2></div></div>
  <div class="grid g2">
   <div class="card rv"><div class="label">Certifications</div>
    <div class="cred"><span class="badge">PMP®</span><div><h4>Project Management Professional</h4><p>Project Management Institute (PMI) · 2025</p></div></div>
@@ -492,8 +567,8 @@ footer{padding:30px 0 40px;font-size:12.8px;color:var(--muted);text-align:center
  <div class="contact rv">
   <div>
    <div class="eyebrow">Why WSP</div>
-   <h2 style="margin-top:12px">I want to learn on the projects that are changing Riyadh</h2>
-   <p>WSP's safety assurance work on the Riyadh Metro showed me how a consultant protects a city-scale project. I want to start my career in that kind of team, where careful records and clear reporting matter every day.</p>
+   <h2 style="margin-top:12px">I want to start my career where Riyadh's future is being built</h2>
+   <p>WSP assured the safety of the Riyadh Metro, is growing its infrastructure leadership in Riyadh, and invests in Saudi talent. I want to learn supervision in that team, bring careful records and clear bilingual reporting from day one, and grow with WSP as the Kingdom delivers its next landmark projects.</p>
    <div class="btns"><a class="btn p" href="Shahad_Almutairi_CV_WSP.pdf" target="_blank" rel="noopener">Download CV (PDF)</a><a class="btn s" href="Shahad_Almutairi_CV_WSP.docx">CV (Word)</a></div>
   </div>
   <div>
@@ -517,7 +592,7 @@ function onS(){var h=document.documentElement,p=h.scrollTop/(h.scrollHeight-h.cl
 addEventListener('scroll',onS,{passive:true});onS();
 function bars(root){(root||document).querySelectorAll('.bars .tr i').forEach(function(i){i.style.width=i.dataset.w+'%'})}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
-document.querySelectorAll('.rv,.flow,#scurve,#gantt').forEach(function(el){io.observe(el)});
+document.querySelectorAll('.rv,.flow,#scurve,#gantt,#tl').forEach(function(el){io.observe(el)});
 /* counters */
 var done=false;function count(){if(done)return;done=true;document.querySelectorAll('[data-c]').forEach(function(b){var t=+b.dataset.c,d=+(b.dataset.d||0),s=performance.now();(function f(n){var k=Math.min((n-s)/1400,1);b.textContent=(t*(1-Math.pow(1-k,3))).toFixed(d);if(k<1)requestAnimationFrame(f)})(s)})}
 setTimeout(count,500);
@@ -527,6 +602,8 @@ function openTab(p){document.querySelectorAll('#tabs button').forEach(function(b
  var pn=document.getElementById('p-'+p);pn.querySelectorAll('#scurve,#gantt').forEach(function(e){e.classList.add('in')});if(p==='hse')setTimeout(function(){bars(pn)},80)}
 document.querySelectorAll('#tabs button').forEach(function(b){b.onclick=function(){openTab(b.dataset.p)}});
 document.querySelectorAll('a[data-tab]').forEach(function(a){a.addEventListener('click',function(){openTab(a.dataset.tab)})});
+/* future ready cards */
+document.querySelectorAll('.fr .card').forEach(function(c){c.onclick=function(){c.classList.toggle('open')}});
 /* checklist */
 var items=document.querySelectorAll('#chk li'),pill=document.getElementById('chkpill'),bar=document.getElementById('chkbar'),msg=document.getElementById('chkmsg');
 items.forEach(function(li){li.onclick=function(){li.classList.toggle('on');var n=document.querySelectorAll('#chk li.on').length;pill.textContent=n+' / '+items.length+' checked';bar.style.width=(n/items.length*100)+'%';
