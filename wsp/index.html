@@ -220,13 +220,38 @@ footer{padding:30px 0 40px;font-size:12.8px;color:var(--muted);text-align:center
 #cmt td:first-child b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--amber);font-size:12px}
 .verdict{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px;padding:14px 16px;border-radius:10px;background:var(--ambbg);font-size:14.3px}
 @media(max-width:900px){.dwgwrap{grid-template-columns:1fr}}
+/* intl training */
+.intl-head{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px}
+.intl-head div{background:var(--ink);color:#fff;border-radius:14px;padding:18px 20px}
+.intl-head b{display:block;font-family:var(--head);font-size:34px;color:var(--amber);line-height:1.1}
+.intl-head span{font-size:13.5px;color:#c6d0da}
+.trip{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.tcard{position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.tcard:hover{transform:translateY(-6px);box-shadow:0 24px 44px -24px rgba(18,24,32,.35)}
+.tcard .band{background:linear-gradient(150deg,var(--ink),var(--steel));color:#fff;padding:22px 22px 18px;position:relative}
+.tcard .flag{font-size:40px;line-height:1}
+.tcard .cty{font-family:var(--head);font-size:13px;letter-spacing:1.4px;text-transform:uppercase;color:var(--amber);font-weight:700;margin-top:10px}
+.tcard .city{font-size:14px;color:#c6d0da}
+.tcard .ip{position:absolute;top:18px;right:18px;background:var(--amber);color:var(--ink);font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:20px;letter-spacing:.3px}
+.tcard .body{padding:20px 22px 22px}
+.tcard h3{font-family:var(--head);font-size:19px;margin:0 0 4px;color:var(--ink);line-height:1.3}
+.tcard .org{font-size:14px;color:var(--blue);font-weight:600;margin-bottom:12px}
+.tcard .meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tcard .meta span{font-size:12px;font-weight:700;background:#f2f4f7;color:var(--ink);padding:4px 10px;border-radius:6px}
+.tcard .why{font-size:14px;color:#3b4754;border-top:1px dashed var(--line);padding-top:12px;margin:0}
+.tcard .why b{color:var(--ink)}
+.natl{margin-top:22px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.natl div{border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:10px;padding:14px 16px;background:#fff}
+.natl b{display:block;color:var(--ink);font-size:15px}.natl span{font-size:13px;color:var(--muted)}
+.natl i{white-space:nowrap;font-style:normal;font-size:11px;font-weight:800;background:var(--okbg);color:var(--ok);padding:2px 8px;border-radius:12px;margin-left:6px;vertical-align:middle}
+@media(max-width:900px){.intl-head{grid-template-columns:1fr 1fr}.trip,.natl{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div id="prog"></div>
 <nav id="nav"><div class="in">
  <a class="brand" href="#top">Shahad <span>Almutairi</span></a>
- <a class="l" href="#wsp">WSP</a><a class="l" href="#principles">Principles</a><a class="l" href="#future">Future Ready</a><a class="l" href="#fit">Fit</a><a class="l" href="#supervision">Supervision</a><a class="l" href="#work">Work samples</a><a class="l" href="#experience">Experience</a><a class="l" href="#plan">90 days</a><a class="l" href="#creds">Credentials</a>
+ <a class="l" href="#wsp">WSP</a><a class="l" href="#principles">Principles</a><a class="l" href="#future">Future Ready</a><a class="l" href="#fit">Fit</a><a class="l" href="#supervision">Supervision</a><a class="l" href="#work">Work samples</a><a class="l" href="#experience">Experience</a><a class="l" href="#intl">International</a><a class="l" href="#plan">90 days</a><a class="l" href="#creds">Credentials</a>
  <a class="cta" href="Shahad_Almutairi_CV_WSP.pdf" target="_blank" rel="noopener">CV (PDF)</a>
 </div></nav>
 
@@ -552,9 +577,40 @@ footer{padding:30px 0 40px;font-size:12.8px;color:var(--muted);text-align:center
  </div>
 </div></section>
 
+<!-- INTERNATIONAL TRAINING -->
+<section id="intl" class="alt"><div class="wrap">
+ <div class="sh rv"><div class="num">08 · INTERNATIONAL TRAINING</div><div><h2>Trained in person on three continents</h2><p class="sub">WSP is a global team of 69,000+ people. I have already learned and worked alongside international teams in the USA, the UK and Japan, all in person, and I am comfortable in multicultural, English-speaking professional settings.</p></div></div>
+ <div class="intl-head rv">
+  <div><b>3</b><span>countries: USA, UK, Japan</span></div>
+  <div><b>3</b><span>continents: North America, Europe, Asia</span></div>
+  <div><b>3.5+</b><span>months of in-person training abroad</span></div>
+  <div><b>100%</b><span>of international programs attended in person</span></div>
+ </div>
+ <div class="trip">
+  <div class="tcard rv"><div class="band"><span class="ip">IN PERSON</span><div class="flag">🇺🇸</div><div class="cty">United States</div><div class="city">Monterey, California</div></div>
+   <div class="body"><h3>Video Games &amp; Digital Content Localization</h3><div class="org">Middlebury Institute of International Studies</div>
+   <div class="meta"><span>2 months</span><span>Jun – Jul 2026</span></div>
+   <p class="why"><b>What it shows:</b> two months of in-person study at a US graduate institute, covering game localization and game design alongside international classmates.</p></div></div>
+  <div class="tcard rv"><div class="band"><span class="ip">IN PERSON</span><div class="flag">🇬🇧</div><div class="cty">United Kingdom</div><div class="city">Lancaster, England</div></div>
+   <div class="body"><h3>Corpus Linguistics</h3><div class="org">Lancaster University</div>
+   <div class="meta"><span>1 month</span><span>Apr – May 2026</span></div>
+   <p class="why"><b>What it shows:</b> data-driven analysis of large text collections at a leading UK university, the same habit of checking evidence I bring to reports and registers.</p></div></div>
+  <div class="tcard rv"><div class="band"><span class="ip">IN PERSON</span><div class="flag">🇯🇵</div><div class="cty">Japan</div><div class="city">Tokyo</div></div>
+   <div class="body"><h3>Japan Game Business Bootcamp</h3><div class="org">Saudi Digital Academy &amp; JCCME</div>
+   <div class="meta"><span>3 weeks</span><span>2026</span></div>
+   <p class="why"><b>What it shows:</b> three weeks in Tokyo through a Saudi Digital Academy program with JCCME, learning about the Japanese game industry first-hand.</p></div></div>
+ </div>
+ <div class="label rv" style="margin-top:30px">Also in person, in Saudi Arabia</div>
+ <div class="natl">
+  <div class="rv"><b>Postgraduate Diploma, International Communication &amp; Diplomatic Protocol <i>IN PERSON</i></b><span>Saudi Press Agency (SPA) · 1 year, full-time · Apr 2026 – Apr 2027</span></div>
+  <div class="rv"><b>AI Fundamentals &amp; AI Productivity Bootcamps <i>IN PERSON</i></b><span>Saudi Data &amp; AI Authority (SDAIA) · 2026</span></div>
+  <div class="rv"><b>AI Foundation Program <i>IN PERSON</i></b><span>Apple Academy · 2026</span></div>
+ </div>
+</div></section>
+
 <!-- 05 PLAN -->
-<section id="plan" class="alt"><div class="wrap">
- <div class="sh rv"><div class="num">08 · FIRST 90 DAYS</div><div><h2>How I would start on the project</h2><p class="sub">A realistic plan for a graduate: learn fast, be useful early, and take on more as I earn trust.</p></div></div>
+<section id="plan"><div class="wrap">
+ <div class="sh rv"><div class="num">09 · FIRST 90 DAYS</div><div><h2>How I would start on the project</h2><p class="sub">A realistic plan for a graduate: learn fast, be useful early, and take on more as I earn trust.</p></div></div>
  <div class="plan">
   <div class="card rv"><h3>Learn the project</h3><ul><li>Complete site HSE induction and get my site pass.</li><li>Read the contract roles, ITPs and quality plan.</li><li>Shadow inspectors across civil, MEP and HSE.</li><li>Learn the document control system and naming rules.</li></ul></div>
   <div class="card rv"><h3>Own small tasks</h3><ul><li>Keep the IR and NCR logs up to date daily.</li><li>Draft the weekly progress report for review.</li><li>Track submittals past their review target.</li><li>Prepare meeting minutes and action lists.</li></ul></div>
@@ -564,7 +620,7 @@ footer{padding:30px 0 40px;font-size:12.8px;color:var(--muted);text-align:center
 
 <!-- 06 CREDENTIALS -->
 <section id="creds"><div class="wrap">
- <div class="sh rv"><div class="num">09 · CREDENTIALS</div><div><h2>Education, certifications and training</h2></div></div>
+ <div class="sh rv"><div class="num">10 · CREDENTIALS</div><div><h2>Education, certifications and training</h2></div></div>
  <div class="grid g2">
   <div class="card rv"><div class="label">Certifications</div>
    <div class="cred"><span class="badge">PMP®</span><div><h4>Project Management Professional</h4><p>Project Management Institute (PMI) · 2025</p></div></div>
@@ -579,8 +635,9 @@ footer{padding:30px 0 40px;font-size:12.8px;color:var(--muted);text-align:center
   </div>
  </div>
  <div class="grid g2" style="margin-top:20px">
-  <div class="card rv"><div class="label">International &amp; national training</div>
-   <div class="chips" style="margin-top:12px"><span>Middlebury Institute, USA (2 months)</span><span>Lancaster University, UK</span><span>Japan Game Business Bootcamp, Tokyo</span><span>Apple Academy AI Foundation</span><span>SDAIA AI Bootcamps</span><span>SIDF Academy: Institutional Excellence</span><span>IBM AI Programs</span><span>Tuwaiq Academy: Power BI</span><span>Simplilearn: Primavera P6</span></div></div>
+  <div class="card rv"><div class="label">Other training &amp; online learning</div>
+   <div class="chips" style="margin-top:12px"><span>IBM: AI Programs</span><span>eYouth &amp; IBM SkillsBuild: Pre-Agentic AI (online)</span><span>SIDF Academy: Institutional Excellence</span><span>Tuwaiq Academy: Power BI</span><span>Simplilearn: Primavera P6 (online)</span></div>
+   <p class="note" style="margin-top:12px">International and in-person programs are in <a href="#intl">section 08</a>.</p></div>
   <div class="card rv"><div class="label">Tools &amp; languages</div>
    <div class="chips" style="margin-top:12px"><span>Primavera P6</span><span>Excel</span><span>Word</span><span>PowerPoint</span><span>Outlook</span><span>Power BI</span><span>SQL</span><span>Python</span><span>Tableau</span><span>SDL Trados Studio</span><span>Arabic (native)</span><span>English (fluent)</span></div></div>
  </div>
