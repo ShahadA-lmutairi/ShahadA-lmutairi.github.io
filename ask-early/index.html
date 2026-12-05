@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اسأل مبكرًا | السكري وصحة العين · Ask Early | Diabetes & Your Eyes</title>
+<meta name="description" content="منصة توعوية تفاعلية عن السكري وصحة العين، مبنية على محتوى وزارة الصحة. An interactive bilingual awareness site on diabetes and eye health.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0d1a2d; --ink2:#3a465b; --muted:#6d778a; --line:#e3e7ee; --bg:#f6f8fa; --paper:#fff;
+  --teal:#0b5f7c; --teal2:#1688ad; --soft:#e8f3f7; --sun:#e9a23b; --sunsoft:#fdf4e6; --coral:#c2552d; --coralsoft:#fcefe9; --ok:#2e7d55; --oksoft:#e6f4ec;
+  --fs:17px; --shadow:0 1px 2px rgba(13,26,45,.04),0 10px 30px rgba(13,26,45,.07);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:var(--fs)}
+body{font-family:"IBM Plex Sans Arabic",Inter,sans-serif;color:var(--ink);background:var(--paper);line-height:1.75;-webkit-font-smoothing:antialiased}
+body.en{font-family:Inter,"IBM Plex Sans Arabic",sans-serif;line-height:1.65}
+.en .l-ar,body:not(.en) .l-en{display:none!important}
+a{color:var(--teal)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 26px}
+button{font-family:inherit}
+.skip{position:absolute;inset-inline-start:-999px}
+.skip:focus{inset-inline-start:10px;top:10px;background:#fff;padding:8px;z-index:99}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;border-radius:4px}
+
+/* TOP BAR */
+.top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.93);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.05rem;color:var(--ink);text-decoration:none}
+.logo svg{flex:none}
+.menu{display:flex;gap:22px;font-size:.85rem}
+.menu a{color:var(--ink2);text-decoration:none;font-weight:500}
+.menu a:hover{color:var(--teal)}
+.tools{display:flex;gap:8px;align-items:center}
+.pill{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:.8rem;font-weight:600;cursor:pointer;color:var(--ink)}
+.pill:hover{border-color:var(--teal2)}
+.pill.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* HERO */
+.hero{background:linear-gradient(180deg,#eef6f9 0%,#fff 100%);padding:70px 0 60px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.78rem;font-weight:600;color:var(--teal)}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--ok);display:inline-block}
+.hero h1{font-size:3.1rem;line-height:1.15;margin:18px 0 14px;font-weight:700;letter-spacing:-.01em}
+.en .hero h1{font-family:Fraunces,serif;font-weight:500;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--teal)}
+.hero p.lead{font-size:1.1rem;color:var(--ink2);max-width:540px}
+.cta{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;border:none;border-radius:10px;padding:13px 22px;font-size:.92rem;font-weight:600;cursor:pointer;text-decoration:none;transition:.2s}
+.btn.p{background:var(--teal);color:#fff}
+.btn.p:hover{background:#094f68}
+.btn.s{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn:hover{transform:translateY(-1px)}
+.eyeart{position:relative;display:grid;place-items:center}
+.eyeart svg{width:100%;max-width:440px}
+.pupil{transform-origin:220px 200px;animation:look 7s ease-in-out infinite}
+@keyframes look{0%,100%{transform:translate(0,0)}25%{transform:translate(14px,-4px)}50%{transform:translate(-12px,4px)}75%{transform:translate(4px,8px)}}
+.blink{transform-origin:220px 200px;animation:blink 6s infinite}
+@keyframes blink{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.08)}}
+
+/* SECTIONS */
+section{padding:90px 0}
+section.tint{background:var(--bg)}
+.sh{max-width:720px;margin-bottom:40px}
+.kick{font-size:.78rem;font-weight:700;letter-spacing:.08em;color:var(--teal);margin-bottom:8px}
+.en .kick{text-transform:uppercase;letter-spacing:.14em}
+.sh h2{font-size:2.2rem;line-height:1.25;font-weight:700}
+.en .sh h2{font-family:Fraunces,serif;font-weight:500}
+.sh p{color:var(--ink2);margin-top:10px;font-size:1.05rem}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:var(--shadow)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.reveal{opacity:0;transform:translateY(16px);transition:.7s ease}
+.reveal.in{opacity:1;transform:none}
+.src{font-size:.75rem;color:var(--muted);margin-top:10px}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.stat:before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:4px;background:var(--teal)}
+.stat:nth-child(2):before{background:var(--ok)}
+.stat:nth-child(3):before{background:var(--sun)}
+.stat:nth-child(4):before{background:var(--coral)}
+.stat .n{font-size:2.5rem;font-weight:700;line-height:1;font-family:Inter}
+.stat .t{color:var(--ink2);margin-top:10px;font-size:.92rem}
+.stat .s{font-size:.72rem;color:var(--muted);margin-top:10px}
+
+/* EYE EXPLORER */
+.explore{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.diagram{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow)}
+.diagram svg{width:100%;display:block}
+.hot{cursor:pointer}
+.hot circle.ring{fill:#fff;stroke:var(--teal);stroke-width:3;transition:.2s}
+.hot text{font:700 13px Inter;fill:var(--teal);pointer-events:none}
+.hot:focus{outline:none}
+.hot:hover circle.ring,.hot.on circle.ring{fill:var(--teal)}
+.hot:hover text,.hot.on text{fill:#fff}
+.hot .pulse{fill:none;stroke:var(--teal2);stroke-width:2;animation:pulse 2s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{0%{transform:scale(1);opacity:.8}100%{transform:scale(2.1);opacity:0}}
+.info{animation:fade .35s}
+.info .part{font-size:.8rem;font-weight:700;color:var(--muted)}
+.info h3{font-size:1.6rem;margin:4px 0 10px}
+.en .info h3{font-family:Fraunces,serif;font-weight:500}
+.info p{color:var(--ink2)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.chips button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-size:.82rem;font-weight:600;cursor:pointer;color:var(--ink2)}
+.chips button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* SIMULATOR */
+.sim{display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:center}
+.view{position:relative;border-radius:20px;overflow:hidden;box-shadow:0 20px 50px rgba(13,26,45,.15);aspect-ratio:16/10;background:#cfe6ee}
+.view svg{position:absolute;inset:0;width:100%;height:100%;transition:filter .5s}
+.spots{position:absolute;inset:0;pointer-events:none;transition:opacity .5s}
+.spots i{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(20,20,25,.85),rgba(20,20,25,0) 70%)}
+.vlabel{position:absolute;top:14px;inset-inline-start:14px;background:rgba(13,26,45,.78);color:#fff;padding:6px 12px;border-radius:8px;font-size:.78rem;font-weight:600}
+.slider{margin-top:20px}
+.slider input{width:100%;accent-color:var(--teal)}
+.ticks{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);margin-top:6px;font-weight:600}
+.stage{border-radius:16px;padding:22px;animation:fade .3s}
+.stage h3{font-size:1.25rem;margin-bottom:8px}
+.stage.s0{background:var(--oksoft)}
+.stage.s1{background:var(--sunsoft)}
+.stage.s2{background:var(--coralsoft)}
+
+/* CHECKER */
+.checker{background:var(--ink);color:#fff;border-radius:24px;padding:44px;display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.checker h2{font-size:2rem;line-height:1.3}
+.en .checker h2{font-family:Fraunces,serif;font-weight:500}
+.checker p{color:#b9c6d8}
+.q{margin-bottom:20px}
+.q .lab{font-size:.85rem;font-weight:600;color:#8fd0e6;margin-bottom:10px}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opts button{border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;border-radius:10px;padding:10px 16px;font-size:.88rem;font-weight:600;cursor:pointer;transition:.15s}
+.opts button:hover{border-color:#fff}
+.opts button.on{background:#fff;color:var(--ink);border-color:#fff}
+.result{background:#fff;color:var(--ink);border-radius:16px;padding:24px;min-height:200px;animation:fade .35s}
+.result .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;margin-bottom:12px}
+.result h3{font-size:1.3rem;margin-bottom:6px}
+.result p{color:var(--ink2)}
+.result .fine{font-size:.75rem;color:var(--muted);margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+
+/* MYTHS */
+.flip{perspective:1200px;height:250px;cursor:pointer}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .7s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;padding:26px;display:flex;flex-direction:column;justify-content:space-between}
+.flip .f{background:#fff;border:1px solid var(--line);box-shadow:var(--shadow)}
+.flip .b{background:var(--teal);color:#fff;transform:rotateY(180deg)}
+.flip .tag{display:inline-block;font-size:.72rem;font-weight:700;padding:4px 10px;border-radius:6px}
+.flip .f .tag{background:var(--coralsoft);color:var(--coral)}
+.flip .b .tag{background:rgba(255,255,255,.18);color:#fff}
+.flip .f h3{font-size:1.2rem;line-height:1.4}
+.flip .hint{font-size:.78rem;color:var(--muted)}
+.flip .b p{font-size:.95rem}
+
+/* WARN + PREVENT */
+.warn{background:var(--coralsoft);border:1px solid #f1cdbd;border-radius:20px;padding:30px}
+.warn h3{color:var(--coral);font-size:1.3rem;display:flex;gap:10px;align-items:center}
+.warn ul{list-style:none;margin-top:14px}
+.warn li{padding:8px 0;border-bottom:1px solid #f3d6c9;display:flex;gap:10px}
+.warn li:last-child{border:none}
+.warn li:before{content:"!";flex:none;width:22px;height:22px;border-radius:50%;background:var(--coral);color:#fff;display:grid;place-items:center;font:700 13px Inter;margin-top:3px}
+.prev{list-style:none}
+.prev li{display:flex;gap:14px;align-items:flex-start;padding:14px;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;cursor:pointer;background:#fff;transition:.2s}
+.prev li:hover{border-color:var(--teal2)}
+.prev .bx{flex:none;width:24px;height:24px;border-radius:7px;border:2px solid #c3cbd6;display:grid;place-items:center;color:#fff;font:700 14px Inter;margin-top:2px;transition:.2s}
+.prev li.done{background:var(--oksoft);border-color:#bfe0cc}
+.prev li.done .bx{background:var(--ok);border-color:var(--ok)}
+.prog{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin:6px 0 16px}
+.prog span{display:block;height:100%;background:var(--ok);width:0;transition:width .4s}
+
+/* QUIZ */
+.quiz{max-width:760px;margin:0 auto}
+.qcard{background:#fff;border:1px solid var(--line);border-radius:20px;padding:34px;box-shadow:var(--shadow)}
+.qtop{display:flex;justify-content:space-between;font-size:.82rem;color:var(--muted);font-weight:600;margin-bottom:14px}
+.qbar{height:6px;background:var(--line);border-radius:3px;margin-bottom:22px;overflow:hidden}
+.qbar span{display:block;height:100%;background:var(--teal);transition:width .4s}
+.qcard h3{font-size:1.35rem;line-height:1.45;margin-bottom:18px}
+.ans{display:grid;gap:10px}
+.ans button{text-align:start;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:14px 18px;font-size:.95rem;cursor:pointer;color:var(--ink);transition:.15s}
+.ans button:hover:not(:disabled){border-color:var(--teal2)}
+.ans button.right{border-color:var(--ok);background:var(--oksoft)}
+.ans button.wrong{border-color:var(--coral);background:var(--coralsoft)}
+.explain{margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--soft);color:var(--ink2);font-size:.92rem;animation:fade .3s}
+.qnav{display:flex;justify-content:flex-end;margin-top:18px}
+
+/* ASK CARD */
+.ask{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.note{background:#fffdf7;border:1px solid #efe3c8;border-radius:6px;padding:30px;box-shadow:0 18px 40px rgba(13,26,45,.1);position:relative;transform:rotate(-1deg)}
+.note:before{content:"";position:absolute;top:-12px;inset-inline-start:40%;width:90px;height:24px;background:rgba(233,162,59,.35);transform:rotate(2deg)}
+.note h3{font-size:1.2rem;margin-bottom:12px}
+.note ol{padding-inline-start:22px}
+.note li{padding:7px 0;border-bottom:1px dashed #e7dcc2}
+.note li:last-child{border:none}
+.help{display:flex;gap:16px;align-items:center;background:var(--soft);border-radius:16px;padding:20px;margin-top:20px}
+.help .num{font:700 2rem Inter;color:var(--teal)}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:10px;font-size:.9rem;transition:.35s;z-index:50}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+/* ABOUT PROJECT */
+.about{background:var(--ink);color:#c3cfdf}
+.about .sh h2{color:#fff}
+.about .sh p{color:#aebbd0}
+.about .kick{color:#8fd0e6}
+.about .card{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12);box-shadow:none;color:#c3cfdf}
+.about .card h3{color:#fff;font-size:1.05rem;margin-bottom:8px}
+.about .card .n{font:700 .8rem Inter;color:#8fd0e6;letter-spacing:.1em}
+.stack{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
+.stack span{font-size:.8rem;font-weight:600;padding:6px 12px;border-radius:7px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#fff}
+
+footer{background:#08121f;color:#8796ab;padding:40px 0;font-size:.82rem}
+footer .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:30px}
+footer h4{color:#fff;font-size:.9rem;margin-bottom:10px}
+footer a{color:#b9c6d8}
+footer ol{padding-inline-start:18px}
+footer li{margin-bottom:6px}
+
+@media (max-width:900px){
+  .hero .wrap,.explore,.sim,.checker,.grid2,.ask,footer .wrap{grid-template-columns:1fr}
+  .stats,.grid3{grid-template-columns:1fr 1fr}
+  .menu{display:none}.hero h1{font-size:2.3rem}.checker{padding:28px}
+}
+@media (max-width:560px){.stats,.grid3{grid-template-columns:1fr}}
+@media print{.top,.hero .cta,.toast{display:none}.reveal{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main"><span class="l-ar">انتقل للمحتوى</span><span class="l-en">Skip to content</span></a>
+
+<div class="top"><div class="wrap">
+  <a class="logo" href="#">
+    <svg width="34" height="34" viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#0b5f7c"/><path d="M7 20s5-8 13-8 13 8 13 8-5 8-13 8-13-8-13-8z" fill="#fff"/><circle cx="20" cy="20" r="5" fill="#0b5f7c"/><circle cx="22" cy="18" r="1.6" fill="#fff"/></svg>
+    <span class="l-ar">اسأل مبكرًا</span><span class="l-en">Ask Early</span>
+  </a>
+  <nav class="menu" aria-label="main">
+    <a href="#eye"><span class="l-ar">العين والسكري</span><span class="l-en">Your eye</span></a>
+    <a href="#sim"><span class="l-ar">كيف تتأثر الرؤية</span><span class="l-en">Vision</span></a>
+    <a href="#check"><span class="l-ar">متى أفحص؟</span><span class="l-en">When to check</span></a>
+    <a href="#myths"><span class="l-ar">خرافات</span><span class="l-en">Myths</span></a>
+    <a href="#quiz"><span class="l-ar">اختبر نفسك</span><span class="l-en">Quiz</span></a>
+  </nav>
+  <div class="tools">
+    <button class="pill" id="fsDown" aria-label="smaller text">A−</button>
+    <button class="pill" id="fsUp" aria-label="larger text">A+</button>
+    <button class="pill dark" id="langBtn"><span class="l-ar">English</span><span class="l-en">العربية</span></button>
+  </div>
+</div></div>
+
+<main id="main">
+<!-- HERO -->
+<header class="hero"><div class="wrap">
+  <div>
+    <span class="badge"><i></i><span class="l-ar">مبني على محتوى وزارة الصحة السعودية</span><span class="l-en">Based on Saudi Ministry of Health guidance</span></span>
+    <h1><span class="l-ar">عندك سكري؟<br><em>عيونك تستاهل سؤال مبكر.</em></span><span class="l-en">Living with diabetes?<br><em>Your eyes deserve an early question.</em></span></h1>
+    <p class="lead"><span class="l-ar">مرض العين السكري في بدايته عادةً بدون أي علامات. الفحص المنتظم هو الطريقة الوحيدة لاكتشافه مبكرًا، والاكتشاف المبكر يفرق كثير.</span><span class="l-en">Diabetic eye disease often has no early warning signs. Regular eye checks are the only way to catch it early, and catching it early makes a real difference.</span></p>
+    <div class="cta">
+      <a class="btn p" href="#check"><span class="l-ar">متى أحتاج فحص العين؟</span><span class="l-en">When do I need an eye check?</span> <span class="l-ar">←</span><span class="l-en">→</span></a>
+      <a class="btn s" href="#sim"><span class="l-ar">شوف كيف تتأثر الرؤية</span><span class="l-en">See how vision changes</span></a>
+    </div>
+  </div>
+  <div class="eyeart" aria-hidden="true">
+    <svg viewBox="0 0 440 400">
+      <defs><radialGradient id="ir" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#1688ad"/><stop offset=".7" stop-color="#0b5f7c"/><stop offset="1" stop-color="#083f53"/></radialGradient></defs>
+      <circle cx="220" cy="200" r="170" fill="#dcedf3"/>
+      <circle cx="220" cy="200" r="130" fill="none" stroke="#b9dbe7" stroke-width="2" stroke-dasharray="6 8"/>
+      <g class="blink">
+        <path d="M40 200s70-100 180-100 180 100 180 100-70 100-180 100S40 200 40 200z" fill="#fff" stroke="#0d1a2d" stroke-width="4"/>
+        <g class="pupil"><circle cx="220" cy="200" r="62" fill="url(#ir)"/><circle cx="220" cy="200" r="26" fill="#0d1a2d"/><circle cx="238" cy="182" r="10" fill="#fff"/></g>
+      </g>
+      <g transform="translate(300 60)"><rect width="118" height="44" rx="14" fill="#e9a23b"/><text x="59" y="28" text-anchor="middle" font-family="IBM Plex Sans Arabic" font-size="16" font-weight="700" fill="#0d1a2d">فحص سنوي</text></g>
+      <g transform="translate(26 300)"><rect width="128" height="44" rx="14" fill="#fff" stroke="#e3e7ee"/><circle cx="22" cy="22" r="9" fill="#2e7d55"/><path d="M17 22l4 4 7-8" stroke="#fff" stroke-width="2.5" fill="none"/><text x="78" y="28" text-anchor="middle" font-family="Inter" font-size="14" font-weight="700" fill="#0d1a2d">Ask early</text></g>
+    </svg>
+  </div>
+</div></header>
+
+<!-- STATS -->
+<section class="tint" id="facts"><div class="wrap reveal">
+  <div class="sh"><div class="kick"><span class="l-ar">ليش الموضوع مهم؟</span><span class="l-en">Why it matters</span></div><h2><span class="l-ar">أرقام تستاهل وقفة</span><span class="l-en">Numbers worth a pause</span></h2></div>
+  <div class="stats">
+    <div class="stat"><div class="n"><span data-count="1">0</span>/3</div><div class="t"><span class="l-ar">من مرضى السكري فوق 40 سنة لديهم بعض علامات اعتلال الشبكية السكري</span><span class="l-en">people with diabetes over 40 already have some signs of diabetic retinopathy</span></div><div class="s"><span class="l-ar">المصدر: وزارة الصحة</span><span class="l-en">Source: Saudi MoH</span></div></div>
+    <div class="stat"><div class="n"><span data-count="95">0</span>%</div><div class="t"><span class="l-ar">انخفاض في خطر العمى عند الاكتشاف والعلاج المبكر لاعتلال الشبكية</span><span class="l-en">lower risk of blindness when retinopathy is found and treated early</span></div><div class="s"><span class="l-ar">المصدر: وزارة الصحة</span><span class="l-en">Source: Saudi MoH</span></div></div>
+    <div class="stat"><div class="n"><span data-count="5.3" data-dec="1">0</span>M</div><div class="t"><span class="l-ar">بالغ في السعودية مصابون بالسكري (20–79 سنة) في 2024</span><span class="l-en">adults in Saudi Arabia (20–79) living with diabetes in 2024</span></div><div class="s"><span class="l-ar">المصدر: أطلس السكري، الاتحاد الدولي للسكري</span><span class="l-en">Source: IDF Diabetes Atlas</span></div></div>
+    <div class="stat"><div class="n"><span data-count="43.6" data-dec="1">0</span>%</div><div class="t"><span class="l-ar">من المصابين بالسكري في المملكة لم يُشخَّصوا بعد</span><span class="l-en">of people with diabetes in the Kingdom are undiagnosed</span></div><div class="s"><span class="l-ar">المصدر: أطلس السكري، الاتحاد الدولي للسكري</span><span class="l-en">Source: IDF Diabetes Atlas</span></div></div>
+  </div>
+</div></section>
+
+<!-- EYE EXPLORER -->
+<section id="eye"><div class="wrap reveal">
+  <div class="sh"><div class="kick"><span class="l-ar">تعرّف على عينك</span><span class="l-en">Explore your eye</span></div><h2><span class="l-ar">كيف يأثر السكري على أجزاء العين؟</span><span class="l-en">How can diabetes affect the eye?</span></h2><p><span class="l-ar">اضغط على الأرقام في الرسم لتعرف أكثر.</span><span class="l-en">Tap the numbers on the diagram to learn more.</span></p></div>
+  <div class="explore">
+    <div class="diagram">
+      <svg viewBox="0 0 520 380" role="img" aria-label="Eye cross-section">
+        <ellipse cx="270" cy="190" rx="200" ry="160" fill="#fdf1ec" stroke="#0d1a2d" stroke-width="3"/>
+        <path d="M120 70 A200 160 0 0 1 120 310" fill="none" stroke="#c2552d" stroke-width="10" opacity=".0"/>
+        <path d="M300 34 A200 160 0 0 1 300 346" fill="none" stroke="#e48a6a" stroke-width="12" stroke-linecap="round"/>
+        <g stroke="#c2552d" stroke-width="2" fill="none" opacity=".8"><path d="M440 150c-30 10-60 0-90 20"/><path d="M445 230c-35-5-60 10-95-10"/><path d="M420 110c-20 20-50 25-70 50"/><path d="M420 275c-25-15-45-10-70-40"/></g>
+        <circle cx="462" cy="190" r="14" fill="#e9a23b"/>
+        <rect x="470" y="176" width="44" height="28" rx="6" fill="#e9c38a"/>
+        <ellipse cx="128" cy="190" rx="26" ry="62" fill="#cfe6ee" stroke="#0b5f7c" stroke-width="3"/>
+        <path d="M84 120 Q48 190 84 260" fill="none" stroke="#0b5f7c" stroke-width="3"/>
+        <rect x="96" y="110" width="12" height="40" fill="#0b5f7c"/><rect x="96" y="230" width="12" height="40" fill="#0b5f7c"/>
+        <g class="hot" data-k="retina"><circle class="pulse" cx="330" cy="60" r="16"/><circle class="ring" cx="330" cy="60" r="16"/><text x="330" y="65" text-anchor="middle">1</text></g>
+        <g class="hot" data-k="macula"><circle class="pulse" cx="440" cy="150" r="16"/><circle class="ring" cx="440" cy="150" r="16"/><text x="440" y="155" text-anchor="middle">2</text></g>
+        <g class="hot" data-k="lens"><circle class="pulse" cx="128" cy="190" r="16"/><circle class="ring" cx="128" cy="190" r="16"/><text x="128" y="195" text-anchor="middle">3</text></g>
+        <g class="hot" data-k="nerve"><circle class="pulse" cx="492" cy="240" r="16"/><circle class="ring" cx="492" cy="240" r="16"/><text x="492" y="245" text-anchor="middle">4</text></g>
+      </svg>
+    </div>
+    <div>
+      <div class="chips" id="chips"></div>
+      <div class="info" id="info"></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- SIMULATOR -->
+<section class="tint" id="sim"><div class="wrap reveal">
+  <div class="sh"><div class="kick"><span class="l-ar">محاكاة توضيحية</span><span class="l-en">Illustrative simulation</span></div><h2><span class="l-ar">الخطر الحقيقي: البداية الصامتة</span><span class="l-en">The real risk: a silent start</span></h2><p><span class="l-ar">حرّك المؤشر وشوف الفرق. لاحظ إن المرحلة المبكرة عادةً تكون بدون أي تغيير تحسه.</span><span class="l-en">Move the slider. Notice that the early stage often looks exactly the same.</span></p></div>
+  <div class="sim">
+    <div>
+      <div class="view">
+        <svg id="scene" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="800" height="500" fill="#bfe1ec"/><circle cx="640" cy="110" r="46" fill="#f7d58b"/>
+          <path d="M0 360 L120 300 L200 330 L320 260 L430 320 L560 270 L680 320 L800 290 V500 H0z" fill="#d9b78f"/>
+          <g fill="#c99a68"><rect x="90" y="250" width="90" height="120"/><rect x="200" y="210" width="120" height="160"/><rect x="340" y="240" width="80" height="130"/><rect x="560" y="230" width="110" height="140"/></g>
+          <g fill="#7a5233"><rect x="110" y="275" width="16" height="22"/><rect x="146" y="275" width="16" height="22"/><rect x="225" y="240" width="18" height="26"/><rect x="265" y="240" width="18" height="26"/><rect x="250" y="310" width="22" height="60"/><rect x="365" y="270" width="14" height="22"/><rect x="590" y="260" width="18" height="24"/><rect x="630" y="260" width="18" height="24"/></g>
+          <g fill="#2e7d55"><circle cx="470" cy="330" r="34"/><rect x="465" y="340" width="10" height="40" fill="#6b4a2e"/><circle cx="720" cy="340" r="28"/><rect x="716" y="350" width="8" height="34" fill="#6b4a2e"/></g>
+          <rect y="380" width="800" height="120" fill="#e8d2b0"/>
+          <text x="400" y="455" text-anchor="middle" font-family="IBM Plex Sans Arabic" font-size="34" font-weight="700" fill="#0d1a2d">اسأل مبكرًا · Ask Early</text>
+        </svg>
+        <div class="spots" id="spots"><i style="width:180px;height:180px;left:42%;top:30%"></i><i style="width:120px;height:120px;left:20%;top:52%"></i><i style="width:90px;height:90px;left:66%;top:18%"></i><i style="width:70px;height:70px;left:72%;top:60%"></i></div>
+        <div class="vlabel" id="vlabel"></div>
+      </div>
+      <div class="slider">
+        <input type="range" id="range" min="0" max="2" step="1" value="0" aria-label="stage">
+        <div class="ticks"><span><span class="l-ar">رؤية سليمة</span><span class="l-en">Healthy</span></span><span><span class="l-ar">مرحلة مبكرة</span><span class="l-en">Early stage</span></span><span><span class="l-ar">مرحلة متقدمة</span><span class="l-en">Advanced</span></span></div>
+      </div>
+    </div>
+    <div id="stage"></div>
+  </div>
+  <p class="src"><span class="l-ar">محاكاة مبسطة لأغراض توعوية فقط، ولا تمثل تشخيصًا. الأعراض مأخوذة من محتوى وزارة الصحة.</span><span class="l-en">A simplified illustration for awareness only, not a diagnosis. Symptoms are based on Saudi MoH content.</span></p>
+</div></section>
+
+<!-- CHECKER -->
+<section id="check"><div class="wrap reveal">
+  <div class="checker">
+    <div>
+      <div class="kick" style="color:#8fd0e6"><span class="l-ar">أداة سريعة</span><span class="l-en">Quick tool</span></div>
+      <h2><span class="l-ar">متى أحتاج فحص العين؟</span><span class="l-en">When do I need an eye check?</span></h2>
+      <p style="margin:10px 0 26px"><span class="l-ar">جاوب على سؤالين، ونعطيك الإرشاد العام حسب وزارة الصحة.</span><span class="l-en">Answer two questions to see the general guidance from the Saudi Ministry of Health.</span></p>
+      <div class="q"><div class="lab"><span class="l-ar">١. وش نوع السكري؟</span><span class="l-en">1. Which type of diabetes?</span></div>
+        <div class="opts" data-q="type">
+          <button data-v="t1"><span class="l-ar">النوع الأول</span><span class="l-en">Type 1</span></button>
+          <button data-v="t2"><span class="l-ar">النوع الثاني</span><span class="l-en">Type 2</span></button>
+          <button data-v="preg"><span class="l-ar">حامل أو أخطط للحمل</span><span class="l-en">Pregnant or planning</span></button>
+        </div></div>
+      <div class="q"><div class="lab"><span class="l-ar">٢. متى آخر فحص عين مع توسيع الحدقة؟</span><span class="l-en">2. When was your last dilated eye exam?</span></div>
+        <div class="opts" data-q="last">
+          <button data-v="recent"><span class="l-ar">خلال آخر سنة</span><span class="l-en">Within the last year</span></button>
+          <button data-v="old"><span class="l-ar">أكثر من سنة</span><span class="l-en">Over a year ago</span></button>
+          <button data-v="never"><span class="l-ar">ما سويته أبد / ما أذكر</span><span class="l-en">Never / not sure</span></button>
+        </div></div>
+    </div>
+    <div class="result" id="result"></div>
+  </div>
+</div></section>
+
+<!-- MYTHS -->
+<section class="tint" id="myths"><div class="wrap reveal">
+  <div class="sh"><div class="kick"><span class="l-ar">خرافة أو حقيقة؟</span><span class="l-en">Myth or fact?</span></div><h2><span class="l-ar">أشياء نسمعها كثير</span><span class="l-en">Things we often hear</span></h2><p><span class="l-ar">اضغط على البطاقة لتقلبها.</span><span class="l-en">Tap a card to flip it.</span></p></div>
+  <div class="grid3" id="myGrid"></div>
+</div></section>
+
+<!-- WARN + PREVENT -->
+<section id="prevent"><div class="wrap reveal">
+  <div class="grid2">
+    <div>
+      <div class="sh" style="margin-bottom:24px"><div class="kick"><span class="l-ar">لا تنتظر</span><span class="l-en">Don't wait</span></div><h2><span class="l-ar">علامات تستدعي مراجعة الطبيب فورًا</span><span class="l-en">Signs that need a doctor right away</span></h2></div>
+      <div class="warn">
+        <h3><span class="l-ar">راجع الطبيب فورًا إذا لاحظت:</span><span class="l-en">See a doctor straight away if you notice:</span></h3>
+        <ul>
+          <li><span class="l-ar">تغيرات مفاجئة في الرؤية</span><span class="l-en">Sudden changes in your vision</span></li>
+          <li><span class="l-ar">ومضات ضوئية</span><span class="l-en">Flashes of light</span></li>
+          <li><span class="l-ar">ظهور بقع كثيرة بشكل مفاجئ</span><span class="l-en">Many new floaters appearing suddenly</span></li>
+          <li><span class="l-ar">إحساس بستارة تُسحب على العين</span><span class="l-en">A feeling like a curtain coming down over your eye</span></li>
+        </ul>
+      </div>
+      <p class="src"><span class="l-ar">المصدر: وزارة الصحة</span><span class="l-en">Source: Saudi Ministry of Health</span></p>
+    </div>
+    <div>
+      <div class="sh" style="margin-bottom:24px"><div class="kick"><span class="l-ar">خطوات بإيدك</span><span class="l-en">In your hands</span></div><h2><span class="l-ar">قائمتك لحماية عينك</span><span class="l-en">Your eye-care checklist</span></h2></div>
+      <div style="font-size:.85rem;font-weight:600;color:var(--ink2)"><span id="pcount">0</span>/5 <span class="l-ar">مكتمل</span><span class="l-en">done</span></div>
+      <div class="prog"><span id="pbar"></span></div>
+      <ul class="prev" id="prev">
+        <li><span class="bx">✓</span><span><span class="l-ar">أتابع السكر التراكمي (الهيموجلوبين السكري) بانتظام مع طبيبي</span><span class="l-en">I check my HbA1c regularly with my doctor</span></span></li>
+        <li><span class="bx">✓</span><span><span class="l-ar">أضبط ضغط الدم</span><span class="l-en">I keep my blood pressure under control</span></span></li>
+        <li><span class="bx">✓</span><span><span class="l-ar">أضبط الكوليسترول</span><span class="l-en">I keep my cholesterol under control</span></span></li>
+        <li><span class="bx">✓</span><span><span class="l-ar">ما أدخن، أو بدأت رحلة الإقلاع</span><span class="l-en">I don't smoke, or I've started quitting</span></span></li>
+        <li><span class="bx">✓</span><span><span class="l-ar">ألتزم بمواعيد فحص العين اللي يحددها طبيبي</span><span class="l-en">I keep the eye-check appointments my doctor sets</span></span></li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- QUIZ -->
+<section class="tint" id="quiz"><div class="wrap reveal">
+  <div class="sh" style="text-align:center;margin-inline:auto"><div class="kick"><span class="l-ar">اختبر معلوماتك</span><span class="l-en">Test yourself</span></div><h2><span class="l-ar">٣ أسئلة بدقيقة</span><span class="l-en">3 questions, 1 minute</span></h2></div>
+  <div class="quiz"><div class="qcard" id="qcard"></div></div>
+</div></section>
+
+<!-- ASK -->
+<section id="ask"><div class="wrap reveal">
+  <div class="ask">
+    <div>
+      <div class="sh" style="margin-bottom:20px"><div class="kick"><span class="l-ar">جهّز أسئلتك</span><span class="l-en">Be ready</span></div><h2><span class="l-ar">خذ هذي الأسئلة لموعدك القادم</span><span class="l-en">Take these questions to your next visit</span></h2><p><span class="l-ar">انسخها أو شاركها مع شخص تهتم فيه.</span><span class="l-en">Copy them or share them with someone you care about.</span></p></div>
+      <div class="cta" style="margin-top:0">
+        <button class="btn p" id="copyBtn"><span class="l-ar">انسخ الأسئلة</span><span class="l-en">Copy questions</span></button>
+        <a class="btn s" id="waBtn" target="_blank" rel="noopener"><span class="l-ar">شارك عبر واتساب</span><span class="l-en">Share on WhatsApp</span></a>
+        <button class="btn s" onclick="window.print()"><span class="l-ar">اطبع</span><span class="l-en">Print</span></button>
+      </div>
+      <div class="help">
+        <div class="num">937</div>
+        <div><b><span class="l-ar">عندك سؤال صحي؟</span><span class="l-en">Have a health question?</span></b><br><span class="l-ar">مركز 937 التابع لوزارة الصحة يقدم استشارات طبية على مدار الساعة.</span><span class="l-en">The Ministry of Health's 937 line offers medical consultations around the clock.</span></div>
+      </div>
+    </div>
+    <div class="note" id="qnote">
+      <h3><span class="l-ar">أسئلتي لطبيبي 📝</span><span class="l-en">My questions for my doctor 📝</span></h3>
+      <ol>
+        <li><span class="l-ar">كل كم أحتاج أفحص عيني؟</span><span class="l-en">How often should my eyes be checked?</span></li>
+        <li><span class="l-ar">هل أحتاج فحص مع توسيع حدقة العين؟</span><span class="l-en">Do I need a dilated eye exam?</span></li>
+        <li><span class="l-ar">وش التغيرات اللي لازم أنتبه لها؟</span><span class="l-en">What changes should I watch for?</span></li>
+        <li><span class="l-ar">هل السكر والضغط عندي ضمن النطاق المطلوب؟</span><span class="l-en">Are my blood sugar and blood pressure on target?</span></li>
+        <li><span class="l-ar">مين أتواصل معه إذا لاحظت تغير في نظري؟</span><span class="l-en">Who should I contact if my vision changes?</span></li>
+      </ol>
+    </div>
+  </div>
+</div></section>
+
+<!-- ABOUT PROJECT -->
+<section class="about" id="project"><div class="wrap reveal">
+  <div class="sh"><div class="kick"><span class="l-ar">عن المشروع</span><span class="l-en">About this project</span></div><h2><span class="l-ar">مشروع اتصال صحي من تصميم شهد المطيري</span><span class="l-en">A health communication project by Shahad Almutairi</span></h2><p><span class="l-ar">صممت وبنيت هذي المنصة كمشروع شخصي يوضح كيف أحوّل معلومة صحية رسمية إلى تجربة توعوية واضحة وتفاعلية باللغتين.</span><span class="l-en">I designed and built this site as a personal project to show how I turn official health information into a clear, interactive, bilingual awareness experience.</span></p></div>
+  <div class="grid3">
+    <div class="card"><div class="n">01</div><h3><span class="l-ar">الهدف</span><span class="l-en">Objective</span></h3><span class="l-ar">تشجيع مرضى السكري على سؤال أطبائهم عن فحص العين مبكرًا.</span><span class="l-en">Encourage people with diabetes to ask their doctor about eye checks early.</span></div>
+    <div class="card"><div class="n">02</div><h3><span class="l-ar">الجمهور</span><span class="l-en">Audience</span></h3><span class="l-ar">البالغون المصابون بالسكري في المملكة وأسرهم.</span><span class="l-en">Adults living with diabetes in Saudi Arabia, and their families.</span></div>
+    <div class="card"><div class="n">03</div><h3><span class="l-ar">الرسالة</span><span class="l-en">Message</span></h3><span class="l-ar">سؤال واحد مبكر ممكن يفرق كثير.</span><span class="l-en">One early question can make a real difference.</span></div>
+    <div class="card"><div class="n">04</div><h3><span class="l-ar">قرارات الكتابة</span><span class="l-en">Writing choices</span></h3><span class="l-ar">العربية أولًا بلهجة قريبة، جمل قصيرة، بدون تخويف، وخطوة واضحة في كل قسم.</span><span class="l-en">Arabic first in a warm, familiar voice; short sentences; no fear; one clear action per section.</span></div>
+    <div class="card"><div class="n">05</div><h3><span class="l-ar">الدقة والالتزام</span><span class="l-en">Accuracy &amp; compliance</span></h3><span class="l-ar">كل معلومة طبية من مصادر رسمية ومذكور مصدرها، والمحتوى توعوي بدون أي منتج أو علامة تجارية.</span><span class="l-en">Every medical fact comes from an official source and is credited. The content is educational and unbranded.</span></div>
+    <div class="card"><div class="n">06</div><h3><span class="l-ar">سهولة الوصول</span><span class="l-en">Accessibility</span></h3><span class="l-ar">تكبير الخط، دعم كامل للعربية (RTL)، تباين ألوان واضح، ويعمل على الجوال.</span><span class="l-en">Text resizing, full Arabic RTL support, clear contrast, and mobile-friendly.</span></div>
+  </div>
+  <div class="stack"><span>Bilingual copywriting</span><span>Health communication</span><span>UX writing</span><span>HTML · CSS · JavaScript</span><span>SVG illustration</span><span>Accessibility</span></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div>
+    <h4><span class="l-ar">تنبيه</span><span class="l-en">Disclaimer</span></h4>
+    <p><span class="l-ar">هذا الموقع مشروع توعوي مستقل لأغراض المحفظة المهنية، ولا يغني عن استشارة الطبيب. غير تابع لوزارة الصحة أو لأي شركة.</span><span class="l-en">An independent awareness project created for a professional portfolio. It does not replace medical advice and is not affiliated with the Ministry of Health or any company.</span></p>
+    <p style="margin-top:12px">© 2026 Shahad Almutairi · <a href="mailto:Xok.xsh@gmail.com">Xok.xsh@gmail.com</a></p>
+  </div>
+  <div>
+    <h4><span class="l-ar">المصادر</span><span class="l-en">Sources</span></h4>
+    <ol>
+      <li><a href="https://www.moh.gov.sa/HealthAwareness/EducationalContent/Diseases/diabetic/Pages/Impact-of-Diabetes-on-Eyes.aspx" target="_blank" rel="noopener"><span class="l-ar">وزارة الصحة: تأثير السكري على العين</span><span class="l-en">Saudi MoH: Impact of Diabetes on Eyes</span></a></li>
+      <li><a href="https://diabetesatlas.org/data-by-location/country/saudi-arabia/" target="_blank" rel="noopener">IDF Diabetes Atlas: Saudi Arabia</a></li>
+      <li><a href="https://www.moh.gov.sa/937/Pages/default.aspx" target="_blank" rel="noopener"><span class="l-ar">وزارة الصحة: خدمات 937</span><span class="l-en">Saudi MoH: 937 services</span></a></li>
+    </ol>
+  </div>
+</div></footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+let lang='ar';
+const T=(ar,en)=>lang==='ar'?ar:en;
+
+// language + font size
+function setLang(l){lang=l;document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';document.body.classList.toggle('en',l==='en');renderAll()}
+$('#langBtn').onclick=()=>setLang(lang==='ar'?'en':'ar');
+let fs=17;const setFs=v=>{fs=Math.max(14,Math.min(22,v));document.documentElement.style.setProperty('--fs',fs+'px')};
+$('#fsUp').onclick=()=>setFs(fs+1);$('#fsDown').onclick=()=>setFs(fs-1);
+
+// reveal + counters
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');
+  e.target.querySelectorAll('[data-count]').forEach(el=>{const t=+el.dataset.count,d=+(el.dataset.dec||0);let s=null;const st=ts=>{if(!s)s=ts;const p=Math.min((ts-s)/1400,1);el.textContent=(t*(1-Math.pow(1-p,3))).toFixed(d);if(p<1)requestAnimationFrame(st)};requestAnimationFrame(st)});
+  io.unobserve(e.target)}),{threshold:.12});
+$$('.reveal').forEach(el=>io.observe(el));
+
+// eye explorer
+const parts={
+ retina:{n:1,pa:"الشبكية",pe:"Retina",ta:"اعتلال الشبكية السكري",te:"Diabetic retinopathy",da:"أكثر أسباب فقدان البصر شيوعًا عند مرضى السكري. يصيب الأوعية الدموية الصغيرة في الشبكية، وعادةً يبدأ بدون ألم أو تغيير واضح في الرؤية.",de:"The most common cause of vision loss in people with diabetes. It affects the tiny blood vessels in the retina and often starts with no pain or noticeable change in vision."},
+ macula:{n:2,pa:"البقعة الصفراء",pe:"Macula",ta:"تورم البقعة الصفراء",te:"Macular oedema",da:"تتسرب السوائل من الأوعية الدموية المتضررة إلى البقعة الصفراء، فتضعف الرؤية الحادة في مركز النظر، اللي نحتاجها للقراءة ورؤية الوجوه.",de:"Fluid leaks from damaged blood vessels into the macula, blurring the sharp central vision we need for reading and recognising faces."},
+ lens:{n:3,pa:"عدسة العين",pe:"Lens",ta:"الماء الأبيض (الكتاراكت)",te:"Cataract",da:"عتامة تصيب عدسة العين، فتصير الرؤية غائمة وصعبة.",de:"The lens of the eye becomes cloudy, making vision hazy and difficult."},
+ nerve:{n:4,pa:"العصب البصري",pe:"Optic nerve",ta:"الماء الأزرق (الجلوكوما)",te:"Glaucoma",da:"يرتفع ضغط السائل داخل العين ويؤثر على العصب البصري، وقد يسبب فقدان البصر إذا ما اكتُشف وعولج مبكرًا.",de:"Pressure builds inside the eye and affects the optic nerve. It can cause vision loss if not found and treated early."}
+};
+let curPart='retina';
+function showPart(k){curPart=k;$$('.hot').forEach(h=>h.classList.toggle('on',h.dataset.k===k));$$('#chips button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
+  const p=parts[k];const el=$('#info');el.style.animation='none';el.offsetHeight;el.style.animation='';
+  el.innerHTML=`<div class="part" style="margin-top:22px">${p.n} · ${T(p.pa,p.pe)}</div><h3>${T(p.ta,p.te)}</h3><p>${T(p.da,p.de)}</p><p class="src">${T('المصدر: وزارة الصحة','Source: Saudi MoH')}</p>`}
+$$('.hot').forEach(h=>{h.onclick=()=>showPart(h.dataset.k);h.setAttribute('tabindex','0');h.onkeydown=e=>{if(e.key==='Enter')showPart(h.dataset.k)}});
+function renderChips(){$('#chips').innerHTML=Object.entries(parts).map(([k,p])=>`<button data-k="${k}">${p.n}. ${T(p.pa,p.pe)}</button>`).join('');$$('#chips button').forEach(b=>b.onclick=()=>showPart(b.dataset.k))}
+
+// simulator
+const stages=[
+ {la:"رؤية سليمة",le:"Healthy vision",ha:"الرؤية واضحة",he:"Clear vision",ba:"هذي الرؤية الطبيعية. المهم تحافظ عليها بالفحص المنتظم.",be:"This is normal vision. Regular checks help you keep it this way.",f:"none",o:0},
+ {la:"مرحلة مبكرة",le:"Early stage",ha:"نفس الصورة… وهنا الخطر",he:"Looks the same… and that's the risk",ba:"في المراحل المبكرة عادةً لا توجد أعراض ولا ألم ولا تغيير في الرؤية، لكن الضرر قد يكون بدأ داخل العين. الفحص هو الطريقة الوحيدة لاكتشافه.",be:"In the early stages there are often no symptoms, no pain and no change in vision, yet damage may already be starting. A check is the only way to find it.",f:"none",o:0},
+ {la:"مرحلة متقدمة",le:"Advanced stage",ha:"رؤية ضبابية وبقع داكنة",he:"Blurred vision and dark patches",ba:"عند ظهور الأعراض قد تشمل: رؤية ضبابية أو متموجة، مناطق مظلمة، ضعف في رؤية الألوان، وبقع أو خيوط داكنة.",be:"When symptoms appear they can include blurred or wavy vision, dark areas, weaker colour vision, and dark spots or strings.",f:"blur(5px) saturate(.45) brightness(.92)",o:1}
+];
+function renderStage(){const i=+$('#range').value,s=stages[i];$('#scene').style.filter=s.f;$('#spots').style.opacity=s.o;$('#vlabel').textContent=T(s.la,s.le);
+  $('#stage').innerHTML=`<div class="stage s${i}"><h3>${T(s.ha,s.he)}</h3><p>${T(s.ba,s.be)}</p></div>`}
+$('#range').oninput=renderStage;
+
+// checker
+const ans={type:null,last:null};
+$$('.opts').forEach(g=>g.querySelectorAll('button').forEach(b=>b.onclick=()=>{g.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');ans[g.dataset.q]=b.dataset.v;renderResult()}));
+function renderResult(){const r=$('#result');r.style.animation='none';r.offsetHeight;r.style.animation='';
+  if(!ans.type){r.innerHTML=`<div class="ic" style="background:var(--soft)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0b5f7c" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg></div><h3>${T('اختر إجاباتك','Choose your answers')}</h3><p>${T('النتيجة بتظهر هنا.','Your result will appear here.')}</p>`;return}
+  const g={t1:[T('النوع الأول','Type 1'),T('يبدأ فحص العين السنوي خلال 5 سنوات من تاريخ التشخيص.','Yearly eye checks start within 5 years of diagnosis.')],
+           t2:[T('النوع الثاني','Type 2'),T('يبدأ فحص العين السنوي مباشرة بعد التشخيص.','Yearly eye checks start right after diagnosis.')],
+           preg:[T('الحمل','Pregnancy'),T('تحتاجين فحص العين قبل الحمل أو خلال الثلاثة أشهر الأولى، ويمكن إعادة الفحص لاحقًا خلال الحمل وحتى عمر سنة للطفل.','You need an eye check before pregnancy or in the first three months, and it may be repeated later in pregnancy and up to the baby\'s first year.')]}[ans.type];
+  let act='',col='var(--soft)',ico='#0b5f7c';
+  if(ans.last==='recent'){act=T('ممتاز 👏 استمر على مواعيدك، واسأل طبيبك متى موعدك الجاي.','Great 👏 Keep it up, and ask your doctor when your next check is due.');col='var(--oksoft)';ico='#2e7d55'}
+  else if(ans.last==='old'){act=T('يمكن حان وقت الفحص. اسأل طبيبك في موعدك القادم، أو احجز عن طريق تطبيق صحتي.','It may be time for a check. Ask your doctor at your next visit, or book through the Sehhaty app.');col='var(--sunsoft)';ico='#b7791f'}
+  else if(ans.last==='never'){act=T('اسأل طبيبك عن فحص العين في أقرب موعد. خطوة بسيطة تحمي نظرك.','Ask your doctor about an eye check at your next appointment. It\'s a simple step to protect your sight.');col='var(--coralsoft)';ico='#c2552d'}
+  r.innerHTML=`<div class="ic" style="background:${col}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="${ico}" stroke-width="2.2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></div>
+   <div class="kick" style="margin:0">${g[0]}</div><h3>${T('الإرشاد العام','General guidance')}</h3><p>${g[1]}</p>${act?`<p style="margin-top:12px;padding:12px;border-radius:10px;background:${col}"><b>${act}</b></p>`:''}
+   <p class="fine">${T('إرشاد عام من وزارة الصحة. طبيبك هو اللي يحدد مواعيد فحصك حسب حالتك.','General guidance from the Saudi MoH. Your doctor decides your schedule based on your situation.')}</p>`}
+
+// myths
+const myths=[
+ {ma:"نظري تمام، يعني عيوني سليمة.",me:"My sight is fine, so my eyes are fine.",fa:"عادةً لا توجد أعراض في المراحل المبكرة. الضرر ممكن يبدأ بدون ألم أو تغيير في الرؤية، وعشان كذا الفحص المنتظم مهم.",fe:"There are often no early symptoms. Damage can start without pain or any change in vision, which is why regular checks matter."},
+ {ma:"فحص العين مجرد قراءة الحروف على اللوحة.",me:"An eye check is just reading letters on a chart.",fa:"فحص العين لمرضى السكري يكون بعد توسيع حدقة العين بقطرات خاصة، ويشمل اختبار النظر وقياس ضغط العين.",fe:"For people with diabetes, the doctor widens the pupils with special drops to see the whole eye, and also tests vision and eye pressure."},
+ {ma:"السكري يأثر على الشبكية بس.",me:"Diabetes only affects the retina.",fa:"السكري ممكن يأثر على أجزاء مختلفة: الشبكية، والبقعة الصفراء، والعدسة (الماء الأبيض)، والعصب البصري (الماء الأزرق).",fe:"Diabetes can affect several parts of the eye: the retina, the macula, the lens (cataract) and the optic nerve (glaucoma)."}
+];
+function renderMyths(){$('#myGrid').innerHTML=myths.map(m=>`<div class="flip" tabindex="0" role="button"><div class="in"><div class="f"><span class="tag">${T('خرافة','Myth')}</span><h3>"${T(m.ma,m.me)}"</h3><span class="hint">${T('اضغط لمعرفة الحقيقة ↻','Tap to see the fact ↻')}</span></div><div class="b"><span class="tag">${T('الحقيقة','Fact')}</span><p>${T(m.fa,m.fe)}</p><span style="font-size:.72rem;opacity:.75">${T('المصدر: وزارة الصحة','Source: Saudi MoH')}</span></div></div></div>`).join('');
+  $$('.flip').forEach(c=>{c.onclick=()=>c.classList.toggle('on');c.onkeydown=e=>{if(e.key==='Enter')c.classList.toggle('on')}})}
+
+// prevention checklist
+$$('#prev li').forEach(li=>li.onclick=()=>{li.classList.toggle('done');const n=$$('#prev li.done').length;$('#pcount').textContent=n;$('#pbar').style.width=n/5*100+'%';if(n===5)toast(T('رائع! أنت تهتم بعيونك 👏','Great! You\'re looking after your eyes 👏'))});
+
+// quiz
+const quiz=[
+ {qa:"متى يبدأ فحص العين السنوي لمريض السكري من النوع الثاني؟",qe:"When should yearly eye checks start for type 2 diabetes?",o:[["بعد 10 سنوات من التشخيص","10 years after diagnosis"],["مباشرة بعد التشخيص","Right after diagnosis"],["لما تضعف الرؤية","When vision gets worse"]],c:1,ea:"حسب وزارة الصحة، يبدأ الفحص السنوي لمرضى النوع الثاني مباشرة بعد التشخيص.",ee:"According to the Saudi MoH, yearly checks for type 2 start right after diagnosis."},
+ {qa:"هل يسبب اعتلال الشبكية السكري ألمًا في بدايته؟",qe:"Does diabetic retinopathy usually hurt in the early stages?",o:[["نعم، دائمًا","Yes, always"],["غالبًا لا، ويبدأ بصمت","Usually not, it starts silently"],["فقط عند كبار السن","Only in older people"]],c:1,ea:"عادةً لا توجد أعراض مبكرة، فلا ألم ولا تغيير واضح في الرؤية.",ee:"There are often no early symptoms: no pain and no clear change in vision."},
+ {qa:"وش العلامة اللي تستدعي مراجعة الطبيب فورًا؟",qe:"Which sign needs a doctor straight away?",o:[["إحساس بستارة تُسحب على العين","A curtain-like shadow over your eye"],["تعب خفيف آخر اليوم","Mild tiredness at the end of the day"],["عطش بسيط","Feeling a little thirsty"]],c:0,ea:"التغيرات المفاجئة، والومضات، والبقع الكثيرة المفاجئة، والإحساس بستارة على العين كلها تستدعي مراجعة الطبيب فورًا.",ee:"Sudden changes, flashes, many sudden floaters, or a curtain-like shadow all need a doctor right away."}
+];
+let qi=0,score=0,answered=false;
+function renderQuiz(){const c=$('#qcard');
+  if(qi>=quiz.length){c.innerHTML=`<div style="text-align:center"><div style="font:700 3.2rem Inter;color:var(--teal)">${score}/${quiz.length}</div><h3 style="margin:8px 0">${score===3?T('ممتاز! معلوماتك قوية 👏','Excellent! You know your stuff 👏'):T('خطوة حلوة! شارك المعلومة مع غيرك','Nice work! Share what you learned')}</h3><p style="color:var(--ink2)">${T('أهم شي: اسأل طبيبك مبكرًا.','The key takeaway: ask your doctor early.')}</p><div class="qnav" style="justify-content:center"><button class="btn p" id="again">${T('أعد الاختبار','Try again')}</button></div></div>`;$('#again').onclick=()=>{qi=0;score=0;renderQuiz()};return}
+  const q=quiz[qi];answered=false;
+  c.innerHTML=`<div class="qtop"><span>${T('سؤال','Question')} ${qi+1} / ${quiz.length}</span><span>${T('النتيجة','Score')}: ${score}</span></div><div class="qbar"><span style="width:${qi/quiz.length*100}%"></span></div><h3>${T(q.qa,q.qe)}</h3><div class="ans">${q.o.map((o,i)=>`<button data-i="${i}">${T(o[0],o[1])}</button>`).join('')}</div><div id="ex"></div><div class="qnav"></div>`;
+  c.querySelectorAll('.ans button').forEach(b=>b.onclick=()=>{if(answered)return;answered=true;const i=+b.dataset.i;
+    c.querySelectorAll('.ans button').forEach((x,j)=>{x.disabled=true;if(j===q.c)x.classList.add('right')});if(i!==q.c)b.classList.add('wrong');else score++;
+    $('#ex').innerHTML=`<div class="explain">${i===q.c?'✓ ':'✗ '}${T(q.ea,q.ee)}</div>`;
+    c.querySelector('.qnav').innerHTML=`<button class="btn p" id="nx">${qi<quiz.length-1?T('السؤال التالي','Next question'):T('شوف النتيجة','See result')}</button>`;$('#nx').onclick=()=>{qi++;renderQuiz()}})}
+
+// share
+function qText(){return [...$('#qnote').querySelectorAll('li')].map((li,i)=>`${i+1}. ${li.querySelector(lang==='ar'?'.l-ar':'.l-en').textContent}`).join('\n')}
+$('#copyBtn').onclick=async()=>{const t=T('أسئلتي لطبيبي عن صحة العين:\n','My eye-health questions for my doctor:\n')+qText();try{await navigator.clipboard.writeText(t);toast(T('تم نسخ الأسئلة ✓','Questions copied ✓'))}catch(e){toast(T('ما قدرنا ننسخ، جرّب مرة ثانية','Could not copy, please try again'))}};
+function setWa(){$('#waBtn').href='https://wa.me/?text='+encodeURIComponent(T('عندك سكري؟ خذ هذي الأسئلة لموعدك القادم عن صحة العين:\n','Living with diabetes? Take these eye-health questions to your next visit:\n')+qText()+'\n'+location.href)}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2200)}
+
+function renderAll(){renderChips();showPart(curPart);renderStage();renderResult();renderMyths();renderQuiz();setWa()}
+renderAll();
+</script>
+</body>
+</html>
