@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wasel · Arabic message routing for logistics — Shahad Almutairi</title>
+<meta name="description" content="Wasel: a fine-tuned AraBERT model that routes Arabic customer messages (Saudi dialect and MSA) for logistics teams. Case study by Shahad Almutairi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07070b; --panel:#101017; --panel2:#15151e; --line:#22222e; --line2:#2c2c3a;
+  --text:#ececf1; --dim:#a0a0b2; --mute:#6c6c80;
+  --violet:#8b5cf6; --violet2:#a855f7; --blue:#3b82f6; --green:#22c55e; --amber:#f59e0b; --red:#f43f5e;
+  --grad:linear-gradient(135deg,#7c3aed 0%,#a855f7 55%,#c084fc 100%);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(900px 500px at 15% -10%,rgba(59,130,246,.16),transparent 60%),
+             radial-gradient(800px 500px at 95% 10%,rgba(168,85,247,.18),transparent 60%),
+             radial-gradient(700px 400px at 70% 100%,rgba(124,58,237,.10),transparent 60%)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;
+  background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size:48px 48px;mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%)}
+main,nav,footer{position:relative;z-index:1}
+.ar{font-family:"IBM Plex Sans Arabic",sans-serif;direction:rtl;unicode-bidi:isolate}
+.mono{font-family:"JetBrains Mono",monospace}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+a{color:inherit}
+
+/* top bar */
+.banner{background:var(--grad);color:#fff;font-size:13px;text-align:center;padding:7px 12px;position:relative;z-index:2}
+.banner b{font-weight:600}
+nav{position:sticky;top:0;z-index:10;background:rgba(7,7,11,.78);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{height:62px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;letter-spacing:-.01em}
+.logo .mark{width:32px;height:32px;border-radius:9px;background:var(--grad);display:grid;place-items:center;font-weight:800;color:#fff;box-shadow:0 0 24px rgba(168,85,247,.45)}
+.logo .ar{font-weight:500;color:var(--dim);font-size:15px}
+.navlinks{display:flex;gap:4px}
+.navlinks a{text-decoration:none;color:var(--dim);font-size:14px;padding:7px 12px;border-radius:8px}
+.navlinks a:hover{color:var(--text);background:var(--panel2)}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--dim);border:1px solid var(--line2);border-radius:999px;padding:5px 11px;background:var(--panel)}
+.avatar{width:30px;height:30px;border-radius:50%;background:var(--grad);display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff}
+.me{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--dim)}
+
+/* hero */
+.hero{padding:88px 0 56px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:#c4b5fd;border:1px solid rgba(168,85,247,.35);background:rgba(139,92,246,.08);padding:6px 12px;border-radius:999px}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
+h1{font-size:clamp(40px,6.4vw,72px);line-height:1.02;letter-spacing:-.035em;margin:22px 0 18px;font-weight:800}
+h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{font-size:19px;color:var(--dim);max-width:640px;margin:0 0 32px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:10px;font-size:15px;font-weight:600;text-decoration:none;border:1px solid var(--line2);background:var(--panel);color:var(--text);transition:.2s;cursor:pointer}
+.btn:hover{border-color:#4b4b60;transform:translateY(-1px)}
+.btn.primary{background:var(--grad);border-color:transparent;box-shadow:0 8px 30px rgba(139,92,246,.35)}
+.btn.primary:hover{box-shadow:0 10px 40px rgba(139,92,246,.55)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:56px}
+.kpi{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:20px}
+.kpi b{display:block;font-size:34px;letter-spacing:-.03em;line-height:1.1;font-weight:700}
+.kpi b.g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kpi span{font-size:13.5px;color:var(--mute)}
+
+/* sections */
+section{padding:72px 0}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:28px;flex-wrap:wrap}
+h2{font-size:30px;letter-spacing:-.02em;margin:0 0 6px;font-weight:700}
+.sub{color:var(--mute);margin:0;font-size:15px}
+.panel{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px}
+
+/* agents grid */
+.agents{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.agent{padding:18px;border-radius:14px;background:var(--panel);border:1px solid var(--line);transition:.25s}
+.agent:hover{border-color:var(--line2);transform:translateY(-2px)}
+.agent .top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.agent .ic{width:34px;height:34px;border-radius:9px;background:var(--panel2);border:1px solid var(--line2);display:grid;place-items:center;color:#c4b5fd}
+.agent .ic svg{width:17px;height:17px}
+.agent h4{margin:0;font-size:15px}
+.agent .st{font-size:12px;color:var(--green);display:flex;align-items:center;gap:4px}
+.agent p{margin:0;font-size:13.5px;color:var(--dim)}
+.agent .meta{margin-top:10px;font-size:12px;color:var(--mute)}
+
+/* workflow */
+.flow{padding:22px;position:relative;overflow:hidden}
+.flow::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 260px at 10% 0%,rgba(59,130,246,.14),transparent 70%),radial-gradient(600px 260px at 90% 100%,rgba(168,85,247,.14),transparent 70%);pointer-events:none}
+.flow-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;position:relative}
+.flow-head h3{margin:0;font-size:18px}
+.flow-head p{margin:2px 0 0;font-size:13px;color:var(--mute)}
+.nodes{display:flex;align-items:center;gap:0;overflow-x:auto;padding:34px 4px 24px;position:relative}
+.node{flex:0 0 150px;background:rgba(16,16,23,.92);border:1px solid var(--line2);border-radius:12px;padding:12px;cursor:pointer;transition:.3s;position:relative}
+.node .k{font-size:11px;color:var(--mute);display:flex;justify-content:space-between;align-items:center}
+.node .k .dot{width:7px;height:7px;border-radius:50%;background:var(--line2);transition:.3s}
+.node .t{font-size:13px;font-weight:600;margin:6px 0 4px;line-height:1.3}
+.node .s{font-size:11.5px;color:var(--mute)}
+.node.on{border-color:rgba(34,197,94,.55)}
+.node.on .k .dot{background:var(--green);box-shadow:0 0 10px var(--green)}
+.node.on .s{color:var(--green)}
+.node.sel{border-color:var(--violet2);box-shadow:0 0 0 3px rgba(168,85,247,.2)}
+.node.first{border-color:rgba(59,130,246,.7)}
+.node.first .k{color:#93c5fd}
+.node.last.on{border-color:var(--green);box-shadow:0 0 24px rgba(34,197,94,.2)}
+.node .bar{height:4px;border-radius:4px;background:var(--line2);margin-top:8px;overflow:hidden}
+.node .bar i{display:block;height:100%;width:0;background:var(--green);transition:width .6s}
+.edge{flex:0 0 34px;height:2px;background:var(--line2);position:relative}
+.edge.on{background:var(--green);box-shadow:0 0 8px rgba(34,197,94,.6)}
+.detail{position:relative;border-top:1px solid var(--line);padding-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.detail h4{margin:0 0 6px;font-size:15px}
+.detail p{margin:0;font-size:14px;color:var(--dim)}
+.detail .why{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin-bottom:6px}
+
+/* demo */
+.demo{display:grid;grid-template-columns:1.05fr 1fr;gap:18px}
+.msgs{padding:10px;display:flex;flex-direction:column;gap:6px;max-height:560px;overflow:auto}
+.msg{padding:12px 14px;border-radius:10px;border:1px solid transparent;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;transition:.15s}
+.msg:hover{background:var(--panel2)}
+.msg.sel{background:var(--panel2);border-color:var(--line2)}
+.msg .ar{font-size:15.5px;text-align:right;flex:1}
+.mk{font-size:11px;padding:3px 8px;border-radius:999px;white-space:nowrap}
+.mk.ok{color:var(--green);background:rgba(34,197,94,.1)}
+.mk.no{color:var(--red);background:rgba(244,63,94,.1)}
+.res{padding:24px;display:flex;flex-direction:column;gap:18px}
+.res .q{font-size:21px;line-height:1.5;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px 18px;text-align:right}
+.res .row{display:flex;gap:10px;flex-wrap:wrap}
+.pill{font-size:12.5px;padding:5px 11px;border-radius:999px;border:1px solid var(--line2);color:var(--dim)}
+.pill.urgent{color:var(--amber);border-color:rgba(245,158,11,.4);background:rgba(245,158,11,.08)}
+.pill.normal{color:var(--dim)}
+.prob{display:grid;grid-template-columns:150px 1fr 54px;align-items:center;gap:10px;font-size:14px}
+.prob .tr{height:10px;background:var(--panel2);border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+.prob .tr i{display:block;height:100%;border-radius:6px;background:var(--grad);width:0;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.prob.alt .tr i{background:#3a3a4c}
+.prob .v{text-align:right;color:var(--dim);font-variant-numeric:tabular-nums}
+.verdict{font-size:14px;color:var(--dim);border-top:1px solid var(--line);padding-top:14px}
+.verdict b.ok{color:var(--green)} .verdict b.no{color:var(--red)}
+.note{font-size:12.5px;color:var(--mute);margin-top:12px}
+
+/* results */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{padding:12px 16px;text-align:left;border-bottom:1px solid var(--line)}
+th{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);font-weight:600}
+tr:last-child td{border-bottom:0}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+td.w{color:#d8b4fe;font-weight:600}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.split .panel{padding:20px}
+.split b{font-size:44px;letter-spacing:-.03em;display:block;line-height:1.1}
+.split span{font-size:13px;color:var(--mute)}
+.callout{padding:24px;border-radius:18px;border:1px solid rgba(245,158,11,.3);background:linear-gradient(180deg,rgba(245,158,11,.07),rgba(245,158,11,.02))}
+.callout h3{margin:0 0 8px;font-size:18px;color:#fcd34d}
+.callout p{margin:0;color:var(--dim);font-size:15px}
+.f1{padding:22px;display:grid;gap:14px}
+.f1 .lg{display:flex;gap:16px;font-size:13px;color:var(--dim)}
+.f1 .lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.f1row{display:grid;grid-template-columns:130px 1fr;gap:12px;align-items:center;font-size:13.5px;color:var(--dim)}
+.f1row .bb{display:grid;gap:4px}
+.f1row .b{height:9px;border-radius:5px;position:relative}
+.f1row .b.base{background:#3a3a4c}.f1row .b.ara{background:var(--grad)}
+.f1row .b em{position:absolute;left:calc(100% + 8px);top:-4px;font-style:normal;font-size:11.5px;color:var(--mute);font-variant-numeric:tabular-nums}
+.f1row .bb{padding-right:46px}
+
+/* errors */
+.errs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.err{padding:20px;display:flex;flex-direction:column;gap:12px}
+.err .q{font-size:18px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;text-align:right}
+.err .tags{display:flex;gap:6px;flex-wrap:wrap}
+.err h4{margin:0;font-size:15px}
+.err p{margin:0;font-size:14px;color:var(--dim)}
+.t{font-size:11.5px;padding:3px 9px;border-radius:999px;border:1px solid var(--line2);color:var(--dim)}
+.t.no{color:var(--red);border-color:rgba(244,63,94,.35)} .t.ok{color:var(--green);border-color:rgba(34,197,94,.35)}
+
+.cats{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.cat{padding:14px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}
+.cat .k{font-size:11.5px;color:var(--mute)} .cat .ar{display:block;font-weight:600;font-size:15px;margin-top:2px}
+
+.list{margin:0;padding-left:18px;color:var(--dim);font-size:14.5px}.list li{margin-bottom:8px}
+.stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.stack span{font-size:13px;padding:7px 12px;border-radius:8px;background:var(--panel);border:1px solid var(--line);color:var(--dim)}
+footer{border-top:1px solid var(--line);padding:36px 0 60px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:var(--dim);text-decoration:none;margin-left:18px}
+footer a:hover{color:var(--text)}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:900px){
+  .kpis,.agents{grid-template-columns:1fr 1fr}.demo,.grid2,.detail{grid-template-columns:1fr}
+  .errs{grid-template-columns:1fr}.cats{grid-template-columns:1fr 1fr 1fr}.navlinks{display:none}
+  .prob{grid-template-columns:110px 1fr 48px}
+}
+@media(max-width:560px){.cats{grid-template-columns:1fr 1fr}.me span{display:none}.split{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="banner"><b>Case study</b> · AraBERT fine-tuned in PyTorch · results below come from real training runs on a Colab T4 GPU</div>
+
+<nav><div class="wrap">
+  <a class="logo" href="#top"><span class="mark">W</span>Wasel <span class="ar">واصل</span></a>
+  <div class="navlinks">
+    <a href="#pipeline">Pipeline</a><a href="#demo">Demo</a><a href="#results">Results</a><a href="#errors">Error analysis</a><a href="#next">Next</a>
+  </div>
+  <div class="me"><span>Shahad Almutairi</span><div class="avatar">SA</div></div>
+</div></nav>
+
+<main id="top">
+
+<header class="hero"><div class="wrap">
+  <span class="eyebrow"><i></i>Arabic NLP · Logistics · Saudi dialect + MSA</span>
+  <h1>Customers write it.<br><span class="g">Wasel routes it.</span></h1>
+  <p class="lede">A fine-tuned AraBERT model that reads Arabic customer messages and sends each one to the right team, with an urgency flag. Built to handle what keyword rules miss: dialect, negation and sarcasm.</p>
+  <div class="btns">
+    <a class="btn primary" href="#demo">Open the demo →</a>
+    <a class="btn" href="#pipeline">See how it was built</a>
+    <a class="btn" href="Wasel_Arabic_Message_Classifier.ipynb">Notebook</a>
+    <a class="btn" href="generate_data.py">Data generator</a>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><b class="g">88–90%</b><span>accuracy on sentence patterns the model never saw (2 runs)</span></div>
+    <div class="kpi"><b class="g">87–95%</b><span>on hard cases: negation, sarcasm, two problems in one message</span></div>
+    <div class="kpi"><b>+5 pts</b><span>over a TF-IDF baseline (84.0%)</span></div>
+    <div class="kpi"><b>1,500</b><span>messages · 6 routing teams · urgency flag</span></div>
+  </div>
+</div></header>
+
+<section id="pipeline" class="reveal"><div class="wrap">
+  <div class="sh"><div><h2>The pipeline</h2><p class="sub">Six stages, from raw text to an error report. Every stage ran end to end.</p></div><span class="chip">All stages finished</span></div>
+
+  <div class="agents">
+    <div class="agent"><div class="top"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div><div><h4>Data</h4><div class="st">✓ Done</div></div></div><p>1,500 Arabic messages from 115 patterns I wrote in Saudi dialect and MSA.</p><div class="meta">12% hard cases · synthetic</div></div>
+    <div class="agent"><div class="top"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 8l-3 4 3 4M19 8l3 4-3 4"/></svg></div><div><h4>Splitter</h4><div class="st">✓ Done</div></div></div><p>Held out whole sentence patterns, so the test is on wording the model never saw.</p><div class="meta">874 train · 202 val · 424 test</div></div>
+    <div class="agent"><div class="top"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9z"/></svg></div><div><h4>Baseline</h4><div class="st">✓ Done</div></div></div><p>TF-IDF on character n-grams + Logistic Regression (scikit-learn).</p><div class="meta">84.0% accuracy</div></div>
+    <div class="agent"><div class="top"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M5 19l3-3M16 8l3-3"/></svg></div><div><h4>AraBERT</h4><div class="st">✓ Done</div></div></div><p>Fine-tuned <span class="mono" style="font-size:12px">bert-base-arabertv02</span> with PyTorch + Hugging Face.</p><div class="meta">4 epochs · lr 3e-5 · T4 GPU</div></div>
+    <div class="agent"><div class="top"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></div><div><h4>Evaluator</h4><div class="st">✓ Done</div></div></div><p>Accuracy, macro F1, per-class scores, split by dialect and hard cases.</p><div class="meta">2 training runs compared</div></div>
+    <div class="agent"><div class="top"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div><div><h4>Error analyst</h4><div class="st">✓ Done</div></div></div><p>Read every wrong prediction and grouped them by linguistic cause.</p><div class="meta">3 recurring patterns found</div></div>
+    <div class="agent"><div class="top"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L2 18a2 2 0 001.7 3h16.6a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg></div><div><h4>Urgency</h4><div class="st">✓ Done</div></div></div><p>Separate model that flags messages needing same-day action.</p><div class="meta">97.9% · see caveat</div></div>
+    <div class="agent"><div class="top"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v12H5l-1 4z"/></svg></div><div><h4>Report</h4><div class="st">✓ Done</div></div></div><p>This page, the notebook, and a predictions file ready for Tableau.</p><div class="meta">Delivered</div></div>
+  </div>
+
+  <div class="panel flow" style="margin-top:18px">
+    <div class="flow-head">
+      <div><h3>Workflow</h3><p>Click a step to see what it did and why. Press Replay to watch the run.</p></div>
+      <button class="btn" id="replay" style="padding:8px 14px;font-size:13.5px">▷ Replay</button>
+    </div>
+    <div class="nodes" id="nodes"></div>
+    <div class="detail" id="detail"></div>
+  </div>
+</div></section>
+
+<section id="categories" class="reveal" style="padding-top:0"><div class="wrap">
+  <div class="sh"><div><h2>Six routing teams</h2><p class="sub">Every message goes to exactly one team.</p></div></div>
+  <div class="cats">
+    <div class="cat"><span class="k">delay</span><span class="ar">تأخير التوصيل</span></div>
+    <div class="cat"><span class="k">tracking</span><span class="ar">تتبع الشحنة</span></div>
+    <div class="cat"><span class="k">damaged</span><span class="ar">تالفة أو ناقصة</span></div>
+    <div class="cat"><span class="k">address</span><span class="ar">العنوان</span></div>
+    <div class="cat"><span class="k">return</span><span class="ar">استرجاع واسترداد</span></div>
+    <div class="cat"><span class="k">courier</span><span class="ar">تعامل المندوب</span></div>
+  </div>
+</div></section>
+
+<section id="demo" class="reveal"><div class="wrap">
+  <div class="sh"><div><h2>Try it on new messages</h2><p class="sub">12 messages I wrote <i>after</i> training. These are the trained model's real outputs, copied from the Colab run.</p></div><span class="chip"><span style="color:var(--green)">●</span> 11 of 12 correct</span></div>
+  <div class="demo">
+    <div class="panel msgs" id="msgs"></div>
+    <div class="panel res" id="res"></div>
+  </div>
+  <p class="note">The model runs in Python, not in this page, so the demo shows saved outputs instead of live predictions. Urgency comes from a separate baseline model.</p>
+</div></section>
+
+<section id="results" class="reveal"><div class="wrap">
+  <div class="sh"><div><h2>Results</h2><p class="sub">Test set: 424 messages, all from sentence patterns not seen in training.</p></div></div>
+
+  <div class="callout">
+    <h3>Why 100% was the wrong number</h3>
+    <p>With a normal random split, the baseline scored 100%. That looked great, but the same sentence patterns were in training and test, so the model was memorising them. Real customers don't follow my patterns. Holding out whole patterns dropped the score to 84%, and that is the number I trust.</p>
+    <div class="split">
+      <div class="panel"><span>Random split · patterns leak</span><b style="color:var(--mute)">100%</b></div>
+      <div class="panel"><span>Unseen patterns · honest test</span><b>84.0%</b></div>
+    </div>
+  </div>
+
+  <div class="grid2" style="margin-top:18px">
+    <div class="panel" style="overflow:hidden">
+      <table>
+        <thead><tr><th>Metric</th><th class="n">TF-IDF + LR</th><th class="n">AraBERT run 1</th><th class="n">run 2</th></tr></thead>
+        <tbody>
+          <tr><td>Accuracy</td><td class="n">84.0%</td><td class="n w">89.9%</td><td class="n w">88.4%</td></tr>
+          <tr><td>Macro F1</td><td class="n">0.839</td><td class="n w">0.899</td><td class="n w">0.884</td></tr>
+          <tr><td>Hard cases</td><td class="n">73.7%</td><td class="n w">86.8%</td><td class="n w">94.7%</td></tr>
+          <tr><td>Normal messages</td><td class="n">85.0%</td><td class="n w">90.2%</td><td class="n w">87.8%</td></tr>
+          <tr><td>Saudi dialect</td><td class="n">88.2%</td><td class="n w">91.6%</td><td class="n">88.2%</td></tr>
+          <tr><td>MSA</td><td class="n">78.5%</td><td class="n w">87.6%</td><td class="n w">88.7%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="panel f1">
+      <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0;font-size:16px">F1 by team</h3>
+      <div class="lg"><span><i style="background:#3a3a4c"></i>Baseline</span><span><i style="background:var(--violet2)"></i>AraBERT (avg of 2 runs)</span></div></div>
+      <div id="f1"></div>
+    </div>
+  </div>
+
+  <div class="grid2" style="margin-top:18px">
+    <div class="panel" style="padding:22px"><h3 style="margin:0 0 10px;font-size:16px">What stands out</h3>
+      <ul class="list">
+        <li>AraBERT beats the baseline in both runs, and the gap is largest on hard cases.</li>
+        <li>MSA improved the most (+9–10 pts). The baseline leaned on dialect words.</li>
+        <li>The two runs differ by 1.5 pts with the same settings. GPU training isn't fully deterministic, so I report both instead of picking the best one.</li>
+      </ul>
+    </div>
+    <div class="panel" style="padding:22px"><h3 style="margin:0 0 10px;font-size:16px">Urgency · a caveat</h3>
+      <p style="margin:0;color:var(--dim);font-size:14.5px">The urgency model reaches 97.9% (100% recall on urgent). But urgency cues in this synthetic data are very clear (<span class="ar">ضروري، عاجل، دواء</span>), so the number says more about the data than the model. In the demo it also flags one normal tracking message as urgent.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="errors" class="reveal"><div class="wrap">
+  <div class="sh"><div><h2>Error analysis</h2><p class="sub">I read every wrong prediction. Most errors come from a few linguistic patterns, and two of them repeat across both runs.</p></div></div>
+  <div class="errs">
+    <div class="panel err">
+      <div class="q ar">استلمت الطلب ناقصاً، حيث لم يصل الجهاز</div>
+      <div class="tags"><span class="t">true: damaged</span><span class="t no">AraBERT: delay</span><span class="t ok">baseline: damaged</span></div>
+      <h4>The verb pulls the label</h4>
+      <p><span class="ar">«لم يصل»</span> is tied to delay in training. But the customer already got the order, with one item missing. Seen in both runs and in the demo.</p>
+    </div>
+    <div class="panel err">
+      <div class="q ar">المقاس ما ضبط ابي أبدله</div>
+      <div class="tags"><span class="t">true: return</span><span class="t no">AraBERT: address</span><span class="t ok">baseline: return</span></div>
+      <h4>Near-synonyms in dialect</h4>
+      <p><span class="ar">«أبدّل»</span> (exchange) sits close to <span class="ar">«أغيّر»</span> (change), which appears a lot in address messages. Seen in both runs.</p>
+    </div>
+    <div class="panel err">
+      <div class="q ar">الشحنة لم تتأخر بعد، لكن لا أستطيع تتبعها</div>
+      <div class="tags"><span class="t">true: tracking</span><span class="t no">AraBERT run 1: delay</span><span class="t ok">baseline: tracking</span></div>
+      <h4>Negation ignored</h4>
+      <p>The customer says it is <i>not</i> delayed, but <span class="ar">«تتأخر»</span> still won. The real request comes after <span class="ar">«لكن»</span>. Run 2 got this one right.</p>
+    </div>
+  </div>
+  <div class="panel" style="padding:22px;margin-top:14px;display:flex;gap:16px;align-items:flex-start">
+    <div class="avatar" style="flex:0 0 34px;height:34px;width:34px">!</div>
+    <div><h3 style="margin:0 0 4px;font-size:16px">The baseline got all three right</h3><p style="margin:0;color:var(--dim);font-size:14.5px">The two models make different mistakes. Combining them, or sending low-confidence messages to a person (the demo shows a 0.48 vs 0.41 split on one), is a cheap next improvement.</p></div>
+  </div>
+</div></section>
+
+<section id="next" class="reveal"><div class="wrap">
+  <div class="grid2">
+    <div class="panel" style="padding:24px"><h2 style="font-size:22px">Limits</h2>
+      <ul class="list" style="margin-top:10px">
+        <li>The data is synthetic. Real messages are longer and messier: English mixed in, typos, voice-to-text.</li>
+        <li>Mostly Najdi-style Saudi dialect and MSA. No Hijazi or Southern dialects yet.</li>
+        <li>One label per message, even when a message has two problems.</li>
+      </ul>
+    </div>
+    <div class="panel" style="padding:24px"><h2 style="font-size:22px">Next steps</h2>
+      <ul class="list" style="margin-top:10px">
+        <li>Test on real, anonymised customer messages.</li>
+        <li>Ensemble AraBERT + baseline and send low-confidence cases to an agent.</li>
+        <li>Add training examples for negation and <span class="ar">«لكن»</span> structures.</li>
+        <li>Multi-label version for messages with two problems.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="stack">
+    <span>Python</span><span>PyTorch</span><span>Hugging Face Transformers</span><span>AraBERT</span><span>scikit-learn</span><span>pandas</span><span>matplotlib</span><span>Google Colab · T4 GPU</span>
+  </div>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <div>Shahad Almutairi · MA Applied Linguistics · PMP · CDMP Associate<br><span style="font-size:12.5px">The data in this project is synthetic and was written for this case study.</span></div>
+  <div><a href="mailto:Xok.xsh@gmail.com">Email</a><a href="https://www.linkedin.com/in/shahad-almutairi-pmp%C2%AE-cgs%C2%AE-cdmp%E2%84%A2-90832518a">LinkedIn</a><a href="https://github.com/ShahadA-lmutairi">GitHub</a></div>
+</div></footer>
+
+<script>
+const AR = {delay:"تأخير التوصيل",tracking:"تتبع الشحنة",damaged:"تالفة أو ناقصة",address:"العنوان",return:"استرجاع واسترداد",courier:"تعامل المندوب"};
+
+/* workflow */
+const steps = [
+  {k:"Objective", t:"Route Arabic customer messages", s:"Goal set", why:"Why it starts here", w:"Support teams get Arabic messages in one inbox. The goal: send each one to the right team automatically.", d:"Six teams + an urgency flag, Saudi dialect and MSA."},
+  {k:"Data", t:"Write 115 patterns, generate 1,500 messages", s:"Done", why:"Why synthetic", w:"No public Arabic logistics complaints dataset fits this task, so I wrote the patterns myself and say so clearly.", d:"250 per team, 12% hard cases (negation, sarcasm, mixed)."},
+  {k:"Split", t:"Hold out whole sentence patterns", s:"Done", why:"Why not a random split", w:"A random split gave 100% because patterns leaked into the test set. Holding out patterns is closer to real customers.", d:"874 train · 202 validation · 424 test."},
+  {k:"Baseline", t:"TF-IDF + Logistic Regression", s:"84.0%", why:"Why start simple", w:"A simple model gives a number to beat. Character n-grams handle Arabic prefixes and spelling variation.", d:"Strong on dialect keywords, weak on MSA (78.5%) and hard cases (73.7%)."},
+  {k:"Model", t:"Fine-tune AraBERT (PyTorch)", s:"88.4–89.9%", why:"Why AraBERT", w:"A BERT model pre-trained on Arabic text can read context, not only keywords.", d:"4 epochs, lr 3e-5, batch 16, Colab T4 GPU. Two runs."},
+  {k:"Evaluate", t:"Score by team, dialect and hard cases", s:"Done", why:"Why break it down", w:"One accuracy number hides where a model fails. Splitting it shows the real gains.", d:"Hard cases: 73.7% → 86.8–94.7%. MSA: 78.5% → 87.6–88.7%."},
+  {k:"Report", t:"Error analysis + case study", s:"Delivered", why:"What came out", w:"Three recurring error patterns, each with a linguistic explanation and a next step.", d:"This page, the notebook and a Tableau-ready predictions file."}
+];
+const nodes = document.getElementById("nodes"), detail = document.getElementById("detail");
+steps.forEach((st,i)=>{
+  if(i) nodes.insertAdjacentHTML("beforeend",`<div class="edge" data-e="${i}"></div>`);
+  nodes.insertAdjacentHTML("beforeend",`<div class="node ${i===0?'first':''} ${i===steps.length-1?'last':''}" data-i="${i}">
+    <div class="k"><span>${st.k}</span><span class="dot"></span></div><div class="t">${st.t}</div><div class="s">${st.s}</div>
+    ${i===steps.length-1?'<div class="bar"><i></i></div>':''}</div>`);
+});
+function show(i){
+  document.querySelectorAll(".node").forEach(n=>n.classList.toggle("sel", +n.dataset.i===i));
+  const st = steps[i];
+  detail.innerHTML = `<div><div class="why">${st.why}</div><h4>${st.t}</h4><p>${st.w}</p></div><div><div class="why">Output</div><p>${st.d}</p></div>`;
+}
+nodes.addEventListener("click",e=>{const n=e.target.closest(".node"); if(n) show(+n.dataset.i)});
+let timer;
+function replay(){
+  clearTimeout(timer);
+  document.querySelectorAll(".node,.edge").forEach(x=>x.classList.remove("on"));
+  const lastBar = document.querySelector(".node.last .bar i"); if(lastBar) lastBar.style.width="0";
+  let i=0;
+  (function step(){
+    const n = document.querySelector(`.node[data-i="${i}"]`), e = document.querySelector(`.edge[data-e="${i}"]`);
+    if(e) e.classList.add("on");
+    if(n){ n.classList.add("on"); show(i); n.scrollIntoView({behavior:"smooth",block:"nearest",inline:"center"}); }
+    if(i===steps.length-1 && lastBar) lastBar.style.width="100%";
+    i++; if(i<steps.length) timer=setTimeout(step,650);
+  })();
+}
+document.getElementById("replay").onclick = replay;
+
+/* demo: real outputs from the trained model (run 2), copied from Colab */
+const demo = [
+  ["طلبت من أسبوعين وللحين ما وصلني شي","delay",[["delay",.992],["return",.003],["address",.002]],"normal"],
+  ["الرابط اللي أرسلتوه للتتبع ما يفتح عندي","tracking",[["tracking",.992],["address",.003],["return",.001]],"urgent"],
+  ["الشاشة وصلت مشروخة والكرتون مفتوح","damaged",[["damaged",.994],["courier",.002],["tracking",.001]],"normal"],
+  ["لو سمحتوا حولوا الطلب على بيت أهلي بالخبر","address",[["address",.986],["tracking",.005],["delay",.003]],"normal"],
+  ["متى ينزل المبلغ؟ رجعت الطلب الأسبوع الماضي","return",[["return",.682],["delay",.270],["address",.023]],"normal"],
+  ["المندوب رمى الشحنة عند الباب وراح بدون ما يدق الجرس","courier",[["courier",.994],["damaged",.002],["tracking",.001]],"normal"],
+  ["مشكورين على السرعة، وصل بعد ثلاث أسابيع بس 👏","delay",[["delay",.996],["return",.001],["damaged",.001]],"normal"],
+  ["ما ابي استرجاع، بس الساعة وصلت مكسورة","damaged",[["damaged",.995],["courier",.001],["return",.001]],"normal"],
+  ["استلمت الطلب ناقص، لم يصل الشاحن","damaged",[["delay",.476],["damaged",.414],["courier",.059]],"normal"],
+  ["ضروري اليوم، فيه دواء داخل الشحنة وللحين ما وصلت","delay",[["delay",.980],["tracking",.009],["return",.004]],"urgent"],
+  ["الطلب ما تأخر، بس ابي أغير العنوان قبل يطلع","address",[["address",.988],["tracking",.004],["delay",.003]],"normal"],
+  ["المندوب كان محترم بس ابي أرجع الطلب","return",[["return",.841],["courier",.131],["delay",.009]],"normal"]
+];
+const notes = {
+  6:"Sarcasm: «مشكورين على السرعة» sounds like praise, but the model reads the delay.",
+  7:"Negation: «ما ابي استرجاع» mentions returns, but the request is about a broken item.",
+  8:"Same error pattern as the test set: «لم يصل» pulls toward delay. Low confidence (0.48 vs 0.41) — a good case to send to a person.",
+  10:"Negation + two topics: «ما تأخر» is ignored correctly and the address request wins.",
+  11:"Two topics: praise for the courier, but the request is a return.",
+  4:"Correct, but less sure (0.68). «رجعت الطلب» also looks like delivery language.",
+  1:"Category is right. The urgency model flags it as urgent, which is a false alarm."
+};
+const msgs = document.getElementById("msgs"), res = document.getElementById("res");
+demo.forEach((d,i)=>{
+  const ok = d[2][0][0]===d[1];
+  msgs.insertAdjacentHTML("beforeend",`<div class="msg" data-i="${i}"><span class="mk ${ok?'ok':'no'}">${ok?'✓ '+d[1]:'✗ '+d[2][0][0]}</span><span class="ar">${d[0]}</span></div>`);
+});
+function pick(i){
+  document.querySelectorAll(".msg").forEach(m=>m.classList.toggle("sel", +m.dataset.i===i));
+  const [t,gold,top,urg] = demo[i], ok = top[0][0]===gold;
+  res.innerHTML = `<div class="q ar">${t}</div>
+    <div class="row"><span class="pill">Routed to: <b style="color:var(--text)">${top[0][0]}</b> · <span class="ar">${AR[top[0][0]]}</span></span><span class="pill ${urg}">${urg==="urgent"?"⚠ Urgent":"Normal priority"}</span></div>
+    <div style="display:grid;gap:10px">${top.map((p,j)=>`<div class="prob ${j?'alt':''}"><span>${p[0]} <span class="ar" style="color:var(--mute);font-size:12px">${AR[p[0]]}</span></span><div class="tr"><i data-w="${p[1]*100}"></i></div><span class="v">${(p[1]*100).toFixed(1)}%</span></div>`).join("")}</div>
+    <div class="verdict">Expected: <b>${gold}</b> → ${ok?'<b class="ok">correct</b>':'<b class="no">wrong</b>'}${notes[i]?`<br><span style="font-size:13.5px">${notes[i]}</span>`:''}</div>`;
+  requestAnimationFrame(()=>res.querySelectorAll(".tr i").forEach(x=>x.style.width=x.dataset.w+"%"));
+}
+msgs.addEventListener("click",e=>{const m=e.target.closest(".msg"); if(m) pick(+m.dataset.i)});
+
+/* F1 bars: baseline vs AraBERT average of two runs */
+const f1 = [["Courier",1.000,.9965],["Tracking",.879,.9095],["Address",.800,.9005],["Return",.821,.886],["Damaged",.777,.8365],["Delay",.758,.8225]];
+document.getElementById("f1").innerHTML = f1.map(([n,b,a])=>`<div class="f1row" style="margin-bottom:12px"><span>${n}</span><div class="bb">
+  <div class="b base" style="width:${b*100}%"><em>${b.toFixed(2)}</em></div><div class="b ara" style="width:${a*100}%"><em>${a.toFixed(2)}</em></div></div></div>`).join("");
+
+/* reveal on scroll */
+const io = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in"); if(e.target.id==="pipeline") setTimeout(replay,300); io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll(".reveal").forEach(s=>io.observe(s));
+
+show(0); pick(6);
+</script>
+</body>
+</html>
