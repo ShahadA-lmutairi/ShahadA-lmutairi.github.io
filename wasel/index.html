@@ -10,6 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
+  color-scheme:dark;
   --bg:#07070b; --panel:#101017; --panel2:#15151e; --line:#22222e; --line2:#2c2c3a;
   --text:#ececf1; --dim:#a0a0b2; --mute:#6c6c80;
   --violet:#8b5cf6; --violet2:#a855f7; --blue:#3b82f6; --green:#22c55e; --amber:#f59e0b; --red:#f43f5e;
@@ -182,13 +183,14 @@ footer{border-top:1px solid var(--line);padding:36px 0 60px;color:var(--mute);fo
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer a{color:var(--dim);text-decoration:none;margin-left:18px}
 footer a:hover{color:var(--text)}
+*{scrollbar-width:thin;scrollbar-color:#3a3a4c transparent}
 .reveal{opacity:0;transform:translateY(14px);transition:opacity .7s,transform .7s}
 .reveal.in{opacity:1;transform:none}
 
 @media(max-width:900px){
   .kpis,.agents{grid-template-columns:1fr 1fr}.demo,.grid2,.detail{grid-template-columns:1fr}
   .errs{grid-template-columns:1fr}.cats{grid-template-columns:1fr 1fr 1fr}.navlinks{display:none}
-  .prob{grid-template-columns:110px 1fr 48px}
+  .prob{grid-template-columns:110px 1fr 48px}.msgs{max-height:340px}
 }
 @media(max-width:560px){.cats{grid-template-columns:1fr 1fr}.me span{display:none}.split{grid-template-columns:1fr}}
 </style>
