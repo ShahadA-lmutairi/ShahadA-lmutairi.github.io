@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shahad Almutairi · Project Planner Graduate portfolio · GEN-E, Riyadh</title>
+<meta name="description" content="Portfolio of Shahad Almutairi, PMP®, for the Project Planner Graduate role in the GEN-E Graduate Program (KSA). Includes Sarya, a 5G rollout planning console she built.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0D1222;--ink2:#3B4257;--mute:#6B7287;--line:#E3E6EE;--soft:#F4F6FA;--pri:#3346D3;--pri2:#7C8CFF;--pri-soft:#ECEEFF;--teal:#0F9F8C;--amber:#D9900F;--red:#D13D58;--mono:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:#fff;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--pri)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+/* header */
+header.nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.88);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+header.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:20px}
+.logo{font-weight:800;letter-spacing:-.3px;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:10px;white-space:nowrap}
+.logo i{width:30px;height:30px;border-radius:8px;background:var(--ink);color:#fff;display:grid;place-items:center;font-style:normal;font-size:13px}
+header nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+header nav::-webkit-scrollbar{display:none}
+header nav a{text-decoration:none;color:var(--ink2);font-size:13.5px;font-weight:500;padding:6px 10px;border-radius:8px;white-space:nowrap}
+header nav a:hover{background:var(--soft);color:var(--ink)}
+/* hero */
+.hero{position:relative;overflow:hidden;background:var(--ink);color:#fff}
+.hero svg.waves{position:absolute;right:-120px;top:-80px;opacity:.55;pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.25fr .75fr;gap:48px;padding-top:72px;padding-bottom:56px;align-items:center}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;font-size:12.5px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:#AEB8FF}
+.eyebrow b{width:8px;height:8px;border-radius:50%;background:#5EE0C8;box-shadow:0 0 0 4px rgba(94,224,200,.18)}
+.hero h1{font-size:clamp(36px,5.2vw,60px);line-height:1.04;letter-spacing:-1.8px;margin:18px 0 18px;font-weight:800}
+.hero h1 span{background:linear-gradient(90deg,#9FB0FF,#5EE0C8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:18px;color:#C9CEDD;max-width:620px;margin:0 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:11px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid transparent;transition:.15s}
+.btn.p{background:#fff;color:var(--ink)} .btn.p:hover{background:#E9ECFF}
+.btn.g{border-color:#3A4366;color:#fff} .btn.g:hover{background:#1B2340}
+.btn.d{background:var(--pri);color:#fff} .btn.d:hover{background:#2738B8}
+.btn.o{border-color:var(--line);color:var(--ink);background:#fff} .btn.o:hover{border-color:#C9CEDD}
+.card-id{background:#151B30;border:1px solid #262E4B;border-radius:20px;padding:22px}
+.card-id .top{display:flex;gap:16px;align-items:center}
+.card-id img{width:74px;height:74px;border-radius:16px;object-fit:cover;object-position:50% 30%;background:#fff}
+.card-id h3{margin:0;font-size:19px}
+.card-id .r{color:#AEB8FF;font-size:13px;font-weight:500}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.facts div{background:#1B2238;border-radius:12px;padding:10px 12px}
+.facts small{display:block;color:#8D94AA;font-size:11.5px;text-transform:uppercase;letter-spacing:.4px}
+.facts b{font-size:14px;font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #222A45;margin-top:8px}
+.stats div{padding:22px 0 26px}
+.stats b{font-size:34px;letter-spacing:-1px;display:block;font-weight:800}
+.stats span{color:#A3AAC0;font-size:13.5px}
+/* sections */
+section.s{padding:88px 0;border-bottom:1px solid var(--line)}
+section.s.alt{background:var(--soft)}
+.kicker{font-family:var(--mono);font-size:12.5px;color:var(--pri);letter-spacing:.4px}
+h2{font-size:clamp(28px,3.4vw,40px);letter-spacing:-1px;line-height:1.12;margin:10px 0 14px;font-weight:800}
+.intro{color:var(--ink2);font-size:17.5px;max-width:760px;margin:0 0 36px}
+.note{font-size:13px;color:var(--mute)}
+/* fit table */
+.fit{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff}
+.fit .row{display:grid;grid-template-columns:1fr 1.5fr 150px;gap:24px;padding:18px 22px;border-top:1px solid var(--line);align-items:start}
+.fit .row:first-child{border-top:none;background:#FAFBFD;font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:var(--mute);font-weight:600;padding:12px 22px}
+.fit .ask{font-weight:600}
+.fit .me{color:var(--ink2);font-size:15px}
+.fit .proof a{display:inline-block;font-size:13px;font-weight:600;text-decoration:none;background:var(--pri-soft);padding:4px 10px;border-radius:999px}
+.req{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.req div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:14.5px}
+.req b{display:flex;gap:8px;align-items:center;margin-bottom:4px}
+.req b i{font-style:normal;width:20px;height:20px;border-radius:50%;background:#E2F5F2;color:var(--teal);display:grid;place-items:center;font-size:12px;flex:none}
+.req b i.h{background:#FCF1DC;color:#A86B00}
+.req span{color:var(--ink2)}
+/* sarya */
+.feature{display:grid;grid-template-columns:1.35fr 1fr;gap:40px;align-items:start}
+.shot{border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 60px -20px rgba(13,18,34,.25);background:#fff}
+.shot .bar{display:flex;gap:6px;padding:10px 12px;background:#F0F2F7;border-bottom:1px solid var(--line);align-items:center}
+.shot .bar i{width:10px;height:10px;border-radius:50%;background:#D5D9E3}
+.shot .bar span{margin-left:10px;font-family:var(--mono);font-size:11.5px;color:var(--mute);background:#fff;padding:2px 10px;border-radius:6px}
+.shot img{display:block;width:100%}
+.tabs{display:flex;gap:6px;margin:16px 0 0;flex-wrap:wrap}
+.tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;color:var(--ink2)}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.flist{display:grid;gap:14px}
+.flist>div{display:grid;grid-template-columns:36px 1fr;gap:12px}
+.flist i{font-style:normal;width:36px;height:36px;border-radius:10px;background:var(--pri-soft);color:var(--pri);display:grid;place-items:center;font-weight:700;font-family:var(--mono);font-size:13px}
+.flist b{display:block}
+.flist span{color:var(--ink2);font-size:14.5px}
+.maps{margin-top:26px;background:var(--ink);color:#fff;border-radius:16px;padding:20px 22px}
+.maps h4{margin:0 0 10px;font-size:14px;color:#AEB8FF;text-transform:uppercase;letter-spacing:.6px}
+.maps ul{margin:0;padding-left:18px;color:#D5D9E6;font-size:14.5px}
+.maps li{margin:5px 0}
+/* lifecycle */
+.chain{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;position:relative}
+.chain div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 12px;position:relative}
+.chain div:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:16px;color:var(--pri);font-weight:700;background:var(--soft);font-size:13px}
+.chain small{font-family:var(--mono);color:var(--pri);font-size:11.5px}
+.chain b{display:block;font-size:14.5px;margin:2px 0 6px;line-height:1.25}
+.chain span{font-size:12.5px;color:var(--ink2);line-height:1.45;display:block}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+.metrics div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.metrics code{font-family:var(--mono);font-size:12.5px;background:var(--pri-soft);color:var(--pri);padding:2px 7px;border-radius:6px}
+.metrics b{display:block;margin:8px 0 4px}
+.metrics span{font-size:13.5px;color:var(--ink2)}
+/* projects */
+.proj{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pc{border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px;background:#fff;transition:.15s}
+.pc:hover{border-color:#C9CEDD;transform:translateY(-2px);box-shadow:0 16px 30px -18px rgba(13,18,34,.3)}
+.pc .tag{font-family:var(--mono);font-size:11.5px;color:var(--mute)}
+.pc h3{margin:0;font-size:20px;letter-spacing:-.3px}
+.pc p{margin:0;color:var(--ink2);font-size:14.5px;flex:1}
+.pc .why{font-size:13px;background:var(--soft);border-radius:10px;padding:9px 11px;color:var(--ink2)}
+.pc .why b{color:var(--ink)}
+.pc a.l{font-weight:600;text-decoration:none;font-size:14px}
+/* experience */
+.exp-head{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:flex-end;margin-bottom:22px}
+.exp-head h3{margin:0;font-size:22px}
+.exp-head p{margin:4px 0 0;color:var(--mute)}
+.star{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.star>div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px}
+.star h4{margin:0 0 12px;font-size:16px}
+.star dl{margin:0;display:grid;grid-template-columns:22px 1fr;gap:8px 8px;font-size:14px}
+.star dt{font-family:var(--mono);font-weight:700;color:var(--pri);font-size:12.5px;padding-top:2px}
+.star dd{margin:0;color:var(--ink2)}
+.star .link{margin-top:14px;font-size:13px;color:var(--teal);font-weight:600}
+/* travel */
+.trips{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.trip{border:1px solid var(--line);border-radius:18px;padding:20px;background:#fff}
+.trip .f{font-size:28px}
+.trip small{display:block;color:var(--mute);font-size:12.5px}
+.trip h4{margin:6px 0 2px;font-size:17px}
+.trip p{margin:10px 0 0;font-size:14px;color:var(--ink2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:#fff}
+.chips span b{color:var(--teal);font-size:11px;margin-left:6px}
+/* credentials */
+.cred{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.box{border:1px solid var(--line);border-radius:18px;padding:22px;background:#fff}
+.box h3{margin:0 0 14px;font-size:15px;text-transform:uppercase;letter-spacing:.6px;color:var(--mute)}
+.li{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.li:first-of-type{border-top:none}
+.li .b{font-family:var(--mono);font-weight:700;font-size:12px;background:var(--ink);color:#fff;border-radius:8px;display:grid;place-items:center;height:30px}
+.li b{display:block;font-size:15px}
+.li span{font-size:13.5px;color:var(--mute)}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+.tools span{font-size:13.5px;background:var(--soft);border-radius:8px;padding:6px 11px;font-weight:500}
+/* 90 days */
+.plan{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.plan>div{border-radius:18px;padding:22px;background:#fff;border:1px solid var(--line);border-top:4px solid var(--pri)}
+.plan>div:nth-child(2){border-top-color:var(--teal)} .plan>div:nth-child(3){border-top-color:var(--amber)}
+.plan small{font-family:var(--mono);color:var(--mute);font-size:12px}
+.plan h4{margin:4px 0 12px;font-size:19px}
+.plan ul{margin:0;padding-left:18px;color:var(--ink2);font-size:14.5px}
+.plan li{margin:6px 0}
+/* contact */
+.end{background:var(--ink);color:#fff;padding:90px 0 40px}
+.end h2{color:#fff;max-width:780px}
+.end p.intro{color:#C9CEDD}
+.contact{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:34px 0 50px}
+.contact a,.contact div{background:#151B30;border:1px solid #262E4B;border-radius:14px;padding:16px;text-decoration:none;color:#fff}
+.contact small{display:block;color:#8D94AA;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+.contact b{font-weight:600;font-size:15px;word-break:break-all}
+.disc{font-size:12.5px;color:#7F87A0;border-top:1px solid #222A45;padding-top:22px}
+@media (max-width:960px){
+  .hero .wrap,.feature,.cred{grid-template-columns:1fr}
+  .chain{grid-template-columns:repeat(2,1fr)} .chain div::after{display:none}
+  .proj,.star,.trips,.plan,.req{grid-template-columns:1fr}
+  .metrics,.contact{grid-template-columns:1fr 1fr}
+  .fit .row{grid-template-columns:1fr;gap:6px}
+  .fit .row:first-child{display:none}
+  .stats{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  .wrap{padding:0 18px}
+  section.s{padding:64px 0}
+  .hero .wrap{padding-top:46px}
+  .metrics,.contact{grid-template-columns:1fr}
+  .stats b{font-size:28px}
+  header nav{display:none}
+  .hero svg.waves{opacity:.18;right:-380px;top:-200px}
+}
+</style>
+</head>
+<body>
+
+<header class="nav"><div class="wrap">
+  <a class="logo" href="#top"><i>SA</i>Shahad Almutairi</a>
+  <nav>
+    <a href="#fit">Role fit</a><a href="#sarya">Sarya</a><a href="#rollout">Rollout</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#international">International</a><a href="#credentials">Credentials</a><a href="#plan">90 days</a><a href="#contact">Contact</a>
+  </nav>
+</div></header>
+
+<section class="hero" id="top">
+  <svg class="waves" width="760" height="760" viewBox="0 0 760 760" aria-hidden="true">
+    <defs><linearGradient id="gw" x1="0" x2="1"><stop offset="0" stop-color="#7C8CFF"/><stop offset="1" stop-color="#5EE0C8"/></linearGradient></defs>
+    <g fill="none" stroke="url(#gw)">
+      <circle cx="380" cy="380" r="60" stroke-width="1.5" opacity=".9"/><circle cx="380" cy="380" r="120" stroke-width="1.2" opacity=".7"/><circle cx="380" cy="380" r="190" stroke-width="1" opacity=".5"/><circle cx="380" cy="380" r="270" stroke-width="1" opacity=".35"/><circle cx="380" cy="380" r="360" stroke-width="1" opacity=".2"/>
+    </g>
+    <g stroke="#9FB0FF" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M380 345v80M362 425h36M380 352l-14 73M380 352l14 73"/></g>
+  </svg>
+  <div class="wrap">
+    <div>
+      <div class="eyebrow"><b></b>Project Planner Graduate · GEN-E Graduate Program · Riyadh</div>
+      <h1>I plan the work so <span>the network goes live on time.</span></h1>
+      <p class="lead">I'm a PMP®-certified Saudi graduate with two years of PMO work on the Saudi Population Census at GASTAT. To show how I'd work as a planner on a 5G rollout, I built Sarya: a working planning console with a baseline, a forecast, earned value, a site tracker, a RAID log and a weekly report.</p>
+      <div class="cta">
+        <a class="btn p" href="../sarya/" target="_blank" rel="noopener">Open Sarya (live) ↗</a>
+        <a class="btn g" href="#fit">See role fit ↓</a>
+      </div>
+    </div>
+    <div class="card-id">
+      <div class="top">
+        <img src="photo.jpg" alt="Shahad Almutairi">
+        <div><h3>Shahad Almutairi</h3><div class="r">شهد المطيري · Project planning & PMO</div></div>
+      </div>
+      <div class="facts">
+        <div><small>Based in</small><b>Riyadh · Saudi</b></div>
+        <div><small>Certified</small><b>PMP® · CDMP · CGS</b></div>
+        <div><small>Planning tools</small><b>Primavera P6 · Excel</b></div>
+        <div><small>Languages</small><b>Arabic · English</b></div>
+        <div><small>Available</small><b>1 March 2027</b></div>
+        <div><small>English test</small><b>STEP 97 / 100</b></div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap" style="display:block;padding-top:0;padding-bottom:0">
+    <div class="stats">
+      <div><b>2 yrs</b><span>PMO work on a national program (GASTAT)</span></div>
+      <div><b>4</b><span>professional certifications, incl. PMP®</span></div>
+      <div><b>120</b><span>sites planned in my Sarya rollout model</span></div>
+      <div><b>3</b><span>countries trained in, in person</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 01 FIT -->
+<section class="s" id="fit"><div class="wrap">
+  <div class="kicker">01 · ROLE FIT</div>
+  <h2>Every task in the posting, matched to evidence</h2>
+  <p class="intro">The posting lists seven things a Project Planner Graduate does. Here is what I already bring to each one, and where you can check it.</p>
+  <div class="fit">
+    <div class="row"><div>What the role asks</div><div>What I bring</div><div>Proof</div></div>
+    <div class="row"><div class="ask">Support the planning, execution and tracking of customer projects</div><div class="me">PMP® trained in schedule baselines and tracking. On the census program I tracked deliverables across workstreams. In Sarya I built a 120-site baseline and track actuals against it every week.</div><div class="proof"><a href="#sarya">Sarya</a></div></div>
+    <div class="row"><div class="ask">Coordinate activities, timelines, risks and deliverables</div><div class="me">I kept joint work with partner entities on schedule at GASTAT. Sarya has a three-week look-ahead for field teams and a risk register scored by probability and impact.</div><div class="proof"><a href="#experience">Experience</a></div></div>
+    <div class="row"><div class="ask">Prepare project documentation, reports and presentations</div><div class="me">Progress reports for a PMO. Sarya writes the weekly status report from live data, in English with an Arabic executive summary. My SPA diploma trains me in formal, accurate reporting.</div><div class="proof"><a href="../sarya/#report" target="_blank" rel="noopener">Weekly report ↗</a></div></div>
+    <div class="row"><div class="ask">Monitor progress and support status reporting</div><div class="me">Earned value (SPI), S-curve, milestone funnel and cluster RAG status, all in one view, so the status is clear in 30 seconds.</div><div class="proof"><a href="../sarya/#overview" target="_blank" rel="noopener">Overview ↗</a></div></div>
+    <div class="row"><div class="ask">Collaborate with Customer Units and cross-functional teams</div><div class="me">Two years of liaison between internal teams and government entities. In Sarya every blocker has an owner on the customer side or ours, because a planner can only fix what has a name next to it.</div><div class="proof"><a href="#experience">STAR stories</a></div></div>
+    <div class="row"><div class="ask">Analyze project data and find process improvements</div><div class="me">Power BI, SQL, Python, Tableau, Excel. Sarya's what-if view tests recovery options (more teams, faster permits) before anyone commits money to them.</div><div class="proof"><a href="../sarya/#whatif" target="_blank" rel="noopener">What-if ↗</a></div></div>
+    <div class="row"><div class="ask">Support meetings, action tracking and stakeholder communication</div><div class="me">I prepared meetings, wrote minutes and chased actions to closure. Sarya's action log gives every action one owner, one date and a status.</div><div class="proof"><a href="../sarya/#raid" target="_blank" rel="noopener">Action log ↗</a></div></div>
+  </div>
+
+  <div class="req">
+    <div><b><i>✓</i>Recent graduate</b><span>Master's completed March 2026 (GPA 4.53/5). Within the two-year window.</span></div>
+    <div><b><i>✓</i>Excel & PowerPoint</b><span>Daily tools. Plus Primavera P6 (Simplilearn certificate) and Power BI.</span></div>
+    <div><b><i>✓</i>Analytical & organized</b><span>CDMP (data management) and CGS (governance) certified; Sarya is built on my own planning model.</span></div>
+    <div><b><i>✓</i>Communication & teamwork</b><span>Bilingual Arabic–English; full-time diploma in international communication at SPA.</span></div>
+    <div><b><i>✓</i>Proactive, fast learner</b><span>In-person programs in the USA, UK and Japan in 2026, and AI bootcamps with SDAIA and Apple.</span></div>
+    <div><b><i class="h">→</i>Related field</b><span>My degrees are in English and applied linguistics. My PMP® and PMO experience take me to the role; I studied rollout planning before applying (see section 03).</span></div>
+  </div>
+</div></section>
+
+<!-- 02 SARYA -->
+<section class="s alt" id="sarya"><div class="wrap">
+  <div class="kicker">02 · FEATURED PROJECT</div>
+  <h2>Sarya: a planning console for a 5G rollout</h2>
+  <p class="intro">Sarya (سارية, "mast") plans a fictional 120-site 5G rollout in four Riyadh-region clusters. It takes each site from survey to acceptance, compares the forecast with the baseline, and tests recovery options. It runs in the browser, with no login.</p>
+  <div class="feature">
+    <div>
+      <div class="shot">
+        <div class="bar"><i></i><i></i><i></i><span>shahada-lmutairi.github.io/sarya</span></div>
+        <a href="../sarya/" target="_blank" rel="noopener"><img id="shotImg" src="sarya-overview.jpg" alt="Sarya overview: KPIs, S-curve, milestone funnel and cluster health"></a>
+      </div>
+      <div class="tabs" id="shotTabs">
+        <button class="on" data-s="overview">Overview</button><button data-s="schedule">Schedule</button><button data-s="whatif">What-if</button><button data-s="report">Weekly report</button>
+      </div>
+    </div>
+    <div>
+      <div class="flist">
+        <div><i>01</i><div><b>Baseline vs forecast</b><span>Every site carries a baseline week for 7 milestones. A small scheduling model forecasts the rest from team capacity, lags and blockers.</span></div></div>
+        <div><i>02</i><div><b>Earned value & S-curve</b><span>Weighted milestone progress gives SPI per cluster and for the whole project, with red / amber / green status.</span></div></div>
+        <div><i>03</i><div><b>Site tracker</b><span>120 sites with milestone status, blocker, owner and on-air variance. Filter, search and export to CSV.</span></div></div>
+        <div><i>04</i><div><b>What-if recovery</b><span>Change installation teams, integration slots or permit lead time and see the finish date move. Shows where capacity is the bottleneck.</span></div></div>
+        <div><i>05</i><div><b>RAID & weekly report</b><span>Risk heat map, action log, and a one-click weekly status report ready to print or paste, with an Arabic summary for local stakeholders.</span></div></div>
+      </div>
+      <div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn d" href="../sarya/" target="_blank" rel="noopener">Open the live tool ↗</a></div>
+    </div>
+  </div>
+  <div class="maps">
+    <h4>The story inside the demo</h4>
+    <ul>
+      <li>At week 14 the project is behind: SPI 0.86, 28 of 120 sites on air against 38 planned.</li>
+      <li>The cause is not one team being slow. Permits block installation and power blocks on-air, and both are owned by the customer side.</li>
+      <li>The proposed recovery plan (2 more teams, 2 more integration slots, permit escalation) brings the finish from 3 weeks late to 1 week late. The report asks the customer for the two decisions that matter.</li>
+    </ul>
+  </div>
+  <p class="note" style="margin-top:14px">Sarya is my own portfolio project. The project, sites, customer and figures are fictional, and it is not based on any Ericsson tool or data.</p>
+</div></section>
+
+<!-- 03 ROLLOUT -->
+<section class="s" id="rollout"><div class="wrap">
+  <div class="kicker">03 · WHAT I STUDIED BEFORE APPLYING</div>
+  <h2>How a site goes from survey to acceptance</h2>
+  <p class="intro">I'm not a telecom engineer, so before applying I learned the rollout cycle a planner tracks. These are the milestones I modelled in Sarya, and what the planner watches at each one.</p>
+  <div class="chain">
+    <div><small>SS</small><b>Site survey</b><span>Access and landlord agreed; survey booked with the team.</span></div>
+    <div><small>TSSR</small><b>Survey report & design</b><span>Report approved by the customer before ordering.</span></div>
+    <div><small>MOS</small><b>Material on site</b><span>Delivery plan 4 weeks ahead; short shipments flagged.</span></div>
+    <div><small>INST</small><b>Installation</b><span>Permits in hand; teams sequenced to ready sites.</span></div>
+    <div><small>INT</small><b>Integration</b><span>Slots booked with the NOC; power connected.</span></div>
+    <div><small>OA</small><b>On air</b><span>Site carries traffic. The main progress KPI.</span></div>
+    <div><small>PAC</small><b>Acceptance</b><span>Documents and photos complete, so the customer signs off.</span></div>
+  </div>
+  <div class="metrics">
+    <div><code>SPI = EV ÷ PV</code><b>Schedule performance</b><span>Below 1.0 means behind. I use it per cluster to find where to act.</span></div>
+    <div><code>3-week look-ahead</code><b>Short-term plan</b><span>What each team does next, shared before the weekly meeting.</span></div>
+    <div><code>Capacity vs queue</code><b>Bottleneck check</b><span>If sites wait for teams, add teams. If teams wait for sites, fix permits.</span></div>
+    <div><code>RAID</code><b>Risks & actions</b><span>Every risk has an owner and a response. Every action has a date.</span></div>
+  </div>
+</div></section>
+
+<!-- 04 PROJECTS -->
+<section class="s alt" id="projects"><div class="wrap">
+  <div class="kicker">04 · MORE WORK</div>
+  <h2>Other things I've built</h2>
+  <p class="intro">Each one taught me something a planner uses: working with data, building tools people actually open, and writing for real readers.</p>
+  <div class="proj">
+    <div class="pc"><div class="tag">Power BI · Data analysis</div><h3>Saudi payments dashboard</h3><p>A dashboard tracking the share of e-payments against the national target, built from public data.</p><div class="why"><b>For planning:</b> KPI design and tracking progress against a target.</div><a class="l" href="../bedaya/" target="_blank" rel="noopener">View ↗</a></div>
+    <div class="pc"><div class="tag">Python · Arabic NLP</div><h3>Wasel</h3><p>An AraBERT model that sorts Arabic logistics messages into categories, so the right team sees them first.</p><div class="why"><b>For planning:</b> turning messy inputs into data a team can act on.</div><a class="l" href="../wasel/" target="_blank" rel="noopener">View ↗</a></div>
+    <div class="pc"><div class="tag">Campaign · Bilingual web</div><h3>Ask Early</h3><p>A bilingual awareness campaign site on diabetes and eye health, planned and built end to end.</p><div class="why"><b>For planning:</b> running a small project from scope to launch.</div><a class="l" href="../ask-early/" target="_blank" rel="noopener">View ↗</a></div>
+  </div>
+</div></section>
+
+<!-- 05 EXPERIENCE -->
+<section class="s" id="experience"><div class="wrap">
+  <div class="kicker">05 · EXPERIENCE</div>
+  <h2>Two years of PMO work on a national program</h2>
+  <div class="exp-head">
+    <div><h3>PMO Specialist · General Authority for Statistics (GASTAT)</h3><p>Saudi Population Census Program · Riyadh · 2021 – 2023</p></div>
+  </div>
+  <div class="star">
+    <div><h4>Keeping joint work on schedule</h4><dl><dt>S</dt><dd>Several teams and partner entities fed into shared deliverables.</dd><dt>T</dt><dd>Keep everyone clear on what was due and who owned it.</dd><dt>A</dt><dd>Prepared meetings, wrote follow-up actions and chased owners until closure.</dd><dt>R</dt><dd>A clear record of decisions and actions for program management.</dd></dl><div class="link">→ Same as Sarya's action log</div></div>
+    <div><h4>Turning updates into one view</h4><dl><dt>S</dt><dd>Progress came from many workstreams in different formats.</dd><dt>T</dt><dd>Give the PMO an accurate picture of progress, risks and next steps.</dd><dt>A</dt><dd>Tracked items across workstreams and analyzed program data for progress reports.</dd><dt>R</dt><dd>Reports that supported management decisions.</dd></dl><div class="link">→ Same as Sarya's weekly report</div></div>
+    <div><h4>Records that hold up</h4><dl><dt>S</dt><dd>Work with government entities needed a reliable record.</dd><dt>T</dt><dd>Keep stakeholder records and logs complete and current.</dd><dt>A</dt><dd>Checked logs for consistency before each report went out.</dd><dt>R</dt><dd>The same discipline a rollout needs for site data and acceptance files.</dd></dl><div class="link">→ Same as Sarya's site tracker</div></div>
+  </div>
+</div></section>
+
+<!-- 06 INTERNATIONAL -->
+<section class="s alt" id="international"><div class="wrap">
+  <div class="kicker">06 · INTERNATIONAL TRAINING</div>
+  <h2>Trained in person on three continents</h2>
+  <p class="intro">GEN-E mentions international projects. I've already studied and worked with international classmates and trainers, in English, in three countries.</p>
+  <div class="trips">
+    <div class="trip"><div class="f">🇺🇸</div><small>Monterey, California · Jun – Jul 2026 · 2 months</small><h4>Video Games & Digital Content Localization</h4><small>Middlebury Institute of International Studies</small><p>Team projects on tight deadlines with classmates from many countries.</p></div>
+    <div class="trip"><div class="f">🇬🇧</div><small>Lancaster, England · Apr – May 2026 · 1 month</small><h4>Corpus Linguistics</h4><small>Lancaster University</small><p>Data-driven analysis of large text collections, and checking claims against evidence.</p></div>
+    <div class="trip"><div class="f">🇯🇵</div><small>Tokyo · 2026 · 3 weeks</small><h4>Japan Game Business Bootcamp</h4><small>Saudi Digital Academy & JCCME</small><p>How Japanese companies plan and run projects, learned first-hand.</p></div>
+  </div>
+  <div class="chips">
+    <span>Postgraduate Diploma, International Communication & Diplomatic Protocol · Saudi Press Agency (SPA) · Apr 2026 – Apr 2027<b>IN PERSON</b></span>
+    <span>AI bootcamps · SDAIA · 2026<b>IN PERSON</b></span>
+    <span>AI Foundation Program · Apple Academy · 2026<b>IN PERSON</b></span>
+  </div>
+</div></section>
+
+<!-- 07 CREDENTIALS -->
+<section class="s" id="credentials"><div class="wrap">
+  <div class="kicker">07 · CREDENTIALS</div>
+  <h2>Education, certifications and tools</h2>
+  <div class="cred">
+    <div class="box">
+      <h3>Certifications</h3>
+      <div class="li"><div class="b">PMP®</div><div><b>Project Management Professional</b><span>Project Management Institute (PMI) · 2025</span></div></div>
+      <div class="li"><div class="b">CDMP</div><div><b>Certified Data Management Professional, Associate</b><span>DAMA International · 2026</span></div></div>
+      <div class="li"><div class="b">CGS</div><div><b>Certified Governance Specialist</b><span>Governance Academy · 2025</span></div></div>
+      <div class="li"><div class="b">GAFM</div><div><b>Fellow</b><span>Global Academy of Finance & Management · 2025</span></div></div>
+      <div class="li"><div class="b">P6</div><div><b>Primavera P6 course (certificate)</b><span>Simplilearn SkillUp · online</span></div></div>
+    </div>
+    <div class="box">
+      <h3>Education</h3>
+      <div class="li"><div class="b">PG Dip</div><div><b>International Communication & Diplomatic Protocol</b><span>Saudi Press Agency (SPA) · full-time · Apr 2026 – Apr 2027 (expected)</span></div></div>
+      <div class="li"><div class="b">MA</div><div><b>Applied Linguistics · GPA 4.53 / 5</b><span>Qassim University · March 2026</span></div></div>
+      <div class="li"><div class="b">BA</div><div><b>English Language & Translation · GPA 4.78 / 5</b><span>Qassim University · 2020</span></div></div>
+      <h3 style="margin-top:22px">Tools & languages</h3>
+      <div class="tools"><span>Primavera P6</span><span>Excel</span><span>PowerPoint</span><span>Word</span><span>Outlook</span><span>Power BI</span><span>SQL</span><span>Python</span><span>Tableau</span><span>Qlik</span><span>Arabic (native)</span><span>English (fluent) · STEP 97/100</span></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 08 PLAN -->
+<section class="s alt" id="plan"><div class="wrap">
+  <div class="kicker">08 · FIRST 90 DAYS</div>
+  <h2>How I'd start in the program</h2>
+  <p class="intro">A realistic plan for a graduate: learn fast, be useful early, and take on more as I earn trust.</p>
+  <div class="plan">
+    <div><small>Days 1–30</small><h4>Learn the project</h4><ul><li>Learn the ways of working, tools and reporting cycle with my mentor.</li><li>Read the contract milestones and the baseline plan.</li><li>Shadow a planner through one full weekly cycle.</li><li>Meet the customer unit, field and integration contacts.</li></ul></div>
+    <div><small>Days 31–60</small><h4>Own the routine</h4><ul><li>Update site status and the look-ahead every week.</li><li>Draft the weekly status report for review.</li><li>Keep the risk and action logs current and chase owners.</li><li>Prepare slides and minutes for the customer meeting.</li></ul></div>
+    <div><small>Days 61–90</small><h4>Add value</h4><ul><li>Suggest one dashboard or Excel template that saves time each week.</li><li>Spot recurring blockers in the data and bring options to the PM.</li><li>Support Arabic–English communication with local stakeholders.</li><li>Agree my learning goals for the rest of the year.</li></ul></div>
+  </div>
+</div></section>
+
+<!-- CONTACT -->
+<section class="end" id="contact"><div class="wrap">
+  <div class="kicker" style="color:#AEB8FF">09 · WHY THIS PROGRAM</div>
+  <h2>I want to learn project planning where the Kingdom's networks are being built.</h2>
+  <p class="intro">Riyadh is now the regional hub for this work, and the GEN-E program trains Saudi graduates alongside experienced project managers. I'd bring PMO discipline, data skills and clear bilingual reporting from day one, and I'm ready to learn the telecom side fast.</p>
+  <div class="contact">
+    <a href="mailto:xok.xsh@gmail.com"><small>Email</small><b>xok.xsh@gmail.com</b></a>
+    <a href="tel:+966505410802"><small>Mobile</small><b>+966 50 541 0802</b></a>
+    <a href="https://www.linkedin.com/in/shahad-almutairi-pmp%C2%AE-cgs%C2%AE-cdmp%E2%84%A2-90832518a" target="_blank" rel="noopener"><small>LinkedIn</small><b>View profile ↗</b></a>
+    <a href="https://github.com/ShahadA-lmutairi" target="_blank" rel="noopener"><small>GitHub</small><b>ShahadA-lmutairi ↗</b></a>
+  </div>
+  <div class="disc">Personal portfolio by Shahad Almutairi, prepared for an application to the Project Planner Graduate role (GEN-E Graduate Program, KSA). Not affiliated with or endorsed by Ericsson. Sarya uses a fictional project and illustrative figures.</div>
+</div></section>
+
+<script>
+document.querySelectorAll('#shotTabs button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('#shotTabs button').forEach(x=>x.classList.toggle('on',x===b));
+  const img=document.getElementById('shotImg');img.src='sarya-'+b.dataset.s+'.jpg';
+}));
+</script>
+</body>
+</html>
