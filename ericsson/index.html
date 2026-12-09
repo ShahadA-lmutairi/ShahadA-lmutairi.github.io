@@ -41,7 +41,7 @@ header nav a:hover{background:var(--soft);color:var(--ink)}
 .sheet.on{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px}
 .sheet a{text-decoration:none;color:var(--ink);font-weight:500;padding:10px 4px;border-bottom:1px solid var(--soft);font-size:15px}
 .sheet a.cvl{grid-column:1/-1;background:var(--pri);color:#fff;text-align:center;border-radius:10px;margin-top:8px;font-weight:600}
-@media (max-width:1320px){header nav{display:none}.menu{display:block}}
+@media (max-width:1560px){header nav{display:none}.menu{display:block}}
 .mk{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:start}
 .mkchart{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px}
 .mkstats{display:grid;gap:12px}
@@ -67,6 +67,92 @@ header nav a:hover{background:var(--soft);color:var(--ink)}
 @media (max-width:960px){.mk{grid-template-columns:1fr}.mkp{grid-template-columns:1fr}
  .tline{grid-template-columns:1fr;padding-left:6px}.tline::before{left:13px;right:auto;top:0;bottom:0;width:2px;height:auto;background:linear-gradient(180deg,#C7CEFF,#3346D3,#5EE0C8)}
  .ti{padding:0 0 22px 36px}.ti::before{top:2px;left:0}}
+#net{position:absolute;inset:0;width:100%;height:100%;opacity:.9;pointer-events:none}
+.netlbl{position:absolute;right:28px;top:78px;font-family:var(--mono);font-size:12px;color:#8D94AA;text-align:right;z-index:1}
+.netlbl b{color:#5EE0C8;font-size:15px}
+.netlbl small{display:block;font-size:10.5px;color:#5F6782}
+.hero .wrap{z-index:1}
+.ek{display:grid;grid-template-columns:200px 1fr;gap:22px;align-items:start}
+.ekyears{display:flex;flex-direction:column;gap:6px;position:relative;padding-left:14px;border-left:2px solid #DCE0EC}
+.ekyears button{all:unset;cursor:pointer;padding:10px 14px;border-radius:12px;font-weight:600;font-size:15px;color:var(--ink2);position:relative;transition:.15s}
+.ekyears button::before{content:"";position:absolute;left:-22px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:#fff;border:2px solid #9FB0FF;transition:.15s}
+.ekyears button small{display:block;font-weight:500;font-size:12.5px;color:var(--mute)}
+.ekyears button:hover{background:#fff}
+.ekyears button.on{background:var(--ink);color:#fff}.ekyears button.on small{color:#AEB8FF}
+.ekyears button.on::before{background:var(--pri);border-color:var(--pri);box-shadow:0 0 0 5px rgba(51,70,211,.18)}
+.ekyears button.me::before{border-color:var(--teal)}
+.ekcard{background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px;min-height:300px;animation:fade .35s ease}
+.ekcard .yr{font-family:var(--mono);color:var(--pri);font-size:13px}
+.ekcard h3{font-size:24px;letter-spacing:-.5px;margin:6px 0 10px;line-height:1.2}
+.ekcard p{color:var(--ink2);margin:0 0 14px}
+.ekcard .fp{background:var(--soft);border-radius:14px;padding:14px 16px;display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start}
+.ekcard .fp i{font-style:normal;width:34px;height:34px;border-radius:10px;background:var(--ink);color:#5EE0C8;display:grid;place-items:center;font-size:16px}
+.ekcard .fp b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.5px;color:var(--pri)}
+.ekcard .fp span{color:var(--ink);font-size:15px}
+.ekcard .src{display:inline-block;margin-top:14px;font-size:13px;font-weight:600;text-decoration:none}
+.ekcard.me{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ekcard.me h3{color:#fff}.ekcard.me p{color:#C9CEDD}.ekcard.me .fp{background:#1B2238}.ekcard.me .fp span{color:#fff}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.ekfacts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+.ekfacts div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.ekfacts b{font-size:28px;letter-spacing:-.8px;color:var(--ink);font-weight:800}
+.ekfacts b.plus{color:var(--pri)}
+.ekfacts span{display:block;font-size:13.5px;color:var(--ink2);margin-top:2px}
+.ttabs{display:inline-flex;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px;margin-bottom:18px}
+.ttabs button{all:unset;cursor:pointer;padding:9px 16px;border-radius:9px;font-weight:600;font-size:14px;color:var(--ink2)}
+.ttabs button.on{background:var(--ink);color:#fff}
+.tpane{display:none}.tpane.on{display:block;animation:fade .3s ease}
+.qz{border:1px solid var(--line);border-radius:20px;padding:24px;background:#fff;box-shadow:0 30px 60px -40px rgba(13,18,34,.35)}
+.qhead{display:flex;align-items:center;gap:14px;font-family:var(--mono);font-size:12.5px;color:var(--mute);margin-bottom:16px}
+.qbar{flex:1;height:6px;background:var(--soft);border-radius:4px;overflow:hidden}.qbar i{display:block;height:100%;background:linear-gradient(90deg,var(--pri),#5EE0C8);width:0;transition:width .4s}
+.qsit{background:var(--ink);color:#E0E4F0;border-radius:14px;padding:16px 18px;margin-bottom:16px;font-size:15.5px}
+.qsit b{color:#5EE0C8}
+.qq{font-size:20px;font-weight:700;letter-spacing:-.3px;margin:0 0 12px}
+.qopts{display:grid;gap:10px}
+.qopts button{all:unset;cursor:pointer;border:1.5px solid var(--line);border-radius:12px;padding:13px 16px;font-size:15px;color:var(--ink);display:flex;gap:12px;align-items:flex-start;transition:.15s}
+.qopts button:hover{border-color:#9FB0FF;background:#FAFBFF}
+.qopts button i{font-style:normal;font-family:var(--mono);font-size:12px;width:24px;height:24px;border-radius:7px;background:var(--soft);display:grid;place-items:center;flex:none;font-weight:700}
+.qopts button.ok{border-color:var(--teal);background:#E2F5F2}.qopts button.ok i{background:var(--teal);color:#fff}
+.qopts button.no{border-color:#F2B8C3;background:#FDF2F4}.qopts button.no i{background:var(--red);color:#fff}
+.qopts button[disabled]{cursor:default}
+.qfb{margin-top:14px;border-radius:12px;padding:14px 16px;font-size:15px;display:none;animation:fade .3s ease}
+.qfb.on{display:block}.qfb.g{background:#E2F5F2;color:#0B5E53}.qfb.r{background:#FCF1DC;color:#7A5000}
+.qnext{margin-top:14px;display:none}.qnext.on{display:inline-flex}
+.qend{text-align:center;padding:12px 0}
+.qend b{font-size:44px;letter-spacing:-1px;display:block;color:var(--pri)}
+.frame{border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(13,18,34,.35);background:#fff}
+.frame .bar{display:flex;gap:6px;align-items:center;padding:10px 14px;background:#F0F2F7;border-bottom:1px solid var(--line)}
+.frame .bar i{width:10px;height:10px;border-radius:50%;background:#D5D9E3}
+.frame .bar span{margin-left:8px;font-family:var(--mono);font-size:12px;color:var(--mute);flex:1}
+.frame .bar a{font-size:13px;font-weight:600;text-decoration:none}
+.frame iframe{display:block;width:100%;height:760px;border:0}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+@media (max-width:960px){.ek{grid-template-columns:1fr}.ekyears{flex-direction:row;overflow-x:auto;border-left:none;padding-left:0;gap:6px;scrollbar-width:none}.ekyears::-webkit-scrollbar{display:none}.ekyears button{flex:none;border:1px solid var(--line);background:#fff;padding:8px 12px}.ekyears button::before{display:none}.ekfacts{grid-template-columns:1fr 1fr}.frame iframe{height:600px}.netlbl{display:none}}
+.map{display:grid;gap:12px}
+.mrow{display:grid;grid-template-columns:1fr 44px 1.6fr;gap:0;align-items:stretch;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:.2s}
+.mrow:hover{border-color:#9FB0FF;box-shadow:0 14px 30px -22px rgba(51,70,211,.5)}
+.mrow .from{background:var(--ink);color:#fff;padding:16px 18px}
+.mrow .from small,.mrow .to small{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.3px;text-transform:uppercase;opacity:.7;margin-bottom:3px}
+.mrow .from b{font-size:15.5px;line-height:1.35;display:block}
+.mrow .arr{display:grid;place-items:center;color:var(--pri);font-weight:800;font-size:20px;background:linear-gradient(90deg,var(--ink) 0 50%,#fff 50%)}
+.mrow .to{padding:14px 18px}
+.mrow .to small{color:var(--pri);opacity:1}
+.mrow .to b{display:block;font-size:16px}
+.mrow .to span{font-size:14.5px;color:var(--ink2)}
+.tfilter{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tfilter button{all:unset;cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-weight:600;font-size:13.5px;color:var(--ink2)}
+.tfilter button.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.tgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;align-items:start}
+.tool{all:unset;cursor:pointer;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:block;transition:.2s;position:relative}
+.tool:hover{border-color:#9FB0FF;transform:translateY(-2px)}
+.tool .c{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.4px;color:var(--mute)}
+.tool b{display:block;font-size:16px;margin:2px 0}
+.tool .u{font-size:13.5px;color:var(--ink2);max-height:0;overflow:hidden;transition:max-height .3s ease}
+.tool.open{border-color:var(--pri);background:#FAFBFF}.tool.open .u{max-height:120px}
+.tool .dot{position:absolute;top:14px;right:14px;width:8px;height:8px;border-radius:50%}
+.tool.hide{display:none}
+@media (max-width:960px){.mrow{grid-template-columns:1fr}.mrow .arr{display:none}.tgrid{grid-template-columns:1fr 1fr}}
 /* hero */
 .hero{position:relative;overflow:hidden;background:var(--ink);color:#fff}
 .hero svg.waves{position:absolute;right:-120px;top:-80px;opacity:.55;pointer-events:none}
@@ -236,28 +322,24 @@ h2{font-size:clamp(28px,3.4vw,40px);letter-spacing:-1px;line-height:1.12;margin:
 <header class="nav"><div class="wrap">
   <a class="logo" href="#top"><i>SA</i>Shahad Almutairi</a>
   <nav>
-    <a href="#fit">Role fit</a><a href="#sarya">Sarya</a><a href="#rollout">Rollout</a><a href="#market">5G KSA</a><a href="#projects">Projects</a><a href="#path">Path</a><a href="#experience">Experience</a><a href="#international">International</a><a href="#credentials">Credentials</a><a href="#plan">90 days</a><a href="#contact">Contact</a>
+    <a href="#fit">Role fit</a><a href="#ericsson">Ericsson</a><a href="#sarya">Sarya</a><a href="#try">Try it</a><a href="#rollout">Rollout</a><a href="#market">5G KSA</a><a href="#projects">Projects</a><a href="#path">Path</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#international">International</a><a href="#credentials">Credentials</a><a href="#plan">90 days</a><a href="#contact">Contact</a>
   </nav>
   <div class="hact"><a class="cvbtn" href="Shahad_Almutairi_CV_Ericsson.pdf" target="_blank" rel="noopener">CV ⬇</a><button class="menu" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button></div>
 </div>
-  <div class="sheet" id="sheet"><a href="#fit">Role fit</a><a href="#sarya">Sarya project</a><a href="case-study.html">Case study</a><a href="#rollout">Rollout cycle</a><a href="#market">5G in Saudi</a><a href="#projects">Projects</a><a href="#path">My path</a><a href="#experience">Experience</a><a href="#international">International</a><a href="#credentials">Credentials</a><a href="#plan">First 90 days</a><a href="#contact">Contact</a><a href="Shahad_Almutairi_Brief_Ericsson.pdf" target="_blank" rel="noopener">One-page brief</a><a href="case-study.html#top">Case study ↗</a><a href="Shahad_Almutairi_CV_Ericsson.pdf" target="_blank" rel="noopener" class="cvl">Download CV (PDF)</a></div>
+  <div class="sheet" id="sheet"><a href="#fit">Role fit</a><a href="#ericsson">Why Ericsson</a><a href="#sarya">Sarya project</a><a href="#try">Try it</a><a href="case-study.html">Case study</a><a href="#rollout">Rollout cycle</a><a href="#market">5G in Saudi</a><a href="#projects">Projects</a><a href="#path">My path</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#international">International</a><a href="#credentials">Credentials</a><a href="#plan">First 90 days</a><a href="#contact">Contact</a><a href="Shahad_Almutairi_Brief_Ericsson.pdf" target="_blank" rel="noopener">One-page brief</a><a href="case-study.html#top">Case study ↗</a><a href="Shahad_Almutairi_CV_Ericsson.pdf" target="_blank" rel="noopener" class="cvl">Download CV (PDF)</a></div>
 </header>
 
 <section class="hero" id="top">
-  <svg class="waves" width="760" height="760" viewBox="0 0 760 760" aria-hidden="true">
-    <defs><linearGradient id="gw" x1="0" x2="1"><stop offset="0" stop-color="#7C8CFF"/><stop offset="1" stop-color="#5EE0C8"/></linearGradient></defs>
-    <g fill="none" stroke="url(#gw)">
-      <circle cx="380" cy="380" r="60" stroke-width="1.5" opacity=".9"/><circle cx="380" cy="380" r="120" stroke-width="1.2" opacity=".7"/><circle cx="380" cy="380" r="190" stroke-width="1" opacity=".5"/><circle cx="380" cy="380" r="270" stroke-width="1" opacity=".35"/><circle cx="380" cy="380" r="360" stroke-width="1" opacity=".2"/>
-    </g>
-    <g stroke="#9FB0FF" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M380 345v80M362 425h36M380 352l-14 73M380 352l14 73"/></g>
-  </svg>
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="netlbl" aria-hidden="true"><b id="netN">0</b> / 120 sites on air<small>live demo of a 5G rollout</small></div>
   <div class="wrap">
     <div>
       <div class="eyebrow"><b></b>Project Planner Graduate · GEN-E Graduate Program · Riyadh</div>
       <h1>I plan the work so <span>the network goes live on time.</span></h1>
-      <p class="lead">I'm a PMP®-certified Saudi graduate with a 4-month PMO placement on the Saudi Population Census at GASTAT, through its Graduate Development Program. To show how I'd work as a planner on a 5G rollout, I built Sarya: a working planning console with a baseline, a forecast, earned value, a site tracker, a RAID log and a weekly report.</p>
+      <p class="lead">I'm a PMP®-certified Saudi graduate with 4 months of PMO work on the Population Census Project at the General Authority for Statistics (GASTAT). To show how I'd work as a planner on a 5G rollout, I built Sarya: a working planning console with a baseline, a forecast, earned value, a site tracker, a RAID log and a weekly report.</p>
       <div class="cta">
         <a class="btn p" href="../sarya/" target="_blank" rel="noopener">Open Sarya (live) ↗</a>
+        <a class="btn g" href="#try">Try the challenge</a>
         <a class="btn g" href="Shahad_Almutairi_CV_Ericsson.pdf" target="_blank" rel="noopener">Download CV ⬇</a>
         <a class="btn g" href="case-study.html">Read the case study</a>
       </div>
@@ -265,7 +347,7 @@ h2{font-size:clamp(28px,3.4vw,40px);letter-spacing:-1px;line-height:1.12;margin:
     <div class="card-id">
       <div class="top">
         <img src="photo.jpg" alt="Shahad Almutairi">
-        <div><h3>Shahad Almutairi</h3><div class="r">شهد المطيري · Project planning & PMO</div></div>
+        <div><h3>Shahad Almutairi</h3><div class="r">Project planning & PMO</div></div>
       </div>
       <div class="facts">
         <div><small>Based in</small><b>Riyadh · Saudi</b></div>
@@ -280,10 +362,10 @@ h2{font-size:clamp(28px,3.4vw,40px);letter-spacing:-1px;line-height:1.12;margin:
   </div>
   <div class="wrap" style="display:block;padding-top:0;padding-bottom:0">
     <div class="stats">
-      <div><b>4 mo</b><span>PMO placement on a national program (GASTAT)</span></div>
-      <div><b>5</b><span>professional certifications, incl. PMP® and CPE</span></div>
-      <div><b>120</b><span>sites planned in my Sarya rollout model</span></div>
-      <div><b>3</b><span>countries trained in, in person: USA, UK, Japan</span></div>
+      <div><b>4 mo</b><span>PMO work, Population Census Project (GASTAT)</span></div>
+      <div><b class="cu" data-to="5">5</b><span>professional certifications, incl. PMP® and CPE</span></div>
+      <div><b class="cu" data-to="120">120</b><span>sites planned in my Sarya rollout model</span></div>
+      <div><b class="cu" data-to="3">3</b><span>countries trained in, in person: USA, UK, Japan</span></div>
     </div>
   </div>
 </section>
@@ -314,9 +396,27 @@ h2{font-size:clamp(28px,3.4vw,40px);letter-spacing:-1px;line-height:1.12;margin:
   </div>
 </div></section>
 
+<!-- ERICSSON -->
+<section class="s alt" id="ericsson"><div class="wrap">
+  <div class="kicker">02 · WHY ERICSSON, WHY NOW</div>
+  <h2>Ericsson in the Kingdom, and where a planner fits</h2>
+  <p class="intro">I followed Ericsson's work in Saudi Arabia before applying. Tap a year to see what happened, and what it means for the people who plan the rollout.</p>
+  <div class="ek">
+    <div class="ekyears" role="tablist" id="ekYears"></div>
+    <div class="ekcard" id="ekCard" role="tabpanel" aria-live="polite"></div>
+  </div>
+  <div class="ekfacts">
+    <div><b class="cu" data-to="190">190</b><b class="plus">+</b><span>Saudi graduates trained in GEN-E since 2018</span></div>
+    <div><b class="cu" data-to="50">50</b><b class="plus">%</b><span>of each GEN-E cohort are women</span></div>
+    <div><b>Riyadh</b><span>Ericsson's Middle East &amp; Africa regional HQ since July 2025</span></div>
+    <div><b>600 MHz</b><span>new low band for rural and indoor 5G, being rolled out with stc</span></div>
+  </div>
+  <p class="note" style="margin-top:16px">Facts from Ericsson press releases (linked on each card). My reading of what they mean for a planner is my own. This is a personal portfolio, not an Ericsson page.</p>
+</div></section>
+
 <!-- 02 SARYA -->
-<section class="s alt" id="sarya"><div class="wrap">
-  <div class="kicker">02 · FEATURED PROJECT</div>
+<section class="s" id="sarya"><div class="wrap">
+  <div class="kicker">03 · FEATURED PROJECT</div>
   <h2>Sarya: a planning console for a 5G rollout</h2>
   <p class="intro">Sarya (سارية, "mast") plans a fictional 120-site 5G rollout in four Riyadh-region clusters. It takes each site from survey to acceptance, compares the forecast with the baseline, and tests recovery options. It runs in the browser, with no login.</p>
   <div class="feature">
@@ -356,9 +456,27 @@ h2{font-size:clamp(28px,3.4vw,40px);letter-spacing:-1px;line-height:1.12;margin:
   <p class="note" style="margin-top:14px">Sarya is my own portfolio project. The project, sites, customer and figures are fictional, and it is not based on any Ericsson tool or data.</p>
 </div></section>
 
+<!-- CHALLENGE -->
+<section class="s alt" id="try"><div class="wrap">
+  <div class="kicker">04 · TRY IT</div>
+  <h2>A planner's Monday, in three decisions</h2>
+  <p class="intro">This is the situation in my Sarya model at week 14. Pick what you would do, then see what the plan says. Or open the live what-if and move the levers yourself.</p>
+  <div class="ttabs" role="tablist"><button class="on" data-t="quiz">Planner challenge</button><button data-t="live">Live what-if</button></div>
+  <div class="tpane on" id="t-quiz">
+    <div class="qz">
+      <div class="qhead"><span id="qStep">Decision 1 of 3</span><div class="qbar"><i id="qBar"></i></div><span id="qScore"></span></div>
+      <div id="qBody"></div>
+    </div>
+  </div>
+  <div class="tpane" id="t-live">
+    <div class="frame"><div class="bar"><i></i><i></i><i></i><span>Sarya · What-if & recovery</span><a href="../sarya/#whatif" target="_blank" rel="noopener">Open full screen ↗</a></div><iframe data-src="../sarya/#whatif" title="Sarya what-if view" loading="lazy"></iframe></div>
+    <p class="note">On a phone, <a href="../sarya/#whatif" target="_blank" rel="noopener">open the live tool</a> for the best view.</p>
+  </div>
+</div></section>
+
 <!-- 03 ROLLOUT -->
 <section class="s" id="rollout"><div class="wrap">
-  <div class="kicker">03 · WHAT I STUDIED BEFORE APPLYING</div>
+  <div class="kicker">05 · WHAT I STUDIED BEFORE APPLYING</div>
   <h2>How a site goes from survey to acceptance</h2>
   <p class="intro">I'm not a telecom engineer, so before applying I learned the rollout cycle a planner tracks. These are the milestones I modelled in Sarya, and what the planner watches at each one.</p>
   <div class="chain">
@@ -380,7 +498,7 @@ h2{font-size:clamp(28px,3.4vw,40px);letter-spacing:-1px;line-height:1.12;margin:
 
 <!-- 04 MARKET -->
 <section class="s alt" id="market"><div class="wrap">
-  <div class="kicker">04 · THE MARKET</div>
+  <div class="kicker">06 · THE MARKET</div>
   <h2>5G in Saudi Arabia: coverage is high, the next phase is harder</h2>
   <p class="intro">I looked at where the Kingdom's 5G rollout stands today, because it shapes what a planner in Riyadh will be working on.</p>
   <div class="mk">
@@ -414,7 +532,7 @@ h2{font-size:clamp(28px,3.4vw,40px);letter-spacing:-1px;line-height:1.12;margin:
 
 <!-- 05 PROJECTS -->
 <section class="s" id="projects"><div class="wrap">
-  <div class="kicker">05 · MORE WORK</div>
+  <div class="kicker">07 · MORE WORK</div>
   <h2>Other things I've built</h2>
   <p class="intro">Each one taught me something a planner uses: working with data, building tools people actually open, and writing for real readers.</p>
   <div class="proj">
@@ -426,12 +544,12 @@ h2{font-size:clamp(28px,3.4vw,40px);letter-spacing:-1px;line-height:1.12;margin:
 
 <!-- 06 PATH -->
 <section class="s alt" id="path"><div class="wrap">
-  <div class="kicker">06 · MY PATH</div>
+  <div class="kicker">08 · MY PATH</div>
   <h2>From language and data to project planning</h2>
   <p class="intro">Every step added something a planner uses: precise writing, PMO practice, data skills and working across cultures.</p>
   <div class="tline">
     <div class="ti"><small>2017 – 2020</small><b>BA, English Language & Translation</b><span>Qassim University · GPA 4.78/5</span></div>
-    <div class="ti hl"><small>Mar – Jul 2023</small><b>PMO Specialist, GASTAT</b><span>Graduate Development Program · Population Census</span></div>
+    <div class="ti hl"><small>Mar – Jul 2023</small><b>PMO Specialist, GASTAT</b><span>Population Census Project · 4 months</span></div>
     <div class="ti"><small>2023 – 2026</small><b>MA, Applied Linguistics</b><span>Qassim University · GPA 4.53/5</span></div>
     <div class="ti hl"><small>2025 – 2026</small><b>PMP® and 4 more certifications</b><span>CDMP · CGS · GAFM · CPE</span></div>
     <div class="ti"><small>2026</small><b>UK · USA · Japan</b><span>Lancaster, Middlebury, Tokyo, in person</span></div>
@@ -443,10 +561,10 @@ h2{font-size:clamp(28px,3.4vw,40px);letter-spacing:-1px;line-height:1.12;margin:
 
 <!-- 07 EXPERIENCE -->
 <section class="s" id="experience"><div class="wrap">
-  <div class="kicker">07 · EXPERIENCE</div>
+  <div class="kicker">09 · EXPERIENCE</div>
   <h2>PMO experience on a national program</h2>
   <div class="exp-head">
-    <div><h3>PMO Specialist · General Authority for Statistics (GASTAT)</h3><p>Graduate Development Program (GDP) · Saudi Population Census Program · Riyadh · Mar – Jul 2023 (4 months)</p></div>
+    <div><h3>PMO Specialist · General Authority for Statistics (GASTAT)</h3><p>Population Census Project · Riyadh · Mar – Jul 2023 (4 months)</p></div>
   </div>
   <div class="star">
     <div><h4>Keeping joint work on schedule</h4><dl><dt>S</dt><dd>Several teams and partner entities fed into shared deliverables.</dd><dt>T</dt><dd>Keep everyone clear on what was due and who owned it.</dd><dt>A</dt><dd>Prepared meetings, wrote follow-up actions and chased owners until closure.</dd><dt>R</dt><dd>A clear record of decisions and actions for program management.</dd></dl><div class="link">→ Same as Sarya's action log</div></div>
@@ -456,8 +574,31 @@ h2{font-size:clamp(28px,3.4vw,40px);letter-spacing:-1px;line-height:1.12;margin:
 </div></section>
 
 <!-- 06 INTERNATIONAL -->
-<section class="s alt" id="international"><div class="wrap">
-  <div class="kicker">08 · INTERNATIONAL TRAINING</div>
+<!-- SKILLS -->
+<section class="s alt" id="skills"><div class="wrap">
+  <div class="kicker">10 · SKILLS THAT TRANSFER</div>
+  <h2>What my SPA training and my tech toolkit bring to planning</h2>
+  <p class="intro">A planner spends half the week on data and half on people. My Saudi Press Agency diploma trained the second half. My toolkit covers the first.</p>
+  <div class="ttabs" role="tablist" id="skTabs"><button class="on" data-t="spa">SPA training → planning</button><button data-t="tech">Tech toolkit</button></div>
+  <div class="tpane on" id="sk-spa">
+    <div class="map">
+      <div class="mrow"><div class="from"><small>At SPA I trained in</small><b>Government relations &amp; diplomatic protocol</b></div><div class="arr">→</div><div class="to"><small>As a planner I use it for</small><b>Permits, power and access</b><span>The blockers in a rollout sit with municipalities, the utility and landlords. I know how to raise a file with a government entity, in the right tone, and follow it up.</span></div></div>
+      <div class="mrow"><div class="from"><small>At SPA I trained in</small><b>Strategic &amp; institutional communication</b></div><div class="arr">→</div><div class="to"><small>As a planner I use it for</small><b>Status reports people actually read</b><span>The main message first, the decision needed second, the detail last. That is how my Week 14 report and deck are built.</span></div></div>
+      <div class="mrow"><div class="from"><small>At SPA I trained in</small><b>News editing &amp; fact-checking</b></div><div class="arr">→</div><div class="to"><small>As a planner I use it for</small><b>Numbers that hold up in the meeting</b><span>Checking every figure and source before it goes out. In planning, one wrong on-air count costs trust for weeks.</span></div></div>
+      <div class="mrow"><div class="from"><small>At SPA I trained in</small><b>Arabic–English translation of official content</b></div><div class="arr">→</div><div class="to"><small>As a planner I use it for</small><b>Bilingual reporting</b><span>English for the project team, Arabic for local stakeholders. Sarya writes an Arabic executive summary for exactly this reason.</span></div></div>
+      <div class="mrow"><div class="from"><small>At SPA I trained in</small><b>International communication (IMC203)</b></div><div class="arr">→</div><div class="to"><small>As a planner I use it for</small><b>A multinational team</b><span>Clear, simple English with colleagues and managers from many countries, in meetings, emails and minutes.</span></div></div>
+      <div class="mrow"><div class="from"><small>At SPA I trained in</small><b>Institutional excellence</b></div><div class="arr">→</div><div class="to"><small>As a planner I use it for</small><b>Process improvement</b><span>The role asks me to find better ways of working. I start with templates and checklists that save the team time every week.</span></div></div>
+    </div>
+  </div>
+  <div class="tpane" id="sk-tech">
+    <div class="tfilter" id="tFilter"><button class="on" data-c="all">All</button><button data-c="plan">Planning</button><button data-c="data">Data</button><button data-c="build">Build</button><button data-c="ai">AI</button></div>
+    <div class="tgrid" id="tGrid"></div>
+    <p class="note" style="margin-top:12px">Tap a tool to see where I used it.</p>
+  </div>
+</div></section>
+
+<section class="s" id="international"><div class="wrap">
+  <div class="kicker">11 · INTERNATIONAL TRAINING</div>
   <h2>Trained in person on three continents</h2>
   <p class="intro">GEN-E mentions international projects. I've already studied and worked with international classmates and trainers, in English, in three countries.</p>
   <div class="trips">
@@ -473,8 +614,8 @@ h2{font-size:clamp(28px,3.4vw,40px);letter-spacing:-1px;line-height:1.12;margin:
 </div></section>
 
 <!-- 07 CREDENTIALS -->
-<section class="s" id="credentials"><div class="wrap">
-  <div class="kicker">09 · CREDENTIALS</div>
+<section class="s alt" id="credentials"><div class="wrap">
+  <div class="kicker">12 · CREDENTIALS</div>
   <h2>Education, certifications and tools</h2>
   <div class="cred">
     <div class="box">
@@ -498,8 +639,8 @@ h2{font-size:clamp(28px,3.4vw,40px);letter-spacing:-1px;line-height:1.12;margin:
 </div></section>
 
 <!-- 08 PLAN -->
-<section class="s alt" id="plan"><div class="wrap">
-  <div class="kicker">10 · FIRST 90 DAYS</div>
+<section class="s" id="plan"><div class="wrap">
+  <div class="kicker">13 · FIRST 90 DAYS</div>
   <h2>How I'd start in the program</h2>
   <p class="intro">A realistic plan for a graduate: learn fast, be useful early, and take on more as I earn trust.</p>
   <div class="plan">
@@ -511,7 +652,7 @@ h2{font-size:clamp(28px,3.4vw,40px);letter-spacing:-1px;line-height:1.12;margin:
 
 <!-- CONTACT -->
 <section class="end" id="contact"><div class="wrap">
-  <div class="kicker" style="color:#AEB8FF">11 · WHY THIS PROGRAM</div>
+  <div class="kicker" style="color:#AEB8FF">14 · WHY THIS PROGRAM</div>
   <h2>I want to learn project planning where the Kingdom's networks are being built.</h2>
   <p class="intro">Riyadh is now the regional hub for this work, and the GEN-E program trains Saudi graduates alongside experienced project managers. I'd bring PMO discipline, data skills and clear bilingual reporting from day one, and I'm ready to learn the telecom side fast.</p>
   <div class="contact">
@@ -532,6 +673,104 @@ document.querySelectorAll('#shotTabs button').forEach(b=>b.addEventListener('cli
   document.querySelectorAll('#shotTabs button').forEach(x=>x.classList.toggle('on',x===b));
   const img=document.getElementById('shotImg');img.src='sarya-'+b.dataset.s+'.jpg';
 }));
+
+/* ---------- hero network ---------- */
+(function(){
+ const c=document.getElementById('net');if(!c)return;const x=c.getContext('2d');
+ const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let W,H,dpr,nodes=[],t0=performance.now();
+ function rnd(a){let s=a;return()=>{s=(s*16807)%2147483647;return(s-1)/2147483646}}
+ function init(){dpr=Math.min(2,devicePixelRatio||1);W=c.clientWidth;H=c.clientHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
+  const r=rnd(7);nodes=[];const cx=W*.8,cy=H*.4;
+  for(let i=0;i<120;i++){const a=r()*Math.PI*2,d=Math.pow(r(),.6)*Math.min(W*.24,H*.5);nodes.push({x:cx+Math.cos(a)*d*1.1,y:cy+Math.sin(a)*d*.85,on:r()*9000+600*(d/(Math.min(W,H)*.5)),p:r()*6})}}
+ function frame(now){const t=red?99999:((now-t0)%14000);x.clearRect(0,0,W,H);let on=0;
+  for(const n of nodes){const lit=t>n.on;if(lit)on++;
+   const pulse=lit?(.5+.5*Math.sin(now/600+n.p)):0;
+   if(lit){x.beginPath();x.arc(n.x,n.y,6+pulse*10,0,7);x.fillStyle='rgba(94,224,200,'+(.08+.08*(1-pulse))+')';x.fill()}
+   x.beginPath();x.arc(n.x,n.y,lit?2.6:1.8,0,7);x.fillStyle=lit?'#5EE0C8':'rgba(159,176,255,.35)';x.fill()}
+  x.strokeStyle='rgba(124,140,255,.10)';x.lineWidth=1;
+  for(let i=0;i<nodes.length;i+=3){const a=nodes[i],b=nodes[(i*7+11)%nodes.length];if(Math.hypot(a.x-b.x,a.y-b.y)<120){x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}
+  const lbl=document.getElementById('netN');if(lbl)lbl.textContent=on;
+  if(!red)requestAnimationFrame(frame)}
+ init();addEventListener('resize',init);requestAnimationFrame(frame);
+})();
+/* ---------- count up + reveal ---------- */
+(function(){
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;io.unobserve(el);
+  if(el.classList.contains('rv')){el.classList.add('in');return}
+  const to=+el.dataset.to,st=performance.now();(function f(n){const k=Math.min(1,(n-st)/1100);el.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(st)}),{threshold:.3});
+ document.querySelectorAll('.cu').forEach(e=>io.observe(e));
+ document.querySelectorAll('section.s .intro, section.s .fit, section.s .feature, section.s .ek, section.s .chain, section.s .mk, section.s .proj, section.s .tline, section.s .star, section.s .trips, section.s .cred, section.s .plan, section.s .qz, section.s .map').forEach(e=>{e.classList.add('rv');io.observe(e)});
+})();
+/* ---------- Ericsson timeline ---------- */
+(function(){
+ const Y=[
+ {y:'2018',t:'GEN-E starts in Riyadh',d:'Ericsson begins its GEN-E graduate program at the 5G Innovation Hub in Riyadh. Over 190 Saudi graduates have since been trained, half of them women.',fp:'A program built to grow Saudi talent inside real projects. That is the start I am applying for.',u:'https://www.ericsson.com/en/press-releases/5/2025/ericsson-establishes-new-regional-headquarters-in-riyadh'},
+ {y:'2019',t:'One of the Kingdom\'s first 5G networks',d:'stc and Ericsson sign a deal at Mobile World Congress to launch a mid-band 5G network, using Ericsson radio, core, transport and network management.',fp:'A national launch means thousands of sites sequenced across cities: the planner\'s baseline is where it starts.',u:'https://www.ericsson.com/en/press-releases/2019/2/stc-and-ericsson-launch-5g-network-in-saudi-arabia'},
+ {y:'2022',t:'5G Standalone core for stc',d:'stc selects Ericsson\'s 5G Standalone Core on cloud-native infrastructure, along with policy and charging solutions.',fp:'Standalone 5G turns rollout into a programme of upgrades on live sites, with tight integration windows.',u:'https://www.ericsson.com/en/press-releases/5/2022/stc-partners-with-ericsson-5g-core-and-bss-transformation-for-5g-standalone'},
+ {y:'2025',t:'Regional HQ moves to Riyadh',d:'In July 2025, Ericsson opens its Middle East & Africa regional headquarters in Riyadh, naming stc, Mobily and Zain KSA as long-standing partners.',fp:'Regional projects are now run from Riyadh, close to the customers and the decisions.',u:'https://www.ericsson.com/en/press-releases/5/2025/ericsson-establishes-new-regional-headquarters-in-riyadh'},
+ {y:'Dec 2025',t:'Five-year frame agreement with stc',d:'stc group signs a five-year Master Frame Agreement covering 5G hardware and software, cloud-native solutions and AI-driven managed services, aligned with 6G readiness.',fp:'Five years of committed scope needs long-range plans that stay realistic week after week.',u:'https://www.ericsson.com/en/press-releases/2025/12/stc-group-signs-five-year-master-frame-agreement-with-ericsson-to-advance-saudi-arabias-digital-infrastructure'},
+ {y:'2026',t:'New sites and 600 MHz at LEAP',d:'At LEAP 2026, stc and Ericsson expand their 5G partnership: new network sites, more capacity at existing ones and 600 MHz spectrum for rural, remote and indoor coverage. Site deployment starts in 2026.',fp:'New rural sites bring the permit, power and access issues my Sarya model tracks by owner.',u:'https://www.ericsson.com/en/press-releases/5/2026/ericsson-and-stc-expand-5g-in-saudi-arabia'},
+ {y:'2027',t:'Me: Project Planner, GEN-E',d:'I want to join GEN-E as a Project Planner Graduate: learn from experienced planners, take ownership of the weekly plan and help these sites go on air on time.',fp:'PMP®, PMO experience, Excel and PowerPoint reporting, and a working rollout model, ready from day one.',me:1}];
+ const ys=document.getElementById('ekYears'),cd=document.getElementById('ekCard');if(!ys)return;
+ ys.innerHTML=Y.map((e,i)=>`<button role="tab" class="${e.me?'me':''}" data-i="${i}"><span>${e.y}</span><small>${e.t}</small></button>`).join('');
+ function show(i){const e=Y[i];ys.querySelectorAll('button').forEach((b,k)=>{b.classList.toggle('on',k===i);b.setAttribute('aria-selected',k===i)});
+  cd.className='ekcard'+(e.me?' me':'');void cd.offsetWidth;cd.style.animation='none';cd.offsetHeight;cd.style.animation='';
+  cd.innerHTML=`<div class="yr">${e.y}</div><h3>${e.t}</h3><p>${e.d}</p><div class="fp"><i>◎</i><div><b>${e.me?'What I bring':'What it means for a planner'}</b><span>${e.fp}</span></div></div>${e.u?`<a class="src" href="${e.u}" target="_blank" rel="noopener">Source: Ericsson press release ↗</a>`:`<a class="src" href="#try" style="color:#5EE0C8">Try the planner challenge ↓</a>`}`}
+ ys.addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)show(+b.dataset.i)});
+ show(5);
+})();
+/* ---------- challenge ---------- */
+(function(){
+ const Q=[
+ {s:'Week 14. <b>28 of 120</b> sites are on air against <b>38</b> planned. SPI is <b>0.86</b>. The PM asks: "Add more installation teams?"',q:'What do you check first?',o:['Book 2 extra installation teams today','Check whether integration can absorb more installed sites','Wait for next week\'s data before deciding'],a:1,
+  ok:'Right. In the model, extra install teams alone move the finish by <b>0 weeks</b>: the sites just queue for integration. Capacity has to be checked stage by stage.',no:'In the model, extra install teams alone move the finish by <b>0 weeks</b>, because the sites then queue for integration. Check the next stage first.'},
+ {s:'<b>9 sites</b> are ready to install but have no permit. Permits are owned by the customer\'s site acquisition team.',q:'How do you handle it in the weekly meeting?',o:['Show the 9 sites sorted by age, with an owner and the decision needed','Re-plan the 9 sites to the end of the project','Ask the field team to start without permits'],a:0,
+  ok:'Yes. A blocker with an owner and a clear ask turns the meeting into a decision. That is action A-31 in Sarya.',no:'A blocker needs an owner and a clear ask. Pushing sites to the end hides the problem, and working without permits is not an option.'},
+ {s:'The recommended recovery plan (+2 teams, +2 integration slots, permit and power escalation) brings the finish from <b>week 30 to week 28</b>.',q:'How do you present it to the customer?',o:['One slide: the gap, the cause, the plan, and two decisions we need from them','Send the full Excel tracker and let them review it','Only mention it if they ask'],a:0,
+  ok:'Exactly. That is slide 7 of the Week 14 PowerPoint deck: two decisions, each with an owner.',no:'The customer needs the gap, the cause, the plan and the decisions on one page. The tracker is the backup, not the message.'}];
+ let i=0,score=0;const body=document.getElementById('qBody'),st=document.getElementById('qStep'),bar=document.getElementById('qBar'),sc=document.getElementById('qScore');if(!body)return;
+ function render(){if(i>=Q.length){bar.style.width='100%';st.textContent='Done';sc.textContent='';
+   body.innerHTML=`<div class="qend"><b>${score} / ${Q.length}</b><p style="color:var(--ink2);max-width:560px;margin:6px auto 18px">${score===3?'You think like a planner. ':''}Every answer here comes from my Sarya model. See the numbers yourself in the live what-if, or download the Week 14 pack.</p><div class="cta" style="justify-content:center"><button class="btn d" id="qAgain">Try again</button><a class="btn o" href="../sarya/downloads/NOVA-5G_Weekly_Report_Wk14.pptx" download>PowerPoint deck ⬇</a><a class="btn o" href="../sarya/#whatif" target="_blank" rel="noopener">Live what-if ↗</a></div></div>`;
+   document.getElementById('qAgain').onclick=()=>{i=0;score=0;render()};return}
+  const e=Q[i];st.textContent=`Decision ${i+1} of ${Q.length}`;bar.style.width=(i/Q.length*100)+'%';sc.textContent=`Score ${score}`;
+  body.innerHTML=`<div class="qsit">${e.s}</div><p class="qq">${e.q}</p><div class="qopts">${e.o.map((o,k)=>`<button data-k="${k}"><i>${'ABC'[k]}</i><span>${o}</span></button>`).join('')}</div><div class="qfb" id="qFb"></div><button class="btn d qnext" id="qNext">${i<Q.length-1?'Next decision →':'See result →'}</button>`;
+  body.querySelectorAll('.qopts button').forEach(b=>b.onclick=()=>{const k=+b.dataset.k,ok=k===e.a;if(ok)score++;
+   body.querySelectorAll('.qopts button').forEach(x=>{x.disabled=true;if(+x.dataset.k===e.a)x.classList.add('ok')});if(!ok)b.classList.add('no');
+   const fb=document.getElementById('qFb');fb.className='qfb on '+(ok?'g':'r');fb.innerHTML=ok?e.ok:e.no;sc.textContent=`Score ${score}`;document.getElementById('qNext').classList.add('on')});
+  document.getElementById('qNext').onclick=()=>{i++;render()}}
+ render();
+ document.querySelectorAll('.ttabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.ttabs button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('.tpane').forEach(p=>p.classList.toggle('on',p.id==='t-'+b.dataset.t));
+  if(b.dataset.t==='live'){const f=document.querySelector('.frame iframe');if(!f.src)f.src=f.dataset.src}});
+})();
+
+/* ---------- skills ---------- */
+(function(){
+ document.querySelectorAll('#skTabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#skTabs button').forEach(x=>x.classList.toggle('on',x===b));['spa','tech'].forEach(k=>document.getElementById('sk-'+k).classList.toggle('on',k===b.dataset.t))});
+ const C={plan:['Planning','#3346D3'],data:['Data','#0F9F8C'],build:['Build','#D9900F'],ai:['AI','#D13D58']};
+ const T=[['plan','Excel','Sarya site tracker: 550+ live formulas (COUNTIFS, SUMPRODUCT), S-curve, look-ahead and RAID sheets.'],
+ ['plan','PowerPoint','8-slide Week 14 status deck: one message per slide, native charts, decisions for the customer.'],
+ ['plan','Primavera P6','Scheduling course with certificate (Simplilearn): activities, logic links and baselines.'],
+ ['plan','Word & Outlook','Meeting packs, minutes and action follow-up during my PMO work at GASTAT.'],
+ ['data','Power BI + DAX','My Saudi payments dashboard: e-payment share against the national target.'],
+ ['data','SQL','Querying and joining data before it goes into a report or dashboard.'],
+ ['data','Python','Wasel: an AraBERT model that sorts Arabic logistics messages. Also data checks and automation.'],
+ ['data','Tableau & Qlik','Dashboards and data exploration alongside Power BI.'],
+ ['build','HTML · CSS · JavaScript','Sarya itself: the scheduling model, the charts and the weekly report all run in the browser.'],
+ ['build','Swift & SwiftUI','LinguAlyzer, my iOS app, built after the Apple AI Foundation Program.'],
+ ['build','Swift Playgrounds','Building and testing my app on iPad.'],
+ ['build','Streamlit','The web version of LinguAlyzer, built in Python.'],
+ ['build','GitHub & GitHub Pages','Version control and hosting for this portfolio, Sarya, Wasel and my other projects.'],
+ ['ai','Apple AI Foundation Program','In person, Apple Academy, 2026.'],
+ ['ai','SDAIA AI bootcamps','AI Fundamentals and AI Productivity, in person, 2026.'],
+ ['ai','IBM AI programs','AI programs and the eYouth & IBM SkillsBuild Pre-Agentic AI Bootcamp, 2026.']];
+ const g=document.getElementById('tGrid');if(!g)return;
+ g.innerHTML=T.map(t=>`<button class="tool" data-c="${t[0]}"><i class="dot" style="background:${C[t[0]][1]}"></i><div class="c">${C[t[0]][0]}</div><b>${t[1]}</b><div class="u">${t[2]}</div></button>`).join('');
+ g.addEventListener('click',e=>{const b=e.target.closest('.tool');if(b)b.classList.toggle('open')});
+ document.querySelectorAll('#tFilter button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tFilter button').forEach(x=>x.classList.toggle('on',x===b));
+  g.querySelectorAll('.tool').forEach(t=>t.classList.toggle('hide',b.dataset.c!=='all'&&t.dataset.c!==b.dataset.c))});
+})();
 </script>
 </body>
 </html>
