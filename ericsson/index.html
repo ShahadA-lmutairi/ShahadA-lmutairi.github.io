@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shahad Almutairi · Project Planner Graduate portfolio · GEN-E, Riyadh</title>
 <meta name="description" content="Portfolio of Shahad Almutairi, PMP®, for the Project Planner Graduate role in the GEN-E Graduate Program (KSA). Includes Sarya, a 5G rollout planning console she built.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Shahad Almutairi · Project Planner Graduate portfolio">
+<meta property="og:description" content="PMP®-certified Saudi graduate. Portfolio, case study and Sarya, a working 5G rollout planner.">
+<meta property="og:url" content="https://shahada-lmutairi.github.io/ericsson/">
+<meta property="og:image" content="https://shahada-lmutairi.github.io/ericsson/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://shahada-lmutairi.github.io/ericsson/og.png">
+<meta name="theme-color" content="#0D1222">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
@@ -31,7 +41,32 @@ header nav a:hover{background:var(--soft);color:var(--ink)}
 .sheet.on{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px}
 .sheet a{text-decoration:none;color:var(--ink);font-weight:500;padding:10px 4px;border-bottom:1px solid var(--soft);font-size:15px}
 .sheet a.cvl{grid-column:1/-1;background:var(--pri);color:#fff;text-align:center;border-radius:10px;margin-top:8px;font-weight:600}
-@media (max-width:1100px){header nav{display:none}.menu{display:block}}
+@media (max-width:1320px){header nav{display:none}.menu{display:block}}
+.mk{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:start}
+.mkchart{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px}
+.mkstats{display:grid;gap:12px}
+.mkstats div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.mkstats b{display:block;font-size:28px;letter-spacing:-.6px;color:var(--pri);line-height:1.1}
+.mkstats span{font-size:14.5px;color:var(--ink2)}
+.mkh{font-size:20px;margin:34px 0 14px}
+.mkp{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.mkp div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+.mkp i{font-style:normal;width:28px;height:28px;border-radius:8px;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px;margin-bottom:10px}
+.mkp b{display:block;margin-bottom:4px}
+.mkp span{font-size:14.5px;color:var(--ink2)}
+.tline{display:grid;grid-template-columns:repeat(8,1fr);gap:0;position:relative;margin-top:10px}
+.tline::before{content:"";position:absolute;left:0;right:0;top:9px;height:2px;background:linear-gradient(90deg,#C7CEFF,#3346D3,#5EE0C8)}
+.ti{position:relative;padding:30px 10px 0 0}
+.ti::before{content:"";position:absolute;top:2px;left:0;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid #9FB0FF}
+.ti.hl::before{border-color:var(--pri);background:var(--pri)}
+.ti.goal::before{border-color:var(--teal);background:#5EE0C8;box-shadow:0 0 0 6px rgba(94,224,200,.25)}
+.ti small{font-family:var(--mono);font-size:11.5px;color:var(--pri);display:block}
+.ti b{display:block;font-size:14.5px;line-height:1.3;margin:4px 0}
+.ti span{font-size:12.5px;color:var(--mute);line-height:1.4;display:block}
+.ti.goal b{color:var(--teal)}
+@media (max-width:960px){.mk{grid-template-columns:1fr}.mkp{grid-template-columns:1fr}
+ .tline{grid-template-columns:1fr;padding-left:6px}.tline::before{left:13px;right:auto;top:0;bottom:0;width:2px;height:auto;background:linear-gradient(180deg,#C7CEFF,#3346D3,#5EE0C8)}
+ .ti{padding:0 0 22px 36px}.ti::before{top:2px;left:0}}
 /* hero */
 .hero{position:relative;overflow:hidden;background:var(--ink);color:#fff}
 .hero svg.waves{position:absolute;right:-120px;top:-80px;opacity:.55;pointer-events:none}
@@ -201,11 +236,11 @@ h2{font-size:clamp(28px,3.4vw,40px);letter-spacing:-1px;line-height:1.12;margin:
 <header class="nav"><div class="wrap">
   <a class="logo" href="#top"><i>SA</i>Shahad Almutairi</a>
   <nav>
-    <a href="#fit">Role fit</a><a href="#sarya">Sarya</a><a href="#rollout">Rollout</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#international">International</a><a href="#credentials">Credentials</a><a href="#plan">90 days</a><a href="#contact">Contact</a>
+    <a href="#fit">Role fit</a><a href="#sarya">Sarya</a><a href="#rollout">Rollout</a><a href="#market">5G KSA</a><a href="#projects">Projects</a><a href="#path">Path</a><a href="#experience">Experience</a><a href="#international">International</a><a href="#credentials">Credentials</a><a href="#plan">90 days</a><a href="#contact">Contact</a>
   </nav>
   <div class="hact"><a class="cvbtn" href="Shahad_Almutairi_CV_Ericsson.pdf" target="_blank" rel="noopener">CV ⬇</a><button class="menu" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button></div>
 </div>
-  <div class="sheet" id="sheet"><a href="#fit">Role fit</a><a href="#sarya">Sarya project</a><a href="case-study.html">Case study</a><a href="#rollout">Rollout cycle</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#international">International</a><a href="#credentials">Credentials</a><a href="#plan">First 90 days</a><a href="#contact">Contact</a><a href="Shahad_Almutairi_CV_Ericsson.pdf" target="_blank" rel="noopener" class="cvl">Download CV (PDF)</a></div>
+  <div class="sheet" id="sheet"><a href="#fit">Role fit</a><a href="#sarya">Sarya project</a><a href="case-study.html">Case study</a><a href="#rollout">Rollout cycle</a><a href="#market">5G in Saudi</a><a href="#projects">Projects</a><a href="#path">My path</a><a href="#experience">Experience</a><a href="#international">International</a><a href="#credentials">Credentials</a><a href="#plan">First 90 days</a><a href="#contact">Contact</a><a href="Shahad_Almutairi_Brief_Ericsson.pdf" target="_blank" rel="noopener">One-page brief</a><a href="case-study.html#top">Case study ↗</a><a href="Shahad_Almutairi_CV_Ericsson.pdf" target="_blank" rel="noopener" class="cvl">Download CV (PDF)</a></div>
 </header>
 
 <section class="hero" id="top">
@@ -343,9 +378,43 @@ h2{font-size:clamp(28px,3.4vw,40px);letter-spacing:-1px;line-height:1.12;margin:
   </div>
 </div></section>
 
-<!-- 04 PROJECTS -->
-<section class="s alt" id="projects"><div class="wrap">
-  <div class="kicker">04 · MORE WORK</div>
+<!-- 04 MARKET -->
+<section class="s alt" id="market"><div class="wrap">
+  <div class="kicker">04 · THE MARKET</div>
+  <h2>5G in Saudi Arabia: coverage is high, the next phase is harder</h2>
+  <p class="intro">I looked at where the Kingdom's 5G rollout stands today, because it shapes what a planner in Riyadh will be working on.</p>
+  <div class="mk">
+    <div class="mkchart">
+      <svg viewBox="0 0 420 250" width="100%" role="img" aria-label="5G population coverage in Saudi Arabia: 77% end 2023, 78% Q1 2025, 89% H1 2026">
+        <g font-family="Inter,sans-serif">
+          <line x1="40" x2="410" y1="210" y2="210" stroke="#C9CEDD"/>
+          <line x1="40" x2="410" y1="110" y2="110" stroke="#EEF0F5"/><text x="32" y="114" font-size="11" fill="#8A90A3" text-anchor="end">50%</text>
+          <line x1="40" x2="410" y1="10" y2="10" stroke="#EEF0F5"/><text x="32" y="14" font-size="11" fill="#8A90A3" text-anchor="end">100%</text>
+          <rect x="70" y="56" width="70" height="154" rx="6" fill="#C7CEFF"/><text x="105" y="48" font-size="18" font-weight="800" fill="#0D1222" text-anchor="middle">77%</text><text x="105" y="230" font-size="12" fill="#6B7287" text-anchor="middle">End 2023</text>
+          <rect x="190" y="54" width="70" height="156" rx="6" fill="#9FB0FF"/><text x="225" y="46" font-size="18" font-weight="800" fill="#0D1222" text-anchor="middle">78%</text><text x="225" y="230" font-size="12" fill="#6B7287" text-anchor="middle">Q1 2025</text>
+          <rect x="310" y="32" width="70" height="178" rx="6" fill="#3346D3"/><text x="345" y="24" font-size="18" font-weight="800" fill="#3346D3" text-anchor="middle">89%</text><text x="345" y="230" font-size="12" fill="#6B7287" text-anchor="middle">H1 2026</text>
+        </g>
+      </svg>
+      <div class="note">5G population coverage in Saudi Arabia. Sources: GSMA (2023), GSMA Intelligence via Opensignal (2025), CST Meqyas report via Arab News (2026).</div>
+    </div>
+    <div class="mkstats">
+      <div><b>89%</b><span>of the population covered by 5G in H1 2026, per the CST Meqyas report.</span></div>
+      <div><b>31%</b><span>of stc smartphones actively connected to 5G. Coverage is ahead of real use.</span></div>
+      <div><b>3.8–4.0 GHz</b><span>auctioned by CST in Nov 2024 for standalone 5G. The Kingdom was also the first in ITU Region 1 to allocate 600 MHz, which helps rural and indoor coverage.</span></div>
+    </div>
+  </div>
+  <h3 class="mkh">What this means for a project planner</h3>
+  <div class="mkp">
+    <div><i>1</i><b>The last stretch is the hardest</b><span>The remaining coverage is mostly rural and indoor. Those sites usually bring more permit, power and access issues: exactly the blockers Sarya tracks by owner.</span></div>
+    <div><i>2</i><b>Upgrades, not only new sites</b><span>Moving to standalone 5G on new spectrum means many jobs on existing sites with short integration windows. That is capacity planning, stage by stage.</span></div>
+    <div><i>3</i><b>Dates matter to the customer</b><span>With use still behind coverage, every week a site is late is a week of service the operator can't sell. A reliable on-air forecast is the planner's main product.</span></div>
+  </div>
+  <p class="note" style="margin-top:18px">Sources: <a href="https://www.arabnews.pk/business/saudi-arabia-achieves-89-5g-population-coverage-in-h1-3007750" target="_blank" rel="noopener">Arab News on the CST Meqyas report (Nov 2026)</a> · <a href="https://www.gsma.com/connectivity-for-good/spectrum/wp-content/uploads/2025/02/Saudi-Arabia-Spectrum-Licensing-Best-Practice.pdf" target="_blank" rel="noopener">GSMA, Saudi Arabia spectrum licensing (2025)</a> · <a href="https://insights.opensignal.com/2025/06/15/the-state-of-fixed-wireless-access-in-saudi-arabia-june-2025-a-deep-dive-into-one-of-the-highest/ar" target="_blank" rel="noopener">Opensignal (Jun 2025)</a> · <a href="https://www.weplananalytics.com/en/reports/saudi-arabia/mobile-quality-report-sa-october-2025" target="_blank" rel="noopener">WePlan Analytics (Oct 2025)</a>. Points 1–3 are my own reading of these figures.</p>
+</div></section>
+
+<!-- 05 PROJECTS -->
+<section class="s" id="projects"><div class="wrap">
+  <div class="kicker">05 · MORE WORK</div>
   <h2>Other things I've built</h2>
   <p class="intro">Each one taught me something a planner uses: working with data, building tools people actually open, and writing for real readers.</p>
   <div class="proj">
@@ -355,9 +424,26 @@ h2{font-size:clamp(28px,3.4vw,40px);letter-spacing:-1px;line-height:1.12;margin:
   </div>
 </div></section>
 
-<!-- 05 EXPERIENCE -->
+<!-- 06 PATH -->
+<section class="s alt" id="path"><div class="wrap">
+  <div class="kicker">06 · MY PATH</div>
+  <h2>From language and data to project planning</h2>
+  <p class="intro">Every step added something a planner uses: precise writing, PMO practice, data skills and working across cultures.</p>
+  <div class="tline">
+    <div class="ti"><small>2017 – 2020</small><b>BA, English Language & Translation</b><span>Qassim University · GPA 4.78/5</span></div>
+    <div class="ti hl"><small>2021 – 2023</small><b>PMO Specialist, GASTAT</b><span>Saudi Population Census Program</span></div>
+    <div class="ti"><small>2023 – 2026</small><b>MA, Applied Linguistics</b><span>Qassim University · GPA 4.53/5</span></div>
+    <div class="ti hl"><small>2025 – 2026</small><b>PMP® and 4 more certifications</b><span>CDMP · CGS · GAFM · CPE</span></div>
+    <div class="ti"><small>2026</small><b>UK · USA · Japan</b><span>Lancaster, Middlebury, Tokyo, in person</span></div>
+    <div class="ti"><small>Apr 2026 – Apr 2027</small><b>SPA Postgraduate Diploma</b><span>International communication, full-time</span></div>
+    <div class="ti hl"><small>Dec 2026</small><b>Built Sarya</b><span>5G rollout planner + weekly pack</span></div>
+    <div class="ti goal"><small>March 2027</small><b>Project Planner, GEN-E</b><span>Next step</span></div>
+  </div>
+</div></section>
+
+<!-- 07 EXPERIENCE -->
 <section class="s" id="experience"><div class="wrap">
-  <div class="kicker">05 · EXPERIENCE</div>
+  <div class="kicker">07 · EXPERIENCE</div>
   <h2>Two years of PMO work on a national program</h2>
   <div class="exp-head">
     <div><h3>PMO Specialist · General Authority for Statistics (GASTAT)</h3><p>Saudi Population Census Program · Riyadh · 2021 – 2023</p></div>
@@ -371,7 +457,7 @@ h2{font-size:clamp(28px,3.4vw,40px);letter-spacing:-1px;line-height:1.12;margin:
 
 <!-- 06 INTERNATIONAL -->
 <section class="s alt" id="international"><div class="wrap">
-  <div class="kicker">06 · INTERNATIONAL TRAINING</div>
+  <div class="kicker">08 · INTERNATIONAL TRAINING</div>
   <h2>Trained in person on three continents</h2>
   <p class="intro">GEN-E mentions international projects. I've already studied and worked with international classmates and trainers, in English, in three countries.</p>
   <div class="trips">
@@ -388,7 +474,7 @@ h2{font-size:clamp(28px,3.4vw,40px);letter-spacing:-1px;line-height:1.12;margin:
 
 <!-- 07 CREDENTIALS -->
 <section class="s" id="credentials"><div class="wrap">
-  <div class="kicker">07 · CREDENTIALS</div>
+  <div class="kicker">09 · CREDENTIALS</div>
   <h2>Education, certifications and tools</h2>
   <div class="cred">
     <div class="box">
@@ -413,7 +499,7 @@ h2{font-size:clamp(28px,3.4vw,40px);letter-spacing:-1px;line-height:1.12;margin:
 
 <!-- 08 PLAN -->
 <section class="s alt" id="plan"><div class="wrap">
-  <div class="kicker">08 · FIRST 90 DAYS</div>
+  <div class="kicker">10 · FIRST 90 DAYS</div>
   <h2>How I'd start in the program</h2>
   <p class="intro">A realistic plan for a graduate: learn fast, be useful early, and take on more as I earn trust.</p>
   <div class="plan">
@@ -425,7 +511,7 @@ h2{font-size:clamp(28px,3.4vw,40px);letter-spacing:-1px;line-height:1.12;margin:
 
 <!-- CONTACT -->
 <section class="end" id="contact"><div class="wrap">
-  <div class="kicker" style="color:#AEB8FF">09 · WHY THIS PROGRAM</div>
+  <div class="kicker" style="color:#AEB8FF">11 · WHY THIS PROGRAM</div>
   <h2>I want to learn project planning where the Kingdom's networks are being built.</h2>
   <p class="intro">Riyadh is now the regional hub for this work, and the GEN-E program trains Saudi graduates alongside experienced project managers. I'd bring PMO discipline, data skills and clear bilingual reporting from day one, and I'm ready to learn the telecom side fast.</p>
   <div class="contact">
@@ -434,6 +520,7 @@ h2{font-size:clamp(28px,3.4vw,40px);letter-spacing:-1px;line-height:1.12;margin:
     <a href="https://www.linkedin.com/in/shahad-almutairi-pmp%C2%AE-cgs%C2%AE-cdmp%E2%84%A2-90832518a" target="_blank" rel="noopener"><small>LinkedIn</small><b>View profile ↗</b></a>
     <a href="Shahad_Almutairi_CV_Ericsson.pdf" target="_blank" rel="noopener"><small>CV</small><b>Download PDF ⬇</b></a>
   </div>
+  <p style="margin:-26px 0 40px;color:#C9CEDD;font-size:15px">Short on time? Read the <a href="Shahad_Almutairi_Brief_Ericsson.pdf" target="_blank" rel="noopener" style="color:#9FB0FF;font-weight:600">one-page candidate brief (PDF)</a>.</p>
   <div class="disc">Personal portfolio by Shahad Almutairi, prepared for an application to the Project Planner Graduate role (GEN-E Graduate Program, KSA). Not affiliated with or endorsed by Ericsson. Sarya uses a fictional project and illustrative figures.</div>
 </div></section>
 
