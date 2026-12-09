@@ -24,6 +24,14 @@ header nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
 header nav::-webkit-scrollbar{display:none}
 header nav a{text-decoration:none;color:var(--ink2);font-size:13.5px;font-weight:500;padding:6px 10px;border-radius:8px;white-space:nowrap}
 header nav a:hover{background:var(--soft);color:var(--ink)}
+.hact{display:flex;gap:8px;align-items:center;flex:none}
+.cvbtn{background:var(--ink);color:#fff;text-decoration:none;font-size:13px;font-weight:600;padding:7px 12px;border-radius:9px;white-space:nowrap}
+.menu{display:none;border:1px solid var(--line);background:#fff;border-radius:9px;width:38px;height:36px;font-size:17px;cursor:pointer}
+.sheet{display:none;border-top:1px solid var(--line);background:#fff;padding:8px 18px 14px}
+.sheet.on{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px}
+.sheet a{text-decoration:none;color:var(--ink);font-weight:500;padding:10px 4px;border-bottom:1px solid var(--soft);font-size:15px}
+.sheet a.cvl{grid-column:1/-1;background:var(--pri);color:#fff;text-align:center;border-radius:10px;margin-top:8px;font-weight:600}
+@media (max-width:1100px){header nav{display:none}.menu{display:block}}
 /* hero */
 .hero{position:relative;overflow:hidden;background:var(--ink);color:#fff}
 .hero svg.waves{position:absolute;right:-120px;top:-80px;opacity:.55;pointer-events:none}
@@ -88,6 +96,12 @@ h2{font-size:clamp(28px,3.4vw,40px);letter-spacing:-1px;line-height:1.12;margin:
 .flist i{font-style:normal;width:36px;height:36px;border-radius:10px;background:var(--pri-soft);color:var(--pri);display:grid;place-items:center;font-weight:700;font-family:var(--mono);font-size:13px}
 .flist b{display:block}
 .flist span{color:var(--ink2);font-size:14.5px}
+.dls{display:grid;gap:10px;margin-top:16px}
+.dls a{display:flex;gap:12px;align-items:center;border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px 14px;text-decoration:none;color:var(--ink2);font-size:13.5px;transition:.15s}
+.dls a:hover{border-color:#C9CEDD}
+.dls b{display:block;color:var(--ink);font-size:14.5px}
+.dls i{font-style:normal;font-family:var(--mono);font-size:11px;color:#fff;border-radius:6px;padding:4px 7px;flex:none}
+.dls i.pp{background:#C4501F}.dls i.xl{background:#1D7A45}
 .maps{margin-top:26px;background:var(--ink);color:#fff;border-radius:16px;padding:20px 22px}
 .maps h4{margin:0 0 10px;font-size:14px;color:#AEB8FF;text-transform:uppercase;letter-spacing:.6px}
 .maps ul{margin:0;padding-left:18px;color:#D5D9E6;font-size:14.5px}
@@ -178,7 +192,6 @@ h2{font-size:clamp(28px,3.4vw,40px);letter-spacing:-1px;line-height:1.12;margin:
   .hero .wrap{padding-top:46px}
   .metrics,.contact{grid-template-columns:1fr}
   .stats b{font-size:28px}
-  header nav{display:none}
   .hero svg.waves{opacity:.18;right:-380px;top:-200px}
 }
 </style>
@@ -190,7 +203,10 @@ h2{font-size:clamp(28px,3.4vw,40px);letter-spacing:-1px;line-height:1.12;margin:
   <nav>
     <a href="#fit">Role fit</a><a href="#sarya">Sarya</a><a href="#rollout">Rollout</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#international">International</a><a href="#credentials">Credentials</a><a href="#plan">90 days</a><a href="#contact">Contact</a>
   </nav>
-</div></header>
+  <div class="hact"><a class="cvbtn" href="Shahad_Almutairi_CV_Ericsson.pdf" target="_blank" rel="noopener">CV ⬇</a><button class="menu" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button></div>
+</div>
+  <div class="sheet" id="sheet"><a href="#fit">Role fit</a><a href="#sarya">Sarya project</a><a href="case-study.html">Case study</a><a href="#rollout">Rollout cycle</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#international">International</a><a href="#credentials">Credentials</a><a href="#plan">First 90 days</a><a href="#contact">Contact</a><a href="Shahad_Almutairi_CV_Ericsson.pdf" target="_blank" rel="noopener" class="cvl">Download CV (PDF)</a></div>
+</header>
 
 <section class="hero" id="top">
   <svg class="waves" width="760" height="760" viewBox="0 0 760 760" aria-hidden="true">
@@ -207,7 +223,8 @@ h2{font-size:clamp(28px,3.4vw,40px);letter-spacing:-1px;line-height:1.12;margin:
       <p class="lead">I'm a PMP®-certified Saudi graduate with two years of PMO work on the Saudi Population Census at GASTAT. To show how I'd work as a planner on a 5G rollout, I built Sarya: a working planning console with a baseline, a forecast, earned value, a site tracker, a RAID log and a weekly report.</p>
       <div class="cta">
         <a class="btn p" href="../sarya/" target="_blank" rel="noopener">Open Sarya (live) ↗</a>
-        <a class="btn g" href="#fit">See role fit ↓</a>
+        <a class="btn g" href="Shahad_Almutairi_CV_Ericsson.pdf" target="_blank" rel="noopener">Download CV ⬇</a>
+        <a class="btn g" href="case-study.html">Read the case study</a>
       </div>
     </div>
     <div class="card-id">
@@ -245,7 +262,7 @@ h2{font-size:clamp(28px,3.4vw,40px);letter-spacing:-1px;line-height:1.12;margin:
     <div class="row"><div>What the role asks</div><div>What I bring</div><div>Proof</div></div>
     <div class="row"><div class="ask">Support the planning, execution and tracking of customer projects</div><div class="me">PMP® trained in schedule baselines and tracking. On the census program I tracked deliverables across workstreams. In Sarya I built a 120-site baseline and track actuals against it every week.</div><div class="proof"><a href="#sarya">Sarya</a></div></div>
     <div class="row"><div class="ask">Coordinate activities, timelines, risks and deliverables</div><div class="me">I kept joint work with partner entities on schedule at GASTAT. Sarya has a three-week look-ahead for field teams and a risk register scored by probability and impact.</div><div class="proof"><a href="#experience">Experience</a></div></div>
-    <div class="row"><div class="ask">Prepare project documentation, reports and presentations</div><div class="me">Progress reports for a PMO. Sarya writes the weekly status report from live data, in English with an Arabic executive summary. My SPA diploma (Apr 2026 – Apr 2027) trains me in formal, accurate reporting.</div><div class="proof"><a href="../sarya/#report" target="_blank" rel="noopener">Weekly report ↗</a></div></div>
+    <div class="row"><div class="ask">Prepare project documentation, reports and presentations</div><div class="me">Progress reports for a PMO. I built an 8-slide PowerPoint status deck and an Excel tracker with live formulas. Sarya writes the weekly status report from live data, in English with an Arabic executive summary. My SPA diploma (Apr 2026 – Apr 2027) trains me in formal, accurate reporting.</div><div class="proof"><a href="../sarya/#report" target="_blank" rel="noopener">Weekly report ↗</a></div></div>
     <div class="row"><div class="ask">Monitor progress and support status reporting</div><div class="me">Earned value (SPI), S-curve, milestone funnel and cluster RAG status, all in one view, so the status is clear in 30 seconds.</div><div class="proof"><a href="../sarya/#overview" target="_blank" rel="noopener">Overview ↗</a></div></div>
     <div class="row"><div class="ask">Collaborate with Customer Units and cross-functional teams</div><div class="me">Two years of liaison between internal teams and government entities. In Sarya every blocker has an owner on the customer side or ours, because a planner can only fix what has a name next to it.</div><div class="proof"><a href="#experience">STAR stories</a></div></div>
     <div class="row"><div class="ask">Analyze project data and find process improvements</div><div class="me">Power BI, SQL, Python, Tableau, Excel. Sarya's what-if view tests recovery options (more teams, faster permits) before anyone commits money to them.</div><div class="proof"><a href="../sarya/#whatif" target="_blank" rel="noopener">What-if ↗</a></div></div>
@@ -254,7 +271,7 @@ h2{font-size:clamp(28px,3.4vw,40px);letter-spacing:-1px;line-height:1.12;margin:
 
   <div class="req">
     <div><b><i>✓</i>Recent graduate</b><span>Master's completed March 2026 (GPA 4.53/5). Within the two-year window.</span></div>
-    <div><b><i>✓</i>Excel & PowerPoint</b><span>Daily tools. Plus Primavera P6 (Simplilearn certificate) and Power BI.</span></div>
+    <div><b><i>✓</i>Excel & PowerPoint</b><span>See the <a href="../sarya/downloads/NOVA-5G_Site_Tracker_Wk14.xlsx" download>Excel tracker</a> (COUNTIFS, SUMPRODUCT, charts) and the <a href="../sarya/downloads/NOVA-5G_Weekly_Report_Wk14.pptx" download>PowerPoint deck</a>. Plus Primavera P6.</span></div>
     <div><b><i>✓</i>Analytical & organized</b><span>CDMP (data management), CGS (governance) and CPE (procurement) certified; Sarya is built on my own planning model.</span></div>
     <div><b><i>✓</i>Communication & teamwork</b><span>Bilingual Arabic–English; full-time diploma in international communication at SPA (Apr 2026 – Apr 2027).</span></div>
     <div><b><i>✓</i>Proactive, fast learner</b><span>In-person programs in the USA, UK and Japan in 2026, and AI bootcamps with SDAIA and Apple.</span></div>
@@ -285,7 +302,11 @@ h2{font-size:clamp(28px,3.4vw,40px);letter-spacing:-1px;line-height:1.12;margin:
         <div><i>04</i><div><b>What-if recovery</b><span>Change installation teams, integration slots or permit lead time and see the finish date move. Shows where capacity is the bottleneck.</span></div></div>
         <div><i>05</i><div><b>RAID & weekly report</b><span>Risk heat map, action log, and a one-click weekly status report ready to print or paste, with an Arabic summary for local stakeholders.</span></div></div>
       </div>
-      <div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn d" href="../sarya/" target="_blank" rel="noopener">Open the live tool ↗</a></div>
+      <div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn d" href="../sarya/" target="_blank" rel="noopener">Open the live tool ↗</a><a class="btn o" href="case-study.html">Read the case study</a></div>
+      <div class="dls">
+        <a href="../sarya/downloads/NOVA-5G_Weekly_Report_Wk14.pptx" download><i class="pp">PPTX</i><span><b>Weekly report deck</b>8 slides for the customer meeting</span></a>
+        <a href="../sarya/downloads/NOVA-5G_Site_Tracker_Wk14.xlsx" download><i class="xl">XLSX</i><span><b>Excel site tracker</b>120 sites · 550+ live formulas</span></a>
+      </div>
     </div>
   </div>
   <div class="maps">
@@ -293,7 +314,8 @@ h2{font-size:clamp(28px,3.4vw,40px);letter-spacing:-1px;line-height:1.12;margin:
     <ul>
       <li>At week 14 the project is behind: SPI 0.86, 28 of 120 sites on air against 38 planned.</li>
       <li>The cause is not one team being slow. Permits block installation and power blocks on-air, and both are owned by the customer side.</li>
-      <li>The proposed recovery plan (2 more teams, 2 more integration slots, permit escalation) brings the finish from 3 weeks late to 1 week late. The report asks the customer for the two decisions that matter.</li>
+      <li>Adding installation teams alone changes nothing: the sites just queue for integration. Only fixing both stages together moves the date.</li>
+      <li>The recovery plan (2 more teams, 2 more integration slots, permit and power escalation) brings the finish from 3 weeks late to 1 week late. The report asks the customer for the two decisions that matter.</li>
     </ul>
   </div>
   <p class="note" style="margin-top:14px">Sarya is my own portfolio project. The project, sites, customer and figures are fictional, and it is not based on any Ericsson tool or data.</p>
@@ -410,12 +432,15 @@ h2{font-size:clamp(28px,3.4vw,40px);letter-spacing:-1px;line-height:1.12;margin:
     <a href="mailto:xok.xsh@gmail.com"><small>Email</small><b>xok.xsh@gmail.com</b></a>
     <a href="tel:+966505410802"><small>Mobile</small><b>+966 50 541 0802</b></a>
     <a href="https://www.linkedin.com/in/shahad-almutairi-pmp%C2%AE-cgs%C2%AE-cdmp%E2%84%A2-90832518a" target="_blank" rel="noopener"><small>LinkedIn</small><b>View profile ↗</b></a>
-    <a href="https://github.com/ShahadA-lmutairi" target="_blank" rel="noopener"><small>GitHub</small><b>ShahadA-lmutairi ↗</b></a>
+    <a href="Shahad_Almutairi_CV_Ericsson.pdf" target="_blank" rel="noopener"><small>CV</small><b>Download PDF ⬇</b></a>
   </div>
   <div class="disc">Personal portfolio by Shahad Almutairi, prepared for an application to the Project Planner Graduate role (GEN-E Graduate Program, KSA). Not affiliated with or endorsed by Ericsson. Sarya uses a fictional project and illustrative figures.</div>
 </div></section>
 
 <script>
+const mb=document.getElementById('menuBtn'),sh=document.getElementById('sheet');
+mb.addEventListener('click',()=>{const on=sh.classList.toggle('on');mb.setAttribute('aria-expanded',on);mb.textContent=on?'✕':'☰'});
+sh.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{sh.classList.remove('on');mb.textContent='☰';mb.setAttribute('aria-expanded',false)}));
 document.querySelectorAll('#shotTabs button').forEach(b=>b.addEventListener('click',()=>{
   document.querySelectorAll('#shotTabs button').forEach(x=>x.classList.toggle('on',x===b));
   const img=document.getElementById('shotImg');img.src='sarya-'+b.dataset.s+'.jpg';
