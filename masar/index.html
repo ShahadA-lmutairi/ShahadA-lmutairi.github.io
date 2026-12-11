@@ -120,12 +120,63 @@ textarea{width:100%;min-height:230px;border:1px solid var(--line);border-radius:
 .heat .ax{background:none;color:var(--mute);min-height:0}
 .heat span{background:var(--ink);color:#fff;border-radius:5px;padding:1px 5px;font-family:var(--mono);font-size:10.5px}
 footer{max-width:1320px;margin:0 auto;padding:0 22px 40px;color:var(--mute);font-size:12.5px}
+
+/* AI team + workflow canvas */
+.agents{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:1050px){.agents{grid-template-columns:1fr 1fr}}
+.agent{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;position:relative;transition:box-shadow .2s,border-color .2s}
+.agent.busy{border-color:var(--pri);box-shadow:0 0 0 3px rgba(10,110,209,.15)}
+.agent .atop{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.agent .ic{width:34px;height:34px;border-radius:9px;background:var(--pri-soft);display:grid;place-items:center;color:var(--pri);font-size:16px}
+.agent.person .ic{background:#FDF2DE;color:#965E05}
+.agent h4{margin:0;font-size:14px}
+.agent .st{font-size:11.5px;color:var(--teal);font-weight:600}
+.agent.busy .st{color:var(--pri)}
+.agent p{margin:0;font-size:12.8px;color:var(--ink2)}
+.agent .meta{margin-top:8px;font-size:11.5px;color:var(--mute);font-family:var(--mono)}
+.canvas{position:relative;height:330px;border-radius:14px;overflow:hidden;background:radial-gradient(600px 260px at 10% 0%,rgba(10,110,209,.18),transparent 70%),radial-gradient(600px 260px at 90% 100%,rgba(109,91,208,.16),transparent 70%),#0B1B2B;cursor:grab;touch-action:none}
+.canvas:active{cursor:grabbing}
+.canvas svg{position:absolute;inset:0;width:100%;height:100%}
+.zoomer{position:absolute;left:10px;bottom:10px;display:flex;flex-direction:column;background:#13263A;border:1px solid #24394A;border-radius:8px;overflow:hidden}
+.zoomer button{border:0;background:none;color:#C5D3E0;width:30px;height:28px;font-size:15px}
+.zoomer button:hover{background:#1C344C}
+.nd rect{transition:stroke .3s,fill .3s}
+.nd.on rect.box{stroke:#22c55e}
+.nd.sel rect.box{stroke:#5AB0FF;stroke-width:2}
+.nd .dot{fill:#3A4B5C;transition:fill .3s}.nd.on .dot{fill:#22c55e}
+.ed{stroke:#2A4258;stroke-width:2;fill:none;transition:stroke .3s}.ed.on{stroke:#22c55e}
+.wdetail{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:14px}
+.wdetail .why{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin-bottom:4px;font-weight:600}
+.wdetail p{margin:0;font-size:13.5px;color:var(--ink2)}
+@media(max-width:900px){.wdetail{grid-template-columns:1fr}}
+.honesty{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:13px;color:var(--ink2);margin-top:14px}
+/* recent runs */
+.runs .run{display:grid;grid-template-columns:80px 1fr 90px 120px 110px;gap:12px;align-items:center;padding:11px 10px;border-bottom:1px solid var(--soft);cursor:pointer;border-radius:10px}
+.runs .run:hover,.runs .run.sel{background:var(--soft)}
+.runs .run:last-child{border-bottom:0}
+@media(max-width:800px){.runs .run{grid-template-columns:60px 1fr 80px}.runs .run .hide{display:none}}
+/* start-here tour */
+.tour{position:fixed;right:20px;bottom:20px;width:min(380px,calc(100vw - 30px));background:#0B1B2B;color:#fff;border-radius:16px;padding:18px 18px 14px;box-shadow:0 30px 70px -20px rgba(0,0,0,.55);z-index:50;display:none;border:1px solid #24394A}
+.tour.on{display:block;animation:tin .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes tin{from{opacity:0;transform:translateY(16px)}}
+.tour small{font-family:var(--mono);color:#7CC8FF;font-size:11px}
+.tour h4{margin:4px 0 6px;font-size:16.5px}
+.tour p{margin:0 0 12px;font-size:13.5px;color:#C5D3E0}
+.tour .tb{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tour .dots{display:flex;gap:5px}.tour .dots i{width:7px;height:7px;border-radius:50%;background:#2A4258}.tour .dots i.on{background:#5AB0FF}
+.tour button{border:0;border-radius:8px;padding:7px 12px;font-weight:600;font-size:13px}
+.tour .nx{background:linear-gradient(135deg,#0A6ED1,#00A3FF);color:#fff}.tour .bk{background:#13263A;color:#C5D3E0}
+.tour .x{position:absolute;right:10px;top:8px;background:none;color:#7F95AB;font-size:18px;padding:2px 6px}
+.starthere{margin-left:12px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;border-radius:9px;padding:6px 12px;font-weight:600;font-size:12.5px}
+.pulse-target{animation:ptg 1.6s ease-out 2}
+@keyframes ptg{0%{box-shadow:0 0 0 0 rgba(10,110,209,.6)}100%{box-shadow:0 0 0 14px rgba(10,110,209,0)}}
+
 @media print{.top,.tabs,footer,.noprint{display:none!important}.view{display:none!important}#v-report{display:block!important}body{background:#fff}.report{border:0;padding:0}}
 </style>
 </head>
 <body>
 <div class="top"><div class="in">
- <div class="brand"><i>م</i><div>Masar <small>S/4HANA implementation cockpit · SAP Activate</small></div></div>
+ <div class="brand"><i>م</i><div>Masar <small>S/4HANA implementation cockpit · SAP Activate</small></div></div><button class="starthere" id="startBtn">▶ Start here · 2-min tour</button>
  <div class="proj">
   <span><b id="pName"></b></span>
   <span>Scope <b id="pScope"></b></span>
@@ -151,6 +202,20 @@ footer{max-width:1320px;margin:0 auto;padding:0 22px 40px;color:var(--mute);font
  <div class="grid g2" style="margin-top:14px">
   <div class="card"><h3>Top risks and issues <small>score = probability × impact</small></h3><div id="ovRisks"></div></div>
   <div class="card"><h3>Who delivers what <small>multi-party delivery</small></h3><div id="ovParties"></div></div>
+ </div>
+</section>
+
+
+<!-- AI TEAM -->
+<section class="view" id="v-ai">
+ <h2>AI team at work, Project Manager in charge</h2>
+ <p class="sub">Each week, six assistants prepare the routine work of week <span class="sw"></span>: plan, risks, money, quality, data and the report. People make the calls that need a person: the Project Manager reviews and approves, and the steering committee decides.</p>
+ <div class="agents" id="aiAgents"></div>
+ <div class="card" style="margin-top:14px">
+  <h3>Workflow <small>click a step · drag to move · press Replay to watch week <span class="sw"></span> run</small><button class="btn" id="wfReplay" style="padding:6px 12px">▷ Replay</button></h3>
+  <div class="canvas" id="wfCanvas"><svg id="wfSvg"></svg><div class="zoomer"><button id="zIn" aria-label="Zoom in">+</button><button id="zOut" aria-label="Zoom out">−</button><button id="zFit" aria-label="Fit">⤢</button></div></div>
+  <div class="wdetail" id="wfDetail"></div>
+  <div class="honesty"><b>How this works:</b> the assistants in this demo are simulated with rules and formulas that run in your browser, using the same data model as every other page. No AI model is called. In a real project, the same steps would be done by AI tools, and the approval points would stay with people.</div>
  </div>
 </section>
 
@@ -270,6 +335,8 @@ footer{max-width:1320px;margin:0 auto;padding:0 22px 40px;color:var(--mute);font
   <p class="sub">Written from the live data and the plan chosen on the What-if page. English for the project team and an Arabic summary for the customer's executives.</p>
   <div class="btns" style="margin-bottom:14px"><button class="btn" onclick="window.print()">Print / save as PDF</button><button class="btn ghost" id="rCopy">Copy text</button><a class="btn ghost" href="downloads/Masar_SteerCo_Week22.pptx" style="text-decoration:none">Download deck (PPTX)</a><a class="btn ghost" href="downloads/Masar_Project_Workbook.xlsx" style="text-decoration:none">Download workbook (XLSX)</a></div>
  </div>
+
+ <div class="card noprint" style="margin-bottom:14px"><h3>Recent runs <small>one report per week · click a week</small></h3><div class="runs" id="runs"></div><div id="runDetail" class="note" style="font-size:13.5px;color:var(--ink2)"></div></div>
  <div class="grid g21">
   <div class="report" id="rep"></div>
   <div class="noprint">
@@ -283,6 +350,7 @@ footer{max-width:1320px;margin:0 auto;padding:0 22px 40px;color:var(--mute);font
  </div>
 </section>
 </main>
+<div class="tour" id="tour" role="dialog" aria-label="Start here tour"></div>
 <footer>Masar is a portfolio project by <a href="https://shahada-lmutairi.github.io/sap/">Shahad Almutairi</a>. Project Rimal, Rimal Foods Co., the partner and all figures are fictional and for illustration only. Not an SAP product and not affiliated with or endorsed by SAP. SAP, S/4HANA, SAP Activate and SAP BTP are trademarks of SAP SE.</footer>
 
 <script>
@@ -1855,10 +1923,10 @@ const partyPill = p => `<span class="pill ${p === 'SAP' ? 'p-b' : p === 'Partner
 const kpi = (l, v, d, cls = '') => `<div class="card kpi"><div class="l">${l}</div><div class="v ${cls}">${v}</div><div class="d">${d}</div></div>`;
 
 /* ---------- tabs ---------- */
-const TABS = [['overview', 'Overview'], ['fts', 'Fit-to-Standard'], ['sprint', 'Sprint board'], ['finance', 'Budget & EVM'], ['quality', 'Test & data'], ['golive', 'Go-live readiness'], ['whatif', 'What-if'], ['raid', 'RAID'], ['value', 'Adoption & value'], ['report', 'SteerCo report']];
+const TABS = [['overview', 'Overview'], ['ai', 'AI team'], ['fts', 'Fit-to-Standard'], ['sprint', 'Sprint board'], ['finance', 'Budget & EVM'], ['quality', 'Test & data'], ['golive', 'Go-live readiness'], ['whatif', 'What-if'], ['raid', 'RAID'], ['value', 'Adoption & value'], ['report', 'SteerCo report']];
 $('#tabs').innerHTML = TABS.map(([id, t], i) => `<button class="tab" data-v="${id}"><span class="n">${String(i + 1).padStart(2, '0')}</span>${t}</button>`).join('');
-function show(id) { $$('.tab').forEach(b => b.classList.toggle('on', b.dataset.v === id)); $$('.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + id)); if (history.replaceState) history.replaceState(null, '', '#' + id); window.scrollTo({ top: 0 }); }
-$$('.tab').forEach(b => b.onclick = () => show(b.dataset.v));
+function show(id) { if (id === 'ai') setTimeout(() => drawWf(), 30); $$('.tab').forEach(b => b.classList.toggle('on', b.dataset.v === id)); $$('.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + id)); if (history.replaceState) history.replaceState(null, '', '#' + id); window.scrollTo({ top: 0 }); }
+$$('.tab').forEach(b => b.onclick = () => { show(b.dataset.v); if (b.dataset.v === 'ai') setTimeout(drawWf, 30); });
 
 $('#pName').textContent = P.name + ' · ' + P.customer; $('#pScope').textContent = P.scope; $('#pWeek').textContent = SW + ' · ' + fmtDate(SW);
 $$('.sw').forEach(e => e.textContent = SW); $$('.gw').forEach(e => e.textContent = GL);
@@ -2086,9 +2154,103 @@ Structure: 1) status in one sentence, 2) why, 3) plan, 4) the decisions we need 
 $('#rCopy').onclick = () => { navigator.clipboard && navigator.clipboard.writeText($('#rep').innerText); $('#rCopy').textContent = 'Copied ✓'; setTimeout(() => $('#rCopy').textContent = 'Copy text', 1500); };
 $('#aiCopy').onclick = () => { navigator.clipboard && navigator.clipboard.writeText($('#aiPrompt').value); $('#aiCopy').textContent = 'Copied ✓'; setTimeout(() => $('#aiCopy').textContent = 'Copy prompt', 1500); };
 
+
+/* ---------- AI team + workflow ---------- */
+const AGENTS = [
+ { id: 'plan', ic: '▦', name: 'Planner', kind: 'AI', did: () => `Updated the plan with week ${SW} actuals. SPI ${fmt(spi, 2)}.`, meta: '7 workstreams · 34-week baseline', tab: 'finance' },
+ { id: 'risk', ic: '⚠', name: 'Risk analyst', kind: 'AI', did: () => `Scored ${D.raid.filter(r => r.status === 'open' && r.p).length} open risks; ${D.raid.filter(r => r.status === 'open' && r.p * r.i >= 16).length} are red.`, meta: 'probability × impact', tab: 'raid' },
+ { id: 'fin', ic: '﷼', name: 'Finance controller', kind: 'AI', did: () => `Forecast at completion SAR ${fmt(D.finance.eac, 2)}m (CPI ${fmt(cpi, 2)}).`, meta: 'EAC = BAC ÷ CPI', tab: 'finance' },
+ { id: 'qa', ic: '✓', name: 'QA lead', kind: 'AI', did: () => `${Object.values(D.testing.defectsOpen).reduce((a, b) => a + b, 0)} open defects; found > closed for 8 weeks.`, meta: 'SIT 2 · 64% executed', tab: 'quality' },
+ { id: 'data', ic: '⛁', name: 'Data checker', kind: 'AI', did: () => 'Materials at 88.4% in mock 2. Flagged as the main data risk.', meta: '9 objects · target 95%', tab: 'quality' },
+ { id: 'whatif', ic: '⟲', name: 'Scenario modeller', kind: 'AI', did: () => { const m = model({ testers: 4, triage: true, mock3: true, dec: Object.fromEntries(openGaps.map(r => [r.id, recommendedIds().includes(r.id) ? 'standard' : 'build'])) }); return `Found a plan that brings go-live back to week ${m.goLive}.`; }, meta: '4 levers · 64 combinations', tab: 'whatif' },
+ { id: 'pm', ic: '👤', name: 'Project Manager', kind: 'Person', did: () => 'Reviewed every figure, rejected one AI suggestion, approved the recovery plan.', meta: 'human review', tab: 'whatif' },
+ { id: 'rep', ic: '✎', name: 'Reporter', kind: 'AI', did: () => 'Drafted the SteerCo report in English with an Arabic summary.', meta: 'checked by PM before sending', tab: 'report' }
+];
+function renderAgents(busy) {
+  $('#aiAgents').innerHTML = AGENTS.map(a => `<div class="agent ${a.kind === 'Person' ? 'person' : ''} ${busy === a.id ? 'busy' : ''}"><div class="atop"><div class="ic">${a.ic}</div><div><h4>${a.name}</h4><div class="st">${busy === a.id ? '● Working…' : '✓ Done'}${a.kind === 'Person' ? ' · person' : ''}</div></div></div><p>${a.did()}</p><div class="meta">${a.meta}</div></div>`).join('');
+}
+const STEPS = [
+ { k: 'Objective', t: 'Keep go-live on week ' + GL, who: 'Steering committee', why: 'Every run starts from the goal the customer cares about.', out: `Today the forecast says week ${model().goLive}.`, check: 'Agreed in the project charter.' },
+ { k: 'AI · Planner', t: 'Refresh plan & EVM', who: 'Planner', why: 'Numbers first: every later step uses them.', out: `SPI ${fmt(spi, 2)} · CPI ${fmt(cpi, 2)}`, check: 'PM spot-checks 3 workstreams.' },
+ { k: 'AI · QA & data', t: 'Read test and data signals', who: 'QA lead + Data checker', why: 'Quality decides whether go-live is safe.', out: '76 open defects · materials 88.4%', check: 'Test manager confirms counts.' },
+ { k: 'AI · Risk', t: 'Score risks and issues', who: 'Risk analyst', why: 'Find what threatens the date before it happens.', out: 'R-01, R-02, I-01, I-02 are red', check: 'Each risk gets a human owner.' },
+ { k: 'AI · Scenarios', t: 'Test recovery options', who: 'Scenario modeller', why: 'Show which levers really move the date.', out: 'Testers alone: no change. Standard-first + testers: week 34.', check: 'PM rejects "skip mock 3" (fails data gate).' },
+ { k: 'Person · PM', t: 'Review and approve plan', who: 'Project Manager', why: 'A person owns the recommendation to the customer.', out: 'Recovery plan approved for SteerCo.', check: 'Human approval point.' },
+ { k: 'AI · Reporter', t: 'Draft SteerCo pack', who: 'Reporter', why: 'Main message first, decisions second.', out: 'Report, 8-slide deck, Arabic summary.', check: 'PM checks every number (checklist).' },
+ { k: 'Client report', t: 'Delivered to SteerCo', who: 'Steering committee', why: 'The committee decides.', out: 'Decisions requested: 4 gaps to standard, CR-02, CR-03.', check: 'Minutes and actions logged in RAID.' }
+];
+const WF = { s: 1, x: 0, y: 0, sel: 0, on: -1 };
+function drawWf() {
+  const c = $('#wfCanvas'), W = c.clientWidth, H = c.clientHeight; if (!W) return; if (!WF.s) WF.s = Math.min(1, (W - 30) / (STEPS.length * 184)); const nw = 150, nh = 74, gap = 34, total = STEPS.length * nw + (STEPS.length - 1) * gap;
+  const ox = (W - total * WF.s) / 2 + WF.x, oy = (H - nh * WF.s) / 2 + WF.y;
+  let g = `<g transform="translate(${ox},${oy}) scale(${WF.s})">`;
+  STEPS.forEach((st, i) => { if (i) { const x1 = (i - 1) * (nw + gap) + nw, x2 = i * (nw + gap); g += `<path class="ed ${i <= WF.on ? 'on' : ''}" d="M${x1},${nh / 2} C${x1 + 18},${nh / 2} ${x2 - 18},${nh / 2} ${x2},${nh / 2}"/>`; } });
+  STEPS.forEach((st, i) => {
+    const x = i * (nw + gap), person = st.k.startsWith('Person'), first = i === 0, last = i === STEPS.length - 1;
+    const col = first ? '#5AB0FF' : person ? '#F0AB00' : last ? '#22c55e' : '#7F95AB';
+    g += `<g class="nd ${i <= WF.on ? 'on' : ''} ${WF.sel === i ? 'sel' : ''}" data-i="${i}" style="cursor:pointer"><rect class="box" x="${x}" y="0" width="${nw}" height="${nh}" rx="10" fill="#0F2134" stroke="${first ? '#2F6FB0' : '#2A4258'}" stroke-width="1.4"/>
+      <text x="${x + 10}" y="17" font-size="9.5" fill="${col}" font-weight="600">${st.k}</text><circle class="dot" cx="${x + nw - 12}" cy="13" r="3.5"/>
+      ${(() => { const w = st.t.split(' '); let a = '', b = ''; w.forEach(x2 => { if (!b && (a + ' ' + x2).trim().length <= 22) a = (a + ' ' + x2).trim(); else b = (b + ' ' + x2).trim(); }); return `<text x="${x + 10}" y="37" font-size="11" fill="#EAF2F7" font-weight="600">${a}</text>` + (b ? `<text x="${x + 10}" y="51" font-size="11" fill="#EAF2F7" font-weight="600">${b}</text>` : ''); })()}
+      <text x="${x + 10}" y="${nh - 9}" font-size="9.5" fill="${i <= WF.on ? '#22c55e' : '#6C7D8E'}">${i <= WF.on ? (last ? 'Delivered' : 'Done') : 'Waiting'}</text>
+      ${last ? `<rect x="${x + 70}" y="${nh - 14}" width="70" height="4" rx="2" fill="#24394A"/><rect x="${x + 70}" y="${nh - 14}" width="${WF.on >= i ? 70 : 0}" height="4" rx="2" fill="#22c55e"/>` : ''}</g>`;
+  });
+  $('#wfSvg').innerHTML = g + '</g>';
+  $$('#wfSvg .nd').forEach(n => n.addEventListener('click', () => { WF.sel = +n.dataset.i; drawWf(); wfDetail(); }));
+}
+function wfDetail() { const st = STEPS[WF.sel]; $('#wfDetail').innerHTML = `<div><div class="why">Step · ${esc(st.who)}</div><p><b style="color:var(--ink)">${esc(st.t)}.</b> ${esc(st.why)}</p></div><div><div class="why">Output</div><p>${esc(st.out)}</p></div><div><div class="why">Human check</div><p>${esc(st.check)}</p></div>`; }
+let wfT;
+function wfReplay() { clearTimeout(wfT); WF.on = -1; drawWf(); let i = 0; (function step() { WF.on = i; WF.sel = i; drawWf(); wfDetail(); const ag = { 1: 'plan', 2: 'qa', 3: 'risk', 4: 'whatif', 5: 'pm', 6: 'rep' }[i]; renderAgents(ag); i++; if (i < STEPS.length) wfT = setTimeout(step, 800); else setTimeout(() => renderAgents(), 900); })(); }
+(() => {
+  const c = $('#wfCanvas'); let drag = null;
+  c.addEventListener('pointerdown', e => { if (e.target.closest('.nd,.zoomer')) return; drag = [e.clientX, e.clientY, WF.x, WF.y]; c.setPointerCapture(e.pointerId); });
+  c.addEventListener('pointermove', e => { if (!drag) return; WF.x = drag[2] + e.clientX - drag[0]; WF.y = drag[3] + e.clientY - drag[1]; drawWf(); });
+  c.addEventListener('pointerup', () => drag = null);
+  c.addEventListener('wheel', e => { e.preventDefault(); WF.s = Math.min(1.8, Math.max(.4, WF.s * (e.deltaY < 0 ? 1.1 : .9))); drawWf(); }, { passive: false });
+  $('#zIn').onclick = () => { WF.s = Math.min(1.8, WF.s * 1.15); drawWf(); };
+  $('#zOut').onclick = () => { WF.s = Math.max(.4, WF.s / 1.15); drawWf(); };
+  $('#zFit').onclick = () => { WF.x = WF.y = 0; WF.s = Math.min(1, ($('#wfCanvas').clientWidth - 30) / (STEPS.length * 184)); drawWf(); };
+  $('#wfReplay').onclick = wfReplay;
+  addEventListener('resize', drawWf);
+})();
+function renderAI() { renderAgents(); WF.s = 0; WF.on = STEPS.length - 1; drawWf(); wfDetail(); }
+
+/* ---------- recent runs ---------- */
+function renderRuns() {
+  const ev = D.evm.ev, pv = D.evm.pv, ac = D.evm.ac, m = model();
+  const R = [
+   { w: 20, st: 'AMBER', gl: 35, note: 'SIT 2 started. Materials data owner named late; first sign of data risk. Decision: start a data clean-up squad.' },
+   { w: 21, st: 'AMBER', gl: 36, note: 'Defects found beat defects closed for the 7th week. Six design decisions still open. Decision: escalate gaps to SteerCo.' },
+   { w: 22, st: 'RED', gl: 37, note: 'Materials mock 2 at 88.4%. Scenario model shows the build is the bottleneck. Recovery plan prepared for SteerCo.' },
+   { w: 23, st: 'PLAN', gl: 34, note: 'Projected, if the SteerCo approves standard-first decisions, CR-02 and CR-03 this week.' }];
+  $('#runs').innerHTML = `<div class="run" style="cursor:default;font-size:11.5px;text-transform:uppercase;letter-spacing:.4px;color:var(--mute);font-weight:600"><span>Week</span><span>Summary</span><span>Status</span><span class="hide">SPI / CPI</span><span class="hide">Go-live forecast</span></div>` + R.map((r, i) => `<div class="run ${r.w === SW ? 'sel' : ''}" data-i="${i}"><b class="mono" style="font-size:13px">Wk ${r.w}</b><span style="font-size:13.5px">${r.note.split('. ')[0].replace(/\.$/, '')}.</span><span><span class="pill ${r.st === 'RED' ? 'p-r' : r.st === 'PLAN' ? 'p-b' : 'p-a'}">${r.st === 'PLAN' ? 'Projected' : r.st}</span></span><span class="mono hide">${r.w <= SW ? fmt(ev[r.w - 1] / pv[r.w - 1], 2) + ' / ' + fmt(ev[r.w - 1] / ac[r.w - 1], 2) : '–'}</span><span class="mono hide">Wk ${r.gl}</span></div>`).join('');
+  const show = i => { $$('#runs .run[data-i]').forEach(x => x.classList.toggle('sel', +x.dataset.i === i)); $('#runDetail').innerHTML = `<b>Week ${R[i].w}:</b> ${R[i].note}`; };
+  $$('#runs .run[data-i]').forEach(x => x.onclick = () => show(+x.dataset.i)); show(2);
+}
+
+/* ---------- start-here tour ---------- */
+const TOUR = [
+ { tab: 'overview', t: 'The problem', p: `Week ${SW} of ${GL}. The project is behind: SPI ${fmt(spi, 2)}, 3 critical defects, and go-live is forecast 3 weeks late.`, el: '#ovKpis' },
+ { tab: 'ai', t: 'Who did the work', p: 'Six AI assistants prepared the plan, risks, money, quality and data. The Project Manager reviewed and approved. Press Replay to watch it.', el: '#wfCanvas' },
+ { tab: 'whatif', t: 'Why it is late, and the fix', p: 'Extra testers alone change nothing: the extension build is the bottleneck. I applied the recommended plan for you: go-live is back to week 34.', el: '#wOut', act: () => $('#wRec').click() },
+ { tab: 'report', t: 'The decision', p: 'The SteerCo report asks for 3 decisions, with an Arabic summary for executives. Recent runs show how the project moved week by week.', el: '#runs' }
+];
+let ti = 0;
+function tourShow() {
+  const T = TOUR[ti]; show(T.tab); if (T.act) T.act(); if (T.tab === 'ai') setTimeout(wfReplay, 300);
+  const el = $(T.el); if (el) { el.classList.remove('pulse-target'); void el.offsetWidth; el.classList.add('pulse-target'); setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80); }
+  $('#tour').innerHTML = `<button class="x" id="tX" aria-label="Close">×</button><small>START HERE · STEP ${ti + 1} OF ${TOUR.length}</small><h4>${T.t}</h4><p>${T.p}</p><div class="tb"><div class="dots">${TOUR.map((_, i) => `<i class="${i === ti ? 'on' : ''}"></i>`).join('')}</div><div style="display:flex;gap:6px">${ti ? '<button class="bk" id="tB">Back</button>' : ''}<button class="nx" id="tN">${ti < TOUR.length - 1 ? 'Next →' : 'Finish'}</button></div></div>`;
+  $('#tour').classList.add('on');
+  $('#tX').onclick = tourClose; if ($('#tB')) $('#tB').onclick = () => { ti--; tourShow(); };
+  $('#tN').onclick = () => { if (ti < TOUR.length - 1) { ti++; tourShow(); } else tourClose(); };
+}
+function tourClose() { $('#tour').classList.remove('on'); try { localStorage.setItem('masarTour', '1'); } catch (e) { } }
+$('#startBtn').onclick = () => { ti = 0; tourShow(); };
+
 function renderAll() { renderOverview(); renderFts(); renderGolive(); renderWhatif(); renderReport(); }
-renderAll(); renderSprint(); renderFinance(); renderQuality(); renderRaid(); renderValue();
-const start = (location.hash || '#overview').slice(1); show(TABS.some(t => t[0] === start) ? start : 'overview');
+renderAll(); renderSprint(); renderFinance(); renderQuality(); renderRaid(); renderValue(); renderRuns();
+const hadHash = !!location.hash; const start = (location.hash || '#overview').slice(1); show(TABS.some(t => t[0] === start) ? start : 'overview'); renderAI();
+let seen = false; try { seen = localStorage.getItem('masarTour') === '1'; } catch (e) { }
+const qp = new URLSearchParams(location.search); if ((qp.get('tour') === '1' || (!seen && !hadHash && !qp.get('plan'))) && qp.get('tour') !== '0') setTimeout(() => { ti = 0; tourShow(); }, 900);
 window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (TABS.some(t => t[0] === h)) show(h); });
 if (new URLSearchParams(location.search).get('plan') === 'recommended') $('#wRec').click();
 </script>
