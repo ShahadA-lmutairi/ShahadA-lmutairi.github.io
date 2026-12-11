@@ -180,7 +180,7 @@ footer{max-width:1320px;margin:0 auto;padding:0 22px 40px;color:var(--mute);font
  <div class="proj">
   <span><b id="pName"></b></span>
   <span>Scope <b id="pScope"></b></span>
-  <span>Status week <b id="pWeek"></b></span>
+  <span>Week <b id="pWeek"></b></span>
  </div>
 </div></div>
 <nav class="tabs"><div class="in" id="tabs"></div></nav>
@@ -1928,7 +1928,7 @@ $('#tabs').innerHTML = TABS.map(([id, t], i) => `<button class="tab" data-v="${i
 function show(id) { if (id === 'ai') setTimeout(() => drawWf(), 30); $$('.tab').forEach(b => b.classList.toggle('on', b.dataset.v === id)); $$('.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + id)); if (history.replaceState) history.replaceState(null, '', '#' + id); window.scrollTo({ top: 0 }); }
 $$('.tab').forEach(b => b.onclick = () => { show(b.dataset.v); if (b.dataset.v === 'ai') setTimeout(drawWf, 30); });
 
-$('#pName').textContent = P.name + ' · ' + P.customer; $('#pScope').textContent = P.scope; $('#pWeek').textContent = SW + ' · ' + fmtDate(SW);
+$('#pName').textContent = P.name + ' · ' + P.customer; $('#pScope').textContent = P.scope; $('#pWeek').textContent = SW + ' of ' + GL + ' · data as of ' + fmtDate(SW);
 $$('.sw').forEach(e => e.textContent = SW); $$('.gw').forEach(e => e.textContent = GL);
 
 /* ---------- overview ---------- */
