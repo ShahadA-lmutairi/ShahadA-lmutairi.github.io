@@ -2158,7 +2158,7 @@ $('#aiCopy').onclick = () => { navigator.clipboard && navigator.clipboard.writeT
 /* ---------- AI team + workflow ---------- */
 const AGENTS = [
  { id: 'plan', ic: '▦', name: 'Planner', kind: 'AI', did: () => `Updated the plan with week ${SW} actuals. SPI ${fmt(spi, 2)}.`, meta: '7 workstreams · 34-week baseline', tab: 'finance' },
- { id: 'risk', ic: '⚠', name: 'Risk analyst', kind: 'AI', did: () => `Scored ${D.raid.filter(r => r.status === 'open' && r.p).length} open risks; ${D.raid.filter(r => r.status === 'open' && r.p * r.i >= 16).length} are red.`, meta: 'probability × impact', tab: 'raid' },
+ { id: 'risk', ic: '⚠', name: 'Risk analyst', kind: 'AI', did: () => `Scored ${D.raid.filter(r => r.status === 'open' && r.p).length} open risks and issues; ${D.raid.filter(r => r.status === 'open' && r.p * r.i >= 16).length} are red.`, meta: 'probability × impact', tab: 'raid' },
  { id: 'fin', ic: '﷼', name: 'Finance controller', kind: 'AI', did: () => `Forecast at completion SAR ${fmt(D.finance.eac, 2)}m (CPI ${fmt(cpi, 2)}).`, meta: 'EAC = BAC ÷ CPI', tab: 'finance' },
  { id: 'qa', ic: '✓', name: 'QA lead', kind: 'AI', did: () => `${Object.values(D.testing.defectsOpen).reduce((a, b) => a + b, 0)} open defects; found > closed for 8 weeks.`, meta: 'SIT 2 · 64% executed', tab: 'quality' },
  { id: 'data', ic: '⛁', name: 'Data checker', kind: 'AI', did: () => 'Materials at 88.4% in mock 2. Flagged as the main data risk.', meta: '9 objects · target 95%', tab: 'quality' },
