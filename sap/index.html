@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shahad Almutairi · Project Manager · SAP Next Gen Academy for Services & Adoption</title>
+<meta name="description" content="Portfolio of Shahad Almutairi for the Project Manager path of the SAP Next Gen Academy for Services & Adoption. Includes Masar, a working S/4HANA implementation cockpit built on SAP Activate.">
+<link rel="icon" type="image/svg+xml" href="../masar/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Shahad Almutairi · Project Manager portfolio · SAP Next Gen">
+<meta property="og:description" content="Saudi graduate with 5 professional certifications. Built Masar: an S/4HANA implementation cockpit with Fit-to-Standard, earned value, go-live readiness and a what-if recovery planner.">
+<meta property="og:url" content="https://shahada-lmutairi.github.io/sap/">
+<meta property="og:image" content="https://shahada-lmutairi.github.io/sap/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://shahada-lmutairi.github.io/sap/og.png">
+<meta name="theme-color" content="#07131F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Shahad Almutairi","jobTitle":"Project Manager candidate, SAP Next Gen Academy for Services & Adoption","address":{"@type":"PostalAddress","addressLocality":"Riyadh","addressCountry":"SA"},"email":"mailto:xok.xsh@gmail.com","url":"https://shahada-lmutairi.github.io/sap/","alumniOf":[{"@type":"CollegeOrUniversity","name":"Qassim University"}],"knowsAbout":["SAP Activate","Project management","Earned value management","Risk management","Data analysis"]}</script>
+<style>
+:root{--ink:#07131F;--ink2:#34465A;--mute:#66788C;--line:#E2E8EF;--soft:#F3F6F9;--pri:#0A6ED1;--pri2:#5AB0FF;--teal:#0E9F8A;--mint:#5EE0C8;--amber:#D98A0B;--red:#D0384E;--violet:#6D5BD0;--mono:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:#fff;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--pri)}
+img{max-width:100%;display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+/* progress + nav */
+#prog{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--pri),var(--mint));z-index:30;width:0}
+header.nav{position:fixed;top:0;left:0;right:0;z-index:20;transition:background .25s,border-color .25s;border-bottom:1px solid transparent}
+header.nav.solid{background:rgba(255,255,255,.86);backdrop-filter:saturate(1.5) blur(14px);border-color:var(--line)}
+header.nav .wrap{display:flex;align-items:center;height:62px;gap:18px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font-weight:800;letter-spacing:-.3px;white-space:nowrap}
+header.solid .logo{color:var(--ink)}
+.logo i{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,var(--pri),var(--teal));display:grid;place-items:center;font-style:normal;font-size:13px;color:#fff}
+header nav{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+header nav::-webkit-scrollbar{display:none}
+header nav a{color:#C9D7E5;text-decoration:none;font-size:13.5px;font-weight:500;padding:6px 10px;border-radius:8px;white-space:nowrap}
+header.solid nav a{color:var(--ink2)}
+header nav a:hover,header nav a.on{background:rgba(255,255,255,.1);color:#fff}
+header.solid nav a:hover,header.solid nav a.on{background:var(--soft);color:var(--ink)}
+.cvbtn{background:#fff;color:var(--ink);text-decoration:none;font-weight:700;font-size:13px;padding:8px 13px;border-radius:9px;white-space:nowrap}
+header.solid .cvbtn{background:var(--ink);color:#fff}
+.menu{display:none;margin-left:auto;border:1px solid rgba(255,255,255,.3);background:none;color:#fff;border-radius:9px;width:40px;height:38px;font-size:18px}
+header.solid .menu{color:var(--ink);border-color:var(--line)}
+.sheet{display:none;background:#fff;border-top:1px solid var(--line);padding:8px 18px 16px;grid-template-columns:1fr 1fr;gap:0 12px}
+.sheet.on{display:grid}
+.sheet a{padding:11px 4px;border-bottom:1px solid var(--soft);color:var(--ink);text-decoration:none;font-weight:500}
+@media(max-width:1100px){header nav{display:none}.menu{display:block}.cvbtn{display:none}}
+/* hero */
+.hero{position:relative;background:radial-gradient(1200px 600px at 80% -10%,#123a63 0%,transparent 60%),radial-gradient(900px 500px at 0% 110%,#0b3b3a 0%,transparent 55%),var(--ink);color:#fff;overflow:hidden;padding:130px 0 70px}
+#flow{position:absolute;inset:0;width:100%;height:100%;opacity:.55;pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.25fr .9fr;gap:44px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--mint);background:rgba(94,224,200,.1);border:1px solid rgba(94,224,200,.25);padding:6px 12px;border-radius:99px}
+.eyebrow b{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 0 rgba(94,224,200,.7);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(94,224,200,0)}100%{box-shadow:0 0 0 0 rgba(94,224,200,0)}}
+.hero h1{font-size:clamp(36px,5vw,60px);line-height:1.04;letter-spacing:-2px;margin:18px 0 18px;font-weight:900}
+.hero h1 span{background:linear-gradient(90deg,var(--pri2),var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:18.5px;color:#C2D1E0;max-width:620px;margin:0 0 26px}
+.ctas{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:14.5px;padding:12px 18px;border-radius:11px;border:0;cursor:pointer;font-family:inherit}
+.b1{background:linear-gradient(135deg,var(--pri),#0E8FB8);color:#fff;box-shadow:0 8px 30px rgba(10,110,209,.35)}
+.b2{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.18)}
+.b3{background:var(--ink);color:#fff}
+.b4{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.card-me{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:22px;backdrop-filter:blur(10px)}
+.me{display:flex;gap:14px;align-items:center;margin-bottom:16px}
+.me img{width:64px;height:64px;border-radius:16px;object-fit:cover;border:2px solid rgba(255,255,255,.25)}
+.me b{display:block;font-size:18px}
+.me span{font-size:13.5px;color:#A9BCD0}
+.facts{display:grid;gap:9px}
+.facts div{display:flex;justify-content:space-between;gap:12px;font-size:13.5px;border-top:1px solid rgba(255,255,255,.1);padding-top:9px}
+.facts div span{color:#A9BCD0}
+.facts div b{text-align:right;font-weight:600}
+.live{margin-top:16px;background:#0A1C2E;border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px}
+.live small{font-family:var(--mono);font-size:11px;color:var(--mint);display:flex;justify-content:space-between}
+.live .row{display:flex;gap:10px;margin-top:10px}
+.live .row div{flex:1;background:rgba(255,255,255,.05);border-radius:10px;padding:8px 10px}
+.live .row b{display:block;font-size:20px;letter-spacing:-.5px}
+.live .row span{font-size:11.5px;color:#93A9BF}
+.stats{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:56px}
+.stats div{border-top:1px solid rgba(255,255,255,.16);padding-top:14px}
+.stats b{font-size:34px;letter-spacing:-1px;display:block;line-height:1.1}
+.stats span{color:#A9BCD0;font-size:14px}
+@media(max-width:960px){.hero .wrap{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.hero{padding-top:110px}}
+/* sections */
+section.s{padding:92px 0;border-bottom:1px solid var(--line)}
+section.alt{background:var(--soft)}
+.kick{font-family:var(--mono);font-size:12.5px;color:var(--pri);letter-spacing:.5px}
+h2{font-size:clamp(28px,3.4vw,40px);letter-spacing:-1.2px;line-height:1.1;margin:8px 0 12px}
+.intro{color:var(--ink2);font-size:17.5px;max-width:780px;margin:0 0 36px}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+/* fit matrix */
+.fit{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff}
+.fit .r{display:grid;grid-template-columns:1.05fr 1.6fr .55fr;border-top:1px solid var(--line)}
+.fit .r:first-child{border-top:0;background:var(--ink);color:#fff;font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.fit .r>div{padding:16px 18px}
+.fit .r:first-child>div{padding:12px 18px}
+.fit .q{font-weight:700}
+.fit .q small{display:block;font-weight:500;color:var(--mute);font-size:12.5px;margin-top:3px}
+.fit .a{color:var(--ink2);font-size:15px}
+.fit .p a{font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:99px;margin-top:6px}
+.t-ok{background:#E3F6F2;color:#08705F}.t-gr{background:#FDF2DE;color:#965E05}.t-eq{background:#E6F1FC;color:#0857A6}
+@media(max-width:860px){.fit .r{grid-template-columns:1fr}.fit .r:first-child{display:none}.fit .r>div{padding:8px 16px}.fit .r>div:first-child{padding-top:16px}.fit .r>div:last-child{padding-bottom:16px}}
+.honest{margin-top:18px;border:1px dashed #C9D6E3;border-radius:14px;padding:16px 18px;color:var(--ink2);font-size:15px;background:#fff}
+/* project */
+.proj{display:grid;grid-template-columns:1.3fr 1fr;gap:34px;align-items:start}
+@media(max-width:960px){.proj{grid-template-columns:1fr}}
+.shot{border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 60px -30px rgba(7,19,31,.35);background:#fff}
+.shot .bar{height:34px;background:#EEF2F6;display:flex;align-items:center;gap:6px;padding:0 12px;font-family:var(--mono);font-size:11.5px;color:var(--mute)}
+.shot .bar i{width:10px;height:10px;border-radius:50%;background:#D5DDE6}
+.shot .bar span{margin-left:10px}
+.stabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 0}
+.stabs button{border:1px solid var(--line);background:#fff;padding:7px 12px;border-radius:99px;font-weight:600;font-size:13px;cursor:pointer;color:var(--ink2);font-family:inherit}
+.stabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.feat{display:grid;gap:12px}
+.feat div{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start}
+.feat i{font-style:normal;width:34px;height:34px;border-radius:10px;background:var(--soft);display:grid;place-items:center;font-family:var(--mono);font-size:12px;font-weight:700;color:var(--pri)}
+.feat b{display:block}
+.feat span{color:var(--ink2);font-size:14.5px}
+.dl{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.dl a{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-decoration:none;color:var(--ink);background:#fff;transition:transform .15s,box-shadow .15s}
+.dl a:hover{transform:translateY(-2px);box-shadow:0 10px 24px -14px rgba(7,19,31,.4)}
+.dl b{display:block;font-size:14px}.dl span{font-size:12.5px;color:var(--mute)}
+.dl i{font-style:normal;font-family:var(--mono);font-size:11px;font-weight:700;padding:6px 7px;border-radius:7px;color:#fff}
+.story{margin-top:28px;background:linear-gradient(135deg,#07131F,#0D2A44);color:#DCE7F2;border-radius:20px;padding:28px 30px;display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.story h3{color:#fff;margin:0 0 8px;font-size:20px}
+.story p{margin:0 0 10px;font-size:15.5px}
+.story .n{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-self:center}
+.story .n div{background:rgba(255,255,255,.06);border-radius:14px;padding:14px}
+.story .n b{display:block;font-size:26px;color:#fff;letter-spacing:-.6px}
+.story .n span{font-size:12.5px;color:#9FB3C8}
+@media(max-width:860px){.story{grid-template-columns:1fr}.dl{grid-template-columns:1fr}}
+.frame{margin-top:26px;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.frame iframe{width:100%;height:760px;border:0;display:block}
+.frame .bar{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:var(--soft);font-size:13px;color:var(--ink2);gap:10px;flex-wrap:wrap}
+@media(max-width:760px){.frame iframe{height:560px}}
+/* challenge */
+.chal{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+@media(max-width:900px){.chal{grid-template-columns:1fr}}
+.qbox{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px}
+.qbox .step{font-family:var(--mono);font-size:12px;color:var(--pri)}
+.qbox h3{margin:6px 0 14px;font-size:20px;letter-spacing:-.4px}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:13px 15px;margin-bottom:9px;font:inherit;font-size:15px;cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--pri)}
+.opt.good{border-color:var(--teal);background:#E3F6F2}
+.opt.meh{border-color:var(--amber);background:#FDF2DE}
+.fb{display:none;margin-top:10px;padding:14px 16px;border-radius:12px;background:var(--soft);font-size:15px;color:var(--ink2)}
+.fb.on{display:block}
+.meter{background:var(--ink);color:#fff;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.meter .big{font-size:52px;font-weight:900;letter-spacing:-2px;line-height:1}
+.meter small{color:#9FB3C8}
+.track{height:12px;border-radius:99px;background:rgba(255,255,255,.1);position:relative;overflow:hidden}
+.track i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;transition:width .6s cubic-bezier(.2,.8,.2,1),background .6s}
+.log{font-family:var(--mono);font-size:12.5px;color:#BFD0E0;line-height:1.7;min-height:80px}
+/* study */
+.phw{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.phc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;position:relative;cursor:pointer;transition:transform .15s,border-color .15s}
+.phc:hover,.phc.on{transform:translateY(-3px);border-color:var(--pri)}
+.phc small{font-family:var(--mono);font-size:11px;color:var(--mute)}
+.phc b{display:block;font-size:17px;margin:2px 0}
+.phc .g{position:absolute;right:12px;top:12px;font-family:var(--mono);font-size:10.5px;background:var(--ink);color:#fff;border-radius:6px;padding:2px 6px}
+.phd{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 22px;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.phd h4{margin:0 0 6px}
+.phd ul{margin:0;padding-left:18px;color:var(--ink2);font-size:15px}
+@media(max-width:960px){.phw{grid-template-columns:repeat(3,1fr)}.phd{grid-template-columns:1fr}}
+.concepts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:26px}
+.concepts div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.concepts b{display:block;font-size:15px;margin-bottom:3px}
+.concepts span{font-size:14px;color:var(--ink2)}
+.concepts em{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--teal);display:block;margin-top:8px}
+@media(max-width:960px){.concepts{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.concepts{grid-template-columns:1fr}}
+/* market */
+.mk{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.mk div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
+.mk b{display:block;font-size:30px;letter-spacing:-1px;color:var(--pri);line-height:1.1}
+.mk p{margin:6px 0 0;color:var(--ink2);font-size:15px}
+.mk a{font-size:12.5px}
+.reads{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.reads div{border-left:3px solid var(--teal);padding:4px 0 4px 14px}
+.reads b{display:block;margin-bottom:3px}
+.reads span{color:var(--ink2);font-size:15px}
+@media(max-width:900px){.mk,.reads{grid-template-columns:1fr}}
+/* AI */
+.ai{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.ai div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+.ai i{font-style:normal;font-family:var(--mono);font-size:11px;color:#fff;background:linear-gradient(135deg,var(--violet),var(--pri));border-radius:7px;padding:3px 8px}
+.ai b{display:block;margin:10px 0 4px}
+.ai span{font-size:14.5px;color:var(--ink2)}
+@media(max-width:960px){.ai{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.ai{grid-template-columns:1fr}}
+/* timeline */
+.tl{position:relative;display:grid;grid-template-columns:repeat(8,1fr);margin-top:12px}
+.tl::before{content:"";position:absolute;left:0;right:0;top:9px;height:2px;background:linear-gradient(90deg,#C7DBF0,var(--pri),var(--mint))}
+.ti{position:relative;padding:30px 12px 0 0}
+.ti::before{content:"";position:absolute;top:2px;left:0;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid #9FC4EA}
+.ti.goal::before{border-color:var(--teal);background:var(--mint);box-shadow:0 0 0 6px rgba(94,224,200,.25)}
+.ti small{font-family:var(--mono);font-size:11.5px;color:var(--pri)}
+.ti b{display:block;font-size:14.5px;line-height:1.3;margin:4px 0}
+.ti span{font-size:12.5px;color:var(--mute);display:block;line-height:1.4}
+@media(max-width:960px){.tl{grid-template-columns:1fr;padding-left:6px}.tl::before{left:13px;right:auto;top:0;bottom:0;width:2px;height:auto}.ti{padding:0 0 20px 36px}}
+/* experience */
+.exp{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px}
+.exp h3{margin:0;font-size:20px}
+.exp .m{color:var(--mute);font-size:14.5px;margin-bottom:18px}
+.star{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.star div{background:var(--soft);border-radius:14px;padding:16px}
+.star b{display:block;margin-bottom:6px}
+.star p{margin:0 0 4px;font-size:14px;color:var(--ink2)}
+.star p em{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--pri);margin-right:6px}
+.star .to{margin-top:8px;font-size:13px;color:var(--teal);font-weight:600}
+@media(max-width:900px){.star{grid-template-columns:1fr}}
+.xfer{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.xfer div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+.xfer small{font-family:var(--mono);font-size:11px;color:var(--mute)}
+.xfer b{display:block;margin:2px 0 6px}
+.xfer span{font-size:14.5px;color:var(--ink2)}
+@media(max-width:760px){.xfer{grid-template-columns:1fr}}
+/* intl */
+.intl{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.intl div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px}
+.intl .f{font-size:28px}
+.intl small{display:block;font-family:var(--mono);font-size:11.5px;color:var(--pri);margin-top:6px}
+.intl b{display:block;font-size:16.5px;margin:4px 0}
+.intl span{color:var(--ink2);font-size:14.5px}
+.ca{margin-top:14px;background:linear-gradient(135deg,#0A6ED1,#0E9F8A);color:#fff;border-radius:18px;padding:22px 24px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.ca b{font-size:19px}
+.ca span{opacity:.9}
+@media(max-width:900px){.intl{grid-template-columns:1fr}}
+/* creds */
+.cr{display:grid;grid-template-columns:1.2fr 1fr;gap:20px}
+.cr h3{font-size:15px;text-transform:uppercase;letter-spacing:.5px;color:var(--mute);margin:0 0 10px}
+.cert{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.cert div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
+.cert b{font-size:17px;display:block}
+.cert span{font-size:13.5px;color:var(--ink2)}
+.edu div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
+.edu b{display:block}.edu span{font-size:13.5px;color:var(--ink2)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.tools span{background:#fff;border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:13.5px;font-weight:500}
+@media(max-width:900px){.cr{grid-template-columns:1fr}.cert{grid-template-columns:1fr}}
+/* plan */
+.plan{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.plan div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;position:relative;overflow:hidden}
+.plan div::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--pri),var(--mint))}
+.plan small{font-family:var(--mono);font-size:11.5px;color:var(--pri)}
+.plan b{display:block;font-size:17px;margin:4px 0 8px}
+.plan ul{margin:0;padding-left:17px;color:var(--ink2);font-size:14.5px}
+.plan li{margin:4px 0}
+@media(max-width:960px){.plan{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.plan{grid-template-columns:1fr}}
+/* contact */
+.contact{background:var(--ink);color:#fff;padding:90px 0}
+.contact h2{color:#fff}
+.contact p{color:#B9C9D9;font-size:17.5px;max-width:720px}
+.cgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:28px}
+.cgrid a,.cgrid div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:18px;color:#fff;text-decoration:none}
+.cgrid small{display:block;color:#93A9BF;font-size:12.5px}
+.cgrid b{font-size:15.5px;word-break:break-word}
+@media(max-width:900px){.cgrid{grid-template-columns:1fr 1fr}}
+footer{background:var(--ink);color:#7F95AB;font-size:13px;padding:0 0 40px}
+.ar{font-family:'IBM Plex Sans Arabic',sans-serif;direction:rtl}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;transition:transform .3s;z-index:40}
+.toast.on{transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<header class="nav" id="nav"><div class="wrap">
+ <a class="logo" href="#top"><i>SA</i>Shahad Almutairi</a>
+ <nav id="links">
+  <a href="#fit">Role fit</a><a href="#masar">Masar</a><a href="#try">Try it</a><a href="#activate">SAP Activate</a><a href="#ksa">SAP in KSA</a><a href="#ai">AI</a><a href="#experience">Experience</a><a href="#global">Global</a><a href="#credentials">Credentials</a><a href="#plan">12 months</a><a href="#contact">Contact</a>
+ </nav>
+ <a class="cvbtn" href="Shahad_Almutairi_CV_SAP.pdf" download>CV ⬇</a>
+ <button class="menu" id="menu" aria-label="Menu">☰</button>
+</div><div class="sheet" id="sheet"></div></header>
+
+<section class="hero" id="top">
+ <canvas id="flow" aria-hidden="true"></canvas>
+ <div class="wrap">
+  <div>
+   <span class="eyebrow"><b></b>Project Manager path · SAP Next Gen Academy for Services & Adoption</span>
+   <h1>I keep transformation projects <span>on track, from Discover to Run.</span></h1>
+   <p class="lead">I'm a Saudi graduate with five professional certifications, PMO work on a national program at GASTAT, and a year of training in international communication at the Saudi Press Agency. To show how I'd work as a Project Manager on an SAP implementation, I built <b style="color:#fff">Masar</b>: a working S/4HANA project cockpit based on SAP Activate.</p>
+   <div class="ctas">
+    <a class="btn b1" href="../masar/" target="_blank" rel="noopener">Open Masar (live) ↗</a>
+    <a class="btn b2" href="#try">Try the PM challenge</a>
+    <a class="btn b2" href="Shahad_Almutairi_CV_SAP.pdf" download>Download CV ⬇</a>
+   </div>
+  </div>
+  <aside class="card-me">
+   <div class="me"><img src="photo.jpg" alt="Shahad Almutairi" width="64" height="64"><div><b>Shahad Almutairi</b><span>Project management · PMO · data</span></div></div>
+   <div class="facts">
+    <div><span>Based in</span><b>Riyadh · Saudi national</b></div>
+    <div><span>Certifications</span><b>PMP® · CDMP · CGS · GAFM Fellow · CPE</b></div>
+    <div><span>English</span><b>STEP 97 / 100 · Arabic native</b></div>
+    <div><span>Trained in person in</span><b>🇺🇸 California · 🇬🇧 UK · 🇯🇵 Japan</b></div>
+    <div><span>Travel</span><b>Ready for 2 weeks in San Ramon</b></div>
+   </div>
+   <div class="live"><small><span>● MASAR · PROJECT RIMAL · WK 22</span><span id="liveT">live demo</span></small>
+    <div class="row"><div><b id="lv1">0.91</b><span>SPI</span></div><div><b id="lv2">Wk 37</b><span>forecast go-live</span></div><div><b id="lv3">65%</b><span>standard fit</span></div></div>
+   </div>
+  </aside>
+ </div>
+ <div class="wrap stats">
+  <div><b data-count="5">0</b><span>professional certifications, including PMP®</span></div>
+  <div><b data-count="49">0</b><span>requirements in my Fit-to-Standard model</span></div>
+  <div><b data-count="10">0</b><span>views in Masar, from backlog to SteerCo report</span></div>
+  <div><b data-count="3">0</b><span>countries trained in, in person, in 2026</span></div>
+ </div>
+</section>
+
+<!-- 01 ROLE FIT -->
+<section class="s" id="fit"><div class="wrap">
+ <div class="reveal"><div class="kick">01 · ROLE FIT</div><h2>Every line of the posting, matched to evidence</h2>
+ <p class="intro">The posting lists what a Project Manager associate brings and what they'll build in the Academy. Here is what I already have for each one, and where you can check it.</p></div>
+ <div class="fit reveal" id="fitTable">
+  <div class="r"><div>What the role asks</div><div>What I bring</div><div>Proof</div></div>
+ </div>
+ <div class="honest reveal"><b>To be direct about experience:</b> I don't yet have 2 to 3 years of customer-facing work. I have 4 months of PMO work on a national program, coordinating with government entities, and I'm in a full-time, in-person year at the Saudi Press Agency where I draft news in English and train in protocol and stakeholder communication. Masar is how I've closed the rest of the gap: I studied how SAP implementations are run and modelled one end to end. The Academy's learn-and-apply design is exactly why I'm applying.</div>
+</div></section>
+
+<!-- 02 MASAR -->
+<section class="s alt" id="masar"><div class="wrap">
+ <div class="reveal"><div class="kick">02 · FEATURED PROJECT</div><h2>Masar: an S/4HANA implementation cockpit</h2>
+ <p class="intro">Masar (مسار, "path") runs a fictional RISE with SAP greenfield project for a Saudi food company: 1,240 users, two plants, three distribution centers. It follows SAP Activate from Discover to Run, and it gives the Project Manager one place for governance, money, quality and the decision the steering committee has to make this week.</p></div>
+ <div class="proj">
+  <div class="reveal">
+   <div class="shot"><div class="bar"><i></i><i></i><i></i><span>shahada-lmutairi.github.io/masar</span></div><img id="shotImg" src="masar-overview.jpg" alt="Masar overview screen" width="2100" height="1290" loading="lazy"></div>
+   <div class="stabs" id="stabs">
+    <button class="on" data-i="overview">Overview</button><button data-i="fts">Fit-to-Standard</button><button data-i="finance">Budget & EVM</button><button data-i="golive">Go-live</button><button data-i="whatif">What-if</button><button data-i="report">SteerCo report</button>
+   </div>
+  </div>
+  <div class="feat reveal">
+   <div><i>01</i><p style="margin:0"><b>Fit-to-Standard backlog</b><span>49 requirements classified fit, configuration or gap. Every gap goes to standard, a key-user extension or SAP BTP, so the core stays clean.</span></p></div>
+   <div><i>02</i><p style="margin:0"><b>Sprint board for Realize</b><span>A Jira-style board shared by SAP, the partner and the customer. Velocity sets how much the team commits to.</span></p></div>
+   <div><i>03</i><p style="margin:0"><b>Earned value & financial forecast</b><span>SPI, CPI, EAC, monthly budget vs actual vs forecast, contingency, change requests and a resource plan by party.</span></p></div>
+   <div><i>04</i><p style="margin:0"><b>Test, data & go-live readiness</b><span>SIT and UAT progress, defect trend, mock-load quality by object, and Go / No-Go criteria agreed in advance.</span></p></div>
+   <div><i>05</i><p style="margin:0"><b>What-if recovery planner</b><span>Change testers, defect triage, mock loads and design decisions, and see the go-live date and the cost move.</span></p></div>
+   <div><i>06</i><p style="margin:0"><b>SteerCo report with Arabic summary</b><span>Written from live data, plus a ready prompt for an AI assistant and a checklist for reviewing what it drafts.</span></p></div>
+  </div>
+ </div>
+ <div class="story reveal">
+  <div><h3>The story inside the demo</h3>
+   <p>At week 22 the project is behind: SPI 0.91, three critical defects, and materials data at 88% against a 95% target. The obvious fix, adding testers, changes nothing on its own, because six open design decisions are holding back the extension build.</p>
+   <p>Only both levers together bring go-live back to week 34: adopt standard for the four biggest gaps, and add testers with daily defect triage. The recovery costs about SAR 0.45m. Three weeks of delay would cost SAR 1.35m.</p></div>
+  <div class="n"><div><b>Wk 37</b><span>forecast if nothing changes</span></div><div><b>Wk 34</b><span>with the recovery plan</span></div><div><b>−0.9m</b><span>SAR saved vs the delay</span></div></div>
+ </div>
+ <div class="dl reveal">
+  <a href="../masar/downloads/Masar_SteerCo_Week22.pptx" download><i style="background:#D0384E">PPTX</i><div><b>Steering committee deck</b><span>8 slides with native charts · Arabic summary</span></div></a>
+  <a href="../masar/downloads/Masar_Project_Workbook.xlsx" download><i style="background:#0E9F8A">XLSX</i><div><b>Project workbook</b><span>9 sheets · live formulas · charts · drop-downs</span></div></a>
+ </div>
+ <div class="frame reveal"><div class="bar"><span>▶ Masar, live inside this page. Open the What-if tab and press "Apply recommended plan".</span><a href="../masar/#whatif" target="_blank" rel="noopener">Open full screen ↗</a></div><iframe src="../masar/#overview" title="Masar live demo" loading="lazy"></iframe></div>
+ <p style="font-size:13px;color:var(--mute);margin-top:12px">Masar is my own portfolio project. The customer, partner and figures are fictional. It is not an SAP product and does not use SAP data.</p>
+</div></section>
+
+<!-- 03 TRY -->
+<section class="s" id="try"><div class="wrap">
+ <div class="reveal"><div class="kick">03 · TRY IT</div><h2>A Project Manager's week 22, in three decisions</h2>
+ <p class="intro">This is the situation in my Masar model. Pick what you would do. The meter on the right uses the same model as the What-if page.</p></div>
+ <div class="chal reveal">
+  <div class="qbox" id="qbox"></div>
+  <div class="meter">
+   <small>FORECAST GO-LIVE</small>
+   <div class="big" id="mWeek">Week 37</div>
+   <div class="track"><i id="mBar" style="width:30%;background:var(--red)"></i></div>
+   <small id="mSub">3 weeks after the baseline (week 34) · SAR 20.69m forecast</small>
+   <div class="log" id="mLog">› Week 22. SPI 0.91. 76 open defects. 6 design decisions open.</div>
+  </div>
+ </div>
+</div></section>
+
+<!-- 04 ACTIVATE -->
+<section class="s alt" id="activate"><div class="wrap">
+ <div class="reveal"><div class="kick">04 · WHAT I STUDIED BEFORE APPLYING</div><h2>How an SAP project runs, phase by phase</h2>
+ <p class="intro">I haven't worked inside SAP yet, so I learned the method a Project Manager follows and built Masar around it. Tap a phase to see what the PM owns.</p></div>
+ <div class="phw reveal" id="phw"></div>
+ <div class="phd reveal" id="phd"></div>
+ <div class="concepts reveal">
+  <div><b>Fit-to-Standard</b><span>Show the standard process first, then log only real gaps. Fewer gaps means a faster, cheaper project.</span><em>→ Masar: backlog</em></div>
+  <div><b>Clean core</b><span>No changes to the S/4HANA core. Extensions sit in key-user tools or on SAP BTP, so upgrades stay easy.</span><em>→ Masar: 100% clean core</em></div>
+  <div><b>Quality gates</b><span>A formal check at the end of each phase. Passing "with conditions" means named actions with dates.</span><em>→ Masar: Q1–Q5</em></div>
+  <div><b>WRICEF</b><span>Workflows, reports, interfaces, conversions, enhancements and forms: the list of everything that must be built.</span><em>→ Masar: gap types</em></div>
+  <div><b>Earned value</b><span>SPI and CPI tell the steering committee where the project really stands, not just how much was spent.</span><em>→ Masar: Budget & EVM</em></div>
+  <div><b>Hybrid delivery</b><span>Phases and gates for governance; two-week sprints in Realize for configuration and build.</span><em>→ Masar: sprint board</em></div>
+  <div><b>Cutover & hypercare</b><span>Rehearse the go-live weekend twice, decide Go / No-Go on agreed criteria, then support users closely.</span><em>→ Masar: go-live</em></div>
+  <div><b>Value realization</b><span>Agree business KPIs in Discover and track them after go-live, with adoption as the early signal.</span><em>→ Masar: adoption & value</em></div>
+ </div>
+</div></section>
+
+<!-- 05 KSA -->
+<section class="s" id="ksa"><div class="wrap">
+ <div class="reveal"><div class="kick">05 · WHY SAP, WHY NOW</div><h2>SAP in the Kingdom: the move to cloud is happening fast</h2>
+ <p class="intro">I read about SAP's recent work in Saudi Arabia before applying. These facts shape what a Project Manager in Riyadh will spend their days on.</p></div>
+ <div class="mk reveal">
+  <div><b>75%</b><p>of SAP customers in Saudi Arabia had already moved to the cloud, SAP's regional leadership told Asharq Al-Awsat.</p><a href="https://english.aawsat.com/business/5112087-sap-asharq-al-awsat-saudi-arabia-now-home-one-our-largest-global-investments" target="_blank" rel="noopener">Asharq Al-Awsat ↗</a></div>
+  <div><b>1st</b><p>country to host the full SAP Business Network suite for the public sector in a local cloud, on Google Cloud, with a private-sector environment planned for early 2026.</p><a href="https://news.sap.com/mena/?p=2835" target="_blank" rel="noopener">SAP News ↗</a></div>
+  <div><b>BTP</b><p>SAP Business Technology Platform became available on Google Cloud in Saudi Arabia for government and regulated customers, keeping data in the Kingdom.</p><a href="https://news.sap.com/mena/?p=2666" target="_blank" rel="noopener">SAP News ↗</a></div>
+ </div>
+ <div class="reads reveal">
+  <div><b>More cloud projects, run the SAP Activate way</b><span>Cloud moves are standard-first by design. A PM who can lead Fit-to-Standard and say "no" to gaps politely is worth a lot.</span></div>
+  <div><b>Extensions live on BTP, in the Kingdom</b><span>With BTP hosted locally, regulated customers can extend without touching the core. That's why Masar sends every gap to BTP or standard.</span></div>
+  <div><b>Adoption is the real finish line</b><span>Moving fast to the cloud only pays off if people use it. Services & Adoption is where that is won, which is why I chose this academy.</span></div>
+ </div>
+ <p style="font-size:13px;color:var(--mute);margin-top:18px">Facts from the linked sources. The three points above are my own reading. This is a personal portfolio, not an SAP page.</p>
+</div></section>
+
+<!-- 06 AI -->
+<section class="s alt" id="ai"><div class="wrap">
+ <div class="reveal"><div class="kick">06 · AI IN MY DAILY WORK</div><h2>Comfortable with AI tools, careful with their output</h2>
+ <p class="intro">The posting asks for people who use AI, including agentic AI, every day and can judge what it produces. That's how I already work.</p></div>
+ <div class="ai reveal">
+  <div><i>TRAINED</i><b>AI bootcamps, in person</b><span>AI Fundamentals and AI Productivity with SDAIA, and the Apple Academy AI Foundation Program, in 2026. IBM's Pre-Agentic AI Bootcamp online.</span></div>
+  <div><i>BUILT</i><b>Wasel: an Arabic AI classifier</b><span>An AraBERT model that sorts Arabic logistics messages so the right team sees them first. <a href="../wasel/" target="_blank" rel="noopener">View ↗</a></span></div>
+  <div><i>PROMPT</i><b>A prompt pack in Masar</b><span>The SteerCo page builds a prompt from live figures, with strict rules: use only these facts, mark gaps with [CHECK].</span></div>
+  <div><i>REVIEW</i><b>A checklist before sending</b><span>Numbers match the source, no invented facts, owners and dates present, Arabic matches English, no confidential data in unapproved tools.</span></div>
+ </div>
+ <p style="margin-top:18px;color:var(--ink2)">I also built Masar with AI-assisted coding. Every figure in the cockpit, the workbook and the deck comes from one data model, so they all agree. I'm currently taking Harvard's CS50 Introduction to AI with Python.</p>
+</div></section>
+
+<!-- 07 EXPERIENCE -->
+<section class="s" id="experience"><div class="wrap">
+ <div class="reveal"><div class="kick">07 · EXPERIENCE & PATH</div><h2>From language and data to project management</h2></div>
+ <div class="tl reveal">
+  <div class="ti"><small>2017 – 2020</small><b>BA, Languages</b><span>Qassim University · GPA 4.78/5</span></div>
+  <div class="ti"><small>Mar – Jul 2023</small><b>PMO Specialist, GASTAT</b><span>Population Census Project · 4 months</span></div>
+  <div class="ti"><small>2023 – 2026</small><b>MA, Applied Linguistics</b><span>Qassim University · GPA 4.53/5</span></div>
+  <div class="ti"><small>2025 – 2026</small><b>5 certifications</b><span>PMP® · CDMP · CGS · GAFM · CPE</span></div>
+  <div class="ti"><small>2026</small><b>USA · UK · Japan</b><span>In-person programs</span></div>
+  <div class="ti"><small>Apr 2026 – Apr 2027</small><b>SPA trainee (Tamkeen)</b><span>International communication & protocol</span></div>
+  <div class="ti"><small>Dec 2026</small><b>Built Masar</b><span>S/4HANA cockpit + SteerCo pack</span></div>
+  <div class="ti goal"><small>2027</small><b>PM associate, SAP</b><span>Next step</span></div>
+ </div>
+ <div class="exp reveal" style="margin-top:34px">
+  <h3>PMO Specialist · General Authority for Statistics (GASTAT)</h3>
+  <div class="m">Population Census Project · Riyadh · Mar – Jul 2023 (4 months)</div>
+  <div class="star">
+   <div><b>Keeping joint work on schedule</b><p><em>S</em>Several teams and partner entities fed into shared deliverables.</p><p><em>A</em>Prepared meetings, wrote follow-up actions and chased owners until closure.</p><p><em>R</em>A clear record of decisions and actions for program management.</p><div class="to">→ Masar's RAID log and decisions list</div></div>
+   <div><b>Turning updates into one view</b><p><em>S</em>Progress came from many workstreams in different formats.</p><p><em>A</em>Tracked items across workstreams and analyzed program data for progress reports.</p><p><em>R</em>Reports that supported management decisions.</p><div class="to">→ Masar's SteerCo report</div></div>
+   <div><b>Working with government entities</b><p><em>S</em>The census depended on many public bodies.</p><p><em>A</em>Was the working-level contact with entities and kept stakeholder records current.</p><p><em>R</em>Reliable follow-up across organizations.</p><div class="to">→ Multi-party delivery: SAP, partner, customer</div></div>
+  </div>
+ </div>
+ <div class="exp reveal" style="margin-top:16px">
+  <h3>Trainee, Tamkeen program · Saudi Press Agency (SPA) Academy</h3>
+  <div class="m">International communication & diplomatic protocol · in person, full time · Apr 2026 – Apr 2027</div>
+  <div class="xfer">
+   <div><small>AT SPA I TRAIN IN</small><b>Drafting news in English</b><span>→ As a PM: status reports and SteerCo papers where the main message comes first and every number is checked.</span></div>
+   <div><small>AT SPA I TRAIN IN</small><b>Protocol and stakeholder communication</b><span>→ As a PM: running steering committees with senior customer executives, in the right tone, in Arabic or English.</span></div>
+   <div><small>AT SPA I TRAIN IN</small><b>Strategic and institutional communication</b><span>→ As a PM: change and adoption messages that help 1,000+ users accept a new system.</span></div>
+   <div><small>AT SPA I TRAIN IN</small><b>Fact-checking and editing</b><span>→ As a PM: reviewing AI drafts and partner reports before they reach the customer.</span></div>
+  </div>
+ </div>
+</div></section>
+
+<!-- 08 GLOBAL -->
+<section class="s alt" id="global"><div class="wrap">
+ <div class="reveal"><div class="kick">08 · A GLOBAL PROGRAM</div><h2>Trained in person on three continents</h2>
+ <p class="intro">The Academy is global and starts with two weeks in San Ramon, California. I've already studied in California and worked on team projects with classmates from many countries, in English.</p></div>
+ <div class="intl reveal">
+  <div><div class="f">🇺🇸</div><small>Monterey, California · Jun – Jul 2026 · 2 months</small><b>Video Games & Digital Content Localization</b><span>Middlebury Institute of International Studies. Team projects on tight deadlines with international classmates.</span></div>
+  <div><div class="f">🇬🇧</div><small>Lancaster, England · Apr – May 2026 · 1 month</small><b>Corpus Linguistics</b><span>Lancaster University. Data-driven analysis of large text collections.</span></div>
+  <div><div class="f">🇯🇵</div><small>Tokyo · 2026 · 3 weeks</small><b>Japan Game Business Bootcamp</b><span>Saudi Digital Academy & JCCME. How Japanese companies plan and run projects.</span></div>
+ </div>
+ <div class="ca reveal"><b>✈ Ready for San Ramon.</b><span>No commitments that would stop me travelling for the two-week training or taking part fully in critical program phases.</span></div>
+</div></section>
+
+<!-- 09 CREDENTIALS -->
+<section class="s" id="credentials"><div class="wrap">
+ <div class="reveal"><div class="kick">09 · CREDENTIALS</div><h2>Education, certifications and tools</h2></div>
+ <div class="cr reveal">
+  <div><h3>Professional certifications</h3>
+   <div class="cert">
+    <div><b>PMP®</b><span>Project Management Professional · PMI · 2025</span></div>
+    <div><b>CDMP</b><span>Certified Data Management Professional, Associate · DAMA International · 2026</span></div>
+    <div><b>CGS</b><span>Certified Governance Specialist · Governance Academy · 2025</span></div>
+    <div><b>GAFM Fellow</b><span>Global Academy of Finance & Management · 2025</span></div>
+    <div><b>CPE</b><span>Certified Procurement Expert · CPSCP · 2026</span></div>
+    <div><b>Primavera P6</b><span>Course with certificate · Simplilearn SkillUp · online</span></div>
+   </div>
+  </div>
+  <div><h3>Education</h3>
+   <div class="edu">
+    <div><b>Postgraduate training, International Communication & Protocol</b><span>Saudi Press Agency Academy (Tamkeen) · in person · Apr 2026 – Apr 2027</span></div>
+    <div><b>MA, Applied Linguistics · GPA 4.53 / 5</b><span>Qassim University · March 2026</span></div>
+    <div><b>BA, Languages · GPA 4.78 / 5</b><span>Qassim University · 2020</span></div>
+   </div>
+   <h3 style="margin-top:18px">Tools</h3>
+   <div class="tools"><span>Excel</span><span>PowerPoint</span><span>Primavera P6</span><span>Power BI</span><span>SQL</span><span>Python</span><span>Tableau</span><span>Qlik</span><span>HTML / JS</span><span>GitHub</span><span>AI assistants</span><span>Arabic · English</span></div>
+  </div>
+ </div>
+</div></section>
+
+<!-- 10 PLAN -->
+<section class="s alt" id="plan"><div class="wrap">
+ <div class="reveal"><div class="kick">10 · MY 12 MONTHS IN THE ACADEMY</div><h2>Learn fast, be useful early, earn more trust</h2>
+ <p class="intro">A realistic plan that follows the Academy's learn-and-apply design.</p></div>
+ <div class="plan reveal">
+  <div><small>Months 1–2</small><b>Learn the SAP way</b><ul><li>Classroom and San Ramon training</li><li>SAP Activate and SAP's delivery tools and metrics</li><li>Start an SAP Activate project manager certification path on SAP Learning</li></ul></div>
+  <div><small>Months 3–5</small><b>Shadow and support</b><ul><li>Join a customer project with an experienced PM</li><li>Own the RAID log and the weekly status report</li><li>Prepare SteerCo packs and minutes</li></ul></div>
+  <div><small>Months 6–9</small><b>Own the routine</b><ul><li>Run the monthly financial forecast and backlog reviews</li><li>Track readiness and quality gates</li><li>Support Arabic–English communication with customer executives</li></ul></div>
+  <div><small>Months 10–12</small><b>Add value</b><ul><li>Lead one workstream's governance under guidance</li><li>Bring one reporting or AI template that saves the team time</li><li>Agree my next step as a Project Manager</li></ul></div>
+ </div>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap">
+ <div class="kick" style="color:var(--mint)">11 · LET'S TALK</div>
+ <h2>I want to learn project management where the Kingdom's transformation is being delivered.</h2>
+ <p>I'd bring PMO discipline, data skills, clear bilingual reporting and a habit of checking every number. I'm ready to learn the SAP side fast, starting in San Ramon.</p>
+ <p class="ar" style="text-align:right;font-size:17px">أطمح أن أكون جزءًا من فريق يقود التحول الرقمي في المملكة، وأن أتعلم إدارة المشاريع من أفضل من يمارسها.</p>
+ <div class="cgrid">
+  <a href="mailto:xok.xsh@gmail.com"><small>Email</small><b>xok.xsh@gmail.com</b></a>
+  <a href="tel:+966505410802"><small>Mobile</small><b>+966 50 541 0802</b></a>
+  <a href="https://www.linkedin.com/in/shahad-almutairi-pmp%C2%AE-cgs%C2%AE-cdmp%E2%84%A2-90832518a" target="_blank" rel="noopener"><small>LinkedIn</small><b>View profile ↗</b></a>
+  <a href="Shahad_Almutairi_CV_SAP.pdf" download><small>CV</small><b>Download PDF ⬇</b></a>
+ </div>
+</div></section>
+<footer><div class="wrap">Personal portfolio by Shahad Almutairi for an application to the Project Manager path of the SAP Next Gen Academy for Services & Adoption. Not affiliated with or endorsed by SAP. Masar uses a fictional project and illustrative figures. SAP, S/4HANA, SAP Activate and SAP BTP are trademarks of SAP SE.</div></footer>
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+/* nav */
+const nav = $('#nav'), prog = $('#prog');
+addEventListener('scroll', () => { nav.classList.toggle('solid', scrollY > 40); const h = document.documentElement; prog.style.width = (scrollY / (h.scrollHeight - innerHeight) * 100) + '%'; }, { passive: true });
+$('#sheet').innerHTML = $('#links').innerHTML + '<a href="Shahad_Almutairi_CV_SAP.pdf" download style="grid-column:1/-1;background:var(--ink);color:#fff;text-align:center;border-radius:10px;margin-top:8px">Download CV ⬇</a>';
+$('#menu').onclick = () => { $('#sheet').classList.toggle('on'); nav.classList.add('solid'); };
+$$('#sheet a').forEach(a => a.onclick = () => $('#sheet').classList.remove('on'));
+const secs = $$('section[id]');
+const nio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) $$('#links a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
+secs.forEach(s => nio.observe(s));
+/* reveal + counters */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+$$('.reveal').forEach(el => io.observe(el));
+const cio = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const el = e.target, to = +el.dataset.count, t0 = performance.now(); const step = t => { const k = Math.min(1, (t - t0) / 1100); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); cio.unobserve(el); }), { threshold: .6 });
+$$('[data-count]').forEach(el => cio.observe(el));
+
+/* hero canvas: SAP Activate flow */
+(() => {
+  const c = $('#flow'), x = c.getContext('2d'); if (!x) return; let W, H, pts = [], dpr = Math.min(devicePixelRatio || 1, 2);
+  const names = ['Discover', 'Prepare', 'Explore', 'Realize', 'Deploy', 'Run'];
+  function size() { W = c.clientWidth; H = c.clientHeight; c.width = W * dpr; c.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); pts = Array.from({ length: Math.round(W / 22) }, () => ({ t: Math.random(), s: .0006 + Math.random() * .0012, o: (Math.random() - .5) * 120 })); }
+  const pathY = t => H * .78 - Math.sin(t * Math.PI) * H * .32;
+  function frame() {
+    x.clearRect(0, 0, W, H);
+    x.strokeStyle = 'rgba(90,176,255,.18)'; x.lineWidth = 1; x.beginPath();
+    for (let i = 0; i <= 100; i++) { const t = i / 100; x[i ? 'lineTo' : 'moveTo'](t * W, pathY(t)); } x.stroke();
+    names.forEach((n, i) => { const t = (i + .5) / 6, X = t * W, Y = pathY(t); x.fillStyle = 'rgba(94,224,200,.9)'; x.beginPath(); x.arc(X, Y, 4, 0, 7); x.fill(); x.fillStyle = 'rgba(201,215,229,.55)'; x.font = '600 11px Inter, sans-serif'; x.textAlign = 'center'; x.fillText(n.toUpperCase(), X, Y - 14); });
+    pts.forEach(p => { p.t += p.s; if (p.t > 1) p.t = 0; const X = p.t * W, Y = pathY(p.t) + p.o * Math.sin(p.t * Math.PI) * .6; x.fillStyle = `rgba(90,176,255,${.15 + .5 * Math.sin(p.t * Math.PI)})`; x.fillRect(X, Y, 2, 2); });
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFrame(frame);
+  }
+  size(); addEventListener('resize', size); frame();
+})();
+
+/* role fit */
+const FIT = [
+ ['A degree in STEM or Business, or equivalent experience', 'Must have', 'MA in Applied Linguistics with data-driven research methods. Business and data knowledge proven by five certifications: PMP® (projects), GAFM (finance), CDMP (data), CGS (governance) and CPE (procurement). I work in Python, SQL and Power BI.', 'eq', 'Equivalent', '#credentials', 'Credentials'],
+ ['2 to 3 years of customer-facing experience in consulting, project delivery or related roles', 'Must have', '4 months of PMO work at GASTAT, coordinating with government entities, plus a full-time year at SPA training in protocol and stakeholder communication. Less than the ask, and I say so below.', 'gr', 'Growing', '#experience', 'Experience'],
+ ['Proficiency in Excel, with an analytical approach to data and reporting', 'Must have', 'A 9-sheet project workbook with live EVM formulas, SUMPRODUCT, conditional formatting, drop-downs and native charts. Power BI, SQL, Tableau and Qlik for analysis.', 'ok', 'Shown', '../masar/downloads/Masar_Project_Workbook.xlsx', 'Workbook ⬇'],
+ ['Familiarity with SAP Activate, Agile, MS Project or Jira', 'Must have', 'Masar is built on SAP Activate: six phases, quality gates, Fit-to-Standard, and two-week Realize sprints on a Jira-style board. PMP® covers predictive, agile and hybrid. Primavera P6 certificate.', 'ok', 'Shown', '../masar/#sprint', 'Sprint board ↗'],
+ ['Risk management, budget and resource allocation, coordinating multi-party delivery', 'Must have', 'RAID log with a heat map and owners by party; budget vs actual vs forecast; contingency and change requests; FTE plan by role for SAP, the partner and the customer.', 'ok', 'Shown', '../masar/#finance', 'Budget & EVM ↗'],
+ ['Fluency in English; more languages are an advantage', 'Must have', 'STEP 97/100. Arabic native. I draft news in English at the Saudi Press Agency. Masar writes an Arabic executive summary for customer leaders.', 'ok', 'Shown', '../masar/#report', 'SteerCo report ↗'],
+ ['Comfortable with AI tools, including agentic AI; judging AI output', 'All SAP roles', 'AI bootcamps with SDAIA, Apple Academy and IBM in 2026; built an AraBERT classifier; Masar includes an AI prompt pack and a review checklist.', 'ok', 'Shown', '#ai', 'AI section'],
+ ['Support governance: financial forecasting, backlog management, project reporting', 'You will build', 'Monthly forecast from EAC, Fit-to-Standard and sprint backlogs, weekly SteerCo report and an 8-slide deck. This is what the Academy trains, and I\'ve already practised it.', 'ok', 'Practised', '../masar/downloads/Masar_SteerCo_Week22.pptx', 'Deck ⬇'],
+ ['Two weeks in San Ramon, California; no leave in critical phases', 'Travel', 'Already trained in person in California (2 months), the UK and Japan in 2026. Ready to travel.', 'ok', 'Ready', '#global', 'Global']
+];
+$('#fitTable').insertAdjacentHTML('beforeend', FIT.map(f => `<div class="r"><div class="q">${f[0]}<small>${f[1]}</small></div><div class="a">${f[2]}<br><span class="tag t-${f[3]}">${f[4]}</span></div><div class="p"><a href="${f[5]}" ${f[5].startsWith('#') ? '' : 'target="_blank" rel="noopener"'}>${f[6]}${f[5].startsWith('#') ? ' →' : ''}</a></div></div>`).join(''));
+
+/* screenshots */
+$$('#stabs button').forEach(b => b.onclick = () => { $$('#stabs button').forEach(x => x.classList.remove('on')); b.classList.add('on'); const img = $('#shotImg'); const go = () => { img.src = 'masar-' + b.dataset.i + '.jpg'; img.alt = 'Masar ' + b.textContent + ' screen'; }; document.startViewTransition ? document.startViewTransition(go) : go(); });
+
+/* live ticker */
+(() => { const seq = [['0.91', 'Wk 37', '65%', 'today'], ['0.91', 'Wk 34', '73%', 'recovery plan']]; let i = 0; setInterval(() => { i = 1 - i; const s = seq[i]; $('#lv1').textContent = s[0]; $('#lv2').textContent = s[1]; $('#lv3').textContent = s[2]; $('#liveT').textContent = s[3]; $('#lv2').style.color = i ? '#5EE0C8' : '#FF8A9B'; }, 3200); $('#lv2').style.color = '#FF8A9B'; })();
+
+/* challenge: same model as Masar */
+const M = { SW: 22, GL: 34 };
+function forecast(st) {
+  const buildDays = 116 + 63 - (st.std ? 48 : 0) - 107, buildEnd = 22 + buildDays / 14;
+  const sitExec = 22 + 228 / (46 + 11 * st.t), sitEnd = Math.max(sitExec, buildEnd + .5);
+  let open = 76, ready = 60; for (let w = 23; w < 60; w++) { open = Math.max(0, open + Math.max(4, 16 - 2 * (w - 22)) - (15 + 1.5 * st.t + (st.tri ? 3 : 0))); if (open <= 25) { ready = w; break; } }
+  const uatEnd = Math.max(sitEnd + 3, ready), data = st.m3 ? 25 : 22, gl = Math.ceil(Math.max(uatEnd, data)) + 6, late = gl - 34;
+  const eac = 19.16 + st.t * .12 + (st.m3 ? .18 : 0) + (st.tri ? .05 : 0) - (st.std ? .26 : 0) + Math.max(0, late) * .45;
+  return { gl, late, eac };
+}
+const st = { t: 0, tri: false, m3: true, std: false };
+const Q = [
+ { q: 'The test manager asks for 4 more testers from SAP\'s pool. What do you do?', o: [
+   ['Approve it now. More testers, faster testing.', s => { s.t = 4; }, 'meh', 'Testing finishes sooner, but the date does not move: the extension build is still waiting on 6 design decisions. Testers help, but they are not the bottleneck yet.'],
+   ['Approve it, and add daily defect triage with the partner.', s => { s.t = 4; s.tri = true; }, 'good', 'Defects close faster, but the build still finishes late, so UAT can\'t start earlier. Good move, but not enough on its own.'],
+   ['Hold off until the design decisions are closed.', s => { }, 'meh', 'Careful with money, but defects keep piling up: more found than closed for 8 weeks. You\'ll need the testers too.']] },
+ { q: 'Six gaps are waiting for a design decision. The process owners want all six built.', o: [
+   ['Build all six. The customer is always right.', s => { s.std = false; }, 'meh', 'The extension build ends around week 27 and pushes everything behind it. A good PM challenges gaps with the standard process first.'],
+   ['Run a "standard first" workshop and ask the SteerCo to adopt standard for the 4 biggest.', s => { s.std = true; }, 'good', 'This removes 48 dev-days and keeps the core clean. It\'s the Fit-to-Standard principle in action, and it\'s the lever that unblocks the date.'],
+   ['Defer all six to phase 2 without asking.', s => { s.std = true; }, 'meh', 'Faster, but deciding for the customer damages trust and some gaps are needed at go-live. Same effect on the date, worse for the relationship.']] },
+ { q: 'To save three weeks, someone suggests skipping mock load 3 and going straight to the dress rehearsal.', o: [
+   ['Skip it. We need the time.', s => { s.m3 = false; }, 'meh', 'Data stays at 92.6%, below the 98% Go / No-Go criterion. You save nothing: the gate will fail, or worse, the business goes live on bad data.'],
+   ['Keep mock 3 and fix materials data at the source.', s => { s.m3 = true; }, 'good', 'Mock 3 runs in parallel with testing, so it costs SAR 0.18m but not the date. Data reaches 98.6% before the rehearsal.']] }
+];
+let qi = 0;
+function renderQ() {
+  if (qi >= Q.length) { const f = forecast(st); $('#qbox').innerHTML = `<div class="step">RESULT</div><h3>${f.late <= 0 ? 'Go-live holds at week 34.' : 'Go-live: week ' + f.gl + '.'}</h3><p style="color:var(--ink2)">${f.late <= 0 ? 'You combined the levers that matter. This is exactly the recovery plan in Masar\'s SteerCo report.' : 'The date still slips. In Masar, only standard-first decisions plus testers and triage, with mock 3, bring it back to week 34. Try again, or open the What-if page.'}</p><div class="ctas" style="margin-top:14px"><button class="btn b3" id="again">Try again</button><a class="btn b4" href="../masar/?plan=recommended#whatif" target="_blank" rel="noopener">See it in Masar ↗</a></div>`; $('#again').onclick = () => { Object.assign(st, { t: 0, tri: false, m3: true, std: false }); qi = 0; $('#mLog').innerHTML = '› Week 22. SPI 0.91. 76 open defects. 6 design decisions open.'; meter(); renderQ(); }; return; }
+  const q = Q[qi];
+  $('#qbox').innerHTML = `<div class="step">DECISION ${qi + 1} OF ${Q.length}</div><h3>${q.q}</h3>${q.o.map((o, i) => `<button class="opt" data-i="${i}">${o[0]}</button>`).join('')}<div class="fb" id="fb"></div>`;
+  $$('#qbox .opt').forEach(b => b.onclick = () => {
+    const o = q.o[+b.dataset.i]; o[1](st); b.classList.add(o[2]); $$('#qbox .opt').forEach(x => x.disabled = true);
+    $('#fb').innerHTML = o[3] + `<div style="margin-top:12px"><button class="btn b3" id="next">${qi < Q.length - 1 ? 'Next decision →' : 'See the result →'}</button></div>`; $('#fb').classList.add('on');
+    meter(o[0]); $('#next').onclick = () => { qi++; renderQ(); };
+  });
+}
+function meter(choice) {
+  const f = forecast(st); $('#mWeek').textContent = 'Week ' + f.gl;
+  $('#mSub').textContent = (f.late > 0 ? f.late + ' week(s) after' : 'In line with') + ' the baseline (week 34) · SAR ' + f.eac.toFixed(2) + 'm forecast';
+  const bar = $('#mBar'); bar.style.width = Math.max(8, 100 - f.late * 23) + '%'; bar.style.background = f.late <= 0 ? 'var(--mint)' : f.late === 1 ? 'var(--amber)' : 'var(--red)';
+  if (choice) $('#mLog').innerHTML += `<br>› ${choice} → week ${f.gl}`;
+}
+renderQ();
+
+/* SAP Activate explorer */
+const PH = [
+ ['Discover', 'pre-project', '', ['Understand the business case and value drivers', 'Trial system to see the standard', 'Agree target KPIs (the start of value realization)'], ['Value targets in Masar: days to close 9 → 5, OTIF 82% → 93%']],
+ ['Prepare', 'wk 1–4', 'Q1', ['Project charter, scope and governance', 'Team onboarding across SAP, partner and customer', 'Baseline plan and budget'], ['Masar: three-party governance, resource plan, BAC SAR 18.4m']],
+ ['Explore', 'wk 5–12', 'Q2', ['Fit-to-Standard workshops by process area', 'Log gaps and decide: standard, key-user, BTP or phase 2', 'Product backlog signed off'], ['Masar: 49 requirements, 65% standard fit, 100% clean core']],
+ ['Realize', 'wk 13–28', 'Q3', ['Configure and build in two-week sprints', 'Integration and user acceptance testing', 'Data migration mock loads'], ['Masar: sprint board, SIT/UAT tracker, mock loads by object']],
+ ['Deploy', 'wk 29–34', 'Q4', ['End-user training and dress rehearsals', 'Go / No-Go on agreed criteria', 'Cutover weekend'], ['Masar: 10 Go / No-Go criteria and the cutover plan']],
+ ['Run', 'wk 35–40', 'Q5', ['Hypercare and adoption tracking', 'Handover to support', 'Measure value against Discover targets'], ['Masar: adoption curve to 90% and value KPIs']]
+];
+$('#phw').innerHTML = PH.map((p, i) => `<div class="phc ${i === 3 ? 'on' : ''}" data-i="${i}">${p[2] ? `<span class="g">${p[2]}</span>` : ''}<small>${p[1]}</small><b>${p[0]}</b></div>`).join('');
+function ph(i) { const p = PH[i]; $$('.phc').forEach(c => c.classList.toggle('on', +c.dataset.i === i)); $('#phd').innerHTML = `<div><h4>${p[0]}: what the PM owns</h4><ul>${p[3].map(x => `<li>${x}</li>`).join('')}</ul></div><div><h4>Where it lives in Masar</h4><ul>${p[4].map(x => `<li>${x}</li>`).join('')}</ul><p style="margin:12px 0 0"><a href="../masar/" target="_blank" rel="noopener">Open Masar ↗</a></p></div>`; }
+$$('.phc').forEach(c => c.onclick = () => ph(+c.dataset.i)); ph(3);
+</script>
+</body>
+</html>

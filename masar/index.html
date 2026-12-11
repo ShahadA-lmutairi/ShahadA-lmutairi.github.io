@@ -1,0 +1,2096 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Masar · S/4HANA implementation cockpit for project managers</title>
+<meta name="description" content="Masar is a project manager's cockpit for an SAP S/4HANA implementation run with SAP Activate: Fit-to-Standard backlog, sprint board, earned value and financial forecast, test and data readiness, go-live criteria, what-if recovery, RAID and steering committee report. Built by Shahad Almutairi with fictional data.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Masar · S/4HANA implementation cockpit">
+<meta property="og:description" content="SAP Activate phases, Fit-to-Standard, earned value, go-live readiness and a what-if recovery planner. A portfolio project by Shahad Almutairi.">
+<meta property="og:url" content="https://shahada-lmutairi.github.io/masar/">
+<meta property="og:image" content="https://shahada-lmutairi.github.io/sap/og-masar.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B1B2B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3F6F9;--card:#fff;--ink:#0B1B2B;--ink2:#3A4B5C;--mute:#6C7D8E;--line:#E1E7EE;--soft:#EEF3F7;
+--pri:#0A6ED1;--pri-soft:#E6F1FC;--teal:#0E9F8A;--teal-soft:#E3F6F2;--amber:#D98A0B;--amber-soft:#FDF2DE;--red:#D0384E;--red-soft:#FCE8EB;--violet:#6D5BD0;
+--mono:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:14.5px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--pri)}
+button{font:inherit;cursor:pointer}
+.top{background:var(--ink);color:#fff}
+.top .in{max-width:1320px;margin:0 auto;padding:14px 22px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.3px}
+.brand i{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,#0A6ED1,#0E9F8A);display:grid;place-items:center;font-style:normal;font-size:15px}
+.brand small{display:block;font-weight:500;font-size:12px;color:#9FB3C8;letter-spacing:0}
+.proj{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap;font-size:12.5px;color:#C5D3E0}
+.proj b{color:#fff;font-weight:600}
+.tabs{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.tabs .in{max-width:1320px;margin:0 auto;padding:0 14px;display:flex;overflow-x:auto;scrollbar-width:none}
+.tabs .in::-webkit-scrollbar{display:none}
+.tab{border:0;background:none;padding:14px 13px 12px;font-weight:600;color:var(--mute);border-bottom:3px solid transparent;white-space:nowrap;font-size:13.5px}
+.tab.on{color:var(--ink);border-color:var(--pri)}
+.tab .n{font-family:var(--mono);font-size:10.5px;color:#9AAABB;margin-right:5px}
+main{max-width:1320px;margin:0 auto;padding:20px 22px 60px}
+.view{display:none}.view.on{display:block}
+h2{font-size:21px;letter-spacing:-.4px;margin:2px 0 4px}
+.sub{color:var(--ink2);margin:0 0 18px;max-width:880px}
+.grid{display:grid;gap:14px}
+.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1fr 1fr}.g6{grid-template-columns:repeat(6,1fr)}
+.g21{grid-template-columns:2fr 1fr}.g12{grid-template-columns:1fr 2fr}
+@media(max-width:1050px){.g4,.g6{grid-template-columns:repeat(2,1fr)}.g3,.g2,.g21,.g12{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.card h3{margin:0 0 10px;font-size:14.5px;display:flex;align-items:center;gap:8px;justify-content:space-between}
+.card h3 small{font-weight:500;color:var(--mute);font-size:12px}
+.kpi .l{font-size:12px;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.4px}
+.kpi .v{font-size:28px;font-weight:800;letter-spacing:-.8px;line-height:1.15;margin:4px 0 2px}
+.kpi .d{font-size:12.5px;color:var(--ink2)}
+.good{color:var(--teal)}.warn{color:var(--amber)}.bad{color:var(--red)}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:11.5px;font-weight:600;white-space:nowrap}
+.p-g{background:var(--teal-soft);color:#08705F}.p-a{background:var(--amber-soft);color:#965E05}.p-r{background:var(--red-soft);color:#A3243A}.p-b{background:var(--pri-soft);color:#0857A6}.p-n{background:var(--soft);color:var(--ink2)}.p-v{background:#EEEBFB;color:#4B3BA8}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.4px;color:var(--mute);font-weight:600;padding:8px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px 8px;border-bottom:1px solid var(--soft);vertical-align:top}
+tr:last-child td{border-bottom:0}
+.tw{overflow-x:auto}
+.mono{font-family:var(--mono);font-size:12px;white-space:nowrap}
+.bar{height:8px;background:var(--soft);border-radius:99px;position:relative;overflow:hidden}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:99px}
+.bar b{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
+/* phases */
+.phases{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:6px}
+.ph{border-radius:10px;padding:10px 11px;background:var(--soft);position:relative;min-height:92px}
+.ph b{display:block;font-size:13.5px}
+.ph small{display:block;font-family:var(--mono);font-size:10.5px;color:var(--mute)}
+.ph span{display:block;font-size:12px;color:var(--ink2);margin-top:4px;line-height:1.35}
+.ph.done{background:var(--teal-soft)}.ph.now{background:var(--pri);color:#fff}.ph.now small,.ph.now span{color:#DCEBFA}
+.ph .gate{position:absolute;right:8px;top:8px}.ph.now .gate{background:#fff;color:var(--red)}
+@media(max-width:900px){.phases{grid-template-columns:repeat(2,1fr)}}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 12px;font-size:12.5px;font-weight:600;color:var(--ink2)}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+input[type=search]{border:1px solid var(--line);border-radius:99px;padding:6px 12px;font:inherit;font-size:13px;min-width:200px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.seg button{border:0;background:#fff;padding:5px 10px;font-size:12px;font-weight:600;color:var(--ink2)}
+.seg button.on{background:var(--ink);color:#fff}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--ink2);margin-top:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+svg text{font-family:Inter,system-ui,sans-serif}
+/* board */
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:900px){.board{grid-template-columns:1fr 1fr}}
+.col{background:var(--soft);border-radius:12px;padding:10px;min-height:120px}
+.col h4{margin:0 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:var(--mute);display:flex;justify-content:space-between}
+.tk{background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 10px;margin-bottom:8px;font-size:13px}
+.tk .k{font-family:var(--mono);font-size:11px;color:var(--pri)}
+.tk .m{display:flex;gap:6px;margin-top:6px;align-items:center;flex-wrap:wrap}
+.tk.blocked{border-color:#F2B5BF;background:#FFF8F9}
+/* what-if */
+.lever{padding:12px 0;border-bottom:1px solid var(--soft)}
+.lever:last-child{border:0}
+.lever label{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:13.5px;gap:10px}
+.lever p{margin:3px 0 8px;color:var(--mute);font-size:12.5px}
+input[type=range]{width:100%;accent-color:var(--pri)}
+.lever label.toggle{justify-content:flex-start;gap:10px}
+.dec{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:13px}
+.dec:last-child{border:0}
+.big{font-size:40px;font-weight:800;letter-spacing:-1.2px;line-height:1}
+.btn{border:0;background:var(--ink);color:#fff;border-radius:9px;padding:8px 14px;font-weight:600;font-size:13px}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.gantt{position:relative}
+.note{font-size:12.5px;color:var(--mute);margin-top:8px}
+.report{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px 30px;max-width:900px}
+.report h1{font-size:20px;margin:0 0 2px}
+.report h4{margin:18px 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.5px;color:var(--pri)}
+.report ul{margin:0;padding-left:18px}.report li{margin:3px 0}
+.ar{direction:rtl;text-align:right;font-family:'IBM Plex Sans Arabic',Inter,sans-serif;background:var(--soft);border-radius:12px;padding:14px 18px;margin-top:18px;line-height:1.9}
+.ar ul{padding-right:18px;padding-left:0}
+textarea{width:100%;min-height:230px;border:1px solid var(--line);border-radius:10px;padding:12px;font-family:var(--mono);font-size:12px;line-height:1.5;resize:vertical}
+.check{display:flex;gap:9px;align-items:flex-start;padding:6px 0;font-size:13.5px}
+.check input{margin-top:3px;accent-color:var(--teal)}
+.heat{display:grid;grid-template-columns:28px repeat(5,1fr);gap:4px;font-size:11px}
+.heat div{border-radius:6px;min-height:42px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:3px;padding:3px}
+.heat .ax{background:none;color:var(--mute);min-height:0}
+.heat span{background:var(--ink);color:#fff;border-radius:5px;padding:1px 5px;font-family:var(--mono);font-size:10.5px}
+footer{max-width:1320px;margin:0 auto;padding:0 22px 40px;color:var(--mute);font-size:12.5px}
+@media print{.top,.tabs,footer,.noprint{display:none!important}.view{display:none!important}#v-report{display:block!important}body{background:#fff}.report{border:0;padding:0}}
+</style>
+</head>
+<body>
+<div class="top"><div class="in">
+ <div class="brand"><i>م</i><div>Masar <small>S/4HANA implementation cockpit · SAP Activate</small></div></div>
+ <div class="proj">
+  <span><b id="pName"></b></span>
+  <span>Scope <b id="pScope"></b></span>
+  <span>Status week <b id="pWeek"></b></span>
+ </div>
+</div></div>
+<nav class="tabs"><div class="in" id="tabs"></div></nav>
+<main>
+
+<!-- OVERVIEW -->
+<section class="view" id="v-overview">
+ <h2>Project overview</h2>
+ <p class="sub">Week <span class="sw"></span> of <span class="gw"></span> to go-live. The project is in the Realize phase and running behind. This page shows where, why, and which decisions would bring the date back.</p>
+ <div class="grid g6" id="ovKpis"></div>
+ <div class="card" style="margin-top:14px">
+  <h3>SAP Activate phases and quality gates <small>today: week <span class="sw"></span></small></h3>
+  <div class="phases" id="ovPhases"></div>
+ </div>
+ <div class="grid g21" style="margin-top:14px">
+  <div class="card"><h3>Workstreams: progress against plan <small>bar = actual · line = plan</small></h3><div id="ovWs"></div></div>
+  <div class="card"><h3>Decisions needed from the steering committee</h3><div id="ovDec"></div></div>
+ </div>
+ <div class="grid g2" style="margin-top:14px">
+  <div class="card"><h3>Top risks and issues <small>score = probability × impact</small></h3><div id="ovRisks"></div></div>
+  <div class="card"><h3>Who delivers what <small>multi-party delivery</small></h3><div id="ovParties"></div></div>
+ </div>
+</section>
+
+<!-- FIT TO STANDARD -->
+<section class="view" id="v-fts">
+ <h2>Fit-to-Standard backlog</h2>
+ <p class="sub">Every requirement from the Explore workshops, classified against SAP standard processes. The rule agreed at the start: <b>standard first, keep the core clean.</b> A gap goes to standard, a key-user extension or a side-by-side extension on SAP BTP. Nothing modifies the core. Decide the open items here, and the What-if page updates.</p>
+ <div class="grid g4" id="ftsKpis"></div>
+ <div class="grid g12" style="margin-top:14px">
+  <div class="card"><h3>How gaps were resolved</h3><div id="ftsDonut"></div><div class="legend" id="ftsLegend"></div></div>
+  <div class="card"><h3>Backlog <small id="ftsCount"></small></h3>
+   <div class="filters"><span id="ftsArea"></span><span id="ftsCls"></span><input type="search" id="ftsQ" placeholder="Search requirement"></div>
+   <div class="tw"><table id="ftsTable"></table></div>
+  </div>
+ </div>
+</section>
+
+<!-- SPRINT -->
+<section class="view" id="v-sprint">
+ <h2>Realize sprint board</h2>
+ <p class="sub">Realize runs in two-week sprints, as SAP Activate recommends. The board tracks configuration, extension builds and fixes across all three parties. A blocked item always has a named owner.</p>
+ <div class="grid g4" id="spKpis"></div>
+ <div class="grid g21" style="margin-top:14px">
+  <div class="card"><h3 id="spName"></h3><div class="board" id="spBoard"></div></div>
+  <div class="card"><h3>Velocity <small>story points per sprint</small></h3><div id="spVel"></div>
+   <p class="note">Average velocity of the last 3 sprints sets how much the team commits to. Committing more than velocity is how a plan starts to slip.</p></div>
+ </div>
+</section>
+
+<!-- FINANCE -->
+<section class="view" id="v-finance">
+ <h2>Earned value, financial forecast and resources</h2>
+ <p class="sub">Budget at completion (BAC) is SAR <span id="fBac"></span>m to go-live. Earned value shows how much of the planned work is actually done for the money spent. The forecast updates every month.</p>
+ <div class="grid g6" id="fKpis"></div>
+ <div class="grid g2" style="margin-top:14px">
+  <div class="card"><h3>S-curve: planned, earned, actual <small>SAR m, cumulative</small></h3><div id="fCurve"></div>
+   <div class="legend"><span><i style="background:#9AAABB"></i>Planned value (PV)</span><span><i style="background:var(--pri)"></i>Earned value (EV)</span><span><i style="background:var(--red)"></i>Actual cost (AC)</span></div></div>
+  <div class="card"><h3>Monthly budget vs actual and forecast <small>SAR m</small></h3><div id="fMonths"></div>
+   <div class="legend"><span><i style="background:#C9D6E3"></i>Budget</span><span><i style="background:var(--ink)"></i>Actual</span><span><i style="background:var(--amber)"></i>Forecast</span></div></div>
+ </div>
+ <div class="grid g2" style="margin-top:14px">
+  <div class="card"><h3>Resource plan <small>FTE this month and next 3</small></h3><div class="tw"><table id="fRes"></table></div></div>
+  <div class="card"><h3>Contingency and change requests</h3><div id="fCr"></div></div>
+ </div>
+</section>
+
+<!-- QUALITY -->
+<section class="view" id="v-quality">
+ <h2>Testing and data migration</h2>
+ <p class="sub">Two things decide whether go-live is safe: the solution works end to end, and the data loads clean. Both are behind.</p>
+ <div class="grid g4" id="qKpis"></div>
+ <div class="grid g2" style="margin-top:14px">
+  <div class="card"><h3>Test cycles</h3><div id="qCycles"></div></div>
+  <div class="card"><h3>Defects: found vs closed each week</h3><div id="qDef"></div>
+   <div class="legend"><span><i style="background:var(--red)"></i>Found</span><span><i style="background:var(--teal)"></i>Closed</span></div></div>
+ </div>
+ <div class="card" style="margin-top:14px"><h3>Data migration: load success by object <small>mock 1 → mock 2 · target 95% at mock 2, 98% at dress rehearsal</small></h3><div class="tw"><table id="qData"></table></div></div>
+</section>
+
+<!-- GO-LIVE -->
+<section class="view" id="v-golive">
+ <h2>Go-live readiness</h2>
+ <p class="sub">The steering committee makes the Go / No-Go decision at the Q4 gate. These are the criteria agreed in advance, so the decision rests on facts, not on the calendar.</p>
+ <div class="grid g12">
+  <div class="card"><h3>Readiness today</h3><div id="glScore"></div></div>
+  <div class="card"><h3>Go / No-Go criteria</h3><div class="tw"><table id="glTable"></table></div></div>
+ </div>
+ <div class="card" style="margin-top:14px"><h3>Cutover and hypercare plan <small>weeks 29–40</small></h3><div id="glPlan"></div></div>
+</section>
+
+<!-- WHAT-IF -->
+<section class="view" id="v-whatif">
+ <h2>What-if: recovery planner</h2>
+ <p class="sub">The forecast go-live is driven by three things: the extension build, testing, and data quality. Change the levers to see which ones actually move the date, and what each option costs.</p>
+ <div class="grid g12">
+  <div class="card">
+   <h3>Levers</h3>
+   <div class="lever"><label>Extra testers <span id="wTv"></span></label><p>From SAP's test pool, for 6 weeks. Speeds up SIT 2 and defect fixing.</p><input type="range" id="wT" min="0" max="6" step="1" value="0"></div>
+   <div class="lever"><label class="toggle"><input type="checkbox" id="wTri"> Daily defect triage with the partner</label><p>Fix-first rule for critical and high defects. Adds about 3 closures a week.</p></div>
+   <div class="lever"><label class="toggle"><input type="checkbox" id="wM3" checked> Run mock load 3 before the dress rehearsal</label><p>Needed to reach 98% data quality. Without it, the data criterion fails at the Go / No-Go.</p></div>
+   <div class="lever" style="border:0"><label>Open design decisions <small style="color:var(--mute);font-weight:500">build or adopt standard?</small></label><div id="wDec"></div></div>
+   <div class="btns" style="margin-top:10px"><button class="btn ghost" id="wReset">Reset to today</button><button class="btn" id="wRec">Apply recommended plan</button></div>
+  </div>
+  <div>
+   <div class="grid g3" id="wOut"></div>
+   <div class="card" style="margin-top:14px"><h3>Critical path to go-live <small>forecast vs baseline</small></h3><div id="wGantt"></div></div>
+   <div class="card" style="margin-top:14px"><h3>Cost of the option vs cost of the delay</h3><div id="wCost"></div></div>
+  </div>
+ </div>
+</section>
+
+<!-- RAID -->
+<section class="view" id="v-raid">
+ <h2>RAID log</h2>
+ <p class="sub">Risks, actions, issues and decisions in one place. Every item has one owner, one party and one date.</p>
+ <div class="grid g12">
+  <div class="card"><h3>Risk heat map <small>probability ↑ · impact →</small></h3><div id="rHeat"></div></div>
+  <div class="card"><h3>Log</h3><div class="filters" id="rFilt"></div><div class="tw"><table id="rTable"></table></div></div>
+ </div>
+</section>
+
+<!-- VALUE -->
+<section class="view" id="v-value">
+ <h2>Adoption and value</h2>
+ <p class="sub">Go-live is not the finish line. The customer bought S/4HANA to close faster, buy smarter and waste less stock. The project tracks those targets from day one, and adoption in hypercare shows whether people really use the new system.</p>
+ <div class="grid g2">
+  <div class="card"><h3>Value targets agreed in Discover</h3><div class="tw"><table id="vTable"></table></div></div>
+  <div class="card"><h3>Adoption plan in hypercare <small>% of licensed users active each week</small></h3><div id="vAdopt"></div>
+   <p class="note">If adoption is below plan in hypercare week 2, the change team runs floor-walking and refresher sessions for the teams with the lowest use.</p></div>
+ </div>
+</section>
+
+<!-- REPORT -->
+<section class="view" id="v-report">
+ <div class="noprint">
+  <h2>Steering committee report</h2>
+  <p class="sub">Written from the live data and the plan chosen on the What-if page. English for the project team and an Arabic summary for the customer's executives.</p>
+  <div class="btns" style="margin-bottom:14px"><button class="btn" onclick="window.print()">Print / save as PDF</button><button class="btn ghost" id="rCopy">Copy text</button><a class="btn ghost" href="downloads/Masar_SteerCo_Week22.pptx" style="text-decoration:none">Download deck (PPTX)</a><a class="btn ghost" href="downloads/Masar_Project_Workbook.xlsx" style="text-decoration:none">Download workbook (XLSX)</a></div>
+ </div>
+ <div class="grid g21">
+  <div class="report" id="rep"></div>
+  <div class="noprint">
+   <div class="card"><h3>Draft with an AI assistant</h3>
+    <p style="margin:0 0 8px;color:var(--ink2);font-size:13px">A ready prompt with this week's figures. Paste it into your AI assistant to draft the email that goes with the report.</p>
+    <textarea id="aiPrompt" readonly></textarea>
+    <div class="btns" style="margin-top:8px"><button class="btn" id="aiCopy">Copy prompt</button></div>
+   </div>
+   <div class="card" style="margin-top:14px"><h3>Before sending an AI draft</h3><div id="aiCheck"></div></div>
+  </div>
+ </div>
+</section>
+</main>
+<footer>Masar is a portfolio project by <a href="https://shahada-lmutairi.github.io/sap/">Shahad Almutairi</a>. Project Rimal, Rimal Foods Co., the partner and all figures are fictional and for illustration only. Not an SAP product and not affiliated with or endorsed by SAP. SAP, S/4HANA, SAP Activate and SAP BTP are trademarks of SAP SE.</footer>
+
+<script>
+const D = {
+ "project": {
+  "name": "Project Rimal",
+  "customer": "Rimal Foods Co. (fictional)",
+  "scope": "RISE with SAP · S/4HANA Cloud, private edition · greenfield",
+  "users": 1240,
+  "sites": "HQ Riyadh, 2 plants, 3 distribution centers",
+  "bac": 18.4,
+  "start": "2026-07-05",
+  "statusWeek": 22,
+  "statusDate": "2026-11-29",
+  "goLiveWeek": 34,
+  "goLiveDate": "2027-02-21",
+  "totalWeeks": 40
+ },
+ "phases": [
+  {
+   "id": "discover",
+   "name": "Discover",
+   "from": -3,
+   "to": 0,
+   "note": "Business case, trial system, value drivers agreed before contract."
+  },
+  {
+   "id": "prepare",
+   "name": "Prepare",
+   "from": 1,
+   "to": 4,
+   "note": "Project charter, governance, team onboarding, starter system."
+  },
+  {
+   "id": "explore",
+   "name": "Explore",
+   "from": 5,
+   "to": 12,
+   "note": "Fit-to-Standard workshops, delta design, backlog sign-off."
+  },
+  {
+   "id": "realize",
+   "name": "Realize",
+   "from": 13,
+   "to": 28,
+   "note": "Configure in sprints, build extensions, SIT and UAT, data mock loads."
+  },
+  {
+   "id": "deploy",
+   "name": "Deploy",
+   "from": 29,
+   "to": 34,
+   "note": "Dress rehearsal, end-user training, cutover, go-live."
+  },
+  {
+   "id": "run",
+   "name": "Run",
+   "from": 35,
+   "to": 40,
+   "note": "Hypercare, adoption tracking, value realization."
+  }
+ ],
+ "qgates": [
+  {
+   "gate": "Q1 · Prepare",
+   "week": 4,
+   "status": "passed",
+   "note": "Charter, plan and governance signed."
+  },
+  {
+   "gate": "Q2 · Explore",
+   "week": 12,
+   "status": "conditional",
+   "note": "Passed with 2 open actions: 3 gaps waiting for a design decision; data owners not named for 2 objects."
+  },
+  {
+   "gate": "Q3 · Realize",
+   "week": 28,
+   "status": "at-risk",
+   "note": "Needs SIT exit, UAT started, mock 2 ≥ 95%. Forecast to slip."
+  },
+  {
+   "gate": "Q4 · Deploy",
+   "week": 34,
+   "status": "upcoming",
+   "note": "Go / No-Go decision by the steering committee."
+  },
+  {
+   "gate": "Q5 · Run",
+   "week": 40,
+   "status": "upcoming",
+   "note": "Hypercare exit and handover to support."
+  }
+ ],
+ "workstreams": [
+  {
+   "id": "R2R",
+   "name": "Record to Report (Finance)",
+   "lead": "Customer: Finance Director",
+   "rag": "G",
+   "progress": 74,
+   "plan": 76
+  },
+  {
+   "id": "P2P",
+   "name": "Procure to Pay",
+   "lead": "Customer: Procurement Mgr",
+   "rag": "A",
+   "progress": 63,
+   "plan": 72
+  },
+  {
+   "id": "O2C",
+   "name": "Order to Cash",
+   "lead": "Customer: Sales Ops Mgr",
+   "rag": "A",
+   "progress": 61,
+   "plan": 71
+  },
+  {
+   "id": "SCM",
+   "name": "Plan to Fulfil (Supply chain & warehouse)",
+   "lead": "Customer: Ops Director",
+   "rag": "R",
+   "progress": 52,
+   "plan": 69
+  },
+  {
+   "id": "DM",
+   "name": "Data migration",
+   "lead": "SAP: Data lead",
+   "rag": "R",
+   "progress": 55,
+   "plan": 70
+  },
+  {
+   "id": "INT",
+   "name": "Integration (BTP)",
+   "lead": "SAP: Integration architect",
+   "rag": "A",
+   "progress": 60,
+   "plan": 68
+  },
+  {
+   "id": "OCM",
+   "name": "Change & training",
+   "lead": "Customer: HR / OCM lead",
+   "rag": "G",
+   "progress": 58,
+   "plan": 58
+  }
+ ],
+ "backlog": [
+  {
+   "id": "R2R-01",
+   "area": "R2R",
+   "title": "General ledger & journal entries",
+   "cls": "fit",
+   "wricef": "",
+   "res": "",
+   "days": 0,
+   "owner": "",
+   "note": ""
+  },
+  {
+   "id": "R2R-02",
+   "area": "R2R",
+   "title": "Accounts payable invoice posting",
+   "cls": "fit",
+   "wricef": "",
+   "res": "",
+   "days": 0,
+   "owner": "",
+   "note": ""
+  },
+  {
+   "id": "R2R-03",
+   "area": "R2R",
+   "title": "Accounts receivable & dunning",
+   "cls": "fit",
+   "wricef": "",
+   "res": "",
+   "days": 0,
+   "owner": "",
+   "note": ""
+  },
+  {
+   "id": "R2R-04",
+   "area": "R2R",
+   "title": "Asset accounting (acquisition, depreciation)",
+   "cls": "fit",
+   "wricef": "",
+   "res": "",
+   "days": 0,
+   "owner": "",
+   "note": ""
+  },
+  {
+   "id": "R2R-05",
+   "area": "R2R",
+   "title": "Bank statement import & reconciliation",
+   "cls": "fit",
+   "wricef": "",
+   "res": "",
+   "days": 0,
+   "owner": "",
+   "note": ""
+  },
+  {
+   "id": "R2R-06",
+   "area": "R2R",
+   "title": "Cost center accounting",
+   "cls": "fit",
+   "wricef": "",
+   "res": "",
+   "days": 0,
+   "owner": "",
+   "note": ""
+  },
+  {
+   "id": "R2R-07",
+   "area": "R2R",
+   "title": "Period-end closing activities",
+   "cls": "fit",
+   "wricef": "",
+   "res": "",
+   "days": 0,
+   "owner": "",
+   "note": ""
+  },
+  {
+   "id": "R2R-08",
+   "area": "R2R",
+   "title": "Saudi VAT reporting (ZATCA)",
+   "cls": "config",
+   "wricef": "",
+   "res": "",
+   "days": 0,
+   "owner": "Tax manager",
+   "note": "Localization content; configure tax codes."
+  },
+  {
+   "id": "R2R-09",
+   "area": "R2R",
+   "title": "E-invoicing (FATOORA) integration",
+   "cls": "gap",
+   "wricef": "I",
+   "res": "btp",
+   "days": 18,
+   "owner": "Finance Director",
+   "note": "Required by regulation: kept as an extension on SAP BTP."
+  },
+  {
+   "id": "R2R-10",
+   "area": "R2R",
+   "title": "Management P&L by brand and channel",
+   "cls": "gap",
+   "wricef": "R",
+   "res": "keyuser",
+   "days": 6,
+   "owner": "Finance Director",
+   "note": "Built with key-user analytics, no core change."
+  },
+  {
+   "id": "R2R-11",
+   "area": "R2R",
+   "title": "Custom intercompany approval workflow",
+   "cls": "gap",
+   "wricef": "W",
+   "res": "standard",
+   "days": 0,
+   "owner": "Finance Director",
+   "note": "Challenged in workshop: standard flexible workflow is enough."
+  },
+  {
+   "id": "R2R-12",
+   "area": "R2R",
+   "title": "Legacy-format trial balance report",
+   "cls": "gap",
+   "wricef": "R",
+   "res": "standard",
+   "days": 0,
+   "owner": "Finance Director",
+   "note": "Users agreed to the standard Fiori app."
+  },
+  {
+   "id": "P2P-01",
+   "area": "P2P",
+   "title": "Purchase requisition to purchase order",
+   "cls": "fit",
+   "wricef": "",
+   "res": "",
+   "days": 0,
+   "owner": "",
+   "note": ""
+  },
+  {
+   "id": "P2P-02",
+   "area": "P2P",
+   "title": "Goods receipt for stock material",
+   "cls": "fit",
+   "wricef": "",
+   "res": "",
+   "days": 0,
+   "owner": "",
+   "note": ""
+  },
+  {
+   "id": "P2P-03",
+   "area": "P2P",
+   "title": "Three-way invoice matching",
+   "cls": "fit",
+   "wricef": "",
+   "res": "",
+   "days": 0,
+   "owner": "",
+   "note": ""
+  },
+  {
+   "id": "P2P-04",
+   "area": "P2P",
+   "title": "Vendor master data maintenance",
+   "cls": "fit",
+   "wricef": "",
+   "res": "",
+   "days": 0,
+   "owner": "",
+   "note": ""
+  },
+  {
+   "id": "P2P-05",
+   "area": "P2P",
+   "title": "Service purchasing",
+   "cls": "fit",
+   "wricef": "",
+   "res": "",
+   "days": 0,
+   "owner": "",
+   "note": ""
+  },
+  {
+   "id": "P2P-06",
+   "area": "P2P",
+   "title": "Release strategy for POs (approval limits)",
+   "cls": "config",
+   "wricef": "",
+   "res": "",
+   "days": 0,
+   "owner": "Procurement Mgr",
+   "note": ""
+  },
+  {
+   "id": "P2P-07",
+   "area": "P2P",
+   "title": "Contracts and scheduling agreements",
+   "cls": "config",
+   "wricef": "",
+   "res": "",
+   "days": 0,
+   "owner": "Procurement Mgr",
+   "note": ""
+  },
+  {
+   "id": "P2P-08",
+   "area": "P2P",
+   "title": "Supplier portal for tender responses",
+   "cls": "gap",
+   "wricef": "I",
+   "res": "btp",
+   "days": 22,
+   "owner": "Procurement Mgr",
+   "note": "Connect to SAP Business Network instead of a custom portal."
+  },
+  {
+   "id": "P2P-09",
+   "area": "P2P",
+   "title": "Custom PO print layout (bilingual)",
+   "cls": "gap",
+   "wricef": "F",
+   "res": "keyuser",
+   "days": 4,
+   "owner": "Procurement Mgr",
+   "note": "Adapt form template; Arabic and English."
+  },
+  {
+   "id": "P2P-10",
+   "area": "P2P",
+   "title": "Local-content (IKTVA-style) spend report",
+   "cls": "gap",
+   "wricef": "R",
+   "res": "open",
+   "days": 8,
+   "owner": "Procurement Mgr",
+   "note": "Decision pending: standard spend analytics vs custom report."
+  },
+  {
+   "id": "P2P-11",
+   "area": "P2P",
+   "title": "Petty cash approval in purchasing",
+   "cls": "gap",
+   "wricef": "E",
+   "res": "phase2",
+   "days": 0,
+   "owner": "Procurement Mgr",
+   "note": "Low value; deferred to phase 2."
+  },
+  {
+   "id": "P2P-12",
+   "area": "P2P",
+   "title": "Custom vendor scorecard",
+   "cls": "gap",
+   "wricef": "R",
+   "res": "open",
+   "days": 10,
+   "owner": "Procurement Mgr",
+   "note": "Decision pending: standard supplier evaluation may be enough."
+  },
+  {
+   "id": "O2C-01",
+   "area": "O2C",
+   "title": "Sales order from stock",
+   "cls": "fit",
+   "wricef": "",
+   "res": "",
+   "days": 0,
+   "owner": "",
+   "note": ""
+  },
+  {
+   "id": "O2C-02",
+   "area": "O2C",
+   "title": "Pricing and discounts",
+   "cls": "fit",
+   "wricef": "",
+   "res": "",
+   "days": 0,
+   "owner": "",
+   "note": ""
+  },
+  {
+   "id": "O2C-03",
+   "area": "O2C",
+   "title": "Delivery and goods issue",
+   "cls": "fit",
+   "wricef": "",
+   "res": "",
+   "days": 0,
+   "owner": "",
+   "note": ""
+  },
+  {
+   "id": "O2C-04",
+   "area": "O2C",
+   "title": "Billing and credit memos",
+   "cls": "fit",
+   "wricef": "",
+   "res": "",
+   "days": 0,
+   "owner": "",
+   "note": ""
+  },
+  {
+   "id": "O2C-05",
+   "area": "O2C",
+   "title": "Customer master data",
+   "cls": "fit",
+   "wricef": "",
+   "res": "",
+   "days": 0,
+   "owner": "",
+   "note": ""
+  },
+  {
+   "id": "O2C-06",
+   "area": "O2C",
+   "title": "Returns processing",
+   "cls": "fit",
+   "wricef": "",
+   "res": "",
+   "days": 0,
+   "owner": "",
+   "note": ""
+  },
+  {
+   "id": "O2C-07",
+   "area": "O2C",
+   "title": "Credit management limits",
+   "cls": "config",
+   "wricef": "",
+   "res": "",
+   "days": 0,
+   "owner": "Sales Ops Mgr",
+   "note": ""
+  },
+  {
+   "id": "O2C-08",
+   "area": "O2C",
+   "title": "Van-sales route settlement",
+   "cls": "gap",
+   "wricef": "I",
+   "res": "btp",
+   "days": 26,
+   "owner": "Sales Ops Mgr",
+   "note": "Mobile app on BTP, integrated by standard APIs."
+  },
+  {
+   "id": "O2C-09",
+   "area": "O2C",
+   "title": "Promotion & rebate rules for retailers",
+   "cls": "gap",
+   "wricef": "E",
+   "res": "open",
+   "days": 15,
+   "owner": "Sales Ops Mgr",
+   "note": "Decision pending: standard settlement management covers 80%."
+  },
+  {
+   "id": "O2C-10",
+   "area": "O2C",
+   "title": "Custom order-entry screen",
+   "cls": "gap",
+   "wricef": "E",
+   "res": "standard",
+   "days": 0,
+   "owner": "Sales Ops Mgr",
+   "note": "Adopted standard Fiori app after demo."
+  },
+  {
+   "id": "O2C-11",
+   "area": "O2C",
+   "title": "Customer statement in Arabic",
+   "cls": "gap",
+   "wricef": "F",
+   "res": "keyuser",
+   "days": 3,
+   "owner": "Sales Ops Mgr",
+   "note": "Form template adaptation."
+  },
+  {
+   "id": "O2C-12",
+   "area": "O2C",
+   "title": "Daily sales flash report",
+   "cls": "gap",
+   "wricef": "R",
+   "res": "keyuser",
+   "days": 5,
+   "owner": "Sales Ops Mgr",
+   "note": "Embedded analytics, key-user query."
+  },
+  {
+   "id": "SCM-01",
+   "area": "SCM",
+   "title": "Material requirements planning (MRP)",
+   "cls": "fit",
+   "wricef": "",
+   "res": "",
+   "days": 0,
+   "owner": "",
+   "note": ""
+  },
+  {
+   "id": "SCM-02",
+   "area": "SCM",
+   "title": "Production orders",
+   "cls": "fit",
+   "wricef": "",
+   "res": "",
+   "days": 0,
+   "owner": "",
+   "note": ""
+  },
+  {
+   "id": "SCM-03",
+   "area": "SCM",
+   "title": "Inventory management",
+   "cls": "fit",
+   "wricef": "",
+   "res": "",
+   "days": 0,
+   "owner": "",
+   "note": ""
+  },
+  {
+   "id": "SCM-04",
+   "area": "SCM",
+   "title": "Physical inventory counts",
+   "cls": "fit",
+   "wricef": "",
+   "res": "",
+   "days": 0,
+   "owner": "",
+   "note": ""
+  },
+  {
+   "id": "SCM-05",
+   "area": "SCM",
+   "title": "Batch management (food safety)",
+   "cls": "fit",
+   "wricef": "",
+   "res": "",
+   "days": 0,
+   "owner": "",
+   "note": ""
+  },
+  {
+   "id": "SCM-06",
+   "area": "SCM",
+   "title": "Shelf-life & expiry (FEFO) picking",
+   "cls": "config",
+   "wricef": "",
+   "res": "",
+   "days": 0,
+   "owner": "Ops Director",
+   "note": ""
+  },
+  {
+   "id": "SCM-07",
+   "area": "SCM",
+   "title": "Quality inspection at goods receipt",
+   "cls": "config",
+   "wricef": "",
+   "res": "",
+   "days": 0,
+   "owner": "Ops Director",
+   "note": ""
+  },
+  {
+   "id": "SCM-08",
+   "area": "SCM",
+   "title": "Warehouse handheld scanning",
+   "cls": "gap",
+   "wricef": "I",
+   "res": "btp",
+   "days": 20,
+   "owner": "Ops Director",
+   "note": "Integrate scanners via standard APIs."
+  },
+  {
+   "id": "SCM-09",
+   "area": "SCM",
+   "title": "Cold-chain temperature log",
+   "cls": "gap",
+   "wricef": "I",
+   "res": "open",
+   "days": 14,
+   "owner": "Ops Director",
+   "note": "Decision pending: IoT on BTP or phase 2."
+  },
+  {
+   "id": "SCM-10",
+   "area": "SCM",
+   "title": "Custom production yield report",
+   "cls": "gap",
+   "wricef": "R",
+   "res": "open",
+   "days": 7,
+   "owner": "Ops Director",
+   "note": "Decision pending: standard analytics may cover it."
+  },
+  {
+   "id": "SCM-11",
+   "area": "SCM",
+   "title": "Legacy recipe conversion tool",
+   "cls": "gap",
+   "wricef": "C",
+   "res": "btp",
+   "days": 12,
+   "owner": "Ops Director",
+   "note": "One-off conversion program for recipes / BOMs."
+  },
+  {
+   "id": "SCM-12",
+   "area": "SCM",
+   "title": "Custom MRP exception screen",
+   "cls": "gap",
+   "wricef": "E",
+   "res": "open",
+   "days": 9,
+   "owner": "Ops Director",
+   "note": "Decision pending: standard MRP Fiori apps."
+  },
+  {
+   "id": "SCM-13",
+   "area": "SCM",
+   "title": "Route planning for distribution",
+   "cls": "gap",
+   "wricef": "E",
+   "res": "phase2",
+   "days": 0,
+   "owner": "Ops Director",
+   "note": "Deferred to phase 2."
+  }
+ ],
+ "evm": {
+  "pv": [
+   0.29,
+   0.62,
+   0.99,
+   1.4,
+   1.85,
+   2.35,
+   2.89,
+   3.47,
+   4.1,
+   4.77,
+   5.48,
+   6.22,
+   6.99,
+   7.78,
+   8.58,
+   9.38,
+   10.17,
+   10.95,
+   11.71,
+   12.44,
+   13.13,
+   13.79,
+   14.4,
+   14.97,
+   15.49,
+   15.97,
+   16.4,
+   16.79,
+   17.15,
+   17.46,
+   17.74,
+   17.99,
+   18.21,
+   18.4
+  ],
+  "ev": [
+   0.29,
+   0.62,
+   0.99,
+   1.4,
+   1.85,
+   2.35,
+   2.89,
+   3.47,
+   4.1,
+   4.77,
+   5.44,
+   6.13,
+   6.83,
+   7.55,
+   8.26,
+   8.96,
+   9.64,
+   10.29,
+   10.92,
+   11.51,
+   12.05,
+   12.55
+  ],
+  "ac": [
+   0.29,
+   0.62,
+   0.99,
+   1.4,
+   1.85,
+   2.35,
+   2.89,
+   3.47,
+   4.11,
+   4.8,
+   5.49,
+   6.2,
+   6.93,
+   7.68,
+   8.43,
+   9.17,
+   9.89,
+   10.6,
+   11.27,
+   11.92,
+   12.51,
+   13.07
+  ]
+ },
+ "testing": {
+  "cycles": [
+   {
+    "name": "Unit / string tests",
+    "cases": 380,
+    "executed": 380,
+    "passed": 371,
+    "status": "done"
+   },
+   {
+    "name": "SIT cycle 1",
+    "cases": 520,
+    "executed": 520,
+    "passed": 447,
+    "status": "done"
+   },
+   {
+    "name": "SIT cycle 2",
+    "cases": 640,
+    "executed": 412,
+    "passed": 361,
+    "status": "running"
+   },
+   {
+    "name": "UAT",
+    "cases": 480,
+    "executed": 0,
+    "passed": 0,
+    "status": "planned"
+   }
+  ],
+  "defectsOpen": {
+   "Critical": 3,
+   "High": 14,
+   "Medium": 37,
+   "Low": 22
+  },
+  "inflow": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   6,
+   14,
+   22,
+   27,
+   24,
+   21,
+   19,
+   18
+  ],
+  "closed": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   2,
+   8,
+   13,
+   17,
+   18,
+   17,
+   16,
+   15
+  ]
+ },
+ "datamig": [
+  {
+   "obj": "Customers",
+   "records": 18400,
+   "m1": 86.0,
+   "m2": 95.2,
+   "owner": "Sales Ops"
+  },
+  {
+   "obj": "Vendors",
+   "records": 6200,
+   "m1": 88.5,
+   "m2": 97.1,
+   "owner": "Procurement"
+  },
+  {
+   "obj": "Materials",
+   "records": 24100,
+   "m1": 71.3,
+   "m2": 88.4,
+   "owner": "Ops (no named owner until wk 15)"
+  },
+  {
+   "obj": "Bills of material / recipes",
+   "records": 3100,
+   "m1": 64.0,
+   "m2": 84.9,
+   "owner": "Ops"
+  },
+  {
+   "obj": "GL open balances",
+   "records": 2300,
+   "m1": 97.0,
+   "m2": 99.6,
+   "owner": "Finance"
+  },
+  {
+   "obj": "Fixed assets",
+   "records": 9800,
+   "m1": 92.6,
+   "m2": 98.3,
+   "owner": "Finance"
+  },
+  {
+   "obj": "Open purchase orders",
+   "records": 1450,
+   "m1": 83.1,
+   "m2": 93.0,
+   "owner": "Procurement"
+  },
+  {
+   "obj": "Open sales orders",
+   "records": 2900,
+   "m1": 85.6,
+   "m2": 94.1,
+   "owner": "Sales Ops"
+  },
+  {
+   "obj": "Stock balances",
+   "records": 31600,
+   "m1": 79.9,
+   "m2": 91.7,
+   "owner": "Ops"
+  }
+ ],
+ "raid": [
+  {
+   "id": "R-01",
+   "type": "Risk",
+   "title": "Material master quality below target blocks plant testing",
+   "p": 4,
+   "i": 5,
+   "party": "Customer",
+   "owner": "Customer Ops Director",
+   "action": "Data clean-up squad of 4 key users; daily quality dashboard.",
+   "due": "2026-12-13",
+   "status": "open"
+  },
+  {
+   "id": "R-02",
+   "type": "Risk",
+   "title": "6 open design decisions delay extension build",
+   "p": 4,
+   "i": 4,
+   "owner": "Customer process owners",
+   "action": "Decision workshop with 'standard first' rule; SteerCo decides by wk 23.",
+   "due": "2026-12-06",
+   "status": "open"
+  },
+  {
+   "id": "R-03",
+   "type": "Risk",
+   "title": "Key users pulled back to daily operations during Ramadan peak",
+   "p": 3,
+   "i": 4,
+   "owner": "Customer HR / OCM",
+   "action": "Agree backfill and protected UAT hours with line managers now.",
+   "due": "2026-12-27",
+   "status": "open"
+  },
+  {
+   "id": "R-04",
+   "type": "Risk",
+   "title": "E-invoicing integration certification lead time",
+   "p": 2,
+   "i": 5,
+   "owner": "SAP Integration architect",
+   "action": "Start onboarding test early; weekly check with tax team.",
+   "due": "2027-01-03",
+   "status": "open"
+  },
+  {
+   "id": "R-05",
+   "type": "Risk",
+   "title": "Defect inflow higher than closure for 8 weeks",
+   "p": 4,
+   "i": 3,
+   "owner": "SAP Test manager",
+   "action": "Daily defect triage; add testers; fix-first rule for criticals.",
+   "due": "2026-12-06",
+   "status": "open"
+  },
+  {
+   "id": "R-06",
+   "type": "Risk",
+   "title": "End users not ready: training content late",
+   "p": 2,
+   "i": 3,
+   "owner": "Customer OCM lead",
+   "action": "Train-the-trainer in wk 27; content from UAT scripts.",
+   "due": "2027-01-03",
+   "status": "open"
+  },
+  {
+   "id": "R-07",
+   "type": "Risk",
+   "title": "Scanner hardware delivery for 3 DCs",
+   "p": 2,
+   "i": 2,
+   "owner": "Customer IT",
+   "action": "Confirm delivery date with vendor; fallback to manual entry for wk 1.",
+   "due": "2026-12-20",
+   "status": "open"
+  },
+  {
+   "id": "I-01",
+   "type": "Issue",
+   "title": "Materials mock 2 load at 88.4% (target 95%)",
+   "p": 5,
+   "i": 4,
+   "owner": "SAP Data lead",
+   "action": "Root cause: missing units of measure and duplicates. Fix in source, re-load in mock 3.",
+   "due": "2026-12-20",
+   "status": "open"
+  },
+  {
+   "id": "I-02",
+   "type": "Issue",
+   "title": "3 critical defects in plant-to-warehouse flow",
+   "p": 5,
+   "i": 5,
+   "owner": "Partner functional lead (SCM)",
+   "action": "Fix-first; retest in SIT 2 by wk 23.",
+   "due": "2026-12-06",
+   "status": "open"
+  },
+  {
+   "id": "A-01",
+   "type": "Action",
+   "title": "Name a data owner for materials and BOMs",
+   "p": 0,
+   "i": 0,
+   "owner": "Customer Ops Director",
+   "action": "Closed in wk 15.",
+   "due": "2026-10-11",
+   "status": "closed"
+  },
+  {
+   "id": "D-01",
+   "type": "Decision",
+   "title": "Clean core: no modifications to S/4HANA core",
+   "p": 0,
+   "i": 0,
+   "owner": "Steering committee",
+   "action": "All gaps go to standard, key-user extension or BTP.",
+   "due": "2026-08-09",
+   "status": "closed"
+  },
+  {
+   "id": "D-02",
+   "type": "Decision",
+   "title": "Go-live strategy: big bang, all sites, one weekend",
+   "p": 0,
+   "i": 0,
+   "owner": "Steering committee",
+   "action": "Approved at Q2 gate.",
+   "due": "2026-09-20",
+   "status": "closed"
+  }
+ ],
+ "golive": [
+  {
+   "c": "Critical defects open",
+   "target": "0",
+   "now": "3",
+   "ok": false
+  },
+  {
+   "c": "High defects open",
+   "target": "≤ 5 with workaround",
+   "now": "14",
+   "ok": false
+  },
+  {
+   "c": "UAT pass rate",
+   "target": "≥ 95%",
+   "now": "not started",
+   "ok": false
+  },
+  {
+   "c": "Data load success (dress rehearsal)",
+   "target": "≥ 98%",
+   "now": "92.6% (mock 2)",
+   "ok": false
+  },
+  {
+   "c": "Cutover plan rehearsed",
+   "target": "2 rehearsals",
+   "now": "0 of 2",
+   "ok": false
+  },
+  {
+   "c": "End users trained",
+   "target": "≥ 90%",
+   "now": "0% (starts wk 29)",
+   "ok": false
+  },
+  {
+   "c": "Integrations tested end to end",
+   "target": "6 of 6",
+   "now": "3 of 6",
+   "ok": false
+  },
+  {
+   "c": "Security roles tested",
+   "target": "100%",
+   "now": "64%",
+   "ok": false
+  },
+  {
+   "c": "Hypercare team & support model",
+   "target": "signed",
+   "now": "drafted",
+   "ok": false
+  },
+  {
+   "c": "Business sign-off per process",
+   "target": "4 of 4",
+   "now": "0 of 4",
+   "ok": false
+  }
+ ],
+ "value": [
+  {
+   "kpi": "Days to close the books",
+   "base": 9,
+   "target": 5,
+   "unit": "days",
+   "better": "down"
+  },
+  {
+   "kpi": "Invoice first-time match",
+   "base": 61,
+   "target": 85,
+   "unit": "%",
+   "better": "up"
+  },
+  {
+   "kpi": "Purchase order cycle time",
+   "base": 6.5,
+   "target": 3,
+   "unit": "days",
+   "better": "down"
+  },
+  {
+   "kpi": "On-time in-full deliveries (OTIF)",
+   "base": 82,
+   "target": 93,
+   "unit": "%",
+   "better": "up"
+  },
+  {
+   "kpi": "Expired stock write-off",
+   "base": 1.9,
+   "target": 0.8,
+   "unit": "% of sales",
+   "better": "down"
+  }
+ ],
+ "adoption": [
+  35,
+  58,
+  74,
+  85,
+  90,
+  93
+ ],
+ "model": {
+  "devCapacityDaysPerWeek": 14,
+  "buildDoneDays": 107,
+  "testExecPerWeek": 46,
+  "testExecPerTester": 11,
+  "uatWeeks": 4,
+  "deployWeeks": 6,
+  "defectInflow": 16,
+  "defectClosure": 15,
+  "defectClosurePerTester": 1.5,
+  "mock3Weeks": 3
+ },
+ "parties": {
+  "SAP": "SAP Services (project management, architecture, data, testing)",
+  "Partner": "Implementation partner (fictional) · configuration and extension build",
+  "Customer": "Rimal Foods · process owners, key users, IT, change"
+ },
+ "resources": [
+  {
+   "role": "Project manager",
+   "party": "SAP",
+   "plan": 1,
+   "actual": 1,
+   "next": [
+    1,
+    1,
+    1
+   ],
+   "rate": 9.5
+  },
+  {
+   "role": "Solution architect",
+   "party": "SAP",
+   "plan": 1,
+   "actual": 1,
+   "next": [
+    1,
+    1,
+    0.5
+   ],
+   "rate": 9.0
+  },
+  {
+   "role": "Functional consultants",
+   "party": "Partner",
+   "plan": 6,
+   "actual": 5,
+   "next": [
+    6,
+    5,
+    3
+   ],
+   "rate": 6.0
+  },
+  {
+   "role": "Extension developers (BTP)",
+   "party": "Partner",
+   "plan": 3.5,
+   "actual": 3,
+   "next": [
+    3.5,
+    3.5,
+    1
+   ],
+   "rate": 5.5
+  },
+  {
+   "role": "Data migration specialists",
+   "party": "SAP",
+   "plan": 2,
+   "actual": 2,
+   "next": [
+    3,
+    3,
+    1
+   ],
+   "rate": 6.5
+  },
+  {
+   "role": "Test manager & testers",
+   "party": "SAP",
+   "plan": 3,
+   "actual": 2,
+   "next": [
+    4,
+    5,
+    2
+   ],
+   "rate": 5.0
+  },
+  {
+   "role": "Key users",
+   "party": "Customer",
+   "plan": 18,
+   "actual": 13,
+   "next": [
+    18,
+    22,
+    22
+   ],
+   "rate": 0
+  },
+  {
+   "role": "Change & training lead",
+   "party": "Customer",
+   "plan": 2,
+   "actual": 2,
+   "next": [
+    2,
+    3,
+    3
+   ],
+   "rate": 0
+  }
+ ],
+ "finance": {
+  "eac": 19.16,
+  "cpi": 0.96,
+  "months": [
+   "Jul 26",
+   "Aug 26",
+   "Sep 26",
+   "Oct 26",
+   "Nov 26",
+   "Dec 26",
+   "Jan 27",
+   "Feb 27"
+  ],
+  "budget": [
+   1.4,
+   2.07,
+   3.52,
+   3.18,
+   2.96,
+   2.84,
+   1.49,
+   0.94
+  ],
+  "actual": [
+   1.4,
+   2.07,
+   3.46,
+   2.96,
+   2.62,
+   null,
+   null,
+   null
+  ],
+  "forecast": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   3.58,
+   1.88,
+   1.19
+  ],
+  "contingency": 1.1,
+  "contingencyUsed": 0.35,
+  "changeRequests": [
+   {
+    "id": "CR-01",
+    "title": "Add van-sales mobile app (BTP)",
+    "value": 0.42,
+    "status": "approved"
+   },
+   {
+    "id": "CR-02",
+    "title": "Extra mock load (mock 3) for materials",
+    "value": 0.18,
+    "status": "proposed"
+   },
+   {
+    "id": "CR-03",
+    "title": "Two more testers for 6 weeks",
+    "value": 0.24,
+    "status": "proposed"
+   }
+  ]
+ },
+ "sprint": {
+  "name": "Sprint 6 (wk 21-22)",
+  "capacity": 64,
+  "items": [
+   {
+    "key": "RIM-212",
+    "title": "Configure FEFO picking for DC Riyadh",
+    "ws": "SCM",
+    "pts": 8,
+    "state": "Done",
+    "party": "Partner"
+   },
+   {
+    "key": "RIM-215",
+    "title": "Van-sales settlement API mapping",
+    "ws": "O2C",
+    "pts": 13,
+    "state": "In progress",
+    "party": "Partner"
+   },
+   {
+    "key": "RIM-218",
+    "title": "E-invoicing onboarding test",
+    "ws": "R2R",
+    "pts": 8,
+    "state": "In progress",
+    "party": "SAP"
+   },
+   {
+    "key": "RIM-221",
+    "title": "Fix: batch split in plant-to-DC transfer (critical)",
+    "ws": "SCM",
+    "pts": 5,
+    "state": "In progress",
+    "party": "Partner"
+   },
+   {
+    "key": "RIM-223",
+    "title": "Materials de-duplication rules",
+    "ws": "DM",
+    "pts": 8,
+    "state": "Blocked",
+    "party": "Customer"
+   },
+   {
+    "key": "RIM-224",
+    "title": "Bilingual PO form template",
+    "ws": "P2P",
+    "pts": 3,
+    "state": "Done",
+    "party": "Partner"
+   },
+   {
+    "key": "RIM-226",
+    "title": "Role design: warehouse supervisor",
+    "ws": "SCM",
+    "pts": 5,
+    "state": "To do",
+    "party": "SAP"
+   },
+   {
+    "key": "RIM-229",
+    "title": "Daily sales flash (key-user query)",
+    "ws": "O2C",
+    "pts": 3,
+    "state": "Done",
+    "party": "Customer"
+   },
+   {
+    "key": "RIM-230",
+    "title": "SIT 2 scripts: procure to pay",
+    "ws": "P2P",
+    "pts": 5,
+    "state": "Done",
+    "party": "SAP"
+   },
+   {
+    "key": "RIM-233",
+    "title": "Scanner API proof of concept",
+    "ws": "SCM",
+    "pts": 8,
+    "state": "To do",
+    "party": "Partner"
+   }
+  ],
+  "velocity": [
+   38,
+   44,
+   47,
+   45,
+   49
+  ]
+ },
+ "weekDates": [
+  "2026-07-05",
+  "2026-07-12",
+  "2026-07-19",
+  "2026-07-26",
+  "2026-08-02",
+  "2026-08-09",
+  "2026-08-16",
+  "2026-08-23",
+  "2026-08-30",
+  "2026-09-06",
+  "2026-09-13",
+  "2026-09-20",
+  "2026-09-27",
+  "2026-10-04",
+  "2026-10-11",
+  "2026-10-18",
+  "2026-10-25",
+  "2026-11-01",
+  "2026-11-08",
+  "2026-11-15",
+  "2026-11-22",
+  "2026-11-29",
+  "2026-12-06",
+  "2026-12-13",
+  "2026-12-20",
+  "2026-12-27",
+  "2027-01-03",
+  "2027-01-10",
+  "2027-01-17",
+  "2027-01-24",
+  "2027-01-31",
+  "2027-02-07",
+  "2027-02-14",
+  "2027-02-21",
+  "2027-02-28",
+  "2027-03-07",
+  "2027-03-14",
+  "2027-03-21",
+  "2027-03-28",
+  "2027-04-04"
+ ]
+};
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const P = D.project, SW = P.statusWeek, GL = P.goLiveWeek;
+const fmt = (n, d = 1) => Number(n).toFixed(d);
+const fmtDate = w => { const d = new Date(D.weekDates[Math.min(Math.max(w,1),D.weekDates.length)-1] || D.weekDates[0]); if (w > D.weekDates.length) d.setDate(d.getDate() + 7 * (w - D.weekDates.length)); return d.toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric'}); };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- state shared across pages ---------- */
+const openGaps = D.backlog.filter(r => r.res === 'open');
+const S = { testers: 0, triage: false, mock3: true, dec: Object.fromEntries(openGaps.map(r => [r.id, 'build'])) };
+const RECOMMENDED = ['O2C-10', 'SCM-11', 'P2P-11', 'SCM-14']; // filled properly below
+function recommendedIds() { return [...openGaps].sort((a, b) => b.days - a.days).slice(0, 4).map(r => r.id); }
+
+/* ---------- model ---------- */
+function model(st = S) {
+  const M = D.model;
+  const builtGaps = D.backlog.filter(r => r.res === 'btp' || r.res === 'keyuser').reduce((a, r) => a + r.days, 0);
+  const openBuild = openGaps.filter(r => st.dec[r.id] === 'build').reduce((a, r) => a + r.days, 0);
+  const savedDays = openGaps.filter(r => st.dec[r.id] === 'standard').reduce((a, r) => a + r.days, 0);
+  const remBuild = Math.max(0, builtGaps + openBuild - M.buildDoneDays);
+  const buildEnd = SW + remBuild / M.devCapacityDaysPerWeek;
+  const sit2 = D.testing.cycles[2], sitLeft = sit2.cases - sit2.executed;
+  const sitExecEnd = SW + sitLeft / (M.testExecPerWeek + M.testExecPerTester * st.testers);
+  const sitEnd = Math.max(sitExecEnd, buildEnd + 0.5);
+  let open = Object.values(D.testing.defectsOpen).reduce((a, b) => a + b, 0), defectReady = null; const burn = [[SW, open]];
+  for (let w = SW + 1; w < SW + 30; w++) {
+    const inflow = Math.max(4, M.defectInflow - 2 * (w - SW));
+    const close = M.defectClosure + M.defectClosurePerTester * st.testers + (st.triage ? 3 : 0);
+    open = Math.max(0, open + inflow - close); burn.push([w, open]);
+    if (defectReady === null && open <= 25) defectReady = w;
+  }
+  const uatStart = sitEnd, uatEnd = Math.max(sitEnd + M.uatWeeks - 1, defectReady);
+  const dataReady = st.mock3 ? SW + M.mock3Weeks : SW;
+  const dataQ = st.mock3 ? 98.6 : 92.6;
+  const goLive = Math.ceil(Math.max(uatEnd, dataReady)) + M.deployWeeks;
+  const late = goLive - GL;
+  const testerCost = st.testers * 30 * 0.004, mock3Cost = st.mock3 ? 0.18 : 0, triageCost = st.triage ? 0.05 : 0;
+  const saved = savedDays * 0.0055, delayCost = Math.max(0, late) * 0.45;
+  const eac = D.finance.eac + testerCost + mock3Cost + triageCost - saved + delayCost;
+  const risk = !st.mock3 ? 'r' : late > 1 ? 'r' : late > 0 ? 'a' : 'g';
+  return { remBuild, buildEnd, sitExecEnd, sitEnd, uatStart, uatEnd, defectReady, burn, dataReady, dataQ, goLive, late, testerCost, mock3Cost, triageCost, saved, savedDays, delayCost, eac, risk };
+}
+
+/* ---------- svg helpers ---------- */
+function lineChart({ series, xs, w = 560, h = 230, yMax, yFmt = v => Math.round(v), xLabel = x => x, mark }) {
+  const L = 38, R = 12, T = 12, B = 26, iw = w - L - R, ih = h - T - B;
+  const n = xs.length, maxY = yMax || Math.max(...series.flatMap(s => s.data.filter(v => v != null))) * 1.1;
+  const X = i => L + (n === 1 ? 0 : i * iw / (n - 1)), Y = v => T + ih - v / maxY * ih;
+  let g = `<svg viewBox="0 0 ${w} ${h}" width="100%" role="img">`;
+  for (let k = 0; k <= 4; k++) { const v = maxY * k / 4; g += `<line x1="${L}" x2="${w - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#E1E7EE"/><text x="${L - 6}" y="${Y(v) + 4}" font-size="10" text-anchor="end" fill="#6C7D8E">${yFmt(v)}</text>`; }
+  const step = Math.ceil(n / 9);
+  xs.forEach((x, i) => { if (i % step === 0 || i === n - 1) g += `<text x="${X(i)}" y="${h - 8}" font-size="10" text-anchor="middle" fill="#6C7D8E">${xLabel(x)}</text>`; });
+  if (mark != null) { const i = xs.indexOf(mark); if (i >= 0) g += `<line x1="${X(i)}" x2="${X(i)}" y1="${T}" y2="${T + ih}" stroke="#0B1B2B" stroke-dasharray="3 3"/><text x="${X(i) + 4}" y="${T + 10}" font-size="10" fill="#0B1B2B">today</text>`; }
+  series.forEach(s => {
+    const pts = s.data.map((v, i) => v == null ? null : `${X(i)},${Y(v)}`).filter(Boolean);
+    if (s.area) g += `<polygon points="${X(0)},${Y(0)} ${pts.join(' ')} ${X(s.data.filter(v => v != null).length - 1)},${Y(0)}" fill="${s.color}" opacity=".08"/>`;
+    g += `<polyline points="${pts.join(' ')}" fill="none" stroke="${s.color}" stroke-width="${s.width || 2.2}" ${s.dash ? 'stroke-dasharray="5 4"' : ''} stroke-linejoin="round" stroke-linecap="round"/>`;
+  });
+  return g + '</svg>';
+}
+function barChart({ groups, labels, colors, w = 560, h = 230, yFmt = v => Math.round(v), maxY }) {
+  const L = 34, R = 10, T = 10, B = 26, iw = w - L - R, ih = h - T - B, n = labels.length, k = groups.length;
+  maxY = maxY || Math.max(...groups.flat().filter(v => v != null)) * 1.15;
+  const bw = iw / n, Y = v => T + ih - v / maxY * ih;
+  let g = `<svg viewBox="0 0 ${w} ${h}" width="100%">`;
+  for (let j = 0; j <= 4; j++) { const v = maxY * j / 4; g += `<line x1="${L}" x2="${w - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#E1E7EE"/><text x="${L - 5}" y="${Y(v) + 4}" font-size="10" text-anchor="end" fill="#6C7D8E">${yFmt(v)}</text>`; }
+  labels.forEach((lb, i) => {
+    const inner = bw * 0.72, each = inner / k;
+    groups.forEach((gr, gi) => { const v = gr[i]; if (v == null) return; const x = L + i * bw + (bw - inner) / 2 + gi * each; g += `<rect x="${x}" y="${Y(v)}" width="${each - 2}" height="${T + ih - Y(v)}" rx="3" fill="${colors[gi]}"/>`; });
+    g += `<text x="${L + i * bw + bw / 2}" y="${h - 8}" font-size="10" text-anchor="middle" fill="#6C7D8E">${lb}</text>`;
+  });
+  return g + '</svg>';
+}
+function donut(parts, size = 180) {
+  const tot = parts.reduce((a, p) => a + p.v, 0), r = 70, c = 2 * Math.PI * r; let off = 0;
+  let g = `<svg viewBox="0 0 ${size} ${size}" width="${size}" style="display:block;margin:0 auto"><g transform="rotate(-90 ${size / 2} ${size / 2})">`;
+  parts.forEach(p => { const len = p.v / tot * c; g += `<circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="${p.c}" stroke-width="22" stroke-dasharray="${len} ${c - len}" stroke-dashoffset="${-off}"/>`; off += len; });
+  return g + `</g><text x="${size / 2}" y="${size / 2 - 2}" text-anchor="middle" font-size="26" font-weight="800" fill="#0B1B2B">${tot}</text><text x="${size / 2}" y="${size / 2 + 16}" text-anchor="middle" font-size="11" fill="#6C7D8E">gaps</text></svg>`;
+}
+const ragPill = r => ({ G: '<span class="pill p-g">On track</span>', A: '<span class="pill p-a">At risk</span>', R: '<span class="pill p-r">Off track</span>' }[r]);
+const partyPill = p => `<span class="pill ${p === 'SAP' ? 'p-b' : p === 'Partner' ? 'p-v' : 'p-n'}">${p}</span>`;
+const kpi = (l, v, d, cls = '') => `<div class="card kpi"><div class="l">${l}</div><div class="v ${cls}">${v}</div><div class="d">${d}</div></div>`;
+
+/* ---------- tabs ---------- */
+const TABS = [['overview', 'Overview'], ['fts', 'Fit-to-Standard'], ['sprint', 'Sprint board'], ['finance', 'Budget & EVM'], ['quality', 'Test & data'], ['golive', 'Go-live readiness'], ['whatif', 'What-if'], ['raid', 'RAID'], ['value', 'Adoption & value'], ['report', 'SteerCo report']];
+$('#tabs').innerHTML = TABS.map(([id, t], i) => `<button class="tab" data-v="${id}"><span class="n">${String(i + 1).padStart(2, '0')}</span>${t}</button>`).join('');
+function show(id) { $$('.tab').forEach(b => b.classList.toggle('on', b.dataset.v === id)); $$('.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + id)); if (history.replaceState) history.replaceState(null, '', '#' + id); window.scrollTo({ top: 0 }); }
+$$('.tab').forEach(b => b.onclick = () => show(b.dataset.v));
+
+$('#pName').textContent = P.name + ' · ' + P.customer; $('#pScope').textContent = P.scope; $('#pWeek').textContent = SW + ' · ' + fmtDate(SW);
+$$('.sw').forEach(e => e.textContent = SW); $$('.gw').forEach(e => e.textContent = GL);
+
+/* ---------- overview ---------- */
+const spi = D.evm.ev[SW - 1] / D.evm.pv[SW - 1], cpi = D.evm.ev[SW - 1] / D.evm.ac[SW - 1];
+const gaps = D.backlog.filter(r => r.cls === 'gap');
+const stdCount = D.backlog.filter(r => r.cls !== 'gap' || r.res === 'standard').length;
+const fitRate = stdCount / D.backlog.length * 100;
+function renderOverview() {
+  const m = model();
+  $('#ovKpis').innerHTML =
+    kpi('Phase', 'Realize', `Week ${SW} of ${GL} · sprint 6`) +
+    kpi('Schedule (SPI)', fmt(spi, 2), 'Below 1.0 = behind plan', spi < 0.95 ? 'warn' : 'good') +
+    kpi('Cost (CPI)', fmt(cpi, 2), `EAC SAR ${fmt(D.finance.eac, 2)}m vs BAC ${fmt(P.bac, 1)}m`, cpi < 0.97 ? 'warn' : 'good') +
+    kpi('Forecast go-live', 'Wk ' + m.goLive, (m.late > 0 ? `${m.late} wk late · ` : 'On plan · ') + fmtDate(m.goLive), m.late > 1 ? 'bad' : m.late > 0 ? 'warn' : 'good') +
+    kpi('Standard fit', fmt(fitRate, 0) + '%', `${D.backlog.length} requirements · clean core 100%`, 'good') +
+    kpi('Critical defects', D.testing.defectsOpen.Critical, `${D.testing.defectsOpen.High} high · go-live needs 0`, 'bad');
+  $('#ovPhases').innerHTML = D.phases.map(p => {
+    const st = SW > p.to ? 'done' : SW >= p.from ? 'now' : '';
+    const q = D.qgates.find(g => g.week === p.to);
+    const qp = q ? `<span class="gate pill ${q.status === 'passed' ? 'p-g' : q.status === 'conditional' ? 'p-a' : q.status === 'at-risk' ? 'p-r' : 'p-n'}" title="${esc(q.note)}">${q.gate.split(' ')[0]}</span>` : '';
+    return `<div class="ph ${st}">${qp}<b>${p.name}</b><small>${p.from < 1 ? 'pre-project' : 'wk ' + p.from + '–' + p.to}</small><span>${p.note}</span></div>`;
+  }).join('');
+  $('#ovWs').innerHTML = `<table>${D.workstreams.map(w => `<tr><td style="width:42%"><b>${w.name}</b><br><span style="color:var(--mute);font-size:12px">${w.lead}</span></td><td style="width:38%;padding-top:16px"><div class="bar"><i style="width:${w.progress}%;background:${w.rag === 'G' ? 'var(--teal)' : w.rag === 'A' ? 'var(--amber)' : 'var(--red)'}"></i><b style="left:${w.plan}%"></b></div><span style="font-size:11.5px;color:var(--mute)">${w.progress}% done · plan ${w.plan}%</span></td><td>${ragPill(w.rag)}</td></tr>`).join('')}</table>`;
+  const open = openGaps.filter(r => S.dec[r.id] === 'build').length;
+  $('#ovDec').innerHTML = `
+   <div class="dec"><span><b>1. Close ${openGaps.length} open design decisions</b><br><span style="color:var(--mute)">Standard first. ${open} still set to build.</span></span><span class="pill p-r">by wk 23</span></div>
+   <div class="dec"><span><b>2. Approve CR-02 (mock 3) and CR-03 (testers)</b><br><span style="color:var(--mute)">SAR ${fmt(D.finance.changeRequests[1].value + D.finance.changeRequests[2].value, 2)}m from contingency</span></span><span class="pill p-a">by wk 23</span></div>
+   <div class="dec"><span><b>3. Protect key-user time for UAT</b><br><span style="color:var(--mute)">13 of 18 key users available today</span></span><span class="pill p-a">by wk 24</span></div>
+   <button class="btn" style="margin-top:12px" onclick="show('whatif')">Test the options in What-if →</button>`;
+  const risks = D.raid.filter(r => r.status === 'open').sort((a, b) => b.p * b.i - a.p * a.i).slice(0, 5);
+  $('#ovRisks').innerHTML = `<table>${risks.map(r => `<tr><td class="mono">${r.id}</td><td>${esc(r.title)}<br><span style="color:var(--mute);font-size:12px">${esc(r.owner)}</span></td><td><span class="pill ${r.p * r.i >= 16 ? 'p-r' : 'p-a'}">${r.p * r.i}</span></td></tr>`).join('')}</table>`;
+  const cnt = p => D.resources.filter(r => r.party === p).reduce((a, r) => a + r.actual, 0);
+  $('#ovParties').innerHTML = `<table>${Object.entries(D.parties).map(([k, v]) => `<tr><td>${partyPill(k)}</td><td>${v}</td><td class="mono" style="white-space:nowrap">${cnt(k)} FTE</td></tr>`).join('')}</table><p class="note">One plan, one RAID log and one weekly report for all three parties. Governance: weekly project board, monthly steering committee, quality gate at the end of each phase.</p>`;
+}
+
+/* ---------- fit-to-standard ---------- */
+const RES = { standard: ['Adopted standard', '#0E9F8A', 'p-g'], keyuser: ['Key-user extension', '#0A6ED1', 'p-b'], btp: ['BTP side-by-side', '#6D5BD0', 'p-v'], phase2: ['Deferred to phase 2', '#9AAABB', 'p-n'], open: ['Decision pending', '#D0384E', 'p-r'] };
+const AREAS = { R2R: 'Record to Report', P2P: 'Procure to Pay', O2C: 'Order to Cash', SCM: 'Plan to Fulfil' };
+const WR = { W: 'Workflow', R: 'Report', I: 'Interface', C: 'Conversion', E: 'Enhancement', F: 'Form' };
+let ftsF = { area: 'all', cls: 'all', q: '' };
+function resOf(r) { return r.res === 'open' ? (S.dec[r.id] === 'standard' ? 'standard' : 'open') : r.res; }
+function renderFts() {
+  const cur = gaps.map(resOf), still = cur.filter(x => x === 'open').length;
+  const std = D.backlog.filter(r => r.cls !== 'gap' || resOf(r) === 'standard').length;
+  $('#ftsKpis').innerHTML = kpi('Requirements', D.backlog.length, 'From 24 Fit-to-Standard workshops') +
+    kpi('Covered by standard', fmt(std / D.backlog.length * 100, 0) + '%', `${D.backlog.filter(r => r.cls === 'fit').length} fit as-is · ${D.backlog.filter(r => r.cls === 'config').length} by configuration`, 'good') +
+    kpi('Clean core', '100%', 'No modification of S/4HANA core', 'good') +
+    kpi('Open decisions', still, still ? 'Delays the extension build' : 'All decided', still ? 'bad' : 'good');
+  const parts = Object.keys(RES).map(k => ({ v: cur.filter(x => x === k).length, c: RES[k][1], k })).filter(p => p.v);
+  $('#ftsDonut').innerHTML = donut(parts);
+  $('#ftsLegend').innerHTML = parts.map(p => `<span><i style="background:${p.c}"></i>${RES[p.k][0]} · ${p.v}</span>`).join('');
+  const chips = (key, opts) => opts.map(([v, t]) => `<button class="chip ${ftsF[key] === v ? 'on' : ''}" data-k="${key}" data-v="${v}">${t}</button>`).join(' ');
+  $('#ftsArea').innerHTML = chips('area', [['all', 'All areas'], ...Object.entries(AREAS)]);
+  $('#ftsCls').innerHTML = chips('cls', [['all', 'All'], ['fit', 'Fit'], ['config', 'Config'], ['gap', 'Gap']]);
+  $$('#v-fts .chip').forEach(c => c.onclick = () => { ftsF[c.dataset.k] = c.dataset.v; renderFts(); });
+  const rows = D.backlog.filter(r => (ftsF.area === 'all' || r.area === ftsF.area) && (ftsF.cls === 'all' || r.cls === ftsF.cls) && (!ftsF.q || (r.title + r.note).toLowerCase().includes(ftsF.q)));
+  $('#ftsCount').textContent = rows.length + ' shown';
+  $('#ftsTable').innerHTML = `<tr><th>ID</th><th>Requirement</th><th>Fit</th><th>Type</th><th>Resolution</th><th>Effort</th></tr>` + rows.map(r => {
+    const cls = r.cls === 'fit' ? '<span class="pill p-g">Fit</span>' : r.cls === 'config' ? '<span class="pill p-b">Config</span>' : '<span class="pill p-r">Gap</span>';
+    let res = '';
+    if (r.cls === 'gap') {
+      if (r.res === 'open') res = `<div class="seg" data-id="${r.id}"><button class="${S.dec[r.id] === 'build' ? 'on' : ''}" data-d="build">Build</button><button class="${S.dec[r.id] === 'standard' ? 'on' : ''}" data-d="standard">Standard</button></div>`;
+      else { const x = RES[r.res]; res = `<span class="pill ${x[2]}">${x[0]}</span>`; }
+    } else res = '<span style="color:var(--mute)">Standard process</span>';
+    return `<tr><td class="mono">${r.id}</td><td><b>${esc(r.title)}</b>${r.note ? `<br><span style="color:var(--mute);font-size:12px">${esc(r.note)}</span>` : ''}</td><td>${cls}</td><td>${r.wricef ? WR[r.wricef] : ''}</td><td>${res}</td><td class="mono">${r.days ? (r.res === 'open' && S.dec[r.id] === 'standard' ? '<s>' + r.days + 'd</s>' : r.days + 'd') : ''}</td></tr>`;
+  }).join('');
+  $$('#ftsTable .seg button').forEach(b => b.onclick = () => { S.dec[b.parentNode.dataset.id] = b.dataset.d; renderAll(); });
+}
+$('#ftsQ').oninput = e => { ftsF.q = e.target.value.toLowerCase(); renderFts(); };
+
+/* ---------- sprint ---------- */
+function renderSprint() {
+  const it = D.sprint.items, sum = st => it.filter(i => st.includes(i.state)).reduce((a, i) => a + i.pts, 0);
+  const total = sum(['Done', 'In progress', 'To do', 'Blocked']), vel = D.sprint.velocity, avg = vel.slice(-3).reduce((a, b) => a + b) / 3;
+  $('#spKpis').innerHTML = kpi('Committed', total + ' pts', `Capacity ${D.sprint.capacity} pts`) + kpi('Done', sum(['Done']) + ' pts', fmt(sum(['Done']) / total * 100, 0) + '% of sprint', 'good') +
+    kpi('Blocked', sum(['Blocked']) + ' pts', it.filter(i => i.state === 'Blocked').map(i => i.key).join(', ') + ' · owner: customer', 'bad') + kpi('Avg velocity', fmt(avg, 0) + ' pts', 'Last 3 sprints');
+  $('#spName').innerHTML = D.sprint.name + ' <small>multi-party board</small>';
+  $('#spBoard').innerHTML = ['To do', 'In progress', 'Blocked', 'Done'].map(c => `<div class="col"><h4>${c}<span>${sum([c])} pts</span></h4>${it.filter(i => i.state === c).map(i => `<div class="tk ${c === 'Blocked' ? 'blocked' : ''}"><div class="k">${i.key}</div>${esc(i.title)}<div class="m"><span class="pill p-n">${i.ws}</span>${partyPill(i.party)}<span class="mono" style="margin-left:auto">${i.pts}</span></div></div>`).join('')}</div>`).join('');
+  $('#spVel').innerHTML = barChart({ groups: [vel], labels: vel.map((_, i) => 'S' + (i + 1)), colors: ['#0A6ED1'], h: 200 });
+}
+
+/* ---------- finance ---------- */
+function renderFinance() {
+  const F = D.finance, ev = D.evm.ev[SW - 1], pv = D.evm.pv[SW - 1], ac = D.evm.ac[SW - 1];
+  $('#fBac').textContent = fmt(P.bac, 1);
+  $('#fKpis').innerHTML = kpi('Planned value', fmt(pv, 2), 'SAR m to week ' + SW) + kpi('Earned value', fmt(ev, 2), 'SAR m of work done') + kpi('Actual cost', fmt(ac, 2), 'SAR m spent') +
+    kpi('SPI / CPI', fmt(spi, 2) + ' / ' + fmt(cpi, 2), 'Schedule / cost index', 'warn') + kpi('EAC', fmt(F.eac, 2), `SAR m · BAC ÷ CPI · +${fmt(F.eac - P.bac, 2)}m`, 'warn') +
+    kpi('Contingency left', fmt(F.contingency - F.contingencyUsed, 2), `SAR m of ${fmt(F.contingency, 1)}m`);
+  const xs = D.evm.pv.map((_, i) => i + 1);
+  $('#fCurve').innerHTML = lineChart({ xs, series: [{ data: D.evm.pv, color: '#9AAABB', dash: 1 }, { data: D.evm.ev, color: '#0A6ED1', area: 1 }, { data: D.evm.ac, color: '#D0384E' }], yFmt: v => fmt(v, 0), xLabel: x => 'w' + x, mark: SW });
+  $('#fMonths').innerHTML = barChart({ groups: [F.budget, F.actual, F.forecast], labels: F.months, colors: ['#C9D6E3', '#0B1B2B', '#D98A0B'], yFmt: v => fmt(v, 1) });
+  $('#fRes').innerHTML = `<tr><th>Role</th><th>Party</th><th>Plan</th><th>Actual</th><th>Next 3 months</th></tr>` + D.resources.map(r => `<tr><td>${r.role}</td><td>${partyPill(r.party)}</td><td class="mono">${r.plan}</td><td class="mono ${r.actual < r.plan ? 'bad' : ''}">${r.actual}</td><td class="mono">${r.next.join(' → ')}</td></tr>`).join('');
+  $('#fCr').innerHTML = `<div style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;font-size:13px"><span>Used SAR ${fmt(F.contingencyUsed, 2)}m</span><span>Left ${fmt(F.contingency - F.contingencyUsed, 2)}m</span></div><div class="bar" style="height:12px"><i style="width:${F.contingencyUsed / F.contingency * 100}%;background:var(--amber)"></i></div></div>
+   <table><tr><th>CR</th><th>Change</th><th>SAR m</th><th>Status</th></tr>${F.changeRequests.map(c => `<tr><td class="mono">${c.id}</td><td>${c.title}</td><td class="mono">${fmt(c.value, 2)}</td><td><span class="pill ${c.status === 'approved' ? 'p-g' : 'p-a'}">${c.status}</span></td></tr>`).join('')}</table>
+   <p class="note">If CR-02 and CR-03 are approved, contingency left is SAR ${fmt(F.contingency - F.contingencyUsed - 0.42, 2)}m for the last 12 weeks. A 3-week delay would cost about SAR 1.35m in team run-rate, more than the contingency.</p>`;
+}
+
+/* ---------- quality ---------- */
+function renderQuality() {
+  const T = D.testing, cyc = T.cycles[2], dOpen = Object.values(T.defectsOpen).reduce((a, b) => a + b, 0);
+  const avgM2 = D.datamig.reduce((a, d) => a + d.m2 * d.records, 0) / D.datamig.reduce((a, d) => a + d.records, 0);
+  $('#qKpis').innerHTML = kpi('SIT 2 executed', fmt(cyc.executed / cyc.cases * 100, 0) + '%', `${cyc.executed} of ${cyc.cases} cases`) + kpi('SIT 2 pass rate', fmt(cyc.passed / cyc.executed * 100, 0) + '%', 'Exit needs ≥ 95%', 'warn') +
+    kpi('Open defects', dOpen, `${T.defectsOpen.Critical} critical · ${T.defectsOpen.High} high`, 'bad') + kpi('Data quality (mock 2)', fmt(avgM2, 1) + '%', 'Weighted by records · target 95%', 'bad');
+  $('#qCycles').innerHTML = `<table><tr><th>Cycle</th><th>Executed</th><th>Pass rate</th><th>Status</th></tr>${T.cycles.map(c => `<tr><td><b>${c.name}</b></td><td style="min-width:150px"><div class="bar"><i style="width:${c.executed / c.cases * 100}%;background:var(--pri)"></i></div><span class="mono">${c.executed}/${c.cases}</span></td><td class="mono">${c.executed ? fmt(c.passed / c.executed * 100, 0) + '%' : '–'}</td><td><span class="pill ${c.status === 'done' ? 'p-g' : c.status === 'running' ? 'p-b' : 'p-n'}">${c.status}</span></td></tr>`).join('')}</table>
+   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">${Object.entries(T.defectsOpen).map(([k, v]) => `<span class="pill ${k === 'Critical' ? 'p-r' : k === 'High' ? 'p-a' : 'p-n'}">${k}: ${v}</span>`).join('')}</div>`;
+  const xs = T.inflow.map((_, i) => i + 1).slice(13);
+  $('#qDef').innerHTML = barChart({ groups: [T.inflow.slice(13), T.closed.slice(13)], labels: xs.map(x => 'w' + x), colors: ['#D0384E', '#0E9F8A'] }) + `<p class="note">More defects found than closed for 8 weeks in a row. Open defects keep growing until closure beats inflow.</p>`;
+  $('#qData').innerHTML = `<tr><th>Object</th><th>Records</th><th>Mock 1</th><th>Mock 2</th><th style="min-width:160px">vs 95% target</th><th>Data owner</th></tr>` + D.datamig.map(d => `<tr><td><b>${d.obj}</b></td><td class="mono">${d.records.toLocaleString()}</td><td class="mono">${fmt(d.m1, 1)}%</td><td class="mono ${d.m2 >= 95 ? 'good' : d.m2 >= 90 ? 'warn' : 'bad'}">${fmt(d.m2, 1)}%</td><td><div class="bar"><i style="width:${(d.m2 - 80) / 20 * 100}%;background:${d.m2 >= 95 ? 'var(--teal)' : d.m2 >= 90 ? 'var(--amber)' : 'var(--red)'}"></i><b style="left:75%"></b></div></td><td style="font-size:12.5px">${d.owner}</td></tr>`).join('');
+}
+
+/* ---------- go-live ---------- */
+function renderGolive() {
+  const m = model(), ok = D.golive.filter(g => g.ok).length;
+  const forecastOk = [true, m.late <= 0, true, S.mock3, true, true, true, true, true, true];
+  const fOk = forecastOk.filter(Boolean).length;
+  $('#glScore').innerHTML = `<div style="display:flex;gap:24px;align-items:flex-end;flex-wrap:wrap"><div><div class="big bad">${ok}/${D.golive.length}</div><div class="note">criteria met today</div></div><div><div class="big ${fOk === 10 ? 'good' : 'warn'}">${fOk}/10</div><div class="note">forecast met by week ${GL} with the chosen plan</div></div></div>
+   <p style="margin:14px 0 0;color:var(--ink2)">${fOk === 10 ? 'With the chosen plan, all criteria can be met by the planned Go / No-Go. Keep the gate date.' : `With the current plan, ${10 - fOk} criteria are forecast to fail at week ${GL}. Either recover (see What-if) or move the gate to week ${m.goLive}.`}</p>
+   <button class="btn" style="margin-top:12px" onclick="show('whatif')">Open What-if →</button>`;
+  $('#glTable').innerHTML = `<tr><th>Criterion</th><th>Target</th><th>Today</th><th>By wk ${GL}</th></tr>` + D.golive.map((g, i) => `<tr><td><b>${g.c}</b></td><td>${g.target}</td><td class="bad">${g.now}</td><td>${forecastOk[i] ? '<span class="pill p-g">on track</span>' : '<span class="pill p-r">at risk</span>'}</td></tr>`).join('');
+  const rows = [['End-user training', 29, 32, '#0A6ED1'], ['Dress rehearsal 1 & 2', 30, 32, '#6D5BD0'], ['Business sign-off', 33, 33, '#0E9F8A'], ['Go / No-Go (Q4)', 33, 33, '#D0384E'], ['Cutover weekend', 34, 34, '#0B1B2B'], ['Hypercare', 35, 40, '#D98A0B']];
+  const w = 900, L = 170, iw = w - L - 20, X = wk => L + (wk - 29) / 12 * iw;
+  let g = `<svg viewBox="0 0 ${w} ${rows.length * 34 + 30}" width="100%">`;
+  for (let wk = 29; wk <= 41; wk++) g += `<line x1="${X(wk)}" x2="${X(wk)}" y1="0" y2="${rows.length * 34}" stroke="#EEF3F7"/>${wk <= 40 ? `<text x="${X(wk) + iw / 24}" y="${rows.length * 34 + 18}" font-size="10" text-anchor="middle" fill="#6C7D8E">w${wk}</text>` : ''}`;
+  rows.forEach(([n, a, b, c], i) => { g += `<text x="0" y="${i * 34 + 21}" font-size="12.5" fill="#0B1B2B">${n}</text><rect x="${X(a)}" y="${i * 34 + 8}" width="${Math.max(X(b + 1) - X(a), 8)}" height="18" rx="5" fill="${c}"/>`; });
+  $('#glPlan').innerHTML = g + '</svg><p class="note">Hypercare: 6 weeks, daily defect calls with the customer, weekly adoption review, then handover to the support team at the Q5 gate.</p>';
+}
+
+/* ---------- what-if ---------- */
+function renderWhatif() {
+  const m = model();
+  $('#wT').value = S.testers; $('#wTv').textContent = '+' + S.testers; $('#wTri').checked = S.triage; $('#wM3').checked = S.mock3;
+  $('#wDec').innerHTML = openGaps.map(r => `<div class="dec"><span>${esc(r.title)}<br><span class="mono" style="color:var(--mute)">${r.id} · ${r.days} dev-days</span></span><div class="seg" data-id="${r.id}"><button class="${S.dec[r.id] === 'build' ? 'on' : ''}" data-d="build">Build</button><button class="${S.dec[r.id] === 'standard' ? 'on' : ''}" data-d="standard">Standard</button></div></div>`).join('');
+  $$('#wDec .seg button').forEach(b => b.onclick = () => { S.dec[b.parentNode.dataset.id] = b.dataset.d; renderAll(); });
+  const col = m.risk === 'g' ? 'good' : m.risk === 'a' ? 'warn' : 'bad';
+  $('#wOut').innerHTML = `<div class="card kpi"><div class="l">Forecast go-live</div><div class="v ${col}">Week ${m.goLive}</div><div class="d">${fmtDate(m.goLive)} · ${m.late > 0 ? m.late + ' wk late' : m.late < 0 ? -m.late + ' wk early' : 'on plan'}</div></div>
+   <div class="card kpi"><div class="l">Forecast cost (EAC)</div><div class="v">${fmt(m.eac, 2)}</div><div class="d">SAR m · BAC ${fmt(P.bac, 1)}m</div></div>
+   <div class="card kpi"><div class="l">Go / No-Go risk</div><div class="v ${col}">${m.risk === 'g' ? 'Low' : m.risk === 'a' ? 'Medium' : 'High'}</div><div class="d">${!S.mock3 ? 'Data at ' + m.dataQ + '%: fails the 98% criterion' : 'Data forecast ' + m.dataQ + '% at dress rehearsal'}</div></div>`;
+  const w = 760, L = 150, wk0 = SW, wk1 = Math.max(42, m.goLive + 2), iw = w - L - 20, X = wk => L + (wk - wk0) / (wk1 - wk0) * iw;
+  const base = { build: 23, sit: 24, uat: 28, gl: GL };
+  const rows = [['Extension build', SW, m.buildEnd, base.build, '#6D5BD0'], ['SIT 2 + fixes', SW, m.sitEnd, base.sit, '#0A6ED1'], ['Defects ≤ 25 open', SW, m.defectReady, base.uat, '#D0384E'], ['UAT', m.uatStart, m.uatEnd, base.uat, '#0E9F8A'], ['Data: mock 3', SW, m.dataReady, 25, '#D98A0B'], ['Deploy & cutover', Math.ceil(Math.max(m.uatEnd, m.dataReady)), m.goLive, base.gl, '#0B1B2B']];
+  let g = `<svg viewBox="0 0 ${w} ${rows.length * 36 + 34}" width="100%">`;
+  for (let wk = wk0; wk <= wk1; wk += 2) g += `<line x1="${X(wk)}" x2="${X(wk)}" y1="0" y2="${rows.length * 36}" stroke="#EEF3F7"/><text x="${X(wk)}" y="${rows.length * 36 + 16}" font-size="10" text-anchor="middle" fill="#6C7D8E">w${wk}</text>`;
+  g += `<line x1="${X(GL)}" x2="${X(GL)}" y1="0" y2="${rows.length * 36}" stroke="#0B1B2B" stroke-dasharray="4 3"/><text x="${X(GL) + 4}" y="${rows.length * 36 + 30}" font-size="10" fill="#0B1B2B">planned go-live w${GL}</text>`;
+  rows.forEach(([n, a, b, bl, c], i) => { if (n === 'Data: mock 3' && !S.mock3) { g += `<text x="0" y="${i * 36 + 22}" font-size="12.5" fill="#6C7D8E">${n}</text><text x="${X(SW) + 6}" y="${i * 36 + 22}" font-size="12" fill="#D0384E">skipped: data stays at 92.6%</text>`; return; } g += `<text x="0" y="${i * 36 + 22}" font-size="12.5" fill="#0B1B2B">${n}</text><rect x="${X(a)}" y="${i * 36 + 9}" width="${Math.max(X(b) - X(a), 6)}" height="18" rx="5" fill="${c}" opacity=".9"/><line x1="${X(bl)}" x2="${X(bl)}" y1="${i * 36 + 5}" y2="${i * 36 + 31}" stroke="#0B1B2B" stroke-width="2"/>`; });
+  $('#wGantt').innerHTML = g + `</svg><p class="note">Black tick = baseline finish. The longest bar decides the date: ${(() => { const c = [[m.buildEnd + 0.5 + D.model.uatWeeks - 1, 'the extension build, so extra testers alone will not help'], [m.sitExecEnd + D.model.uatWeeks - 1, 'SIT execution capacity'], [m.defectReady, 'defect closure']]; c.sort((a, b) => b[0] - a[0]); return 'the bottleneck is ' + c[0][1]; })()}.</p>`;
+  $('#wCost').innerHTML = `<table><tr><td>Extra testers (${S.testers} × 6 weeks)</td><td class="mono">+${fmt(m.testerCost, 2)}</td></tr><tr><td>Mock load 3</td><td class="mono">+${fmt(m.mock3Cost, 2)}</td></tr><tr><td>Daily triage (partner time)</td><td class="mono">+${fmt(m.triageCost, 2)}</td></tr><tr><td>Build avoided by adopting standard (${m.savedDays} dev-days)</td><td class="mono good">−${fmt(m.saved, 2)}</td></tr><tr><td><b>Cost of delay</b> (${Math.max(0, m.late)} wk × SAR 0.45m team run-rate)</td><td class="mono bad">+${fmt(m.delayCost, 2)}</td></tr><tr><td><b>Forecast at completion</b></td><td class="mono"><b>SAR ${fmt(m.eac, 2)}m</b></td></tr></table><p class="note">Figures in SAR millions. Run-rate = the full three-party team kept on for each extra week.</p>`;
+}
+$('#wT').oninput = e => { S.testers = +e.target.value; renderAll(); };
+$('#wTri').onchange = e => { S.triage = e.target.checked; renderAll(); };
+$('#wM3').onchange = e => { S.mock3 = e.target.checked; renderAll(); };
+$('#wReset').onclick = () => { S.testers = 0; S.triage = false; S.mock3 = true; openGaps.forEach(r => S.dec[r.id] = 'build'); renderAll(); };
+$('#wRec').onclick = () => { S.testers = 4; S.triage = true; S.mock3 = true; const rec = recommendedIds(); openGaps.forEach(r => S.dec[r.id] = rec.includes(r.id) ? 'standard' : 'build'); renderAll(); };
+
+/* ---------- RAID ---------- */
+let raidF = 'all';
+function renderRaid() {
+  const risks = D.raid.filter(r => r.p && r.status === 'open');
+  let h = '<div class="heat">';
+  for (let p = 5; p >= 1; p--) { h += `<div class="ax">${p}</div>`; for (let i = 1; i <= 5; i++) { const s = p * i, bg = s >= 16 ? '#F6C4CC' : s >= 9 ? '#FBE3B5' : '#D7F0EA'; h += `<div style="background:${bg}">${risks.filter(r => r.p === p && r.i === i).map(r => `<span title="${esc(r.title)}">${r.id}</span>`).join('')}</div>`; } }
+  h += '<div class="ax"></div>' + [1, 2, 3, 4, 5].map(i => `<div class="ax">${i}</div>`).join('') + '</div>';
+  $('#rHeat').innerHTML = h;
+  $('#rFilt').innerHTML = ['all', 'Risk', 'Issue', 'Action', 'Decision'].map(t => `<button class="chip ${raidF === t ? 'on' : ''}" data-t="${t}">${t === 'all' ? 'All' : t + 's'}</button>`).join('');
+  $$('#rFilt .chip').forEach(c => c.onclick = () => { raidF = c.dataset.t; renderRaid(); });
+  const ownerParty = o => o.startsWith('SAP') ? 'SAP' : o.startsWith('Partner') ? 'Partner' : 'Customer';
+  $('#rTable').innerHTML = `<tr><th>ID</th><th>Item</th><th>Score</th><th>Owner</th><th>Response / action</th><th>Due</th></tr>` + D.raid.filter(r => raidF === 'all' || r.type === raidF).map(r => `<tr><td class="mono">${r.id}</td><td><b>${esc(r.title)}</b><br><span class="pill ${r.status === 'open' ? 'p-a' : 'p-g'}">${r.type} · ${r.status}</span></td><td>${r.p ? `<span class="pill ${r.p * r.i >= 16 ? 'p-r' : r.p * r.i >= 9 ? 'p-a' : 'p-g'}">${r.p * r.i}</span>` : ''}</td><td>${partyPill(r.party || ownerParty(r.owner))}<br><span style="font-size:12px;color:var(--mute)">${esc(r.owner)}</span></td><td style="font-size:13px">${esc(r.action)}</td><td class="mono" style="white-space:nowrap">${new Date(r.due).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}</td></tr>`).join('');
+}
+
+/* ---------- value ---------- */
+function renderValue() {
+  $('#vTable').innerHTML = `<tr><th>KPI</th><th>Before</th><th>Target</th><th>Change</th></tr>` + D.value.map(v => `<tr><td><b>${v.kpi}</b></td><td class="mono">${v.base} ${v.unit}</td><td class="mono good">${v.target} ${v.unit}</td><td><span class="pill p-g">${v.better === 'down' ? '↓' : '↑'} ${fmt(Math.abs(v.target - v.base) / v.base * 100, 0)}%</span></td></tr>`).join('') + `<tr><td colspan="4" class="note">Measured monthly from go-live, reported at the Q5 gate and then by the customer success team.</td></tr>`;
+  const xs = D.adoption.map((_, i) => 'H' + (i + 1));
+  $('#vAdopt').innerHTML = lineChart({ xs, series: [{ data: D.adoption, color: '#0E9F8A', area: 1 }, { data: D.adoption.map(() => 90), color: '#0B1B2B', dash: 1, width: 1.4 }], yMax: 100, yFmt: v => fmt(v, 0) + '%' }) + '<div class="legend"><span><i style="background:#0E9F8A"></i>Planned adoption</span><span><i style="background:#0B1B2B"></i>Target 90% by hypercare week 5</span></div>';
+}
+
+/* ---------- report ---------- */
+function reportText(m) {
+  const std = openGaps.filter(r => S.dec[r.id] === 'standard'), build = openGaps.filter(r => S.dec[r.id] === 'build');
+  const status = m.late <= 0 ? 'AMBER, recoverable' : m.late === 1 ? 'AMBER' : 'RED';
+  return {
+    status, std, build, en: {
+      head: `${P.name} · Steering committee report · Week ${SW} (${fmtDate(SW)})`,
+      summary: `Overall status: ${status}. The project is in Realize, ${Math.round((1 - spi) * 100)}% behind plan (SPI ${fmt(spi, 2)}) and ${Math.round((1 / cpi - 1) * 100)}% over on cost to date (CPI ${fmt(cpi, 2)}). With the plan below, the forecast go-live is week ${m.goLive} (${fmtDate(m.goLive)}), ${m.late > 0 ? m.late + ' week(s) after' : 'in line with'} the baseline of week ${GL}.`,
+      why: [`The extension build is waiting on ${openGaps.length} open design decisions (${openGaps.reduce((a, r) => a + r.days, 0)} dev-days).`, `Defects found have exceeded defects closed for 8 weeks: ${Object.values(D.testing.defectsOpen).reduce((a, b) => a + b, 0)} open, ${D.testing.defectsOpen.Critical} critical.`, `Materials loaded at 88.4% in mock 2 against a 95% target; overall data quality 92.6%.`],
+      plan: [`Adopt standard for ${std.length ? std.map(r => r.title.toLowerCase()).join('; ') : 'none of the open items'}${build.length ? `; build ${build.length} item(s)` : ''}.`, S.testers ? `Add ${S.testers} testers for 6 weeks (CR-03).` : 'No extra testers.', S.triage ? 'Daily defect triage with the partner, critical defects fixed first.' : 'Keep the current defect process.', S.mock3 ? 'Run mock load 3 before the dress rehearsal (CR-02).' : 'Skip mock load 3 (data criterion will fail).'],
+      decisions: [`Confirm the standard-first decisions above by week ${SW + 1}.`, `Approve CR-02 and CR-03: SAR ${fmt(m.testerCost + m.mock3Cost, 2)}m from contingency.`, `Release key users for UAT (18 needed, 13 available).`],
+      money: `Forecast at completion SAR ${fmt(m.eac, 2)}m against a budget of SAR ${fmt(P.bac, 1)}m. ${m.late > 0 ? `This includes SAR ${fmt(m.delayCost, 2)}m for ${m.late} week(s) of delay.` : 'No delay cost is included because the date holds.'}`
+    }
+  };
+}
+function renderReport() {
+  const m = model(), R = reportText(m), E = R.en;
+  const arStd = R.std.length;
+  $('#rep').innerHTML = `<h1>${E.head}</h1><span class="pill ${R.status === 'RED' ? 'p-r' : 'p-a'}">${R.status}</span>
+   <h4>Summary</h4><p>${E.summary}</p>
+   <h4>Why we are behind</h4><ul>${E.why.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+   <h4>Recovery plan</h4><ul>${E.plan.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+   <h4>Decisions needed today</h4><ul>${E.decisions.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+   <h4>Budget</h4><p>${E.money}</p>
+   <div class="ar"><b>الملخص التنفيذي للإدارة العليا</b>
+    <ul><li>حالة المشروع: ${R.status === 'RED' ? 'متأخر (أحمر)' : 'تحت المراقبة (أصفر)'}. نحن في مرحلة التنفيذ (Realize) والإنجاز أقل من الخطة بنسبة ${Math.round((1 - spi) * 100)}٪.</li>
+    <li>موعد التشغيل المتوقع: الأسبوع ${m.goLive}${m.late > 0 ? `، أي بتأخير ${m.late} أسبوع عن الخطة` : '، حسب الخطة'}.</li>
+    <li>أسباب التأخير: قرارات تصميم معلّقة، وارتفاع عدد الأخطاء المفتوحة في الاختبارات، وجودة بيانات المواد أقل من المستهدف.</li>
+    <li>خطة المعالجة: اعتماد الحل القياسي في ${arStd} متطلبات بدل التطوير${S.testers ? `، وإضافة ${S.testers} مختبرين` : ''}${S.mock3 ? '، وتنفيذ تحميل تجريبي ثالث للبيانات' : ''}.</li>
+    <li>المطلوب من اللجنة اليوم: اعتماد القرارات وطلبَي التغيير بقيمة ${fmt(m.testerCost + m.mock3Cost, 2)} مليون ريال، وتفريغ المستخدمين الرئيسيين لاختبارات القبول.</li>
+    <li>التكلفة المتوقعة عند الإنجاز: ${fmt(m.eac, 2)} مليون ريال مقابل ميزانية ${fmt(P.bac, 1)} مليون ريال.</li></ul></div>`;
+  $('#aiPrompt').value = `You are helping an SAP project manager write a short email to the customer's steering committee.
+
+Write it in clear, plain English, under 180 words, then a 4-line Arabic summary for the CEO.
+Use ONLY the facts below. Do not invent numbers, names or dates. If something is missing, write [CHECK].
+
+Project: ${P.name} (${P.scope})
+Week: ${SW} of ${GL} to go-live · phase: Realize
+Status: ${R.status} · SPI ${fmt(spi, 2)} · CPI ${fmt(cpi, 2)}
+Forecast go-live: week ${m.goLive} (${fmtDate(m.goLive)}), baseline week ${GL}
+Main causes: ${E.why.join(' | ')}
+Recovery plan: ${E.plan.join(' | ')}
+Decisions needed: ${E.decisions.join(' | ')}
+Budget: ${E.money}
+
+Structure: 1) status in one sentence, 2) why, 3) plan, 4) the decisions we need and by when.`;
+  $('#aiCheck').innerHTML = ['Every number matches the cockpit (SPI, CPI, weeks, SAR).', 'No new facts, names or promises were added by the AI.', 'Each decision has an owner and a date.', 'The Arabic summary says the same thing as the English.', 'No customer-confidential data was pasted into a tool the customer has not approved.'].map(t => `<label class="check"><input type="checkbox"> ${t}</label>`).join('');
+}
+$('#rCopy').onclick = () => { navigator.clipboard && navigator.clipboard.writeText($('#rep').innerText); $('#rCopy').textContent = 'Copied ✓'; setTimeout(() => $('#rCopy').textContent = 'Copy text', 1500); };
+$('#aiCopy').onclick = () => { navigator.clipboard && navigator.clipboard.writeText($('#aiPrompt').value); $('#aiCopy').textContent = 'Copied ✓'; setTimeout(() => $('#aiCopy').textContent = 'Copy prompt', 1500); };
+
+function renderAll() { renderOverview(); renderFts(); renderGolive(); renderWhatif(); renderReport(); }
+renderAll(); renderSprint(); renderFinance(); renderQuality(); renderRaid(); renderValue();
+const start = (location.hash || '#overview').slice(1); show(TABS.some(t => t[0] === start) ? start : 'overview');
+window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (TABS.some(t => t[0] === h)) show(h); });
+if (new URLSearchParams(location.search).get('plan') === 'recommended') $('#wRec').click();
+</script>
+</body>
+</html>
