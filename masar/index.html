@@ -171,6 +171,36 @@ footer{max-width:1320px;margin:0 auto;padding:0 22px 40px;color:var(--mute);font
 .pulse-target{animation:ptg 1.6s ease-out 2}
 @keyframes ptg{0%{box-shadow:0 0 0 0 rgba(10,110,209,.6)}100%{box-shadow:0 0 0 14px rgba(10,110,209,0)}}
 
+
+/* stakeholders */
+.pgrid{position:relative;height:340px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(90deg,transparent 49.8%,var(--line) 50%,transparent 50.2%),linear-gradient(0deg,transparent 49.7%,var(--line) 50%,transparent 50.3%)}
+.pgrid .q{position:absolute;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--mute)}
+.pgrid .sh{position:absolute;transform:translate(-50%,-50%);padding:4px 9px;border-radius:99px;font-size:11.5px;font-weight:600;white-space:nowrap;cursor:pointer;border:1px solid transparent;transition:transform .15s}
+.pgrid .sh:hover,.pgrid .sh.sel{transform:translate(-50%,-50%) scale(1.08);border-color:var(--ink)}
+.raci td.c{text-align:center;font-family:var(--mono);font-weight:700}
+.r-R{background:#E6F1FC;color:#0857A6}.r-A{background:#0B1B2B;color:#fff}.r-C{background:#FDF2DE;color:#965E05}.r-I{background:var(--soft);color:var(--mute)}
+/* cutover */
+.cbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.clock{font-family:var(--mono);font-size:22px;font-weight:700;background:#0B1B2B;color:#7CC8FF;border-radius:10px;padding:6px 12px;min-width:210px;text-align:center}
+.cg{overflow-x:auto}
+.issue{display:flex;align-items:center;gap:8px;font-size:13px;padding:6px 0}
+.issue input{accent-color:var(--red)}
+/* ask masar */
+.askbtn{position:fixed;left:20px;bottom:20px;z-index:45;border:0;border-radius:99px;padding:11px 16px;font-weight:700;font-size:13.5px;color:#fff;background:linear-gradient(135deg,#0A6ED1,#6D5BD0);box-shadow:0 14px 30px -10px rgba(10,110,209,.7)}
+.ask{position:fixed;left:20px;bottom:76px;width:min(420px,calc(100vw - 30px));max-height:70vh;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 30px 70px -20px rgba(11,27,43,.45);z-index:46;display:none;flex-direction:column;overflow:hidden}
+.ask.on{display:flex;animation:tin .3s ease}
+.ask .hd{padding:12px 14px;background:#0B1B2B;color:#fff;display:flex;justify-content:space-between;align-items:center}
+.ask .hd small{display:block;color:#9FB3C8;font-size:11.5px}
+.ask .bd{padding:12px 14px;overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:10px}
+.msg{padding:9px 12px;border-radius:12px;font-size:13.5px;line-height:1.45;max-width:92%}
+.msg.u{align-self:flex-end;background:var(--pri);color:#fff}
+.msg.a{align-self:flex-start;background:var(--soft)}
+.msg.a a{font-weight:600}
+.ask .chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 8px}
+.ask .chips button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:4px 10px;font-size:12px;color:var(--ink2)}
+.ask form{display:flex;gap:8px;padding:10px 14px;border-top:1px solid var(--line)}
+.ask input{flex:1;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;font-size:13.5px}
+
 @media print{.top,.tabs,footer,.noprint{display:none!important}.view{display:none!important}#v-report{display:block!important}body{background:#fff}.report{border:0;padding:0}}
 </style>
 </head>
@@ -317,6 +347,37 @@ footer{max-width:1320px;margin:0 auto;padding:0 22px 40px;color:var(--mute);font
  </div>
 </section>
 
+
+<!-- STAKEHOLDERS -->
+<section class="view" id="v-people">
+ <h2>Stakeholders, RACI and communication plan</h2>
+ <p class="sub">Three parties, one plan. This page shows who has power over the project, who does what, and how often each group hears from the Project Manager.</p>
+ <div class="grid g12">
+  <div class="card"><h3>Power / interest map <small>power ↑ · interest → · click a name</small></h3><div class="pgrid" id="pGrid"></div><div id="pDetail" class="note" style="font-size:13.5px;color:var(--ink2);min-height:60px"></div></div>
+  <div class="card"><h3>RACI for key deliverables <small>R responsible · A accountable · C consulted · I informed</small></h3><div class="tw"><table class="raci" id="raci"></table></div></div>
+ </div>
+ <div class="card" style="margin-top:14px"><h3>Communication plan</h3><div class="tw"><table id="comms"></table></div></div>
+</section>
+
+<!-- CUTOVER -->
+<section class="view" id="v-cutover">
+ <h2>Cutover weekend simulator</h2>
+ <p class="sub">Go-live happens over one weekend: stop the old system, load the data, switch on interfaces, test, and open the new system for Sunday morning. Press Play to run the weekend. Add an issue to see whether the buffer holds, or whether the Project Manager has to call a rollback.</p>
+ <div class="grid g12">
+  <div class="card">
+   <h3>Run the weekend</h3>
+   <div class="cbar"><div class="clock" id="cClock">Thu 18:00</div></div>
+   <div class="btns" style="margin-bottom:12px"><button class="btn" id="cPlay">▶ Play</button><button class="btn ghost" id="cReset">Reset</button></div>
+   <div style="font-weight:600;font-size:13.5px;margin:6px 0 2px">Add an issue</div>
+   <label class="issue"><input type="checkbox" data-iss="mat"> Materials load runs 6 hours over (mock 3 skipped)</label>
+   <label class="issue"><input type="checkbox" data-iss="int"> E-invoicing interface fails first test (+5 h)</label>
+   <label class="issue"><input type="checkbox" data-iss="ku"> Key users start validation late (+3 h)</label>
+   <div id="cOut" style="margin-top:12px"></div>
+  </div>
+  <div class="card"><h3>Cutover plan <small>critical path in dark · dashed line = rollback deadline</small></h3><div class="cg" id="cGantt"></div></div>
+ </div>
+</section>
+
 <!-- VALUE -->
 <section class="view" id="v-value">
  <h2>Adoption and value</h2>
@@ -350,6 +411,8 @@ footer{max-width:1320px;margin:0 auto;padding:0 22px 40px;color:var(--mute);font
  </div>
 </section>
 </main>
+<button class="askbtn" id="askBtn">✦ Ask Masar</button>
+<div class="ask" id="ask" role="dialog" aria-label="Ask Masar"><div class="hd"><div><b>Ask Masar</b><small>Answers from this project's data · rule-based, no AI model</small></div><button class="btn ghost" id="askX" style="padding:3px 9px">×</button></div><div class="bd" id="askBd"></div><div class="chips" id="askChips"></div><form id="askF"><input id="askQ" placeholder="e.g. What is blocking go-live?" autocomplete="off"><button class="btn">Ask</button></form></div>
 <div class="tour" id="tour" role="dialog" aria-label="Start here tour"></div>
 <footer>Masar is a portfolio project by <a href="https://shahada-lmutairi.github.io/sap/">Shahad Almutairi</a>. Project Rimal, Rimal Foods Co., the partner and all figures are fictional and for illustration only. Not an SAP product and not affiliated with or endorsed by SAP. SAP, S/4HANA, SAP Activate and SAP BTP are trademarks of SAP SE.</footer>
 
@@ -1923,7 +1986,7 @@ const partyPill = p => `<span class="pill ${p === 'SAP' ? 'p-b' : p === 'Partner
 const kpi = (l, v, d, cls = '') => `<div class="card kpi"><div class="l">${l}</div><div class="v ${cls}">${v}</div><div class="d">${d}</div></div>`;
 
 /* ---------- tabs ---------- */
-const TABS = [['overview', 'Overview'], ['ai', 'AI team'], ['fts', 'Fit-to-Standard'], ['sprint', 'Sprint board'], ['finance', 'Budget & EVM'], ['quality', 'Test & data'], ['golive', 'Go-live readiness'], ['whatif', 'What-if'], ['raid', 'RAID'], ['value', 'Adoption & value'], ['report', 'SteerCo report']];
+const TABS = [['overview', 'Overview'], ['ai', 'AI team'], ['fts', 'Fit-to-Standard'], ['sprint', 'Sprint board'], ['finance', 'Budget & EVM'], ['quality', 'Test & data'], ['golive', 'Go-live readiness'], ['cutover', 'Cutover'], ['whatif', 'What-if'], ['raid', 'RAID'], ['people', 'Stakeholders'], ['value', 'Adoption & value'], ['report', 'SteerCo report']];
 $('#tabs').innerHTML = TABS.map(([id, t], i) => `<button class="tab" data-v="${id}"><span class="n">${String(i + 1).padStart(2, '0')}</span>${t}</button>`).join('');
 function show(id) { if (id === 'ai') setTimeout(() => drawWf(), 30); $$('.tab').forEach(b => b.classList.toggle('on', b.dataset.v === id)); $$('.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + id)); if (history.replaceState) history.replaceState(null, '', '#' + id); window.scrollTo({ top: 0 }); }
 $$('.tab').forEach(b => b.onclick = () => { show(b.dataset.v); if (b.dataset.v === 'ai') setTimeout(drawWf, 30); });
@@ -2232,7 +2295,7 @@ const TOUR = [
  { tab: 'overview', t: 'The problem', p: `Week ${SW} of ${GL}. The project is behind: SPI ${fmt(spi, 2)}, 3 critical defects, and go-live is forecast 3 weeks late.`, el: '#ovKpis' },
  { tab: 'ai', t: 'Who did the work', p: 'Six AI assistants prepared the plan, risks, money, quality and data. The Project Manager reviewed and approved. Press Replay to watch it.', el: '#wfCanvas' },
  { tab: 'whatif', t: 'Why it is late, and the fix', p: 'Extra testers alone change nothing: the extension build is the bottleneck. I applied the recommended plan for you: go-live is back to week 34.', el: '#wOut', act: () => $('#wRec').click() },
- { tab: 'report', t: 'The decision', p: 'The SteerCo report asks for 3 decisions, with an Arabic summary for executives. Recent runs show how the project moved week by week.', el: '#runs' }
+ { tab: 'report', t: 'The decision', p: 'The SteerCo report asks for 3 decisions, with an Arabic summary for executives. Recent runs show how the project moved week by week. Tip: press Ask Masar at the bottom left to ask questions.', el: '#runs' }
 ];
 let ti = 0;
 function tourShow() {
@@ -2246,8 +2309,128 @@ function tourShow() {
 function tourClose() { $('#tour').classList.remove('on'); try { localStorage.setItem('masarTour', '1'); } catch (e) { } }
 $('#startBtn').onclick = () => { ti = 0; tourShow(); };
 
+
+/* ---------- stakeholders ---------- */
+const SH = [
+ { n: 'CEO, Rimal Foods', party: 'Customer', p: 95, i: 55, att: 'Supportive', how: 'Monthly SteerCo summary in Arabic; one page, decisions first.' },
+ { n: 'CFO (sponsor)', party: 'Customer', p: 90, i: 92, att: 'Champion', how: 'Weekly 15-minute call; owns the budget and the go-live date.' },
+ { n: 'Operations Director', party: 'Customer', p: 78, i: 80, att: 'Concerned', how: 'Plant and DC readiness reviews; materials data is his risk (R-01).' },
+ { n: 'Process owners (4)', party: 'Customer', p: 66, i: 88, att: 'Mixed', how: 'Standard-first workshops; sign-off per process at Q4.' },
+ { n: 'Customer IT manager', party: 'Customer', p: 38, i: 66, att: 'Supportive', how: 'Weekly integration and security check-in.' },
+ { n: 'SAP engagement lead', party: 'SAP', p: 76, i: 34, att: 'Supportive', how: 'Weekly delivery review; escalation path for resources.' },
+ { n: 'Partner delivery lead', party: 'Partner', p: 54, i: 80, att: 'Supportive', how: 'Daily stand-up and defect triage; sprint commitments.' },
+ { n: 'End users (1,240)', party: 'Customer', p: 25, i: 60, att: 'Unaware', how: 'Change network, training from week 29, floor-walking in hypercare.' },
+ { n: 'Tax manager (ZATCA)', party: 'Customer', p: 30, i: 22, att: 'Neutral', how: 'Keep informed on e-invoicing tests; consult before go-live.' }
+];
+const RACI_COLS = ['SteerCo', 'Sponsor', 'Process owners', 'SAP PM', 'Partner lead', 'Key users', 'OCM lead'];
+const RACI = [
+ ['Project plan & budget', 'I', 'A', 'C', 'R', 'C', 'I', 'I'],
+ ['Fit-to-Standard decisions', 'I', 'A', 'R', 'C', 'C', 'C', 'I'],
+ ['Configuration & build', 'I', 'I', 'C', 'A', 'R', 'C', 'I'],
+ ['Data cleansing', 'I', 'A', 'R', 'C', 'C', 'R', 'I'],
+ ['Testing (SIT / UAT)', 'I', 'I', 'A', 'C', 'R', 'R', 'I'],
+ ['Training & change', 'I', 'A', 'C', 'C', 'I', 'C', 'R'],
+ ['Cutover plan', 'I', 'C', 'C', 'A', 'R', 'C', 'I'],
+ ['Go / No-Go decision', 'A', 'R', 'C', 'C', 'C', 'I', 'C'],
+ ['Weekly status report', 'I', 'I', 'I', 'A', 'C', 'I', 'I']
+];
+const COMMS = [
+ ['Daily stand-up', 'Daily, 15 min', 'Partner lead', 'Build & test team', 'Blockers, sprint board'],
+ ['Defect triage', 'Daily in SIT/UAT', 'SAP test manager', 'Partner, key users', 'Fix-first list'],
+ ['Project board', 'Weekly', 'SAP PM', 'Workstream leads, sponsor', 'Status report, RAID update'],
+ ['Steering committee', 'Monthly + at each Q-gate', 'Sponsor', 'CEO, CFO, SAP, partner', 'Decisions, minutes'],
+ ['Change network', 'Bi-weekly', 'OCM lead', 'Change champions', 'Messages for end users'],
+ ['Go / No-Go', 'Week 33', 'CEO', 'SteerCo', 'Signed decision']
+];
+let shSel = 1;
+function renderPeople() {
+  const col = p => p === 'SAP' ? '#E6F1FC' : p === 'Partner' ? '#EEEBFB' : '#F3F6F9';
+  $('#pGrid').innerHTML = `<span class="q" style="left:10px;top:8px">Keep satisfied</span><span class="q" style="right:10px;top:8px">Manage closely</span><span class="q" style="left:10px;bottom:8px">Monitor</span><span class="q" style="right:10px;bottom:8px">Keep informed</span>` +
+    SH.map((x, i) => `<span class="sh ${i === shSel ? 'sel' : ''}" data-i="${i}" style="left:${Math.min(84, 10 + x.i * .8)}%;top:${92 - x.p * .84}%;background:${col(x.party)}">${x.n}</span>`).join('');
+  $$('#pGrid .sh').forEach(e => e.onclick = () => { shSel = +e.dataset.i; renderPeople(); });
+  const x = SH[shSel]; $('#pDetail').innerHTML = `<b style="color:var(--ink)">${x.n}</b> ${partyPill(x.party)} <span class="pill ${x.att === 'Champion' || x.att === 'Supportive' ? 'p-g' : x.att === 'Concerned' || x.att === 'Unaware' ? 'p-a' : 'p-n'}">${x.att}</span><br>${x.how}`;
+  $('#raci').innerHTML = `<tr><th>Deliverable</th>${RACI_COLS.map(c => `<th style="text-align:center">${c}</th>`).join('')}</tr>` + RACI.map(r => `<tr><td><b>${r[0]}</b></td>${r.slice(1).map(v => `<td class="c"><span class="pill r-${v}">${v}</span></td>`).join('')}</tr>`).join('');
+  $('#comms').innerHTML = `<tr><th>Meeting</th><th>Cadence</th><th>Chair</th><th>Audience</th><th>Output</th></tr>` + COMMS.map(r => `<tr>${r.map((v, i) => `<td>${i ? v : '<b>' + v + '</b>'}</td>`).join('')}</tr>`).join('');
+}
+
+/* ---------- cutover simulator ---------- */
+const CT = [
+ { id: 1, t: 'Freeze legacy transactions', d: 2, dep: [], who: 'Customer' },
+ { id: 2, t: 'Final legacy backup', d: 3, dep: [], who: 'Customer' },
+ { id: 3, t: 'Extract master data', d: 3, dep: [1], who: 'SAP' },
+ { id: 4, t: 'Load customers & vendors', d: 6, dep: [3], who: 'SAP' },
+ { id: 5, t: 'Load materials & BOMs', d: 10, dep: [3], who: 'SAP', iss: 'mat' },
+ { id: 6, t: 'Key users validate master data', d: 6, dep: [4, 5], who: 'Customer', iss: 'ku' },
+ { id: 7, t: 'Load open balances & stock', d: 8, dep: [6], who: 'SAP' },
+ { id: 8, t: 'Finance reconciliation sign-off', d: 4, dep: [7], who: 'Customer', gate: true },
+ { id: 9, t: 'Switch on interfaces (BTP, e-invoicing)', d: 6, dep: [7], who: 'Partner', iss: 'int' },
+ { id: 10, t: 'End-to-end smoke test', d: 8, dep: [8, 9], who: 'Partner' },
+ { id: 11, t: 'Open users & roles', d: 3, dep: [10], who: 'SAP' },
+ { id: 12, t: 'Business go-live decision', d: 1, dep: [11], who: 'Customer' }
+];
+const ISS = { mat: 6, int: 5, ku: 3 }, WINDOW = 54, ROLLBACK = 38;
+const CS = { iss: {}, h: 0, timer: null };
+function cplan() {
+  const T = {}; CT.forEach(x => { const st = Math.max(0, ...x.dep.map(d => T[d].e)); const d = x.d + (x.iss && CS.iss[x.iss] ? ISS[x.iss] : 0); T[x.id] = { s: st, e: st + d, d }; });
+  // critical path: walk back from last
+  const crit = new Set(); let cur = 12; while (cur) { crit.add(cur); const x = CT.find(y => y.id === cur); cur = x.dep.length ? x.dep.reduce((a, b) => T[a].e >= T[b].e ? a : b) : 0; }
+  return { T, crit, end: T[12].e, gateEnd: T[8].e };
+}
+const hLabel = h => { const days = ['Thu', 'Fri', 'Sat', 'Sun']; const t = 18 + h, d = Math.floor(t / 24), hh = Math.floor(t % 24), mm = Math.round((t % 1) * 60); return `${days[Math.min(d, 3)]} ${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`; };
+function renderCutover() {
+  const P = cplan(), w = 760, L = 210, iw = w - L - 16, X = h => L + h / 62 * iw, rh = 26;
+  let g = `<svg viewBox="0 0 ${w} ${CT.length * rh + 46}" width="100%" style="min-width:600px">`;
+  for (let h = 0; h <= 60; h += 6) g += `<line x1="${X(h)}" x2="${X(h)}" y1="0" y2="${CT.length * rh}" stroke="#EEF3F7"/><text x="${X(h)}" y="${CT.length * rh + 14}" font-size="9.5" text-anchor="middle" fill="#6C7D8E">${hLabel(h).replace(' ', ' ')}</text>`;
+  g += `<line x1="${X(ROLLBACK)}" x2="${X(ROLLBACK)}" y1="0" y2="${CT.length * rh}" stroke="#D0384E" stroke-dasharray="4 3"/><text x="${X(ROLLBACK) + 3}" y="${CT.length * rh + 30}" font-size="9.5" fill="#D0384E">rollback deadline</text>`;
+  g += `<line x1="${X(WINDOW)}" x2="${X(WINDOW)}" y1="0" y2="${CT.length * rh}" stroke="#0B1B2B" stroke-width="1.5"/><text x="${X(WINDOW) + 3}" y="${CT.length * rh + 30}" font-size="9.5" fill="#0B1B2B">window closes</text>`;
+  CT.forEach((x, i) => { const t = P.T[x.id], c = P.crit.has(x.id), done = CS.h >= t.e, run = CS.h > t.s && CS.h < t.e; const prog = Math.max(0, Math.min(1, (CS.h - t.s) / t.d));
+    g += `<text x="0" y="${i * rh + 16}" font-size="11.5" fill="#0B1B2B">${x.gate ? '◆ ' : ''}${x.t}</text><rect x="${X(t.s)}" y="${i * rh + 5}" width="${X(t.e) - X(t.s)}" height="15" rx="4" fill="${c ? '#C9D6E3' : '#EEF3F7'}"/><rect x="${X(t.s)}" y="${i * rh + 5}" width="${(X(t.e) - X(t.s)) * prog}" height="15" rx="4" fill="${done ? '#0E9F8A' : run ? '#0A6ED1' : 'none'}"/>${x.iss && CS.iss[x.iss] ? `<text x="${X(t.e) + 4}" y="${i * rh + 16}" font-size="10" fill="#D0384E">+${ISS[x.iss]}h</text>` : ''}`; });
+  if (CS.h > 0) g += `<line x1="${X(CS.h)}" x2="${X(CS.h)}" y1="0" y2="${CT.length * rh}" stroke="#0A6ED1" stroke-width="2"/>`;
+  $('#cGantt').innerHTML = g + '</svg>';
+  $('#cClock').textContent = hLabel(CS.h) + (CS.h ? '' : ' · T0');
+  const buffer = WINDOW - P.end, gateOk = P.gateEnd <= ROLLBACK;
+  const verdict = !gateOk ? ['bad', 'Rollback', `Finance sign-off ends ${hLabel(P.gateEnd)}, after the rollback deadline (${hLabel(ROLLBACK)}). The PM calls a rollback: the old system reopens Sunday and go-live moves to the next weekend.`]
+    : buffer < 0 ? ['bad', 'No-Go', `The plan ends ${hLabel(P.end)}, ${-buffer} h after the window closes. Go-live slips one week.`]
+    : buffer < 4 ? ['warn', 'Go, at risk', `Only ${buffer} h of buffer left. The PM alerts the sponsor and prepares the rollback team.`]
+    : ['good', 'Go', `Ends ${hLabel(P.end)} with ${buffer} h of buffer. Users log in Sunday 08:00.`];
+  $('#cOut').innerHTML = `<div class="kpi"><div class="l">Forecast</div><div class="v ${verdict[0]}">${verdict[1]}</div><div class="d">${verdict[2]}</div></div>`;
+}
+function cPlay() {
+  if (CS.timer) { clearInterval(CS.timer); CS.timer = null; $('#cPlay').textContent = '▶ Play'; return; }
+  if (CS.h >= cplan().end) CS.h = 0; $('#cPlay').textContent = '❚❚ Pause';
+  CS.timer = setInterval(() => { CS.h = Math.min(cplan().end, CS.h + .5); renderCutover(); if (CS.h >= cplan().end) { clearInterval(CS.timer); CS.timer = null; $('#cPlay').textContent = '▶ Play'; } }, 60);
+}
+$('#cPlay').onclick = cPlay;
+$('#cReset').onclick = () => { clearInterval(CS.timer); CS.timer = null; CS.h = 0; $('#cPlay').textContent = '▶ Play'; renderCutover(); };
+$$('[data-iss]').forEach(c => c.onchange = () => { CS.iss[c.dataset.iss] = c.checked; renderCutover(); });
+
+/* ---------- Ask Masar (rule-based) ---------- */
+const ASK = [
+ { k: /(block|late|behind|delay|why|bottleneck|متأخر|تأخير)/i, a: () => { const m = model(); return `Go-live is forecast for week ${m.goLive} (${m.late > 0 ? m.late + ' week(s) late' : 'on plan'}). The bottleneck is the extension build: ${openGaps.filter(r => S.dec[r.id] === 'build').length} open design decisions are still set to build. Extra testers alone do not move the date.`; }, tab: 'whatif', l: 'Open What-if' },
+ { k: /(cost|budget|eac|money|cpi|spend|ميزاني|تكلف)/i, a: () => `Budget at completion is SAR ${fmt(P.bac, 1)}m. At CPI ${fmt(cpi, 2)}, the forecast at completion is SAR ${fmt(D.finance.eac, 2)}m. Contingency left: SAR ${fmt(D.finance.contingency - D.finance.contingencyUsed, 2)}m.`, tab: 'finance', l: 'Open Budget & EVM' },
+ { k: /(risk|issue|raid|مخاطر)/i, a: () => { const r = D.raid.filter(x => x.status === 'open' && x.p).sort((a, b) => b.p * b.i - a.p * a.i).slice(0, 3); return 'Top open items: ' + r.map(x => `${x.id} ${x.title} (score ${x.p * x.i}, owner: ${x.owner})`).join('; ') + '.'; }, tab: 'raid', l: 'Open RAID' },
+ { k: /(defect|test|sit|uat|bug|اختبار)/i, a: () => `${Object.values(D.testing.defectsOpen).reduce((a, b) => a + b, 0)} defects are open, ${D.testing.defectsOpen.Critical} critical. SIT 2 is ${fmt(D.testing.cycles[2].executed / D.testing.cycles[2].cases * 100, 0)}% executed. Go-live needs 0 critical and 5 or fewer high.`, tab: 'quality', l: 'Open Test & data' },
+ { k: /(data|migration|mock|load|بيانات)/i, a: () => 'Overall data quality in mock 2 is 92.6% against 95%. Materials are the weakest object at 88.4%. Mock 3 is needed to reach 98% before the dress rehearsal.', tab: 'quality', l: 'Open Test & data' },
+ { k: /(decision|steerco|committee|approve|قرار|لجنة)/i, a: () => 'Three decisions are needed: adopt standard for the 4 biggest open gaps, approve CR-02 (mock 3) and CR-03 (testers), and release key users for UAT.', tab: 'report', l: 'Open SteerCo report' },
+ { k: /(go.?live|date|when|موعد|تشغيل)/i, a: () => { const m = model(); return `Baseline go-live is week ${GL}. With the current plan the forecast is week ${m.goLive}, ${fmtDate(m.goLive)}.`; }, tab: 'golive', l: 'Open Go-live readiness' },
+ { k: /(gap|fit|standard|clean core|فجو)/i, a: () => `${D.backlog.length} requirements; ${fmt(fitRate, 0)}% are covered by standard and the core stays 100% clean. ${openGaps.length} gaps still wait for a decision.`, tab: 'fts', l: 'Open Fit-to-Standard' },
+ { k: /(stakeholder|raci|who|sponsor|أصحاب|مسؤول)/i, a: () => 'The CFO is the sponsor and owns the budget and date. The Operations Director owns the biggest risk (materials data). See the power/interest map and RACI.', tab: 'people', l: 'Open Stakeholders' },
+ { k: /(cutover|weekend|rollback|cut over)/i, a: () => `The cutover runs from Thursday 18:00 with a rollback deadline of ${hLabel(ROLLBACK)}. Try adding issues in the simulator to see when the PM must call a rollback.`, tab: 'cutover', l: 'Open Cutover' },
+ { k: /(ai|agent|assistant|ذكاء)/i, a: () => 'Six AI assistants prepare the plan, risks, money, quality, data and the report. The Project Manager reviews every figure and approves; the steering committee decides.', tab: 'ai', l: 'Open AI team' }
+];
+function askAnswer(q) {
+  const hit = ASK.find(x => x.k.test(q));
+  return hit ? `${hit.a()} <br><a href="#${hit.tab}" data-go="${hit.tab}">${hit.l} →</a>` : 'I can answer about delay, cost, risks, defects, data, decisions, go-live date, gaps, stakeholders, cutover and the AI team. Try one of the suggestions.';
+}
+function askSay(html, who) { const d = document.createElement('div'); d.className = 'msg ' + who; d.innerHTML = html; $('#askBd').appendChild(d); $('#askBd').scrollTop = 1e6; $$('#askBd a[data-go]').forEach(a => a.onclick = e => { e.preventDefault(); show(a.dataset.go); }); }
+$('#askChips').innerHTML = ['What is blocking go-live?', 'What will it cost?', 'Top risks?', 'What do we need from SteerCo?'].map(c => `<button>${c}</button>`).join('');
+$$('#askChips button').forEach(b => b.onclick = () => { askSay(esc(b.textContent), 'u'); setTimeout(() => askSay(askAnswer(b.textContent), 'a'), 250); });
+$('#askF').onsubmit = e => { e.preventDefault(); const q = $('#askQ').value.trim(); if (!q) return; askSay(esc(q), 'u'); $('#askQ').value = ''; setTimeout(() => askSay(askAnswer(q), 'a'), 250); };
+$('#askBtn').onclick = () => { const a = $('#ask'); a.classList.toggle('on'); if (a.classList.contains('on') && !$('#askBd').children.length) askSay(`Hi. I read Project Rimal's data for week ${SW}. Ask me anything about the project.`, 'a'); };
+$('#askX').onclick = () => $('#ask').classList.remove('on');
+
 function renderAll() { renderOverview(); renderFts(); renderGolive(); renderWhatif(); renderReport(); }
-renderAll(); renderSprint(); renderFinance(); renderQuality(); renderRaid(); renderValue(); renderRuns();
+renderAll(); renderSprint(); renderFinance(); renderQuality(); renderRaid(); renderValue(); renderRuns(); renderPeople(); renderCutover();
 const hadHash = !!location.hash; const start = (location.hash || '#overview').slice(1); show(TABS.some(t => t[0] === start) ? start : 'overview'); renderAI();
 let seen = false; try { seen = localStorage.getItem('masarTour') === '1'; } catch (e) { }
 const qp = new URLSearchParams(location.search); if ((qp.get('tour') === '1' || (!seen && !hadHash && !qp.get('plan'))) && qp.get('tour') !== '0') setTimeout(() => { ti = 0; tourShow(); }, 900);
