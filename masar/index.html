@@ -17,11 +17,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:"72";src:url(https://ui5.sap.com/resources/sap/ui/core/themes/sap_horizon/fonts/72-Regular.woff2) format("woff2");font-weight:400 500;font-display:swap}
+@font-face{font-family:"72";src:url(https://ui5.sap.com/resources/sap/ui/core/themes/sap_horizon/fonts/72-Bold.woff2) format("woff2");font-weight:600 700;font-display:swap}
+@font-face{font-family:"72";src:url(https://ui5.sap.com/resources/sap/ui/core/themes/sap_horizon/fonts/72-Black.woff2) format("woff2");font-weight:800 900;font-display:swap}
+
 :root{--bg:#F3F6F9;--card:#fff;--ink:#0B1B2B;--ink2:#3A4B5C;--mute:#6C7D8E;--line:#E1E7EE;--soft:#EEF3F7;
 --pri:#0A6ED1;--pri-soft:#E6F1FC;--teal:#0E9F8A;--teal-soft:#E3F6F2;--amber:#D98A0B;--amber-soft:#FDF2DE;--red:#D0384E;--red-soft:#FCE8EB;--violet:#6D5BD0;
 --mono:'JetBrains Mono',ui-monospace,monospace}
 *{box-sizing:border-box}
-body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:14.5px;line-height:1.5;-webkit-font-smoothing:antialiased}
+body{margin:0;font-family:'72',Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:14.5px;line-height:1.5;-webkit-font-smoothing:antialiased}
 a{color:var(--pri)}
 button{font:inherit;cursor:pointer}
 .top{background:var(--ink);color:#fff}
@@ -81,7 +85,7 @@ input[type=search]{border:1px solid var(--line);border-radius:99px;padding:6px 1
 .seg button.on{background:var(--ink);color:#fff}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--ink2);margin-top:6px}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
-svg text{font-family:Inter,system-ui,sans-serif}
+svg text{font-family:'72',Inter,system-ui,sans-serif}
 /* board */
 .board{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 @media(max-width:900px){.board{grid-template-columns:1fr 1fr}}
@@ -414,7 +418,7 @@ footer{max-width:1320px;margin:0 auto;padding:0 22px 40px;color:var(--mute);font
 <button class="askbtn" id="askBtn">✦ Ask Masar</button>
 <div class="ask" id="ask" role="dialog" aria-label="Ask Masar"><div class="hd"><div><b>Ask Masar</b><small>Answers from this project's data · rule-based, no AI model</small></div><button class="btn ghost" id="askX" style="padding:3px 9px">×</button></div><div class="bd" id="askBd"></div><div class="chips" id="askChips"></div><form id="askF"><input id="askQ" placeholder="e.g. What is blocking go-live?" autocomplete="off"><button class="btn">Ask</button></form></div>
 <div class="tour" id="tour" role="dialog" aria-label="Start here tour"></div>
-<footer>Masar is a portfolio project by <a href="https://shahada-lmutairi.github.io/sap/">Shahad Almutairi</a>. Project Rimal, Rimal Foods Co., the partner and all figures are fictional and for illustration only. Not an SAP product and not affiliated with or endorsed by SAP. SAP, S/4HANA, SAP Activate and SAP BTP are trademarks of SAP SE.</footer>
+<footer>Masar is a portfolio project by <a href="https://shahada-lmutairi.github.io/sap/">Shahad Almutairi</a>. Project Rimal, Rimal Foods Co., the partner and all figures are fictional and for illustration only. Not an SAP product and not affiliated with or endorsed by SAP. SAP, S/4HANA, SAP Activate and SAP BTP are trademarks of SAP SE. Typeface: 72 by SAP, Apache 2.0 license.</footer>
 
 <script>
 const D = {
