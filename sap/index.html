@@ -461,8 +461,6 @@ header.nav{top:0}
   <div><b data-count="13">0</b><span>views in Masar, from AI team to cutover weekend</span></div>
   <div><b data-count="3">0</b><span>countries of international training in 2026</span></div>
  </div>
-
- <div class="scrollhint" aria-hidden="true"><i></i>Scroll</div>
 </section>
 
 <section class="certband" aria-label="Professional certifications"><div class="wrap">
@@ -477,21 +475,6 @@ header.nav{top:0}
 </div></section>
 <div class="marq" aria-hidden="true"><div class="tr"><span>SAP Activate</span><span>Fit-to-Standard</span><span>Clean core</span><span>Earned value</span><span>RAID</span><span>Go / No-Go</span><span>Hypercare</span><span>Value realization</span><span>SAP Activate</span><span>Fit-to-Standard</span><span>Clean core</span><span>Earned value</span><span>RAID</span><span>Go / No-Go</span><span>Hypercare</span><span>Value realization</span></div></div>
 <div class="marq rev" aria-hidden="true"><div class="tr"><span>Discover</span><span>Prepare</span><span>Explore</span><span>Realize</span><span>Deploy</span><span>Run</span><span>Riyadh</span><span>San Ramon</span><span>Discover</span><span>Prepare</span><span>Explore</span><span>Realize</span><span>Deploy</span><span>Run</span><span>Riyadh</span><span>San Ramon</span></div></div>
-<section class="reel" id="reel" aria-label="Masar screens">
- <div class="pin">
-  <div class="hd"><div><div class="kick">SHOWREEL · KEEP SCROLLING</div><h2 class="split">Masar, one screen at a time</h2></div><div class="ct"><b id="reelN">01</b> / 07</div></div>
-  <div class="track" id="track">
-   <div class="slide"><div class="im"><img src="masar-overview.jpg?v=3" alt="Masar overview"></div><div class="cap"><i>01</i><b>Overview: status, phases and the decisions due this week</b></div></div>
-   <div class="slide"><div class="im"><img src="masar-ai.jpg?v=3" alt="AI team at work"></div><div class="cap"><i>02</i><b>AI team at work, Project Manager in charge</b></div></div>
-   <div class="slide"><div class="im"><img src="masar-fts.jpg?v=3" alt="Fit-to-Standard backlog"></div><div class="cap"><i>03</i><b>Fit-to-Standard: 49 requirements, 100% clean core</b></div></div>
-   <div class="slide"><div class="im"><img src="masar-finance.jpg?v=3" alt="Budget and earned value"></div><div class="cap"><i>04</i><b>Budget & EVM: SPI, CPI, forecast and resources by party</b></div></div>
-   <div class="slide"><div class="im"><img src="masar-golive.jpg?v=3" alt="Go-live readiness"></div><div class="cap"><i>05</i><b>Go-live readiness: criteria agreed before the decision</b></div></div>
-   <div class="slide"><div class="im"><img src="masar-whatif.jpg?v=3" alt="What-if recovery planner"></div><div class="cap"><i>06</i><b>What-if: the plan that brings go-live back to week 34</b></div></div>
-   <div class="slide"><div class="im"><img src="masar-report.jpg?v=3" alt="Steering committee report"></div><div class="cap"><i>07</i><b>SteerCo report, in English with an Arabic summary</b></div></div>
-  </div>
-  <div class="bar2"><i id="reelBar"></i></div>
- </div>
-</section>
 
 <!-- 01 ROLE FIT -->
 <section class="s" id="fit"><div class="wrap">
@@ -853,8 +836,8 @@ $$('.phc').forEach(c => c.onclick = () => ph(+c.dataset.i)); ph(3);
     addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cur.style.transform = `translate(${mx}px,${my}px)`; });
     addEventListener('mousedown', () => ring.classList.add('press')); addEventListener('mouseup', () => ring.classList.remove('press'));
     (function loop() { rx += (mx - rx) * .16; ry += (my - ry) * .16; ring.style.transform = `translate(${rx}px,${ry}px)` + (ring.classList.contains('press') ? ' scale(.8)' : ''); requestAnimationFrame(loop); })();
-    const hov = 'a,button,.phc,.opt,.slide';
-    document.addEventListener('mouseover', e => { const t = e.target.closest(hov); if (!t) return; ring.classList.add('big'); ring.textContent = t.matches('.slide') ? 'Scroll' : t.matches('a[download]') ? 'Get' : t.matches('a[target]') ? 'Open' : 'Go'; });
+    const hov = 'a,button,.phc,.opt';
+    document.addEventListener('mouseover', e => { const t = e.target.closest(hov); if (!t) return; ring.classList.add('big'); ring.textContent = t.matches('a[download]') ? 'Get' : t.matches('a[target]') ? 'Open' : 'Go'; });
     document.addEventListener('mouseout', e => { const t = e.target.closest(hov); if (t && !t.contains(e.relatedTarget)) { ring.classList.remove('big'); ring.textContent = ''; } });
     $$('.btn,.cvbtn,.dl a').forEach(b => { b.classList.add('mag'); b.addEventListener('mousemove', e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .25}px,${(e.clientY - r.top - r.height / 2) * .35}px)`; }); b.addEventListener('mouseleave', () => b.style.transform = ''); });
     /* 3D tilt on cards */
@@ -865,7 +848,7 @@ $$('.phc').forEach(c => c.onclick = () => ph(+c.dataset.i)); ph(3);
   }
   if (reduce) return;
   /* scroll-driven: hero parallax + pinned showreel */
-  const track = $('#track'), reel = $('#reel'), bar = $('#reelBar'), n = $('#reelN'), slides = $$('.slide');
+  const track = $('#track'), reel = $('#reel'), bar = $('#reelBar'), n = $('#reelN'), slides = $$('.slide'); if (!reel) { addEventListener('scroll', () => $$('.float-shot').forEach(f => f.style.marginTop = (scrollY * (+f.dataset.depth) / 90) + 'px'), { passive: true }); return; }
   function onScroll() {
     const y = scrollY; $$('.float-shot').forEach(f => f.style.marginTop = (y * (+f.dataset.depth) / 90) + 'px');
     const r = reel.getBoundingClientRect(), total = reel.offsetHeight - innerHeight, p = Math.min(1, Math.max(0, -r.top / total));
