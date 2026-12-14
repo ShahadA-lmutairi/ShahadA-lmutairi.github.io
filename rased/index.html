@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rased · Weekly reporting & insights toolkit · Shahad Almutairi</title>
+<meta name="description" content="Rased (راصد): a weekly reporting and insights toolkit built by Shahad Almutairi. Public social insurance statistics plus a simulated operations dataset, KPIs, a weekly report, a presentation and a process improvement.">
+<meta property="og:title" content="Rased · Weekly reporting & insights toolkit">
+<meta property="og:description" content="Data → weekly report → presentation → process improvement. A portfolio project by Shahad Almutairi.">
+<meta property="og:url" content="https://shahada-lmutairi.github.io/rased/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230B2A4A'/><path d='M7 22l6-7 5 4 7-9' stroke='%2334D399' stroke-width='3' fill='none' stroke-linecap='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F8FA;--panel:#fff;--ink:#11202E;--ink2:#4A5B6B;--mute:#7A8A99;--line:#E1E8EE;--nav:#0B2A4A;--pri:#0E6BA8;--grn:#059669;--grn2:#34D399;--red:#C2410C;--amb:#B45309}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+.ar{font-family:'IBM Plex Sans Arabic',sans-serif;direction:rtl;text-align:right}
+header{background:var(--nav);color:#fff;padding:22px 0 54px;position:relative;overflow:hidden}
+header:after{content:"";position:absolute;inset:auto -10% -60% 40%;height:300px;background:radial-gradient(closest-side,rgba(52,211,153,.25),transparent);pointer-events:none}
+.top{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:#fff;text-decoration:none}
+.logo svg{width:34px;height:34px}
+.top a.back{color:#BFD3E6;font-size:14px;text-decoration:none;border:1px solid rgba(255,255,255,.25);padding:7px 12px;border-radius:9px}
+h1{font-size:clamp(30px,4.6vw,48px);line-height:1.1;margin:34px 0 12px;letter-spacing:-.6px}
+h1 span{color:var(--grn2)}
+.lead{font-size:18px;color:#C9D8E6;max-width:760px;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chips span{font-size:13px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);padding:5px 11px;border-radius:99px}
+.note{margin-top:18px;font-size:13px;color:#9FB5C9;max-width:820px}
+section{padding:44px 0}
+h2{font-size:26px;margin:0 0 6px;letter-spacing:-.3px}
+.sub{color:var(--ink2);margin:0 0 22px;max-width:800px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.grid{display:grid;gap:16px}.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1fr 1fr}
+@media(max-width:860px){.g4{grid-template-columns:1fr 1fr}.g3,.g2{grid-template-columns:1fr}}
+.kpi b{display:block;font-size:30px;font-weight:800;letter-spacing:-.5px}
+.kpi span{font-size:13.5px;color:var(--ink2)}
+.kpi i{font-style:normal;font-size:12.5px;font-weight:700;display:inline-block;margin-top:6px;padding:2px 8px;border-radius:99px}
+.ok{background:#DCFCE7;color:#166534}.bad{background:#FFEDD5;color:#9A3412}
+.flow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.weeks{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.weeks button{font:inherit;font-size:13.5px;font-weight:600;border:1px solid var(--line);background:#fff;color:var(--ink2);padding:7px 11px;border-radius:9px;cursor:pointer}
+.weeks button.on{background:var(--nav);color:#fff;border-color:var(--nav)}
+.weeks button.p{border-color:#A7F3D0}
+svg text{font-family:Inter,sans-serif}
+.chart h3,.card h3{margin:0 0 4px;font-size:16px}.chart p{margin:0 0 10px;font-size:13px;color:var(--mute)}
+.steps{counter-reset:s}.step{position:relative;padding-left:44px;margin-bottom:14px}
+.step:before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:9px;background:var(--nav);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.tag{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--grn)}
+.proc{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13.5px;margin:8px 0 4px}
+.proc span{background:#EEF4F8;border:1px solid var(--line);padding:6px 10px;border-radius:8px}
+.proc span.new{background:#ECFDF5;border-color:#6EE7B7;font-weight:600}
+.proc span.loop{background:#FFF7ED;border-color:#FDBA74}
+.proc em{color:var(--mute);font-style:normal}
+.report dt{font-weight:700;margin-top:12px;font-size:14px;color:var(--nav)}
+.report dd{margin:3px 0 0;color:var(--ink2)}
+.btn{display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:700;font-size:14px;padding:10px 15px;border-radius:10px;text-decoration:none;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.btn.pri{background:var(--nav);color:#fff;border-color:var(--nav)}
+.dl{display:flex;gap:10px;flex-wrap:wrap}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--mute);font-weight:600;font-size:12.5px;text-transform:uppercase;letter-spacing:.4px}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.src{font-size:13px;color:var(--ink2)}.src a{color:var(--pri)}
+footer{padding:30px 0 50px;color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--nav);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:.3s;pointer-events:none}.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="top">
+   <a class="logo" href="#"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#14406B"/><path d="M7 22l6-7 5 4 7-9" stroke="#34D399" stroke-width="3" fill="none" stroke-linecap="round"/></svg>Rased <span class="ar" style="font-weight:600;opacity:.8">راصد</span></a>
+   <a class="back" href="../gosi/">← Shahad Almutairi · portfolio</a>
+  </div>
+  <h1>From raw data to a <span>weekly decision</span>.</h1>
+  <p class="lead">Rased is a small reporting toolkit I built to practise the work of an administrative specialist: collect and check data, track KPIs every week, write the weekly report, present the results, and propose a better way of working.</p>
+  <div class="chips"><span>Data analysis</span><span>Excel with live formulas</span><span>Power BI-style KPIs</span><span>Weekly reports</span><span>Presentations</span><span>Process improvement</span><span>Arabic & English</span></div>
+  <p class="note">Personal portfolio project, not affiliated with GOSI. National figures are public statistics (sources at the bottom). The weekly operations data is <b>simulated</b> for a fictional "Employer Services" team, so I could show the full reporting cycle.</p>
+ </div>
+</header>
+
+<section id="kpis"><div class="wrap">
+ <h2>1 · Weekly KPIs</h2>
+ <p class="sub">Pick a week. The KPI cards, the highlighted bars and the weekly report below all update from the same data. The pre-check pilot started in week 9 (green outline).</p>
+ <div class="weeks" id="weeks"></div>
+ <div class="grid g4" id="cards"></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap grid g2">
+ <div class="card chart"><h3>Received vs completed</h3><p>Requests per week · selected week in full colour</p><div id="c1"></div></div>
+ <div class="card chart"><h3>SLA met vs 90% target</h3><p>Share of requests closed within 3 working days</p><div id="c2"></div></div>
+ <div class="card chart"><h3>Backlog at end of week</h3><p>Open requests carried to next week</p><div id="c3"></div></div>
+ <div class="card chart"><h3>Request mix (12 weeks)</h3><p>Where the volume comes from</p><div id="c4"></div></div>
+</div></section>
+
+<section id="improve" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
+ <h2>2 · Spotting an improvement</h2>
+ <p class="sub">The data pointed to one problem. I proposed a fix, tested it as a 4-week pilot and measured the result.</p>
+ <div class="grid g3">
+  <div class="card"><div class="tag">Finding</div><h3>Rework slows everything down</h3><p>Wage updates are <b>41%</b> of all requests and cause most of the rework. Before the pilot, <b>about 18%</b> of requests came back because of missing or unclear files, adding roughly a day per case.</p></div>
+  <div class="card"><div class="tag">Fix</div><h3>A 3-point pre-check</h3><p>Before a request joins the queue: required fields complete, file format readable, and wage matches the contract. Incomplete requests go back to the employer the same day, with a clear reason.</p></div>
+  <div class="card"><div class="tag">Result (W9–W12)</div><h3 id="resH"></h3><p id="resP"></p></div>
+ </div>
+ <div class="card" style="margin-top:16px">
+  <h3>Process: before and after</h3>
+  <div class="proc"><em>Before</em> <span>Employer submits</span>→<span>Queue</span>→<span>Specialist review</span>→<span class="loop">Missing file? back to employer, wait</span>→<span>Re-review</span>→<span>Close</span></div>
+  <div class="proc"><em>After&nbsp;&nbsp;</em> <span>Employer submits</span>→<span class="new">Pre-check (same day)</span>→<span>Queue</span>→<span>Specialist review</span>→<span>Close</span></div>
+ </div>
+</div></section>
+
+<section id="report"><div class="wrap grid g2">
+ <div class="card report">
+  <div class="tag">Weekly report · auto-drafted from the data</div>
+  <h3 id="rTitle"></h3>
+  <dl id="rBody"></dl>
+  <div class="dl" style="margin-top:16px"><button class="btn pri" id="copyEn">Copy report (English)</button><button class="btn" id="copyAr">نسخ الملخص بالعربي</button></div>
+ </div>
+ <div class="card ar" id="arBox"><div class="tag">الملخص التنفيذي</div><h3 id="arTitle"></h3><p id="arBody" style="color:var(--ink2)"></p></div>
+</div></section>
+
+<section id="context" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
+ <h2>3 · National context (public data)</h2>
+ <p class="sub">Why request handling matters more every quarter: the number of people covered by social insurance keeps growing, and new registrations almost tripled in a year.</p>
+ <div class="grid g4" id="pcards"></div>
+ <div class="grid g2" style="margin-top:16px">
+  <div class="card chart"><h3>Active subscribers (millions)</h3><p>Public and private sectors, end of quarter</p><div id="p1"></div></div>
+  <div class="card chart"><h3>Subscribers by region · Q2 2026</h3><p>Millions</p><div id="p2"></div></div>
+ </div>
+ <div class="card" style="margin-top:16px"><h3>New subscribers, Q2 2025 vs Q2 2026</h3>
+  <table id="nt"><thead><tr><th>Region</th><th style="text-align:right">Q2 2025</th><th style="text-align:right">Q2 2026</th><th style="text-align:right">Growth</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section id="files"><div class="wrap">
+ <h2>4 · The files</h2>
+ <p class="sub">Everything a manager would get from me at the end of the week.</p>
+ <div class="grid g3">
+  <div class="card"><h3>Excel workbook</h3><p class="src">Public data, 12 weeks of operations data, a KPI sheet with live formulas (AVERAGE, SUM, MAX), conditional formatting on SLA, charts and the weekly report.</p><a class="btn pri" href="downloads/Rased_Weekly_Reporting_Workbook.xlsx" download>Download .xlsx</a></div>
+  <div class="card"><h3>Weekly update deck</h3><p class="src">5 slides: main message and decision needed, 12-week trend, the pilot, national context, next steps with owners and dates.</p><a class="btn pri" href="downloads/Rased_Weekly_Update_W12.pptx" download>Download .pptx</a></div>
+  <div class="card"><h3>How I worked</h3><div class="steps" style="font-size:14px;margin-top:8px"><div class="step">Collected the public figures from published GASTAT/GOSI releases and logged every source</div><div class="step">Built the weekly dataset and KPI definitions</div><div class="step">Found the rework problem, designed and measured the pilot</div><div class="step">Wrote the report and deck from the same numbers</div></div></div>
+ </div>
+ <div class="card src" style="margin-top:16px"><b>Sources for public figures</b><ul id="srcs"></ul></div>
+</div></section>
+<footer><div class="wrap">Rased · built by Shahad Almutairi · <a href="../gosi/">portfolio</a> · <a href="mailto:xok.xsh@gmail.com">xok.xsh@gmail.com</a></div></footer>
+<div class="toast" id="toast">Copied</div>
+<script>
+const D={"public": {"trend": [["Q3 2023", 10.69], ["Q1 2025", 12.8], ["Q2 2025", 12.9], ["Q3 2025", 13.2], ["Q4 2025", 13.67], ["Q2 2026", 13.99]], "q2_2026": {"total": 13.99, "private": 13.35, "public": 0.639, "saudi": 3.17, "non_saudi": 10.82, "regions": [["Riyadh", 7.24], ["Eastern Province", 2.45], ["Makkah", 2.2], ["Other regions", 2.1]], "stopped_k": 245.6}, "new_subs": {"Q2 2025": 164788, "Q2 2026": 487339, "regions": [["Riyadh", 84390, 306089], ["Makkah", 27639, 60540], ["Madinah", 5944, 15623], ["Qassim", 5792, 14203]]}, "stopped_q3_2025_k": 173.2, "sources": [["GASTAT data for Q2 2026, reported by Okaz and Saudi Gazette (Oct 2026)", "https://saudigazette.com.sa/article/665200/saudi-arabia/private-sector-accounts-for-95-of-saudi-social-insurance-subscribers-riyadh-tops-with-52"], ["New subscribers Q2 2025 vs Q2 2026, Al Watan", "https://alwatan.com.sa/a/1187249"], ["Q4 2025 totals, Okaz", "https://www.okaz.com.sa/economy/na/2244829"], ["Q1–Q3 2025 totals, Argaam", "https://www.argaam.com/en/article/articledetail/id/1871718"], ["Q3 2023 totals, Argaam", "https://www.argaam.com/en/article/articledetail/id/1686083"]]}, "ops": {"team": "Employer Services (fictional)", "period": "W1–W12, 7 Sep – 29 Nov 2026", "sla_target": 90, "cats": ["Wage update", "New employer registration", "Subscriber exclusion", "Contribution certificate"], "weeks": [{"week": "W1", "received": 577, "completed": 591, "backlog": 126, "avg_days": 3.8, "sla_pct": 79.3, "rework_pct": 17.8, "mix": [237, 127, 121, 92]}, {"week": "W2", "received": 622, "completed": 642, "backlog": 106, "avg_days": 3.7, "sla_pct": 79.3, "rework_pct": 17.9, "mix": [255, 137, 131, 100]}, {"week": "W3", "received": 577, "completed": 570, "backlog": 113, "avg_days": 3.6, "sla_pct": 84.2, "rework_pct": 16.6, "mix": [237, 127, 121, 92]}, {"week": "W4", "received": 601, "completed": 561, "backlog": 153, "avg_days": 3.5, "sla_pct": 81.2, "rework_pct": 18.4, "mix": [246, 132, 126, 96]}, {"week": "W5", "received": 654, "completed": 629, "backlog": 178, "avg_days": 3.8, "sla_pct": 78.4, "rework_pct": 18.5, "mix": [268, 144, 137, 105]}, {"week": "W6", "received": 564, "completed": 543, "backlog": 199, "avg_days": 3.7, "sla_pct": 83.4, "rework_pct": 19.5, "mix": [231, 124, 118, 90]}, {"week": "W7", "received": 561, "completed": 572, "backlog": 188, "avg_days": 3.4, "sla_pct": 79.6, "rework_pct": 18.4, "mix": [230, 123, 118, 90]}, {"week": "W8", "received": 557, "completed": 575, "backlog": 170, "avg_days": 3.4, "sla_pct": 82.6, "rework_pct": 16.0, "mix": [228, 123, 117, 89]}, {"week": "W9", "received": 572, "completed": 606, "backlog": 136, "avg_days": 2.5, "sla_pct": 92.3, "rework_pct": 8.5, "mix": [235, 126, 120, 92]}, {"week": "W10", "received": 549, "completed": 563, "backlog": 122, "avg_days": 2.4, "sla_pct": 91.4, "rework_pct": 6.1, "mix": [225, 121, 115, 88]}, {"week": "W11", "received": 533, "completed": 550, "backlog": 105, "avg_days": 2.2, "sla_pct": 93.7, "rework_pct": 6.2, "mix": [219, 117, 112, 85]}, {"week": "W12", "received": 547, "completed": 581, "backlog": 71, "avg_days": 2.4, "sla_pct": 94.9, "rework_pct": 8.7, "mix": [224, 120, 115, 88]}], "pilot_from": "W9"}};
+const W=D.ops.weeks, P=D.public, N=W.length, PILOT=8;
+let sel=N-1;
+const $=s=>document.querySelector(s), fmt=n=>n.toLocaleString('en-US');
+const avg=(a,k)=>a.reduce((s,x)=>s+x[k],0)/a.length;
+const pre=W.slice(0,PILOT), post=W.slice(PILOT);
+function svg(w,h,inner){return `<svg viewBox="0 0 ${w} ${h}" width="100%" role="img">${inner}</svg>`}
+function bars(el,series,cols,{max,hl,labels,fmtv=v=>v,target}={}){
+ const w=520,h=220,l=40,b=26,t=10,iw=w-l-10,ih=h-b-t,n=labels.length,gw=iw/n;
+ max=max||Math.max(...series.flat())*1.1; let g='';
+ for(let i=0;i<=4;i++){const y=t+ih*i/4;g+=`<line x1="${l}" x2="${w-10}" y1="${y}" y2="${y}" stroke="#E7EDF2"/><text x="${l-6}" y="${y+4}" font-size="10" fill="#8796A5" text-anchor="end">${fmtv(Math.round(max*(1-i/4)))}</text>`}
+ labels.forEach((lb,i)=>{const bw=(gw-8)/series.length;series.forEach((s,j)=>{const v=s[i],bh=ih*v/max,x=l+i*gw+4+j*bw;g+=`<rect x="${x}" y="${t+ih-bh}" width="${bw-2}" height="${bh}" rx="3" fill="${cols[j]}" opacity="${hl===undefined||hl===i?1:.35}"><title>${lb}: ${fmt(v)}</title></rect>`});g+=`<text x="${l+i*gw+gw/2}" y="${h-8}" font-size="10.5" fill="${hl===i?'#11202E':'#8796A5'}" font-weight="${hl===i?700:400}" text-anchor="middle">${lb}</text>`});
+ if(target!==undefined){const y=t+ih*(1-target/max);g+=`<line x1="${l}" x2="${w-10}" y1="${y}" y2="${y}" stroke="#C2410C" stroke-dasharray="5 4"/><text x="${w-12}" y="${y-5}" font-size="10.5" fill="#C2410C" text-anchor="end">target ${target}%</text>`}
+ el.innerHTML=svg(w,h,g)}
+function line(el,vals,labels,{min,max,target,hl,unit=''}){
+ const w=520,h=220,l=40,b=26,t=10,iw=w-l-14,ih=h-b-t,n=vals.length,x=i=>l+iw*i/(n-1),y=v=>t+ih*(1-(v-min)/(max-min));let g='';
+ for(let i=0;i<=4;i++){const v=min+(max-min)*(1-i/4),yy=t+ih*i/4;g+=`<line x1="${l}" x2="${w-14}" y1="${yy}" y2="${yy}" stroke="#E7EDF2"/><text x="${l-6}" y="${yy+4}" font-size="10" fill="#8796A5" text-anchor="end">${Math.round(v)}${unit}</text>`}
+ if(target!==undefined)g+=`<line x1="${l}" x2="${w-14}" y1="${y(target)}" y2="${y(target)}" stroke="#C2410C" stroke-dasharray="5 4"/><text x="${w-16}" y="${y(target)-5}" font-size="10.5" fill="#C2410C" text-anchor="end">target ${target}${unit}</text>`;
+ g+=`<polyline fill="none" stroke="#0E6BA8" stroke-width="2.5" points="${vals.map((v,i)=>x(i)+','+y(v)).join(' ')}"/>`;
+ vals.forEach((v,i)=>{g+=`<circle cx="${x(i)}" cy="${y(v)}" r="${hl===i?6:3.5}" fill="${hl===i?'#059669':'#0E6BA8'}"><title>${labels[i]}: ${v}${unit}</title></circle><text x="${x(i)}" y="${h-8}" font-size="10.5" fill="${hl===i?'#11202E':'#8796A5'}" font-weight="${hl===i?700:400}" text-anchor="middle">${labels[i]}</text>`});
+ el.innerHTML=svg(w,h,g)}
+function hbars(el,rows,unit){const w=520,rh=34,h=rows.length*rh+8,l=130,mx=Math.max(...rows.map(r=>r[1]));let g='';
+ rows.forEach(([k,v],i)=>{const bw=(w-l-70)*v/mx;g+=`<text x="${l-8}" y="${i*rh+22}" font-size="12.5" fill="#4A5B6B" text-anchor="end">${k}</text><rect x="${l}" y="${i*rh+8}" width="${bw}" height="20" rx="4" fill="${i?'#7FB3D5':'#0E6BA8'}"/><text x="${l+bw+6}" y="${i*rh+22}" font-size="12.5" font-weight="700" fill="#11202E">${v}${unit}</text>`});el.innerHTML=svg(w,h,g)}
+const lbl=W.map(w=>w.week);
+function render(){
+ const w=W[sel],prev=W[sel-1];
+ document.querySelectorAll('#weeks button').forEach((b,i)=>b.classList.toggle('on',i===sel));
+ const d=(a,b2,good)=>prev?`<i class="${good?'ok':'bad'}">${a} vs ${prev.week}</i>`:'';
+ const c=(v,l,extra)=>`<div class="card kpi"><b>${v}</b><span>${l}</span><br>${extra}</div>`;
+ $('#cards').innerHTML=c(w.sla_pct+'%','SLA met (target 90%)',`<i class="${w.sla_pct>=90?'ok':'bad'}">${w.sla_pct>=90?'On target':'Below target'}</i>`)+
+  c(w.avg_days+' days','Avg processing time',prev?d((w.avg_days-prev.avg_days>0?'+':'')+(w.avg_days-prev.avg_days).toFixed(1),0,w.avg_days<=prev.avg_days):'')+
+  c(fmt(w.backlog),'Requests in backlog',prev?d((w.backlog-prev.backlog>0?'+':'')+(w.backlog-prev.backlog),0,w.backlog<=prev.backlog):'')+
+  c(w.rework_pct+'%','Rework rate',`<i class="${w.rework_pct<=10?'ok':'bad'}">${w.rework_pct<=10?'Within 10% limit':'Above 10% limit'}</i>`);
+ bars($('#c1'),[W.map(x=>x.received),W.map(x=>x.completed)],['#9DB8CF','#0B2A4A'],{labels:lbl,hl:sel,max:700});
+ line($('#c2'),W.map(x=>x.sla_pct),lbl,{min:70,max:100,target:90,hl:sel,unit:'%'});
+ bars($('#c3'),[W.map(x=>x.backlog)],['#059669'],{labels:lbl,hl:sel,max:220});
+ const status=w.sla_pct>=90?'on target':'below target';
+ const inPilot=sel>=PILOT;
+ const rep=[['Done',`Received ${fmt(w.received)} requests and closed ${fmt(w.completed)}${w.completed>w.received?' (incl. backlog)':''}. SLA ${w.sla_pct}% (${status}); average processing time ${w.avg_days} days; backlog ${prev?(w.backlog<prev.backlog?'down':'up')+' from '+prev.backlog+' to ':''}${w.backlog}.`],
+  ['In progress',inPilot?'Pre-check pilot running on all new requests; writing the standard checklist for wage updates.':'Analysing why requests come back to employers; drafting a pre-check proposal for the team lead.'],
+  ['Challenges',w.rework_pct>10?`Rework is ${w.rework_pct}%: most returned requests are wage updates with missing or unreadable files.`:`Rework is down to ${w.rework_pct}%; remaining cases are mostly scanned files from employers.`],
+  ['Next steps',inPilot?'Agree on file-format rules with the digital channels team; prepare the roll-out to all request types.':(sel===PILOT-1?'Start the 4-week pre-check pilot next week and measure SLA, rework and backlog.':'Collect two more weeks of returned-request reasons to size the problem.')],
+  ['Decision needed',sel===N-1?'Approve rolling out the pre-check to all four request types from W14.':(sel===PILOT-1?'Approve a 4-week pre-check pilot starting W9.':'None this week.')]];
+ $('#rTitle').textContent=`Week ${sel+1} · Employer Services (fictional)`;
+ $('#rBody').innerHTML=rep.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('');
+ $('#arTitle').textContent=`الأسبوع ${sel+1}`;
+ $('#arBody').textContent=`أُنجز ${fmt(w.completed)} طلبًا من أصل ${fmt(w.received)}، ونسبة الالتزام بمستوى الخدمة ${w.sla_pct}% (${w.sla_pct>=90?'ضمن المستهدف':'أقل من المستهدف 90%'})، ومتوسط مدة المعالجة ${w.avg_days} أيام، والطلبات المتراكمة ${w.backlog} طلبًا. نسبة إعادة العمل ${w.rework_pct}%. ${inPilot?'التحقق المسبق من الطلبات مطبّق منذ الأسبوع التاسع، والتوصية تعميمه على جميع أنواع الطلبات.':'التوصية: تجربة تحقق مسبق من الطلبات لمدة أربعة أسابيع لتقليل إعادة العمل.'}`;
+ window._rep=`${$('#rTitle').textContent}\n`+rep.map(([a,b])=>`${a}: ${b}`).join('\n');
+}
+$('#weeks').innerHTML=W.map((w,i)=>`<button class="${i>=PILOT?'p':''}">${w.week}</button>`).join('');
+document.querySelectorAll('#weeks button').forEach((b,i)=>b.onclick=()=>{sel=i;render()});
+const cats=D.ops.cats,tot=cats.map((_,j)=>W.reduce((s,w)=>s+w.mix[j],0)),all=tot.reduce((a,b)=>a+b);
+hbars($('#c4'),cats.map((k,j)=>[k.replace('New employer registration','New employer reg.').replace('Contribution certificate','Certificates'),Math.round(tot[j]/all*100)]),'%');
+const pd=v=>v.toFixed(1);
+$('#resH').textContent=`SLA ${Math.round(avg(pre,'sla_pct'))}% → ${Math.round(avg(post,'sla_pct'))}%`;
+$('#resP').innerHTML=`Average processing time <b>${pd(avg(pre,'avg_days'))} → ${pd(avg(post,'avg_days'))} days</b>, rework <b>${pd(avg(pre,'rework_pct'))}% → ${pd(avg(post,'rework_pct'))}%</b>, and the backlog fell from a peak of <b>${Math.max(...pre.map(x=>x.backlog))}</b> to <b>${W[N-1].backlog}</b>.`;
+const q=P.q2_2026;
+$('#pcards').innerHTML=[[q.total+'M','active subscribers, Q2 2026'],['95%','work in the private sector'],['23%','are Saudis ('+q.saudi+'M)'],['~3×','new subscribers vs Q2 2025']].map(([v,l])=>`<div class="card kpi"><b>${v}</b><span>${l}</span></div>`).join('');
+bars($('#p1'),[P.trend.map(x=>x[1])],['#0B2A4A'],{labels:P.trend.map(x=>x[0]),max:16,fmtv:v=>v});
+hbars($('#p2'),q.regions,'M');
+$('#nt tbody').innerHTML=[['All regions',P.new_subs['Q2 2025'],P.new_subs['Q2 2026']],...P.new_subs.regions].map(([k,a,b],i)=>`<tr style="${i?'':'font-weight:700'}"><td>${k}</td><td class="n">${fmt(a)}</td><td class="n">${fmt(b)}</td><td class="n">+${Math.round((b/a-1)*100)}%</td></tr>`).join('');
+$('#srcs').innerHTML=P.sources.map(([t,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${t}</a></li>`).join('');
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1500)};
+const cp=t=>{(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Copied'),()=>toast('Copy not allowed here'))};
+$('#copyEn').onclick=()=>cp(window._rep); $('#copyAr').onclick=()=>cp($('#arTitle').textContent+'\n'+$('#arBody').textContent);
+render();
+</script>
+</body></html>
