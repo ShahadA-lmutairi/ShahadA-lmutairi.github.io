@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sada deepfake war room</title>
+<meta name="claude:search" content="An interactive 24-hour crisis communications simulator about a fictional Saudi food retailer hit by a deepfake video of its CEO. The player watches a live feed of social posts, media calls and share price moves, makes five decisions and gets a debrief, then uses a toolkit of bilingual audience messages, a message house, a holding statement builder, a say-do check, channel plan, real deepfake benchmarks and KPIs. Dark newsroom style with red alerts, like a PR war room or tabletop crisis exercise.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@700;800&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a0c10;--p1:#11141a;--p2:#171b23;--ink:#f1f3f6;--mute:#9aa2ae;--dim:#69717d;--line:rgba(255,255,255,.08);--red:#ff3d47;--amb:#ffb020;--ok:#2fd08a;--sky:#5cb8ff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px;scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1320px;margin:0 auto}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;margin:0;line-height:1.05;letter-spacing:-.02em}
+h2{font-size:clamp(30px,4vw,46px);margin-bottom:12px}
+p{margin:0 0 10px;max-width:70ch}
+a{color:var(--sky);text-underline-offset:3px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.ar{font-family:"IBM Plex Sans Arabic",sans-serif;direction:rtl;text-align:right}
+.lead{color:var(--mute);font-size:18px;margin-bottom:28px}
+.kick{display:inline-flex;align-items:center;gap:8px;color:var(--red);font-weight:600;font-size:14px;margin-bottom:12px}
+.kick::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px rgba(255,61,71,.2)}
+.scroll{overflow-x:auto}
+@keyframes pulse{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.strip{background:#1a0b0d;border-bottom:1px solid rgba(255,61,71,.25);color:#ffc7ca;font-size:13.5px;text-align:center;padding:8px 16px}
+nav{position:sticky;top:0;z-index:10;background:rgba(10,12,16,.94);border-bottom:1px solid var(--line)}
+nav .in{display:flex;align-items:center;gap:18px;height:58px;padding:0 max(4vw,16px);max-width:none}
+nav b{font:800 19px "Inter Tight",sans-serif;margin-right:auto;display:flex;gap:10px;align-items:center;white-space:nowrap}
+nav b span.ar{font-weight:600;color:var(--mute);font-size:16px}
+nav .scroll{display:flex;gap:6px;scrollbar-width:none}
+nav .scroll a{flex:none;color:var(--mute);text-decoration:none;font-size:14.5px;padding:8px 12px;border-radius:9px}
+nav .scroll a:hover,nav .scroll a:focus-visible{background:rgba(255,255,255,.06);color:#fff}
+@media(max-width:720px){nav .in{flex-wrap:wrap;height:auto;padding-top:8px;gap:2px}nav b{width:100%}}
+.hero{position:relative;overflow:hidden;background:radial-gradient(900px 500px at 85% 0%,rgba(255,61,71,.18),transparent 60%),var(--bg)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,4vw,64px);align-items:center}
+.hero h1{font-size:clamp(40px,6vw,76px);font-weight:800}
+.hero h1 em{font-style:normal;color:var(--red)}
+.brief{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:26px 0}
+.brief div{background:var(--p1);padding:14px}
+.brief b{display:block;font:800 26px "Inter Tight",sans-serif}
+.brief span{font-size:13px;color:var(--mute)}
+.go{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:12px;background:var(--red);color:#fff;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:16px;box-shadow:0 16px 40px -14px rgba(255,61,71,.8);transition:transform .2s}
+.go:hover,.go:focus-visible{transform:translateY(-2px)}
+.phone{justify-self:center;width:min(100%,330px);aspect-ratio:9/17;border-radius:42px;background:#050608;border:10px solid #22262e;box-shadow:0 40px 80px -30px #000,inset 0 0 0 1px #333;position:relative;overflow:hidden}
+.phone .scr{position:absolute;inset:0;background:linear-gradient(180deg,#2b3340,#11151c 55%);display:flex;flex-direction:column}
+.vid{flex:1;position:relative;display:grid;place-items:center;overflow:hidden}
+.vid svg{width:78%;height:auto}
+.scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 2px,transparent 2px 4px)}
+.glitch{position:absolute;left:0;right:0;height:16px;background:rgba(255,61,71,.25);top:40%;animation:gl 3.2s steps(1) infinite}
+@keyframes gl{0%{top:38%;opacity:1}10%{top:44%}20%{opacity:0}60%{top:52%;opacity:1}70%{opacity:0}}
+.live{position:absolute;top:14px;left:14px;font:600 12px Inter,sans-serif;background:var(--red);color:#fff;padding:3px 8px;border-radius:5px}
+.cap{position:absolute;left:14px;right:14px;bottom:16px;font-size:14px;line-height:1.5;background:rgba(0,0,0,.55);padding:8px 10px;border-radius:8px}
+.stats{display:flex;justify-content:space-around;padding:10px 6px 16px;font-size:12.5px;color:#cfd5de;border-top:1px solid rgba(255,255,255,.08)}
+.stats b{display:block;font-size:15px;color:#fff;text-align:center}
+.fake{position:absolute;top:44%;left:50%;transform:translate(-50%,-50%) rotate(-12deg);border:3px solid var(--red);color:var(--red);font:800 22px "Inter Tight",sans-serif;padding:4px 14px;border-radius:8px;background:rgba(10,12,16,.6);opacity:0;transition:opacity .6s}
+.phone.debunked .fake{opacity:1}
+@media(max-width:900px){.hero .in{grid-template-columns:minmax(0,1fr)}.brief{grid-template-columns:repeat(2,minmax(0,1fr))}.phone{width:min(100%,280px)}}
+</style>
+<div class="strip">Portfolio project · strategic communications · fictional company and events, real lessons</div>
+<nav><div class="in"><b>Sada <span class="ar">صدى</span></b><div class="scroll"><a href="#room">War room</a><a href="#toolkit">Toolkit</a><a href="#bench">Benchmarks</a><a href="#measure">Measure</a></div></div></nav>
+
+<header class="band hero"><div class="in">
+  <div>
+    <p class="kick">Sunday, 07:40 · Riyadh</p>
+    <h1>A deepfake of the CEO is going viral. <em>You have 24 hours.</em></h1>
+    <p class="lead" style="margin-top:20px">A 42-second clip shows the CEO of Wahat Foods, a listed Saudi grocery chain, announcing a 30% price rise. He never said it. It is spreading in Arabic first, the market opens at 10:00, and 3,000 staff are about to start their shifts. You are the adviser in the room. Make five calls and see what happens.</p>
+    <div class="brief">
+      <div><b>140</b><span>stores in KSA and the UAE</span></div>
+      <div><b>3,000</b><span>staff on shift today</span></div>
+      <div><b>10:00</b><span>the stock market opens</span></div>
+      <div><b>5</b><span>decisions to make</span></div>
+    </div>
+    <a class="go" href="#room" id="heroGo">Enter the war room →</a>
+  </div>
+  <div class="phone" id="phone" aria-label="Illustration of the viral fake video on a phone">
+    <div class="scr"><div class="vid">
+      <svg viewBox="0 0 200 220" aria-hidden="true"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4656"/><stop offset="1" stop-color="#1c232d"/></linearGradient></defs>
+        <rect x="20" y="30" width="160" height="10" rx="3" fill="#2a323e"/>
+        <path d="M40 220c0-50 26-74 60-74s60 24 60 74z" fill="#e9edf2"/><path d="M84 150l16 26 16-26z" fill="#c7ced8"/>
+        <path d="M58 104c0-30 18-52 42-52s42 22 42 52c0 26-18 46-42 46s-42-20-42-46z" fill="#c99a7a"/>
+        <path d="M52 92c4-34 26-50 48-50s44 16 48 50c-10-10-26-16-48-16s-38 6-48 16z" fill="#f3f4f6"/><path d="M52 92c-4 30 2 60 10 74l-8 50h-8c-4-40-6-90 6-124zM148 92c4 30-2 60-10 74l8 50h8c4-40 6-90-6-124z" fill="#f3f4f6"/>
+        <path d="M60 80c10-6 26-10 40-10s30 4 40 10" stroke="#c0392b" stroke-width="5" fill="none"/>
+        <ellipse cx="84" cy="104" rx="5" ry="3" fill="#2b2b2b"/><ellipse cx="116" cy="104" rx="5" ry="3" fill="#2b2b2b"/>
+        <path d="M86 128q14 8 28 0" stroke="#7a3f2c" stroke-width="3" fill="none"/><path d="M88 140q12 4 24 0" stroke="#3a2a22" stroke-width="6" fill="none" opacity=".5"/>
+      </svg>
+      <div class="scan"></div><div class="glitch"></div><span class="live">Trending</span><span class="fake">FAKE</span>
+      <div class="cap ar">"اعتبارًا من الأحد، أسعارنا سترتفع ٣٠٪" 😡</div>
+    </div>
+    <div class="stats"><span><b class="mono" id="phViews">48K</b>views</span><span><b class="mono" id="phShares">3.1K</b>shares</span><span><b>0:42</b>length</span></div></div>
+  </div>
+</div></header>
+
+<style>
+.room{background:#07090c;border-block:1px solid var(--line)}
+.wr{display:grid;grid-template-columns:300px minmax(0,1fr) 360px;gap:16px;align-items:start}
+.pan{background:var(--p1);border:1px solid var(--line);border-radius:16px;padding:16px}
+.clock{font:500 44px "IBM Plex Mono",monospace;letter-spacing:-.02em}
+.clock small{display:block;font:500 13px Inter,sans-serif;color:var(--mute);letter-spacing:0}
+.ctl{display:flex;gap:8px;margin:12px 0 4px;flex-wrap:wrap}
+.ctl button{min-height:44px;min-width:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--p2);color:#fff;font-weight:600;cursor:pointer}
+.ctl button:hover,.ctl button:focus-visible{border-color:#fff}
+.ctl button.on{background:var(--red);border-color:var(--red)}
+.prog{height:6px;border-radius:4px;background:rgba(255,255,255,.07);position:relative;margin:10px 0 4px}
+.prog i{position:absolute;inset:0 auto 0 0;background:var(--red);border-radius:4px}
+.prog u{position:absolute;top:-3px;width:3px;height:12px;background:#fff;border-radius:2px}
+.ms{display:grid;gap:10px;margin-top:14px}
+.m{background:var(--p2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.m small{display:flex;justify-content:space-between;color:var(--mute);font-size:12.5px}
+.m b{display:block;font:700 24px "Inter Tight",sans-serif;font-variant-numeric:tabular-nums}
+.m .bar{height:5px;border-radius:3px;background:rgba(255,255,255,.07);margin-top:6px;overflow:hidden}
+.m .bar i{display:block;height:100%;border-radius:3px;transition:width .4s,background .4s}
+.feedw{height:640px;display:flex;flex-direction:column;padding:0;overflow:hidden}
+.feedh{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
+.feedh b{display:flex;align-items:center;gap:8px}
+.feedh b::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red);animation:pulse 1.2s infinite}
+.flt{display:flex;gap:4px;flex-wrap:wrap}
+.flt button{min-height:32px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--mute);font-size:12.5px;font-weight:600;cursor:pointer}
+.flt button.on{background:#fff;color:#0a0c10}
+#feed{flex:1;overflow-y:auto;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.it{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:12px;border-radius:12px;background:var(--p2);border:1px solid var(--line);animation:in .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(-10px)}}
+.it .av{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font:700 12px Inter,sans-serif}
+.it .hd{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;font-size:13px;color:var(--mute)}
+.it .hd b{color:#fff;font-size:14px}
+.it p{margin:4px 0 0;font-size:14.5px;max-width:none}
+.it.alert{border-color:rgba(255,61,71,.5);background:linear-gradient(90deg,rgba(255,61,71,.12),var(--p2) 50%)}
+.it.good{border-color:rgba(47,208,138,.45)}
+.t-social .av{background:#1e2a3a;color:var(--sky)}.t-media .av{background:#3a2a12;color:var(--amb)}.t-internal .av{background:#1b3328;color:var(--ok)}.t-market .av{background:#2c1a3a;color:#c79bff}.t-gov .av{background:#33222a;color:#ff9aa8}
+.dec{border-color:rgba(255,61,71,.6);box-shadow:0 0 0 1px rgba(255,61,71,.3),0 30px 60px -30px rgba(255,61,71,.5)}
+.dec h3{font-size:21px;margin:6px 0 6px}
+.dec .q{color:var(--mute);font-size:14.5px}
+.opt{display:block;width:100%;text-align:left;margin-top:10px;padding:14px;border-radius:12px;border:1px solid var(--line);background:var(--p2);color:#fff;font:500 14.5px/1.45 Inter,sans-serif;cursor:pointer;transition:border-color .2s,transform .2s}
+.opt:hover,.opt:focus-visible{border-color:#fff;transform:translateX(3px)}
+.opt b{display:block;font-size:13px;color:var(--mute);margin-bottom:2px}
+.why{margin-top:12px;padding:12px;border-radius:12px;background:var(--p2);font-size:14px;border-left:3px solid var(--amb)}
+.why.best{border-left-color:var(--ok)}
+.wait{color:var(--mute);font-size:14.5px}
+.wait b{color:#fff}
+.chart{margin-top:16px}
+.chart svg{display:block}
+.legend{display:flex;gap:14px;font-size:12.5px;color:var(--mute);margin-top:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+@media(max-width:1180px){.wr{grid-template-columns:280px minmax(0,1fr)}.side{grid-column:1/-1}}
+@media(max-width:760px){.wr{grid-template-columns:minmax(0,1fr)}.feedw{height:460px}.ms{grid-template-columns:repeat(2,minmax(0,1fr))}.clock{font-size:36px}}
+</style>
+<section class="band room" id="room"><div class="in">
+  <p class="kick">The war room</p>
+  <h2>Run the first 24 hours</h2>
+  <p class="lead">Press play. The feed fills with posts, calls and market moves. The clock stops at each decision. Every choice changes the numbers.</p>
+  <div class="wr">
+    <div class="pan">
+      <div class="clock" id="clock">07:40<small id="day">Sunday · hour 0 of 24</small></div>
+      <div class="prog" id="prog"><i id="progI" style="width:0"></i></div>
+      <div class="ctl"><button id="play" class="on" aria-label="Play or pause">▶ Play</button><button id="spd" aria-label="Change speed">1×</button><button id="skip" aria-label="Skip to the next decision">Next call ⏭</button><button id="reset" aria-label="Restart">↺</button></div>
+      <div class="ms" id="ms"></div>
+    </div>
+    <div class="pan feedw"><div class="feedh"><b>Live feed</b><div class="flt" id="flt"><button data-f="all" class="on">All</button><button data-f="social">Social</button><button data-f="media">Media</button><button data-f="internal">Inside</button><button data-f="market">Market</button></div></div><div id="feed" aria-live="polite"></div></div>
+    <div class="side"><div class="pan" id="decide"></div>
+      <div class="pan chart"><b style="font-size:15px">Mentions per hour</b><div id="chartBox"><svg id="chart" width="100%" height="170" role="img" aria-label="Mentions per hour by language"></svg></div><div class="legend"><span><i style="background:#ff3d47"></i>Arabic</span><span><i style="background:#5cb8ff"></i>English</span><span><i style="background:#2fd08a"></i>Debunk posts</span></div></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.deb{display:none}
+.deb.on{display:block}
+.score{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:20px;align-items:start}
+.grade{text-align:center;padding:28px}
+.grade b{display:block;font:800 110px/1 "Inter Tight",sans-serif}
+.grade p{margin:10px auto 0;color:var(--mute)}
+.cmp{display:grid;gap:10px}
+.cmp>div{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:14px;border-radius:12px;background:var(--p1);border:1px solid var(--line)}
+.cmp i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;font-style:normal;font-weight:700;font-size:13px}
+.cmp .y i{background:rgba(47,208,138,.15);color:var(--ok)}.cmp .n i{background:rgba(255,176,32,.15);color:var(--amb)}
+.cmp b{display:block;font-size:14.5px}.cmp span{font-size:14px;color:var(--mute)}
+.fin{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:18px 0}
+.fin div{background:var(--p1);border:1px solid var(--line);border-radius:12px;padding:12px}
+.fin small{color:var(--mute);font-size:12.5px}.fin b{display:block;font:700 22px "Inter Tight",sans-serif}
+.paper{background:#f4f1ea;color:#16181c;border-radius:6px;padding:22px 26px;margin-top:16px;font-family:Georgia,serif}
+.paper .mast{display:flex;justify-content:space-between;border-bottom:3px double #16181c;padding-bottom:6px;margin-bottom:12px;font:600 13px Inter,sans-serif}
+.paper h3{font-family:Georgia,serif;font-size:28px;letter-spacing:0;line-height:1.15}
+.paper p{margin-top:8px;font-size:16px}
+@media(max-width:900px){.score{grid-template-columns:minmax(0,1fr)}.fin{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band deb" id="debrief"><div class="in">
+  <p class="kick">Monday, 07:40 · debrief</p>
+  <h2>How the day went</h2>
+  <div id="debBody"></div>
+</div></section>
+
+<style>
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.tabs button{min-height:44px;padding:0 16px;border-radius:11px;border:1px solid var(--line);background:var(--p1);color:var(--mute);font-weight:600;cursor:pointer}
+.tabs button.on{background:#fff;color:#0a0c10;border-color:#fff}
+.seg{display:inline-flex;background:var(--p2);border:1px solid var(--line);border-radius:10px;padding:3px}
+.seg button{border:0;background:transparent;min-height:38px;padding:0 14px;border-radius:8px;color:var(--mute);font-weight:600;cursor:pointer}
+.seg button.on{background:var(--red);color:#fff}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th{text-align:left;font-size:12.5px;color:var(--mute);font-weight:600;padding:10px;border-bottom:1px solid var(--line)}
+td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td.ar{font-size:15px}
+.pri{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px}
+.p1{background:rgba(255,61,71,.16);color:#ff9aa0}.p2{background:rgba(255,176,32,.16);color:#ffd27a}.p3{background:rgba(92,184,255,.16);color:#a9d7ff}
+.house{max-width:880px;margin:0 auto}
+.roof{clip-path:polygon(50% 0,100% 100%,0 100%);background:var(--red);color:#fff;text-align:center;padding:60px 18% 22px}
+.roof b{display:block;font:800 clamp(18px,2.4vw,26px)/1.2 "Inter Tight",sans-serif}
+.roof span{display:block;font-size:14px;opacity:.9;margin-top:6px}
+.pill3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0}
+.pill3 div{background:var(--p1);border:1px solid var(--line);border-radius:10px;padding:16px}
+.pill3 b{display:block;font:700 18px "Inter Tight",sans-serif;margin-bottom:6px}
+.pill3 ul{margin:0;padding-left:1.1em;font-size:14px;color:#cfd5de}
+.base{background:var(--p2);border:1px solid var(--line);border-radius:10px;padding:14px;text-align:center;font-weight:600}
+.bld{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:18px}
+.bld label{display:block;font-size:13.5px;color:var(--mute);margin:12px 0 6px}
+.bld select,.bld input{width:100%;min-height:46px;background:var(--p2);border:1px solid var(--line);border-radius:10px;padding:0 12px;font-size:16px;color:#fff}
+.stmt{background:#f7f8fa;color:#14181f;border-radius:14px;padding:22px;font-size:15.5px;line-height:1.65}
+.stmt h4{margin:0 0 8px;font-size:13px;color:#6a7280}
+.stmt+.stmt{margin-top:12px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--p2);color:#fff;font-weight:600;cursor:pointer;margin-top:12px}
+.btn:hover,.btn:focus-visible{border-color:#fff}
+.sd{display:grid;gap:10px}
+.sd>div{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);gap:10px;align-items:center}
+.sd .s,.sd .d{background:var(--p1);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:14.5px}
+.sd .s{border-left:3px solid var(--sky)}.sd .d{border-left:3px solid var(--ok)}
+.sd small{display:block;font-size:12px;color:var(--mute);font-weight:600;margin-bottom:2px}
+.sd i{text-align:center;color:var(--mute);font-style:normal;font-size:20px}
+.ch{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.ch div{background:var(--p1);border:1px solid var(--line);border-radius:12px;padding:16px}
+.ch b{display:block;font-size:16px;margin-bottom:4px}
+.ch small{display:block;color:var(--red);font-weight:600;font-size:12.5px;margin-bottom:8px}
+.ch p{font-size:14px;color:#cfd5de;margin:0}
+@media(max-width:900px){.pill3,.bld{grid-template-columns:minmax(0,1fr)}.ch{grid-template-columns:repeat(2,minmax(0,1fr))}.sd>div{grid-template-columns:minmax(0,1fr)}.sd i{transform:rotate(90deg)}}
+@media(max-width:520px){.ch{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:4px 0;padding-inline-start:7.5em;text-align:start}.stack td.ar{text-align:right}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;color:var(--mute);font-size:12.5px;font-family:Inter,sans-serif;direction:ltr;text-align:left}.stack td:empty{display:none}}
+</style>
+<section class="band" id="toolkit"><div class="in">
+  <p class="kick">The toolkit</p>
+  <h2>What I would hand the client</h2>
+  <p class="lead">The plan behind the recommended path: who hears what, in which language and channel, and how words line up with actions.</p>
+  <div class="tabs" id="tabs"><button data-t="aud" class="on">Audiences &amp; messages</button><button data-t="house">Message house</button><button data-t="hold">Holding statement</button><button data-t="sd">Say vs do</button><button data-t="ch">Channels</button></div>
+  <div id="tk"></div>
+</div></section>
+
+<style>
+.bench{background:linear-gradient(180deg,var(--bg),#0d1016)}
+.bg2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.case{padding:24px}
+.case small{color:var(--amb);font-weight:600;font-size:13px}
+.case h3{font-size:24px;margin:6px 0 10px}
+.case p{color:#cfd5de;font-size:15px}
+.case .les{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.case .les b{color:#fff}
+@media(max-width:860px){.bg2{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band bench" id="bench"><div class="in">
+  <p class="kick">What the evidence says</p>
+  <h2>Deepfakes of leaders are already here</h2>
+  <p class="lead">Two real, widely reported cases from 2024. Neither was a public video like this scenario, but both show what attackers can now copy and how a company’s own words shape the story.</p>
+  <div class="bg2">
+    <article class="pan case"><small>Arup · 2024 · fraud succeeded</small><h3>A video call where everyone was fake</h3><p>A finance employee in Arup’s Hong Kong office joined a video call with what looked like the CFO and colleagues, all AI-generated, and sent about HK$200 million (some US$25.6 million) across 15 transfers. Hong Kong police described the case in February without naming the company; Arup was only named in May.</p><p class="les"><b>Lesson for Wahat:</b> staff trust a familiar face and voice. Employees need to hear from the real CEO, through channels they already know, before they hear the fake.</p><p style="font-size:13px;margin:0"><a href="https://fortune.com/europe/2024/05/17/arup-deepfake-fraud-scam-victim-hong-kong-25-million-cfo/">Fortune</a> · <a href="https://www.cfodive.com/news/scammers-siphon-25m-from-engineering-firm-arup-via-ai-deepfake-cfo/716501/">CFO Dive</a></p></article>
+    <article class="pan case"><small>WPP · 2024 · attempt failed</small><h3>A cloned voice of the CEO</h3><p>Scammers used a WhatsApp account with WPP CEO Mark Read’s photo, a voice clone and YouTube footage to set up a Teams meeting with an agency leader. It failed, and Read told the company’s leadership about it himself by email, warning them to watch for calls claiming to be from top executives.</p><p class="les"><b>Lesson for Wahat:</b> the leader naming the fake in his own words, quickly and internally first, turns a threat into a warning everyone remembers.</p><p style="font-size:13px;margin:0"><a href="https://www.marketing-beat.co.uk/2024/05/13/mark-read-deepfake-wpp-ai/">Marketing Beat</a> · <a href="https://oecd.ai/en/incidents/2024-05-10-e24d">OECD AI incident monitor</a></p></article>
+  </div>
+</div></section>
+
+<style>
+.kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.kpi>div{padding:22px}
+.kpi small{color:var(--red);font-weight:700;font-size:13px}
+.kpi h3{font-size:22px;margin:4px 0 12px}
+.kpi ul{list-style:none;margin:0;padding:0}
+.kpi li{padding:10px 0;border-top:1px solid var(--line);font-size:14.5px;display:flex;justify-content:space-between;gap:12px}
+.kpi li span{color:var(--mute)}
+.kpi li b{text-align:right;white-space:nowrap}
+footer{border-top:1px solid var(--line);color:var(--dim);font-size:13.5px}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+@media(max-width:900px){.kpi{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="measure"><div class="in">
+  <p class="kick">How we know it worked</p>
+  <h2>Measure trust, not just noise</h2>
+  <p class="lead">Targets I would agree with the client on day one, so recovery is tracked with numbers and not with a feeling.</p>
+  <div class="kpi">
+    <div class="pan"><small>First 24 hours</small><h3>Stop the spread</h3><ul><li><span>First public line out</span><b>under 60 min</b></li><li><span>Staff briefed before media</span><b>100% of stores</b></li><li><span>Debunk posts vs fake reshares</span><b>more by noon</b></li><li><span>Disclosure before market open</span><b>yes</b></li></ul></div>
+    <div class="pan"><small>First 7 days</small><h3>Rebuild belief</h3><ul><li><span>Share of coverage saying “fake”</span><b>over 80%</b></li><li><span>Customer service calls on prices</span><b>back to normal</b></li><li><span>Share price vs sector index</span><b>gap closed</b></li><li><span>Store footfall</span><b>no dip</b></li></ul></div>
+    <div class="pan"><small>First 30 days</small><h3>Be harder to fake</h3><ul><li><span>Official channels page visits</span><b>tracked</b></li><li><span>Leaders on verified accounts</span><b>all</b></li><li><span>Deepfake drill with the exec team</span><b>done</b></li><li><span>Trust survey vs pre-crisis</span><b>at or above</b></li></ul></div>
+  </div>
+</div></section>
+<footer class="band" style="padding-block:28px"><div class="in"><span>Sada <span class="ar" style="display:inline">صدى</span> · a portfolio project by Shahad Almutairi</span><span>Wahat Foods, Al-Souq Daily and every person, post and number in the simulation are fictional.</span></div></footer>
+
+<script>
+new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true});
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hhmm=t=>{const m=(7*60+40+Math.floor(t))%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+/* ---------- decisions ---------- */
+const DEC=[
+ {t:40,title:'The first hour: what goes out first?',q:'The clip has 400K views. Forensics need about three hours. A reporter wants comment by 09:00.',o:[
+  {k:'Wait',x:'Say nothing until the forensic report confirms it is fake.',m:1.4,tr:-10,ng:12,st:-10,pr:-1,why:'Silence for three hours lets the fake set the story. In the first hour, speed beats perfect proof: you can say what you know now and promise the rest.'},
+  {k:'Hold',x:'Post a short line now, Arabic first, then English: the video is not real, prices are not changing, full update by 11:00.',m:.6,tr:8,ng:-15,st:6,pr:1.5,best:1,why:'A fast, plain denial in the audience’s own language gives people something to share back. The 11:00 promise buys time without sounding defensive.'},
+  {k:'Threaten',x:'Report the clip and warn publicly that anyone who shares it will face legal action.',m:1.25,tr:-6,ng:10,st:0,pr:0,why:'Threatening the people sharing it makes the company the villain and draws more eyes to the clip. Report it quietly to platforms instead.'}]},
+ {t:120,title:'Market opens at 10:00. What do investors get?',q:'Analysts are calling investor relations. The fake mentions prices, which looks material.',o:[
+  {k:'Disclose',x:'Publish a short clarification on the exchange’s disclosure platform before the open, in the same words as the public statement.',pr:4.5,tr:5,ng:-5,best:1,why:'Investors need one official source before trading starts. Matching words across the exchange, social and media stop rumours of “two versions”.'},
+  {k:'Calls',x:'Let investor relations answer analysts one call at a time.',pr:1,tr:-2,ng:2,why:'Answers given call by call reach a few people and differ in wording. The market still trades on the rumour.'},
+  {k:'Personal',x:'Ask the CEO to post a denial on his personal X account.',pr:1.5,tr:0,ng:3,m:.95,why:'It sounds human, but a personal post is not an official disclosure and the clip and the post now compete in the same feed.'}]},
+ {t:200,title:'Forensics confirm it: the clip is AI-made. How does the CEO show up?',q:'A Gulf business channel offers a live slot at 13:00. Social media wants to see him.',o:[
+  {k:'Store video',x:'A 45-second video filmed in a Wahat store, in Arabic with English subtitles, standing by today’s shelf prices, with the forensic summary linked.',m:.45,tr:10,ng:-15,pr:1.5,st:5,best:1,why:'Showing beats telling. Real face, real shelf, real prices answer the fake in the same format it used, and the subtitles carry it to English media.'},
+  {k:'Written',x:'A written statement from the CEO with the forensic report attached.',m:.8,tr:4,ng:-6,pr:.5,why:'Accurate, but text fights a video poorly. People who saw the clip may never see the PDF.'},
+  {k:'Live TV',x:'Take the 13:00 live TV interview for a long explanation.',m:.9,tr:2,ng:2,pr:0,why:'Live TV hands the agenda to the host, and the fake clip gets replayed on air to set up the interview.'}]},
+ {t:350,title:'Staff and stores: the afternoon shift starts at 14:00',q:'Cashiers are being asked at the till. Some staff forwarded the clip themselves.',o:[
+  {k:'Brief all',x:'A three-line script for every cashier, shelf cards saying “Our prices have not changed”, and a voice note from the CEO to staff WhatsApp groups.',st:25,tr:5,ng:-3,best:1,why:'Employees are the first and most trusted spokespeople. 3,000 people saying the same three lines at the till reach more customers than any post.'},
+  {k:'Email',x:'Send an email to store managers and let them cascade it.',st:8,tr:1,why:'Managers get it, but the night shift and cashiers often don’t read email. The message reaches the till late and in different words.'},
+  {k:'External',x:'Keep the focus outside; staff can follow the news like everyone else.',st:-12,tr:-3,ng:2,why:'Staff who learn the facts from social media feel left out, and some keep sharing the fake.'}]},
+ {t:620,title:'Tonight and the next 30 days',q:'The clip has slowed down. The team is tired and wants to move on.',o:[
+  {k:'Harden',x:'Launch a “verify us” page listing official channels, keep a 7-day price promise, and share what happened with industry peers.',tr:8,ng:-6,st:3,pr:.5,best:1,why:'It turns a defence into a public promise you can be checked on. A clear list of official channels makes the next fake easier to spot.'},
+  {k:'Boost',x:'Pay influencers to post positive stories about Wahat this week.',tr:-6,ng:6,why:'Paid praise in a trust crisis reads as spin, and if it is not clearly labelled as advertising it creates a new problem.'},
+  {k:'Close',x:'Close the issue. The fake is debunked.',tr:-3,ng:2,why:'The next fake is a matter of when, not if. Without channels people know, the company starts from zero again.'}]}
+];
+/* ---------- feed events ---------- */
+const AV={social:'X',media:'PR',internal:'IN',market:'MK',gov:'GV'};
+const EV=[
+ [0,'social','@akhbar_now','Anonymous news account','عاجل 🔴 الرئيس التنفيذي لـ"واحات للأغذية" يعلن رفع الأسعار ٣٠٪ ابتداءً من الأحد القادم. شاهد الفيديو 👇',1],
+ [8,'social','@um_faisal','Shopper','يعني من الأحد كل شي بيغلى؟ والله ما عاد نقدر 😤 #واحات'],
+ [15,'social','@q8_deals','Influencer · 1.2M followers','قاطعوا واحات لين يتراجعون عن القرار. شاركوا الفيديو 🔁',1],
+ [22,'internal','Store manager, Al-Malqa','Staff WhatsApp','Customers at the till are asking if prices go up Sunday. What do we tell them?'],
+ [30,'social','@verify_gulf','Fact-checker','Is this @WahatFoods CEO clip real? Lip sync drifts around 0:31 and the logo on the wall is the old one. Checking.'],
+ [36,'internal','Head of security','Email','Forensic vendor engaged. First result in about three hours.'],
+ [55,'media','Al-Souq Daily','Business reporter · email','We are publishing at 09:00. Can you confirm the 30% price rise? Need a comment in 30 minutes.'],
+ [70,'social',p=>p[0]==='Hold'?'@alsouq_daily':p[0]==='Threaten'?'@techwatch_me':'@akhbar_now',p=>p[0]==='Hold'?'News site':p[0]==='Threaten'?'Tech blog':'Anonymous news account',p=>p[0]==='Hold'?'Wahat Foods: the video of our CEO is not real and our prices are not changing. Full update by 11:00.':p[0]==='Threaten'?'Wahat threatens to sue customers who share a video? That only makes us want to watch it more. #Wahat':'صمت "واحات" لساعة كاملة يؤكد الخبر… ما نفوا ولا شي',p=>p[0]==='Hold'?0:1,p=>p[0]==='Hold'],
+ [90,'internal','Head of investor relations','Call','Five analysts have called. Market opens at 10:00. What can I say?'],
+ [110,'social',p=>S.mult>.8?'#قاطعوا_واحات':'@verify_gulf',p=>S.mult>.8?'Trending in Saudi Arabia':'Fact-checker',p=>S.mult>.8?'The boycott hashtag is now trending, with 18K posts in the last hour.':'Rated: likely manipulated. Wahat has denied it and promised an update at 11:00.',p=>S.mult>.8?1:0,p=>S.mult<=.8],
+ [140,'market','Market open','Exchange',p=>`WAHAT opens at SAR ${S.price.toFixed(2)} (${pct()}).`],
+ [160,'media','Gulf business TV','Producer · call','Can the CEO come on our 13:00 live show to talk about the price video?'],
+ [185,'social','@akhbar_now','Anonymous news account','فيديو ثاني 🔴 "واحات" بتقفل ٢٠ فرع! انشروا',1],
+ [230,'social',p=>p[2]==='Store video'?'@um_faisal':'@q8_deals',p=>p[2]==='Store video'?'Shopper':'Influencer · 1.2M followers',p=>p[2]==='Store video'?'شفت فيديو الرئيس من داخل الفرع والأسعار نفسها 👌 الحمد لله طلع مفبرك':p[2]==='Live TV'?'شغلوا الفيديو المفبرك مرة ثانية على التلفزيون 🤦‍♀️ الحين الكل شافه':'بيان مكتوب؟ طيب وين الرئيس نفسه؟',p=>p[2]==='Store video'?0:1,p=>p[2]==='Store video'],
+ [260,'gov','Consumer protection authority','Call','Please send written confirmation today that prices have not changed, and tell us what you are doing about the fake.'],
+ [300,'internal','Night-shift supervisor, Jeddah','Staff WhatsApp','Half my team saw the video. Some think it’s real. We start at 14:00.',1],
+ [380,'internal',p=>p[3]==='Brief all'?'Store manager, Al-Malqa':'Cashier, Dammam',p=>'Staff WhatsApp',p=>p[3]==='Brief all'?'Shelf cards are up and the team knows the three lines. Customers are smiling about it now.':p[3]==='Email'?'Our manager forwarded an email. Not sure what to say exactly, so I just said I don’t know.':'Nobody told us anything. I read on X that it’s fake?',p=>p[3]==='Brief all'?0:1,p=>p[3]==='Brief all'],
+ [440,'market','Market close','Exchange',p=>`WAHAT closes at SAR ${S.price.toFixed(2)} (${pct()}).`],
+ [520,'media','International wire','Gulf correspondent · email','We are writing about deepfakes targeting Gulf companies. Would Wahat share what it learned today?'],
+ [700,'social','@supplier_dates','Partner · date farm','Proud to supply Wahat for 12 years. Their prices to us and to you are unchanged. Don’t share fakes.',0,1],
+ [1000,'social','@night_owl','User','The CEO fake was so convincing… makes you wonder what else is fake 🤔'],
+ [1380,'media','Al-Souq Daily','Morning edition',p=>headline()]
+];
+/* ---------- state ---------- */
+let S;const reset=()=>{S={t:0,run:false,spd:1,path:[],mult:1,trustT:60,negT:55,staffT:52,prT:-6,trust:74,neg:8,staff:70,price:42,views:48,debunk:0,hourly:[],fired:new Set(),filter:'all',pending:null,last:null,done:false};
+for(let h=0;h<24;h++)S.hourly.push({ar:0,en:0,db:0});$('feed').innerHTML='';$('debrief').classList.remove('on');$('phone').classList.remove('debunked');fire();ui();decideUI()};
+const pct=()=>{const c=100*(S.price/42-1);return(c>=0?'+':'')+c.toFixed(1)+'%'};
+const rate=t=>6*Math.exp(-((t-170)**2)/(2*230**2))+.25;
+const val=(v)=>typeof v==='function'?v(S.path.map(p=>p.k)):v;
+const fire=()=>{for(let i=0;i<EV.length;i++){const e=EV[i];if(S.fired.has(i)||e[0]>S.t)continue;S.fired.add(i);addItem(e[0],e[1],val(e[2]),val(e[3]),val(e[4]),val(e[5]),val(e[6]))}};
+const addItem=(t,type,who,sub,txt,alert,good)=>{const isAr=/[؀-ۿ]/.test(txt);const d=document.createElement('div');d.className='it t-'+type+(alert?' alert':'')+(good?' good':'');d.dataset.type=type;if(S.filter!=='all'&&S.filter!==type&&!(S.filter==='internal'&&type==='gov'))d.hidden=true;
+d.innerHTML=`<span class="av">${AV[type]}</span><div><div class="hd"><b>${esc(who)}</b><span>${esc(sub)}</span><span class="mono">${hhmm(t)}</span></div><p class="${isAr?'ar':''}">${esc(txt)}</p></div>`;$('feed').prepend(d)};
+/* ---------- metrics ---------- */
+const MS=[['views','Views of the fake',v=>v>=1000?(v/1000).toFixed(1)+'M':Math.round(v)+'K',v=>Math.min(100,v/40),'#ff3d47'],['trust','Trust index',v=>Math.round(v)+'/100',v=>v,v=>v>=70?'#2fd08a':v>=55?'#ffb020':'#ff3d47'],['neg','Negative coverage',v=>Math.round(v)+'%',v=>v,v=>v<=25?'#2fd08a':v<=45?'#ffb020':'#ff3d47'],['staff','Staff confidence',v=>Math.round(v)+'/100',v=>v,v=>v>=70?'#2fd08a':v>=55?'#ffb020':'#ff3d47'],['price','Share price',v=>'SAR '+v.toFixed(2),v=>50+(v/42-1)*500,v=>v>=41.6?'#2fd08a':v>=40.5?'#ffb020':'#ff3d47']];
+const ui=()=>{$('clock').firstChild.nodeValue=hhmm(S.t);$('day').textContent=(S.t+460>=1440?'Monday':'Sunday')+' · hour '+Math.floor(S.t/60)+' of 24';$('progI').style.width=(100*S.t/1440)+'%';
+$('ms').innerHTML=MS.map(m=>{const v=S[m[0]];const c=typeof m[4]==='function'?m[4](v):m[4];const sub=m[0]==='price'?(S.t<140?'opens 10:00':pct()):'';return `<div class="m"><small><span>${m[1]}</span><span>${sub}</span></small><b>${m[2](v)}</b><div class="bar"><i style="width:${Math.max(2,Math.min(100,m[3](v)))}%;background:${c}"></i></div></div>`}).join('');
+$('play').textContent=S.run?'❚❚ Pause':'▶ Play';$('play').classList.toggle('on',!S.run&&!S.pending&&!S.done);
+const v=S.views;$('phViews').textContent=v>=1000?(v/1000).toFixed(1)+'M':Math.round(v)+'K';$('phShares').textContent=(v*.065>=1000?(v*.065/1000).toFixed(1)+'M':(v*.065).toFixed(1)+'K');drawChart()};
+const prog=$('prog');prog.innerHTML+=DEC.map(d=>`<u style="left:${100*d.t/1440}%"></u>`).join('');
+const step=dm=>{for(let k=0;k<dm;k++){const t=S.t;const r=rate(t)*S.mult;S.views+=r;const h=Math.min(23,Math.floor(t/60));S.hourly[h].ar+=r*.7;S.hourly[h].en+=r*.3;S.hourly[h].db+=S.debunk*r*.9+S.debunk*.3;
+const a=.012;S.trust+=(S.trustT-S.trust)*a;S.neg+=(S.negT-S.neg)*a*1.4;S.staff+=(S.staffT-S.staff)*a;
+if(t>=140&&t<=440)S.price+=(42*(1+S.prT/100)-S.price)*.02;S.t++;if(S.t>=1440)break}};
+/* ---------- decisions UI ---------- */
+const decideUI=()=>{const el=$('decide');el.classList.toggle('dec',!!S.pending);
+if(S.pending){const d=S.pending,n=DEC.indexOf(d)+1;el.innerHTML=`<span class="kick" style="margin:0">Call ${n} of 5 · ${hhmm(d.t)}</span><h3>${esc(d.title)}</h3><p class="q">${esc(d.q)}</p>${d.o.map((o,i)=>`<button class="opt" data-o="${i}"><b>Option ${'ABC'[i]}</b>${esc(o.x)}</button>`).join('')}`;return}
+const nx=DEC.find(d=>d.t>S.t);el.innerHTML=(S.last?`<div class="why ${S.last.best?'best':''}"><b>${S.last.best?'Strong call.':'Think again.'}</b> ${esc(S.last.why)}</div>`:'')+`<p class="wait" style="margin-top:${S.last?12:0}px">${S.done?'<b>Day over.</b> Your debrief is below.':nx?`Next call at <b class="mono">${hhmm(nx.t)}</b>. ${S.run?'Watching the feed…':'Press play.'}`:'No more calls. Let the night play out.'}</p>`};
+$('decide').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||!S.pending)return;const o=S.pending.o[+b.dataset.o];S.path.push(o);
+if(o.m)S.mult*=o.m;S.trustT+=o.tr||0;S.negT+=o.ng||0;S.staffT+=o.st||0;S.prT+=o.pr||0;if(o.best)S.debunk+=.25;if(S.debunk>.4)$('phone').classList.add('debunked');
+S.trustT=Math.max(10,Math.min(86,S.trustT));S.prT=Math.min(0,S.prT);S.negT=Math.max(3,Math.min(90,S.negT));S.staffT=Math.max(10,Math.min(98,S.staffT));
+S.last=o;S.pending=null;addItem(S.t,'internal','Your call',`Decision ${S.path.length}`,o.x,0,o.best);S.run=true;decideUI();ui()});
+/* ---------- loop ---------- */
+let lastTs=0;const loop=ts=>{requestAnimationFrame(loop);if(!S.run){lastTs=ts;return}const dt=Math.min(.25,(ts-lastTs)/1000);lastTs=ts;S.acc=(S.acc||0)+dt*(rm?40:14)*S.spd;let dm=Math.floor(S.acc);if(dm<1)return;S.acc-=dm;
+const nx=S.pending?null:DEC[S.path.length];if(nx&&S.t+dm>=nx.t)dm=nx.t-S.t;step(dm);fire();
+if(nx&&S.t>=nx.t){S.run=false;S.pending=nx;decideUI()}
+if(S.t>=1440){S.run=false;S.done=true;fire();decideUI();debrief()}ui()};
+requestAnimationFrame(loop);
+$('play').onclick=()=>{if(S.pending||S.done)return;S.run=!S.run;decideUI();ui()};
+$('spd').onclick=()=>{S.spd=S.spd===1?3:S.spd===3?8:1;$('spd').textContent=S.spd+'×'};
+$('skip').onclick=()=>{if(S.pending||S.done)return;const nx=DEC[S.path.length];const target=nx?nx.t:1440;step(target-S.t);fire();if(nx){S.run=false;S.pending=nx}else{S.run=false;S.done=true;debrief()}decideUI();ui()};
+$('reset').onclick=()=>{reset()};
+$('heroGo').addEventListener('click',()=>{if(!S.run&&!S.pending&&!S.done&&S.t===0){S.run=true;decideUI();ui()}});
+$('flt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.filter=b.dataset.f;[...$('flt').children].forEach(x=>x.classList.toggle('on',x===b));for(const it of $('feed').children){const ty=it.dataset.type;it.hidden=!(S.filter==='all'||S.filter===ty||(S.filter==='internal'&&ty==='gov'))}});
+/* ---------- chart ---------- */
+const drawChart=()=>{const s=$('chart');const w=s.clientWidth;if(!w)return;const h=170,b=20,t=8;const mx=Math.max(60,...S.hourly.map(x=>x.ar+x.en));const bw=(w-4)/24;let g='';
+S.hourly.forEach((x,i)=>{const X=2+i*bw,H1=(h-b-t)*x.ar/mx,H2=(h-b-t)*x.en/mx,H3=(h-b-t)*Math.min(x.db,mx)/mx;g+=`<rect x="${X+1}" y="${h-b-H1}" width="${bw*.62-1}" height="${H1}" fill="#ff3d47"/><rect x="${X+1}" y="${h-b-H1-H2}" width="${bw*.62-1}" height="${H2}" fill="#5cb8ff"/>`;if(H3>0)g+=`<rect x="${X+bw*.62}" y="${h-b-H3}" width="${bw*.32}" height="${H3}" fill="#2fd08a"/>`});
+for(const i of [0,6,12,18,23])g+=`<text x="${2+i*bw+bw/2}" y="${h-5}" text-anchor="middle" font-size="10.5" fill="#69717d" font-family="Inter">${hhmm(i*60).slice(0,2)}h</text>`;
+const nh=Math.min(23,Math.floor(S.t/60));g+=`<line x1="${2+nh*bw+bw/2}" x2="${2+nh*bw+bw/2}" y1="${t}" y2="${h-b}" stroke="rgba(255,255,255,.3)" stroke-dasharray="2 3"/>`;s.innerHTML=g};
+const chartRO=new ResizeObserver(drawChart);chartRO.observe($('chartBox'));
+/* ---------- debrief ---------- */
+const score=()=>{const p=100*(S.price/42-1);return Math.round(S.trust*.35+(100-S.neg)*.2+S.staff*.2+Math.max(0,Math.min(100,50+p*8))*.15+Math.max(0,100-S.views/45)*.1)};
+const headline=()=>{const sc=score();return sc>=72?'“That’s not me”: how Wahat beat its own deepfake in a day':sc>=58?'Wahat steadies after fake CEO video, but questions remain':'Fake video, real damage: Wahat loses a day and its customers’ trust'};
+const debrief=()=>{const sc=score(),gr=sc>=72?'A':sc>=63?'B':sc>=54?'C':'D',col={A:'#2fd08a',B:'#5cb8ff',C:'#ffb020',D:'#ff3d47'}[gr];const best=S.path.filter(o=>o.best).length;
+$('debBody').innerHTML=`<div class="fin">${MS.map(m=>`<div><small>${m[1]}</small><b>${m[2](S[m[0]])}</b></div>`).join('')}</div>
+<div class="score"><div class="pan grade"><b style="color:${col}">${gr}</b><p>Score ${sc}/100. You made ${best} of 5 recommended calls.</p><button class="btn" id="again">↺ Play again</button></div>
+<div class="cmp">${DEC.map((d,i)=>{const o=S.path[i];const rec=d.o.find(x=>x.best);return `<div class="${o&&o.best?'y':'n'}"><i>${o&&o.best?'✓':i+1}</i><p style="margin:0"><b>${esc(d.title)}</b><span>You chose: ${esc(o?o.x:'—')}${o&&!o.best?`<br>Recommended: ${esc(rec.x)}`:''}</span></p></div>`}).join('')}</div></div>
+<div class="paper"><div class="mast"><span>Al-Souq Daily</span><span>Monday · morning edition</span></div><h3>${esc(headline())}</h3><p>${gr<='B'?'Within hours, the grocery chain had a denial out in Arabic and English, a clarification on the exchange and its CEO on camera in a store. Analysts said the share price recovered most of its early drop.':'The chain’s response came in pieces. Staff and investors heard different versions, and the clip kept circulating long after it was shown to be fake.'}</p></div>`;
+$('debrief').classList.add('on');$('again').onclick=()=>{reset();$('room').scrollIntoView()};setTimeout(()=>$('debrief').scrollIntoView(),300)};
+/* ---------- toolkit ---------- */
+let lang='en',tab='aud';
+const AUD=[
+ ['Employees','p1','Before anyone else','Staff WhatsApp, shift huddles, voice note from the CEO','The video is fake. Our prices have not changed. If a customer asks, say: “It’s fake, our prices are the same, and the CEO explains it on our official account.”','الفيديو مفبرك، وأسعارنا لم تتغير. إذا سألك عميل قل: "الفيديو مفبرك، وأسعارنا كما هي، والرئيس التنفيذي يوضّح ذلك في حسابنا الرسمي."'],
+ ['Customers','p1','Within the hour','X, Snapchat, TikTok, in-store shelf cards','That video is not our CEO. Our prices are exactly what you see on the shelf today, and they will stay that way.','هذا الفيديو ليس لرئيسنا التنفيذي. أسعارنا هي نفسها التي تراها على الرف اليوم، وستبقى كذلك.'],
+ ['Investors','p1','Before 10:00','Exchange disclosure platform, IR calls with one script','A manipulated video is circulating. It does not reflect any decision by the company. There is no change to pricing or to guidance.','يتداول مقطع فيديو معدّل لا يعكس أي قرار للشركة، ولا يوجد أي تغيير في الأسعار أو في التوقعات.'],
+ ['Regulators','p2','Same morning','Direct call, then written letter','We confirm in writing that prices are unchanged, and here is what we have done to report and remove the fake.','نؤكد كتابيًا أن الأسعار لم تتغير، وهذه الخطوات التي اتخذناها للإبلاغ عن المقطع المفبرك وإزالته.'],
+ ['Media','p2','From 09:00','Statement, store video, forensic summary on request','It is a deepfake. We’ve shown the real prices, filed a report with the platforms, and our CEO is speaking for himself.','المقطع مُصنّع بالذكاء الاصطناعي. عرضنا الأسعار الحقيقية، وأبلغنا المنصات، ورئيسنا التنفيذي يتحدث بنفسه.'],
+ ['Suppliers & partners','p3','By afternoon','Account managers, short email','Nothing changes for you or for our customers. If you get questions, here are our official channels.','لا شيء يتغير بالنسبة لكم أو لعملائنا. إذا وصلتكم أسئلة، فهذه قنواتنا الرسمية.']];
+const T={};
+T.aud=()=>`<div style="display:flex;justify-content:flex-end;margin-bottom:10px"><div class="seg" role="group" aria-label="Language"><button data-l="en" class="${lang==='en'?'on':''}">English</button><button data-l="ar" class="${lang==='ar'?'on':''}">العربية</button></div></div><div class="scroll"><table class="stack"><thead><tr><th>Audience</th><th>Priority</th><th>When</th><th>Channel</th><th>Key message</th></tr></thead><tbody>${AUD.map(a=>`<tr><td><b>${a[0]}</b></td><td><span class="pri ${a[1]}">${a[1].toUpperCase()}</span></td><td>${a[2]}</td><td>${a[3]}</td><td class="${lang==='ar'?'ar':''}">${esc(lang==='ar'?a[5]:a[4])}</td></tr>`).join('')}</tbody></table></div><p style="color:var(--mute);font-size:14px;margin-top:12px">Arabic goes first on social and in stores, because that is where the fake spread. English follows for investors, regional media and expat staff.</p>`;
+T.house=()=>`<div class="house"><div class="roof"><b>The video is fake. Our prices have not changed.</b><span>One line, in every channel, in both languages</span></div><div class="pill3"><div><b>Proof</b><ul><li>Forensic summary</li><li>CEO on camera in a store</li><li>Shelf prices, dated today</li></ul></div><div><b>Protection</b><ul><li>Fake reported to platforms</li><li>Official channels page</li><li>7-day price promise</li></ul></div><div><b>People</b><ul><li>Staff told first</li><li>Regulator informed in writing</li><li>Partners back the facts</li></ul></div></div><div class="base">Foundation: say only what we can show</div></div>`;
+let H={time:'08:20',st:'checking',next:'11:00'};
+const holdText=()=>{const en=H.st==='checking'?`A video circulating on social media appears to show our CEO announcing a price increase. It is not genuine. Our prices have not changed. We are verifying how the video was made and have reported it to the platforms. We will share a full update by ${H.next}.`:`Independent analysis confirms that the video of our CEO announcing a price rise was made with AI. He never said it. Our prices are unchanged, and we are guaranteeing today’s shelf prices for the next 7 days. Please rely only on our official channels.`;
+const ar=H.st==='checking'?`يظهر في مقطع متداول على وسائل التواصل رئيسنا التنفيذي وهو يعلن رفع الأسعار. هذا المقطع غير صحيح، وأسعارنا لم تتغير. نعمل على التحقق من طريقة إنتاج المقطع وأبلغنا المنصات عنه، وسنشارككم تحديثًا كاملًا قبل الساعة ${H.next.replace(/\d/g,x=>'٠١٢٣٤٥٦٧٨٩'[x])}.`:`أكّد تحليل مستقل أن مقطع رئيسنا التنفيذي الذي يعلن فيه رفع الأسعار مُصنّع بالذكاء الاصطناعي، ولم يقل ذلك أبدًا. أسعارنا لم تتغير، ونضمن أسعار الرفوف الحالية لمدة ٧ أيام. نرجو الاعتماد على قنواتنا الرسمية فقط.`;return{en,ar}};
+T.hold=()=>{const x=holdText();return `<div class="bld"><div class="pan"><b>Build it</b><label for="hSt">What we know</label><select id="hSt"><option value="checking" ${H.st==='checking'?'selected':''}>Still checking (first hour)</option><option value="confirmed" ${H.st==='confirmed'?'selected':''}>Forensics confirmed: AI-made</option></select><label for="hNext">Next update promised by</label><input id="hNext" type="time" value="${H.next}"><p style="color:var(--mute);font-size:14px;margin-top:14px">Three rules: say what is true now, say what is not changing, and promise when people will hear more.</p></div>
+<div><div class="stmt ar"><h4>العربية · تنشر أولًا</h4>${esc(x.ar)}</div><div class="stmt"><h4>English</h4>${esc(x.en)}</div><button class="btn" id="cpH">Copy both</button></div></div>`};
+T.sd=()=>`<div class="sd">${[['“Our prices have not changed.”','Shelf cards dated today, plus a 7-day price promise.'],['“We take this seriously.”','Forensic summary published, fake reported to platforms and the regulator.'],['“Our people come first.”','Staff briefed before the press, with a script and the CEO’s own voice note.'],['“You can trust our official channels.”','A public page listing every verified account, linked from the app and receipts.']].map(r=>`<div><div class="s"><small>We say</small>${esc(r[0])}</div><i>→</i><div class="d"><small>We do</small>${esc(r[1])}</div></div>`).join('')}</div><p style="color:var(--mute);font-size:14px;margin-top:14px">If any “we do” box is empty, the “we say” line is cut. A promise the company can’t show is how a fake becomes believable.</p>`;
+T.ch=()=>`<div class="ch">${[['X and Snapchat','Where it spread','Arabic denial first, then the store video. Reply under the biggest reposts, not to everyone.'],['TikTok and Instagram','Video for video','The 45-second CEO clip, vertical, subtitled. Same format as the fake, real content.'],['WhatsApp','Staff and families','Voice note and three lines for staff. Forwarded messages travel into customers’ family groups.'],['Exchange disclosure','Investors','One short clarification before the open, same words as the public line.'],['Online news','Business press','Statement plus forensic summary to the reporters already asking.'],['TV and radio','Later, not live','Pre-recorded clip and a written answer. No live slot until the facts are out.'],['Newspapers','Day two','A short piece on what happened and the 7-day price promise.'],['In store','The till','Shelf cards and cashier script. The most trusted channel is a person at the counter.']].map(c=>`<div><b>${c[0]}</b><small>${c[1]}</small><p>${esc(c[2])}</p></div>`).join('')}</div>`;
+const renderTK=()=>{$('tk').innerHTML=T[tab]();[...$('tabs').children].forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
+if(tab==='hold'){$('hSt').onchange=e=>{H.st=e.target.value;renderTK()};$('hNext').onchange=e=>{H.next=e.target.value||'11:00';renderTK()};$('cpH').onclick=()=>{const x=holdText();try{navigator.clipboard.writeText(x.ar+'\n\n'+x.en).then(()=>{$('cpH').textContent='Copied ✓'},()=>{$('cpH').textContent='Select the text to copy'})}catch(_){$('cpH').textContent='Select the text to copy'}}}};
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.t;renderTK()});
+$('tk').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;lang=b.dataset.l;renderTK()});
+reset();renderTK();
+}
+</script>
+</body>
+</html>
