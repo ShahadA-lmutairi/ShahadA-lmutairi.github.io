@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مرشد: نظام العمل بلهجتك</title>
+<style>
+:root{--bg:#f4f6f5;--ink:#17231f;--soft:#5a6b65;--card:#fff;--line:#d5ddd9;--brand:#0f5c4a;--on:#fff;--tag:#e3efea;--warn:#8a4b08;--warnbg:#fbf0e0}
+@media(prefers-color-scheme:dark){:root{--bg:#101815;--ink:#e8efec;--soft:#9fb0a9;--card:#18231f;--line:#2c3b35;--brand:#6fc9ae;--on:#0c1512;--tag:#22342d;--warn:#f0bd7d;--warnbg:#33271a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 "IBM Plex Sans Arabic","Segoe UI",Tahoma,"Geeza Pro",sans-serif}
+main{max-width:760px;margin:0 auto;padding:40px 18px 56px}
+h1{font-size:40px;line-height:1.2;margin:0}
+.sub{color:var(--soft);margin:6px 0 24px}
+form{display:flex;gap:8px;flex-wrap:wrap}
+input{flex:1 1 260px;min-width:0;font:inherit;color:inherit;background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:11px 14px}
+button{font:inherit;cursor:pointer;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:inherit;padding:8px 14px;min-height:44px}
+form button{background:var(--brand);border-color:var(--brand);color:var(--on);font-weight:700;padding-inline:26px}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.ex{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 28px}
+.ex button{font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin-bottom:14px}
+.card h2{margin:0 0 2px;font-size:23px;line-height:1.5}
+.meta{color:var(--soft);font-size:14px;margin:0 0 10px}
+.card p.t{margin:0;overflow-wrap:anywhere}
+mark{background:var(--tag);color:inherit;border-radius:4px;padding:1px 3px;font-weight:600}
+.none{background:var(--warnbg);color:var(--warn);border-color:transparent}
+h3{font-size:17px;margin:26px 0 8px}
+.steps{display:grid;gap:8px;margin:0}
+.steps div{display:grid;grid-template-columns:150px 1fr;gap:12px;border-top:1px solid var(--line);padding-top:8px}
+.steps dt{color:var(--soft);font-size:15px}.steps dd{margin:0;overflow-wrap:anywhere}
+.others{margin:0;padding-inline-start:20px}
+footer{margin-top:34px;color:var(--soft);font-size:14px}
+@media(max-width:480px){.steps div{grid-template-columns:1fr;gap:0}h1{font-size:34px}}
+</style>
+</head>
+<body>
+<main>
+<h1>مرشد</h1>
+<p class="sub">اسأل عن نظام العمل السعودي بالفصحى أو بلهجتك.</p>
+<form id="f"><input id="q" aria-label="سؤالك" placeholder="مثال: متى لازم ينزل الراتب؟" autocomplete="off"><button>اسأل</button></form>
+<div class="ex" id="ex"></div>
+<div id="out" aria-live="polite"></div>
+<footer>نسخة أولى تغطي 26 مادة. النص من هيئة الخبراء بمجلس الوزراء، ومعه تعديلات 1446هـ. مشروع بحثي، وما يغني عن الاستشارة القانونية.</footer>
+</main>
+<script>
+const D=/*DATA*/null,$=i=>document.getElementById(i),stop=new Set(D.stop);
+const norm=t=>t.replace(/[ً-ْٰـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي');
+const tok=t=>t.match(/[ء-يً-ْ]+/g)||[];
+function stem(w){for(const p of D.prefixes)if(w.startsWith(p)&&w.length-p.length>=3){w=w.slice(p.length);break}
+for(const s of D.suffixes)if(w.endsWith(s)&&w.length-s.length>=3){w=w.slice(0,-s.length);break}return w}
+function proc(t,dia){const o=[];for(const w of tok(t).map(norm))if(!stop.has(w)){const s=stem(w);if(dia&&Object.hasOwn(D.lexicon,s))o.push(...proc(D.lexicon[s],false));else o.push(s)}return o}
+const docs=D.articles.map(a=>{const m=new Map(),title=proc(a.title,false);let l=[];for(let i=0;i<D.TW;i++)l.push(...title);l.push(...proc(a.text,false));l.forEach(w=>m.set(w,(m.get(w)||0)+1));return{a,m,n:l.length}});
+const N=docs.length,avg=docs.reduce((s,d)=>s+d.n,0)/N,df=new Map();docs.forEach(d=>d.m.forEach((_,w)=>df.set(w,(df.get(w)||0)+1)));
+const idf=w=>df.has(w)?Math.log(1+(N-df.get(w)+.5)/(df.get(w)+.5)):Math.log(1+(N+.5)/.5);
+function search(q){const Q=[...new Set(proc(q,true))],tot=Q.reduce((s,w)=>s+idf(w),0)||1;
+return docs.map(d=>{let sc=0,c=0;for(const w of Q)if(d.m.has(w)){const tf=d.m.get(w);sc+=idf(w)*tf*(D.K1+1)/(tf+D.K1*(1-D.B+D.B*d.n/avg));c+=idf(w)}return{a:d.a,score:sc,coverage:c/tot}}).sort((x,y)=>y.score-x.score)}
+window.answer=q=>{const r=search(q)[0];return r.score>0&&r.coverage>=D.MIN?r.a.num:0};
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+function hl(p,text,Q){text.split(/([ء-يً-ْ]+)/).forEach(x=>{if(x&&/[ء-ي]/.test(x)&&Q.has(stem(norm(x)))&&!stop.has(norm(x)))p.append(el('mark','',x));else p.append(x)})}
+function ask(q){q=q.trim();if(!q)return;$('q').value=q;const o=$('out');o.replaceChildren();const R=search(q),n=answer(q),Q=new Set(proc(q,true));
+if(n){const r=R[0],c=el('article','card');c.append(el('h2','',`المادة ${r.a.num}: ${r.a.title}`),el('p','meta',`أقرب مادة لسؤالك. مصدر النص: ${r.a.source}`));const p=el('p','t');hl(p,r.a.text,Q);c.append(p);o.append(c)}
+else{const c=el('div','card none');c.append(el('h2','','ما لقيت جواب مؤكد'),el('p','t','السؤال خارج المواد اللي عندي، أو فيه كلمات ما أعرفها. جرّب تصيغه بطريقة ثانية.'));o.append(c)}
+const near=R.slice(n?1:0,3).filter(r=>r.score>0);if(near.length){o.append(el('h3','',n?'مواد قريبة':'أقرب المواد'));const u=el('ul','others');near.forEach(r=>u.append(el('li','',`المادة ${r.a.num}: ${r.a.title}`)));o.append(u)}
+o.append(el('h3','','كيف فهم مرشد سؤالك'));const dl=el('dl','steps'),row=(a,b)=>{const d=el('div');d.append(el('dt','',a),el('dd','',b));dl.append(d)};
+const kept=tok(q).filter(w=>!stop.has(norm(w))),tr=kept.filter(w=>Object.hasOwn(D.lexicon,stem(norm(w))));
+row('الكلمات المهمة',kept.join('، ')||'لا يوجد');row('من اللهجة للفصحى',tr.map(w=>`${w} = ${D.lexicon[stem(norm(w))]}`).join('، ')||'ما احتاج');row('كلمات البحث',[...Q].join('، ')||'لا يوجد');o.append(dl)}
+['متى لازم ينزل الراتب؟','بتزوج كم يوم يعطوني؟','كم مدة فترة التجربة؟','متى يقدرون يطردوني بدون ولا ريال؟','بكم أجدد رخصة السواقة؟'].forEach(x=>{const b=el('button','',x);b.type='button';b.onclick=()=>ask(x);$('ex').append(b)});
+$('f').onsubmit=e=>{e.preventDefault();ask($('q').value)};
+</script>
+</body>
+</html>
