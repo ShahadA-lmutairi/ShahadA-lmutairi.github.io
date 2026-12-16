@@ -416,28 +416,37 @@ const hero=(()=>{
   const cv=$('gl'),gl=cv.getContext('webgl',{alpha:true,antialias:false,premultipliedAlpha:false});
   const CAP=[['Noise','is what a machine sees first'],['A message','typed the way people talk'],['A number','a system can use'],['A clear request','ready for a person']];
   const say=i=>{$('cap').firstElementChild.textContent=CAP[i][0];$('cap').lastElementChild.textContent=CAP[i][1]};say(0);
-  if(!gl){cv.remove();return{set(){}}}
-  const N=innerWidth<860?5200:11000,sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o},P=gl.createProgram();
+  const COL=[[.56,.48,1],[.56,.84,1],[1,.85,.37],[.58,.9,.68]];
+  const flat=()=>{ /* no WebGL: the same idea, drawn in 2D */
+    const c=document.createElement('canvas');c.id='gl';c.setAttribute('aria-hidden','true');cv.replaceWith(c);const x=c.getContext('2d');if(!x)return{set(){}};let S,w=0,q=0,hh=0,now=0,nxt=0,t0=0,on=true,lo=false;
+    const go=i=>{now=nxt;nxt=i;t0=performance.now();say(i)},paint=t=>{if(!w)return;x.clearRect(0,0,w,hh);const m=w<860,s=m?Math.min(w*.47,hh*.24):Math.min(w*.22,hh*.42),cx=m?w/2:w*.75,cy=m?hh*.25:hh*.49,k=still?1:cl((t-t0)/2000),a=S[now],b=S[nxt],e0=k*k*(3-2*k),col=COL[now].map((v,i)=>Math.round((v+(COL[nxt][i]-v)*e0)*255));x.fillStyle=`rgba(${col},.85)`;for(let i=0;i<N;i++){const j=i*3,u=cl((k-rd[j]*.45)/.55),e=u*u*(3-2*u),v=Math.sin(e*Math.PI)*.5,g=rd[j+1]*6.283+(still?0:t/1600),z=1+rd[j+2]*1.5;x.fillRect(cx+(a[j]+(b[j]-a[j])*e+Math.cos(g)*(v+.01))*s,cy-(a[j+1]+(b[j+1]-a[j+1])*e+Math.sin(g*1.3)*(v+.01))*s,z,z)}};
+    const loop=t=>{if(still){lo=false;return}if(on){paint(t);if(t-t0>4300)go((nxt+1)%4)}requestAnimationFrame(loop)},start=()=>{if(!lo&&!still){lo=true;requestAnimationFrame(loop)}};
+    fonts.then(()=>{S=make();go(still?2:0);new ResizeObserver(()=>{const d=Math.min(devicePixelRatio||1,2);w=c.clientWidth;hh=c.clientHeight;c.width=w*d;c.height=hh*d;x.setTransform(d,0,0,d,0,0);paint(performance.now())}).observe(c);start()});new IntersectionObserver(e=>on=e[0].isIntersecting).observe(c);c.addEventListener('click',()=>{if(S){go((nxt+1)%4);if(still)paint(0)}});
+    return{set(){if(S){if(still){go(2);paint(0)}else{t0=performance.now();start()}}}}};
+  const N=gl?(innerWidth<860?5200:11000):3600,rd=new Float32Array(N*3).map(Math.random);
+  const ball=()=>{const f=new Float32Array(N*3);for(let i=0;i<N;i++){const y=1-2*(i+.5)/N,q=Math.sqrt(1-y*y),h=i*2.39996,z=.72+.2*Math.sin(h*3)*Math.cos(y*7);f.set([Math.cos(h)*q*z,y*z,Math.sin(h)*q*z],i*3)}return f};
+  const draw=fn=>{const c=document.createElement('canvas');c.width=720;c.height=480;const x=c.getContext('2d',{willReadFrequently:true});x.fillStyle=x.strokeStyle='#fff';x.textAlign='center';x.textBaseline='middle';fn(x);const d=x.getImageData(0,0,720,480).data,p=[];for(let j=0;j<480;j+=2)for(let i=0;i<720;i+=2)if(d[(j*720+i)*4+3]>120)p.push(i,j);const f=new Float32Array(N*3),n=p.length/2;for(let i=0;i<N;i++){const q=(Math.random()*n|0)*2;f.set([(p[q]-360+Math.random()*2)/330,(240-p[q+1]+Math.random()*2)/330,(Math.random()-.5)*.16],i*3)}return f};
+  const fit=(x,s,f,w,y)=>{let z=240;do{x.font=f.replace('#',z);z-=6}while(x.measureText(s).width>w&&z>30);x.fillText(s,360,y)};
+  const make=()=>[ball(),draw(x=>{x.direction='rtl';fit(x,'نبي ٨٠ ألف','700 #px "IBM Plex Sans Arabic",Tahoma,sans-serif',640,240)}),draw(x=>{fit(x,'SAR','800 #px Inter,Arial,sans-serif',190,140);fit(x,'80,000','800 #px Inter,Arial,sans-serif',640,290)}),draw(x=>{x.lineWidth=26;x.beginPath();x.arc(360,240,190,0,7);x.stroke();x.lineWidth=44;x.lineCap='round';x.lineJoin='round';x.beginPath();x.moveTo(270,245);x.lineTo(335,310);x.lineTo(455,180);x.stroke()})];
+  const fonts=document.fonts?Promise.race([Promise.all([document.fonts.load('700 80px "IBM Plex Sans Arabic"','نبي ألف'),document.fonts.load('800 80px Inter','80,000')]),new Promise(r=>setTimeout(r,2500))]).catch(()=>{}):Promise.resolve();
+  if(!gl)return flat();
+  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o},P=gl.createProgram();
   gl.attachShader(P,sh(gl.VERTEX_SHADER,`attribute vec3 a,b,r;uniform float k,t,d;uniform vec2 s,o,m;uniform vec3 ca,cb;varying vec4 v;
   void main(){float e=smoothstep(r.x*.45,r.x*.45+.55,k);vec3 p=mix(a,b,e);float w=sin(e*3.14159);float g=r.y*6.283+t*.6;
   p+=vec3(cos(g),sin(g*1.3),sin(g))*(w*.55+.012);float an=m.x*.45+sin(t*.25)*.12,bn=m.y*.25;
   p=vec3(p.x*cos(an)+p.z*sin(an),p.y,p.z*cos(an)-p.x*sin(an));p=vec3(p.x,p.y*cos(bn)-p.z*sin(bn),p.z*cos(bn)+p.y*sin(bn));
   float z=1./(1.9-p.z*.6);gl_Position=vec4(p.xy*z*1.9*s+o,0.,1.);gl_PointSize=(1.3+r.z*1.9)*d*z*1.9;v=vec4(mix(ca,cb,e)*(.75+.35*r.z),.55+.45*r.y);}`));
   gl.attachShader(P,sh(gl.FRAGMENT_SHADER,`precision mediump float;varying vec4 v;void main(){float l=length(gl_PointCoord-.5);if(l>.5)discard;gl_FragColor=vec4(v.rgb,v.a*smoothstep(.5,.2,l));}`));
-  gl.linkProgram(P);if(!gl.getProgramParameter(P,gl.LINK_STATUS)){cv.remove();return{set(){}}}gl.useProgram(P);
+  gl.linkProgram(P);if(!gl.getProgramParameter(P,gl.LINK_STATUS))return flat();gl.useProgram(P);
   const U={};for(const n of['k','t','d','s','o','m','ca','cb'])U[n]=gl.getUniformLocation(P,n);
   const B=n=>{const b=gl.createBuffer(),l=gl.getAttribLocation(P,n);gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,3,gl.FLOAT,false,0,0);return x=>{gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,x,gl.DYNAMIC_DRAW)}};
-  const A=B('a'),Bb=B('b'),Rr=B('r'),rn=new Float32Array(N*3).map(Math.random);Rr(rn);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE);
-  const ball=()=>{const f=new Float32Array(N*3);for(let i=0;i<N;i++){const y=1-2*(i+.5)/N,q=Math.sqrt(1-y*y),h=i*2.39996,z=.72+.2*Math.sin(h*3)*Math.cos(y*7);f.set([Math.cos(h)*q*z,y*z,Math.sin(h)*q*z],i*3)}return f};
-  const draw=fn=>{const c=document.createElement('canvas');c.width=720;c.height=480;const x=c.getContext('2d',{willReadFrequently:true});x.fillStyle=x.strokeStyle='#fff';x.textAlign='center';x.textBaseline='middle';fn(x);const d=x.getImageData(0,0,720,480).data,p=[];for(let j=0;j<480;j+=2)for(let i=0;i<720;i+=2)if(d[(j*720+i)*4+3]>120)p.push(i,j);const f=new Float32Array(N*3),n=p.length/2;for(let i=0;i<N;i++){const q=(Math.random()*n|0)*2;f.set([(p[q]-360+Math.random()*2)/330,(240-p[q+1]+Math.random()*2)/330,(Math.random()-.5)*.16],i*3)}return f};
-  const fit=(x,s,f,w,y)=>{let z=240;do{x.font=f.replace('#',z);z-=6}while(x.measureText(s).width>w&&z>30);x.fillText(s,360,y)};
-  let S,now=0,nxt=0,t0=0,on=true,mx=0,my=0,sx=0,sy=0;const COL=[[.56,.48,1],[.56,.84,1],[1,.85,.37],[.58,.9,.68]];
+  const A=B('a'),Bb=B('b'),Rr=B('r'),rn=rd;Rr(rn);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE);
+  let S,now=0,nxt=0,t0=0,on=true,mx=0,my=0,sx=0,sy=0;
   const size=()=>{const d=Math.min(devicePixelRatio||1,innerWidth<860?2:1.6),w=cv.clientWidth,h=cv.clientHeight;cv.width=w*d;cv.height=h*d;gl.viewport(0,0,cv.width,cv.height);const m=w<860,r=m?Math.min(w*.47,h*.24):Math.min(w*.22,h*.42);gl.uniform2f(U.s,r*2/w,r*2/h);gl.uniform2f(U.o,m?0:.5,m?.5:.02);gl.uniform1f(U.d,d);one()};
   const go=i=>{now=nxt;nxt=i;A(S[now]);Bb(S[nxt]);gl.uniform3fv(U.ca,COL[now]);gl.uniform3fv(U.cb,COL[nxt]);t0=performance.now();say(i)};
   const one=()=>{if(S)frame(performance.now(),true)};
   function frame(t,once){if(on||once){sx+=(mx-sx)*.05;sy+=(my-sy)*.05;gl.uniform1f(U.k,still?1:cl((t-t0)/2100));gl.uniform1f(U.t,still?0:t/1000);gl.uniform2f(U.m,sx,sy);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.POINTS,0,N);if(!still&&t-t0>4300)go((nxt+1)%4)}if(!once&&!still)requestAnimationFrame(frame)}
-  const fonts=document.fonts?Promise.race([Promise.all([document.fonts.load('700 80px "IBM Plex Sans Arabic"','نبي ألف'),document.fonts.load('800 80px Inter','80,000')]),new Promise(r=>setTimeout(r,2500))]).catch(()=>{}):Promise.resolve();
-  fonts.then(()=>{S=[ball(),draw(x=>{x.direction='rtl';fit(x,'نبي ٨٠ ألف','700 #px "IBM Plex Sans Arabic",Tahoma,sans-serif',640,240)}),draw(x=>{fit(x,'SAR','800 #px Inter,Arial,sans-serif',190,140);fit(x,'80,000','800 #px Inter,Arial,sans-serif',640,290)}),draw(x=>{x.lineWidth=26;x.beginPath();x.arc(360,240,190,0,7);x.stroke();x.lineWidth=44;x.lineCap='round';x.lineJoin='round';x.beginPath();x.moveTo(270,245);x.lineTo(335,310);x.lineTo(455,180);x.stroke()})];
+  fonts.then(()=>{S=make();
     go(still?2:0);new ResizeObserver(size).observe(cv);size();if(!still)requestAnimationFrame(frame)});
   new IntersectionObserver(e=>on=e[0].isIntersecting).observe(cv);
   addEventListener('pointermove',e=>{mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1},{passive:true});
