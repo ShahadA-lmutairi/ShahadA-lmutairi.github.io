@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talab (طلب) · Arabic financing request reader · Shahad Almutairi</title>
+<meta name="description" content="Talab reads Arabic financing requests in Saudi dialect, pulls out the details a team needs, explains each reading and drafts a reply. Tested on 40 messages with every failure published.">
+<meta property="og:title" content="Talab: from an Arabic message to a clear request"><meta property="og:description" content="Reads Saudi dialect, explains every reading, drafts the reply. Every test failure is published."><meta property="og:url" content="https://shahada-lmutairi.github.io/talab/"><meta property="og:image" content="https://shahada-lmutairi.github.io/probuy/talab-desk.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231A1552'/><rect x='7' y='9' width='18' height='5' rx='2' fill='%23FFDC73'/><rect x='13' y='18' width='12' height='5' rx='2' fill='%23A9DEFF'/></svg>"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet"><style>
+:root{--bg:#F6F6FC;--panel:#fff;--ink:#16142E;--ink2:#4C4A68;--mute:#6E6C8A;--line:#E4E2F2;--nav:#1A1552;--pri:#4B38D6;--grn:#5B43E8;--grn2:#B9AAFF}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--pri)}img{max-width:100%;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+.ar{font-family:'IBM Plex Sans Arabic',sans-serif;direction:rtl}
+nav.top{position:sticky;top:0;z-index:10;background:rgba(26,21,82,.94);backdrop-filter:blur(10px)}
+nav.top .wrap{display:flex;align-items:center;gap:6px;height:58px}
+nav.top .me{color:#fff;font-weight:800;text-decoration:none;margin-right:auto;white-space:nowrap}
+nav.top a.l{color:#D5D1F2;text-decoration:none;font-size:13.5px;padding:6px 9px;border-radius:8px;white-space:nowrap}
+nav.top a.l:hover{background:rgba(255,255,255,.1);color:#fff}
+nav.top a.cv{background:var(--grn);color:#fff;text-decoration:none;font-weight:700;font-size:13.5px;padding:8px 12px;border-radius:9px;white-space:nowrap}
+@media(max-width:900px){nav.top a.l{display:none}}
+.hero{background:var(--nav);color:#fff;padding:54px 0 60px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-10%;bottom:-50%;width:600px;height:500px;background:radial-gradient(closest-side,rgba(150,130,255,.22),transparent);pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:1.3fr .8fr;gap:40px;align-items:center;position:relative}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}}
+.pill{display:inline-block;font-size:13px;font-weight:600;color:var(--grn2);background:rgba(150,130,255,.1);border:1px solid rgba(150,130,255,.3);padding:5px 12px;border-radius:99px}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.12;margin:16px 0 14px;letter-spacing:-.6px}
+h1 span{color:var(--grn2)}
+.lead{font-size:17.5px;color:#D5D1F2;margin:0 0 10px}
+.lead.ar{font-size:16px;color:#BDB7E6}
+.ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:14.5px;padding:11px 16px;border-radius:10px;border:1px solid transparent}
+.b1{background:var(--grn);color:#fff}.b2{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.22)}
+.b3{background:var(--nav);color:#fff}.b4{background:#fff;color:var(--ink);border-color:var(--line)}
+.idcard{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:20px;padding:20px}
+.idcard .who{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.idcard img{width:70px;height:70px;border-radius:16px;object-fit:cover;border:2px solid rgba(150,130,255,.5)}
+.idcard b{font-size:18px;display:block}.idcard span{font-size:13.5px;color:#B5AFE0}
+.facts div{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;border-top:1px solid rgba(255,255,255,.1);padding:8px 0}
+.facts span{color:#B5AFE0}.facts b{font-weight:600;text-align:right}
+section{padding:52px 0}section.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+h2{font-size:27px;margin:0 0 6px;letter-spacing:-.3px}.sub{color:var(--ink2);margin:0 0 24px;max-width:780px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.grid{display:grid;gap:16px}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1fr 1fr}.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:860px){.g3,.g2{grid-template-columns:1fr}.g4{grid-template-columns:1fr 1fr}}
+.card h3{margin:0 0 6px;font-size:17px}.card p{margin:0;color:var(--ink2);font-size:14.5px}
+.tag{font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--grn)}
+table.fit{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:14.5px}
+.fit th,.fit td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.fit th{background:#F1F0FA;font-size:12.5px;text-transform:uppercase;letter-spacing:.4px;color:var(--mute)}
+.fit td:first-child{font-weight:600;width:34%}.fit td:last-child{color:var(--ink2)}
+@media(max-width:700px){.fit td,.fit th{display:block;width:100%!important}.fit thead{display:none}.fit td:first-child{border-bottom:0;padding-bottom:2px}}
+.stat b{display:block;font-size:28px;font-weight:800;color:var(--nav);letter-spacing:-.4px}.stat span{font-size:13.5px;color:var(--ink2)}
+.shot{border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(26,21,82,.08)}
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+@media(max-width:860px){.feature{grid-template-columns:1fr}}
+ul.ticks{list-style:none;padding:0;margin:14px 0}ul.ticks li{padding-left:26px;position:relative;margin:8px 0;color:var(--ink2)}
+ul.ticks li:before{content:"✓";position:absolute;left:0;top:0;color:var(--grn);font-weight:800}
+.job h3{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.job h3 small{color:var(--mute);font-weight:600;font-size:13.5px}
+.job .org{color:var(--mute);font-size:14px;margin-bottom:8px}
+.job ul{margin:0;padding-left:18px;color:var(--ink2);font-size:14.5px}.job li{margin:4px 0}
+.cert{display:flex;gap:12px;align-items:flex-start}.cert i{flex:none;width:42px;height:42px;border-radius:11px;background:#EFECFF;color:var(--grn);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:12px}
+.cert b{display:block;font-size:14.5px}.cert span{font-size:13px;color:var(--mute)}
+.plan{counter-reset:m}.plan .card{position:relative;padding-top:26px}
+.plan .card:before{counter-increment:m;content:"Month " counter(m);position:absolute;top:-11px;left:16px;background:var(--nav);color:#fff;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px}
+.contact{background:var(--nav);color:#fff;padding:52px 0}.contact h2{color:#fff}.contact p{color:#D5D1F2}
+footer{padding:22px 0 40px;color:var(--mute);font-size:13px}
+
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:18px;color:#fff}.brand svg{width:36px;height:36px}.brand span{font-weight:600;color:#D5D1F2}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:34px}
+.bar a{color:#D5D1F2;text-decoration:none;border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:9px 13px;font-size:14px}.bar a:hover{color:#fff;border-color:#fff}
+.hero.t{padding:24px 0 46px}.hero.t .wrap{display:block}.hero.t .lead{max-width:720px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}.chips span{font-size:13px;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:99px;padding:5px 12px}
+.fine{font-size:13px;color:#B5AFE0;max-width:760px;margin:0}
+:root{--amount:#FFDC73;--term:#A9DEFF;--purpose:#FFBFCD;--business:#B2E8C0;--urgent:#DACBFF;--no:#DEDDE8}
+button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid #8C7BFF;outline-offset:2px;border-radius:6px}
+dl,dd,dt{margin:0}
+.desk{display:grid;grid-template-columns:300px minmax(0,1fr);background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(26,21,82,.07)}
+.inbox{border-right:1px solid var(--line);background:#FBFBFE}
+.inbox button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:13px 16px;min-height:64px}
+.inbox button b{display:flex;justify-content:space-between;gap:8px;font-size:14.5px}
+.inbox button em{font-style:normal;font-weight:600;font-size:11.5px;padding:2px 8px;border-radius:99px;background:var(--c);color:var(--ink);align-self:center;white-space:nowrap}
+.inbox button span{display:block;color:var(--mute);font:14px/1.6 'IBM Plex Sans Arabic',sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:3px}
+.inbox button:hover{background:#F1EFFC}.inbox button[aria-pressed=true]{background:#ECE8FF;box-shadow:inset 4px 0 0 var(--grn)}
+.read{padding:24px 28px 28px;min-width:0}
+.msg{font-family:'IBM Plex Sans Arabic',sans-serif;font-size:clamp(19px,2.2vw,25px);line-height:2.6;min-height:4.6em;margin:0;text-align:right;overflow-wrap:anywhere}
+.msg button{border:0;line-height:1.5;padding:.04em .3em;border-radius:7px;position:relative;white-space:nowrap;background:var(--c)}
+.msg button::after{content:attr(data-l);position:absolute;top:calc(100% + 1px);right:.2em;font:500 11.5px/1.2 Inter,sans-serif;color:var(--ink2);direction:ltr;white-space:nowrap}
+.msg button[aria-pressed=true]{box-shadow:0 0 0 2px var(--nav)}.msg button.no{text-decoration:line-through}
+.why{background:#F4F2FF;border:1px solid #DDD6FF;border-radius:12px;padding:13px 16px;margin-top:14px;min-height:74px;font-size:14.5px;color:var(--ink2)}.why b{display:block;color:var(--ink)}
+.own{margin-top:12px;font-size:14.5px}.own summary{cursor:pointer;font-weight:600;color:var(--pri);padding:8px 0}
+textarea{width:100%;font:17px/1.7 'IBM Plex Sans Arabic',sans-serif;color:var(--ink);padding:12px 14px;border:1px solid #BDB7E0;border-radius:12px;min-height:84px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px 32px;margin-top:20px}.two h3{font-size:15px;margin:0 0 6px}
+.fields div{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14.5px}.fields dt{color:var(--mute)}.fields dd{font-weight:600;text-align:right}.fields .gap{color:#B4234F}
+.reply{background:var(--nav);color:#fff;border-radius:14px 14px 14px 4px;padding:14px 18px;margin:0;font:15.5px/1.8 'IBM Plex Sans Arabic',sans-serif;text-align:right}
+.copy{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-height:42px;margin-top:10px;font-weight:600;font-size:13.5px}
+.tg{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.seg{display:inline-flex;background:#ECEAF8;border-radius:11px;padding:4px;margin-bottom:16px}.seg button{border:0;background:none;border-radius:8px;padding:8px 16px;min-height:42px;font-weight:600;font-size:14px}.seg button[aria-pressed=true]{background:var(--nav);color:#fff}
+.dots{display:grid;grid-template-columns:repeat(8,1fr);gap:7px}.dots button{aspect-ratio:1;border:0;border-radius:9px;background:var(--business);padding:0;font-weight:700}.dots button.x{background:#FF9DB2}.dots button[aria-pressed=true]{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--nav)}
+.card .score{font-size:46px;font-weight:800;letter-spacing:-1.2px;line-height:1.05;color:var(--nav)}
+.case{border-top:1px solid var(--line);margin-top:16px;padding-top:14px;min-height:170px}.case .ar{font-size:18px;line-height:1.8;color:var(--ink);text-align:right}
+.soft{color:var(--ink2)}
+.key{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--ink2);margin-top:14px}.key i{display:inline-block;width:12px;height:12px;border-radius:4px;background:var(--c);margin-right:6px;vertical-align:-1px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13.5px}.flow span{background:#F1F0FA;border:1px solid var(--line);border-radius:8px;padding:7px 11px}.flow span.hi{background:#ECE8FF;border-color:#A999FF;font-weight:700}.flow em{font-style:normal;color:var(--mute);min-width:46px}
+@media(max-width:860px){.desk,.two,.tg{grid-template-columns:minmax(0,1fr)}.inbox{display:flex;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line)}.inbox button{flex:0 0 236px;width:236px;min-width:0;border-bottom:0;border-right:1px solid var(--line)}.inbox button[aria-pressed=true]{box-shadow:inset 0 -4px 0 var(--grn)}.read{padding:18px 16px 22px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header class="hero t"><div class="wrap">
+ <div class="bar"><div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#2E2782"/><rect x="7" y="10" width="22" height="6" rx="2.5" fill="#FFDC73"/><rect x="15" y="20" width="14" height="6" rx="2.5" fill="#A9DEFF"/></svg>Talab <span class="ar" lang="ar">طلب</span></div><a href="../probuy/">← Shahad Almutairi · portfolio</a></div>
+ <h1>From an Arabic message to a <span>clear request</span>.</h1>
+ <p class="lead">Business owners describe what they need in their own words, often in dialect and with details missing. Talab finds the amount, repayment period, purpose and time in business, shows why it read each one that way, and drafts a reply asking only for what's missing.</p>
+ <div class="chips"><span>Saudi dialect</span><span>Information extraction</span><span>Explained results</span><span>Routing</span><span>Published test</span></div>
+ <p class="fine">Personal portfolio project, not affiliated with ProBuy. All messages are invented. Talab uses language rules that run in your browser, not a trained model, and nothing you type is sent anywhere. Built with Claude as a coding partner, including the test messages.</p>
+</div></header>
+<main>
+<section id="read"><div class="wrap">
+ <h2>1 · Read the request</h2><p class="sub">Pick a message, then select any highlighted word to see why it was read that way.</p>
+ <div class="desk"><div class="inbox" id="inbox" role="group" aria-label="Messages"></div>
+  <div class="read"><p class="msg" id="msg" lang="ar" dir="rtl"></p><div class="why" id="why" aria-live="polite"></div>
+   <details class="own" id="own"><summary>Write your own message in Arabic</summary><textarea id="inp" lang="ar" dir="rtl" maxlength="400" aria-label="Your message in Arabic"></textarea></details>
+   <div class="two"><div><h3>What the team sees</h3><dl class="fields" id="fields"></dl></div><div><h3>Suggested reply</h3><p class="reply" id="reply" lang="ar" dir="rtl"></p><button class="copy" id="copy" type="button">Copy reply</button></div></div>
+  </div></div>
+</div></section>
+<section class="alt" id="test"><div class="wrap">
+ <h2>2 · Test it, and publish the failures</h2><p class="sub">The rules were locked first. Then 40 new messages were written and run once. A message passes only if all six details are right: request type, amount, repayment, purpose, time in business and urgency.</p>
+ <div class="tg">
+  <div class="card"><div class="seg" role="group" aria-label="Choose a run"><button type="button" id="r1">First run</button><button type="button" id="r2">After fixes</button></div><div class="dots" id="dots" role="group" aria-label="Test messages"></div><div class="key"><span style="--c:var(--business)"><i></i>All six right</span><span style="--c:#FF9DB2"><i></i>At least one wrong</span></div></div>
+  <div class="card"><p class="score" id="score"></p><p id="scoreT"></p><div class="case" id="case" aria-live="polite"></div></div>
+ </div>
+ <div class="grid g3" style="margin-top:16px">
+  <div class="card"><div class="tag">Finding</div><h3>Wrong is worse than blank</h3><p>In 9 of the 14 misses, Talab left a detail out or passed the message to a person. In the other 5 it showed something wrong, including two wrong amounts.</p></div>
+  <div class="card"><div class="tag">Fix</div><h3>Amounts first</h3><p>Added dialect numbers such as <bdi lang="ar">«خمسطعش»</bdi> (15), moves from one limit to another, formal endings and more ways to ask. One spelling mistake still breaks it.</p></div>
+  <div class="card"><div class="tag">Result</div><h3>26 is the number to trust</h3><p>After the fixes, 39 of 40 pass. Those messages had already been seen, so that only shows the fixes work. A fair new score needs new messages.</p></div>
+ </div>
+ <div class="ctas"><a class="btn b3" href="downloads/Talab_Test_Results.xlsx" download>Download the full test (Excel)</a></div>
+</div></section>
+<section id="brief"><div class="wrap">
+ <h2>3 · If this became a product</h2><p class="sub">A short brief written from the outside. The assumptions need checking with the people who do this work.</p>
+ <div class="card" style="margin-bottom:16px"><h3>The process, before and after</h3>
+  <div class="flow" style="margin:12px 0"><em>Before</em><span>Message arrives</span>→<span>Someone reads it</span>→<span>Asks for a detail</span>→<span>Waits</span>→<span>Asks again</span>→<span>Request is ready</span></div>
+  <div class="flow"><em>After</em><span>Message arrives</span>→<span class="hi">Talab reads and drafts</span>→<span>A person checks and sends one question</span>→<span>Request is ready</span></div></div>
+ <div class="grid g2">
+  <div class="card"><h3>Who it helps</h3><p>The business owner gets one clear question instead of several. The team member opens a request that is already sorted.</p></div>
+  <div class="card"><h3>What I'd measure</h3><p>Share of requests complete after one reply, time to first useful reply, and wrong amounts per 100 messages.</p></div>
+  <div class="card"><h3>Where it must stop</h3><p>It sorts and summarises. It never approves, rejects or scores a customer. Unclear messages go to a person, and the original always stays visible.</p></div>
+  <div class="card"><h3>What comes next</h3><p>Compare these rules with a language model on real, anonymised messages, and test other Saudi dialects, spelling mistakes and messages with two requests.</p></div>
+ </div>
+</div></section>
+</main>
+<footer><div class="wrap">Shahad Almutairi · Talab is a personal project with invented messages · <a href="../probuy/">Back to portfolio</a></div></footer>
+<script>
+
+/* Talab: reads a short Arabic message and pulls out what a financing team needs. */
+// One character in, one character out, so highlights line up with the original text.
+function norm(s){
+  return s.replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي')
+          .replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/٫/g,'.').replace(/٬/g,',').toLowerCase();
+}
+const NUM={'واحد':1,'اثنين':2,'ثنتين':2,'ثلاث':3,'ثلاثه':3,'اربع':4,'اربعه':4,'خمس':5,'خمسه':5,'ست':6,'سته':6,'سبع':7,'سبعه':7,'ثمان':8,'ثمانيه':8,'ثماني':8,'تسع':9,'تسعه':9,'عشر':10,'عشره':10,'حدعش':11,'احدعش':11,'اطنعش':12,'اثنعش':12,'ثلطعش':13,'ثلاثطعش':13,'اربعطعش':14,'خمسطعش':15,'خمستعش':15,'ستطعش':16,'سبعطعش':17,'ثمنطعش':18,'تسعطعش':19,
+'عشرين':20,'ثلاثين':30,'اربعين':40,'خمسين':50,'ستين':60,'سبعين':70,'ثمانين':80,'تسعين':90,'عشرون':20,'ثلاثون':30,'اربعون':40,'خمسون':50,'ستون':60,'سبعون':70,'ثمانون':80,'تسعون':90,
+'ميه':100,'مايه':100,'ميتين':200,'مييتين':200,'مايتين':200,'مييه':100,'ثلاثميه':300,'اربعميه':400,'خمسميه':500,'ستميه':600,'سبعميه':700,'ثمانميه':800,'تسعميه':900,'نص':.5,'نصف':.5,'ربع':.25};
+const SCALE={'الف':1e3,'الاف':1e3,'k':1e3,'مليون':1e6,'ملايين':1e6};
+const DUAL={'الفين':2e3,'مليونين':2e6};
+const CUR=/^(ريال|ريالا|ريالات|رس|sar|sr)$/;
+const UNIT={'شهرا':'month','يوما':'day','اسبوعا':'week','شهر':'month','شهور':'month','اشهر':'month','سنه':'year','سنوات':'year','سنين':'year','اسبوع':'week','اسابيع':'week','يوم':'day','ايام':'day'};
+const DUALU={'شهرين':[2,'month'],'سنتين':[2,'year'],'اسبوعين':[2,'week'],'يومين':[2,'day']};
+const GOODS=[['بضاعه|بضايع|بضاعتي|بضاعتنا','Stock'],['مخزون|ادويه|جوالات|منتجات|بضائع|ملابس','Stock'],['معدات|معده','Equipment'],['اجهزه|جهاز|ثلاجات|ثلاجه|فرن|مكاين|مكينه','Equipment'],['مواد|خامات','Materials'],['اثاث','Furniture'],['سياره|سيارات','Vehicles'],['طلبيه','Supplier order'],['ديكور|ترميم|تجديد|توسعه|تجهيز','Renovation or growth'],['ايجار','Rent'],['رواتب','Salaries'],['فاتوره|فواتير','Supplier invoice']];
+const has=(w,l)=>l.split('|').includes(w);
+
+function tokens(n){
+  const out=[],re=/\d+(?:[.,]\d+)*|[a-z]+|[\u0621-\u064A\u0640-\u0652]+|[^\s]/g;let m;
+  while(m=re.exec(n)) out.push({t:m[0].replace(/[\u0640\u064B-\u0652]/g,''),a:m.index,b:m.index+m[0].length,p:/^[^\w\u0621-\u064A]/.test(m[0])});
+  return out;
+}
+function value(t,i){
+  if(/^\d/.test(t)){ const g=/^\d{1,3}(,\d{3})+$/.test(t)||/^\d{1,3}(\.\d{3}){2,}$/.test(t); return parseFloat(g?t.replace(/[.,]/g,''):t.replace(',','.')); }
+  return NUM[t];
+}
+// Reads a number phrase such as "80 ألف", "خمسة وسبعين ألف" or "مليون ونص".
+function number(T,i){
+  let j=i,v=0,hit=false;
+  if(value(T[j]&&T[j].t||'')!==undefined){
+    v=value(T[j].t);hit=true;j++;
+    while(T[j]&&T[j].t[0]==='و'&&NUM[T[j].t.slice(1)]>=1){v+=NUM[T[j].t.slice(1)];j++;}
+  }
+  let scaled=false;
+  if(T[j]&&SCALE[T[j].t]){ v=(hit?v:1)*SCALE[T[j].t]; scaled=hit=true; const s=SCALE[T[j].t]; j++;
+    if(T[j]&&/^ون(ص|صف)$/.test(T[j].t)){v+=s/2;j++;} 
+    else if(T[j]&&T[j].t==='وربع'){v+=s/4;j++;} }
+  else if(!hit&&T[j]&&DUAL[T[j].t]){v=DUAL[T[j].t];scaled=hit=true;j++;}
+  if(!hit) return null;
+  let cur=false; if(T[j]&&CUR.test(T[j].t)){cur=true;j++;}
+  return {v,j,money:scaled||cur};
+}
+const before=(T,i,n)=>{const r=[];for(let k=i-1;k>=0&&r.length<n;k--){if(T[k].p||has(T[k].t,'بس|لكن'))break;r.push(T[k].t.replace(/^و(?=.{3,})/,''));}return r;};
+function negated(T,i){
+  const b=before(T,i,4);
+  if(b.some(w=>has(w,'الا|اكثر|اقل|غير'))) return false;
+  return b.some(w=>has(w,'ما|مو|مب|لا|ليس|مهو|مانبي|مابي'));
+}
+const plural=(n,u)=>n+' '+u+(n===1?'':'s');
+
+function read(text){
+  const n=norm(text),T=tokens(n),marks=[],f={};
+  const add=(i,j,k,l,y)=>marks.push({a:T[i].a,b:T[j-1].b,k,l,y});
+  const q_=w=>'«'+w+'»';
+  for(let i=0;i<T.length;i++){
+    const t=T[i].t;
+    if(T[i].p) continue;
+    let q=number(T,i),u=null,end;
+    if(q&&!q.money&&T[q.j]&&UNIT[T[q.j].t]){u=[q.v,UNIT[T[q.j].t]];end=q.j+1;}
+    else if(DUALU[t]){u=DUALU[t];end=i+1;}
+    else if(has(t,'شهر|سنه')&&!has((T[i-1]||{}).t||'','كل|اخر|هذا|هذي')){u=[1,UNIT[t]];end=i+1;}
+    if(u&&T[end]&&/^ون(ص|صف)$/.test(T[end].t)){ u=u[1]==='year'?[u[0]*12+6,'month']:[u[0]+.5,u[1]]; end++; }
+    if(u){
+      // The same words can mean "how long we've been open" or "how long to repay". The words before decide.
+      let kind='term',cue='';
+      for(const w of before(T,i,4)){
+        if(has(w,'علي|خلال|مده|لمده|بعد|نسدد|اسدد|نسددها|اسددها|اقسط|نقسط|تقسيط')){cue=w;break;}
+        if(has(w,'لنا|لي|صار|صارلنا|صارلي|له|لها|منذ|من|عمر|عمره|عمرها|قبل|فاتحين|شغالين|نشتغل|مفتوح|حوالي')){kind='age';cue=w;break;}
+      }
+      const s=plural(u[0],u[1]);
+      if(kind==='age'){ if(!f.age){f.age=s;add(i,end,'business','Time in business',['A length of time can mean two things. Here ',q_(cue),' comes before it, so it means how long the business has been running.']);} }
+      else if(!f.term){f.term=s;add(i,end,'term','Repayment',cue?['A length of time can mean two things. Here ',q_(cue),' comes before it, so it means how long they need to pay back.']:['A length of time with no clue before it. I read it as the repayment period, and the team should confirm.']);}
+      i=end-1;continue;
+    }
+    if(q&&q.money){
+      const b=before(T,i,4);
+      if(b.some(w=>/^(ال)?(مبيعات|مبيعاتنا|دخل|دخلنا|دخلي|نبيع|ابيع)$/.test(w))){ if(!f.sales){f.sales=q.v;add(i,q.j,'business','Sales',['This number follows a word for sales or income, so it describes the business. It is not the amount they are asking for.']);} }
+      else if((T[i-1]||{}).t==='من'&&T[q.j]&&has(T[q.j].t,'الي|ل|لـ')) add(i,q.j,'no','Current',['The customer is moving from this amount to a higher one. This is today\'s limit, not the request.']);
+      else if(negated(T,i)) add(i,q.j,'no','Not wanted',['A negative word such as ','«ما»',' comes before this amount. The customer is rejecting it, so a simple number search would get this wrong.']);
+      else if(!f.amount){f.amount=q.v;add(i,q.j,'amount','Amount',/\d/.test(n.slice(T[i].a,T[q.j-1].b))?['A number followed by a thousand, million or riyal word, with nothing rejecting it.']:['The amount is written in words, so it has to be added up: SAR '+q.v.toLocaleString('en-US')+'.']);}
+      i=q.j-1;continue;
+    }
+    const bare=t.replace(/^و/,'').replace(/^(لل|بال|ال|ل|ب(?!ض))/,'');
+    const g=GOODS.find(g=>has(bare,g[0])||has(t,g[0]));
+    if(g&&g[1]==='Supplier invoice'&&T.slice(i+1,i+5).some(x=>has(x.t,'العملاء|عملاء|زباين|الزباين'))) continue;
+    if(g&&!negated(T,i)){ if(!f.purpose){f.purpose=g[1];add(i,i+1,'purpose','Purpose',['This tells the team what the money is for. Small attached letters such as ','«لـ»',' or ','«الـ»',' are removed before matching.']);} continue; }
+    if(has(t,'ضروري|مستعجل|مستعجلين|عاجل|بكره|بسرعه|اليوم')&&!negated(T,i)){ if(!f.urgent){f.urgent='Yes';add(i,i+1,'urgent','Urgent',['The customer says it is urgent. If they had written ','«مو مستعجل»',', it would not be flagged.']);} continue; }
+    if(t==='قبل'&&T[i+1]&&has(T[i+1].t,'رمضان|العيد|الموسم')){ f.urgent='Before '+{'رمضان':'Ramadan','العيد':'Eid','الموسم':'the season'}[T[i+1].t];add(i,i+2,'urgent','Deadline',['The word for before, followed by a season. It is a deadline, even though nobody wrote the word urgent.']);i++; }
+  }
+  const w=T.map(x=>x.t.replace(/^و(?=.{3,})/,'')),any=l=>w.some(x=>has(x,l));
+  const supplier=/(انا|حنا|احنا|نحن)\s+(مورد|موردين|شركه توريد)/.test(n)||(any('مورد|موردين|توريد')&&any('انضم|ننضم|اسجل|نسجل|التسجيل'))||(/(شركتنا|شركتي|موسستنا|موسستي)\s+تورد/.test(n)&&any('انضم|ننضم|الانضمام|نسجل|اسجل'));
+  const repay=any('القسط|قسط|قسطي|الاقساط|اقساط|تاجيل|اجل|اوجل|ااجل|ناجل')||(any('السداد|سداد')&&any('تاخرت|تاخرنا|متاخر|متاخرين|غرامه'));
+  const want=any('ابي|ابغي|ابغا|نبي|نبغي|نبغا|احتاج|نحتاج|محتاج|محتاجين|اريد|نريد|ودي|ودنا|يكفينا|يكفيني|اطلب|نطلب|طلبت|طلبنا|تمويل|بتمويل|نسدد');
+  f.type=supplier?'supplier':repay?'repay':(want&&(f.amount||f.purpose||any('تمويل|بتمويل')))?'finance':'unclear';
+  if(f.type==='repay') { for(let k=marks.length;k--;) if(marks[k].l==='Repayment') marks.splice(k,1); delete f.term; }
+  const miss=[];
+  if(f.type==='finance'){ if(!f.amount)miss.push('amount'); if(!f.term)miss.push('term'); if(!f.purpose)miss.push('purpose'); if(!f.age)miss.push('age'); }
+  if(f.type!=='finance'){ delete f.purpose; for(let k=marks.length;k--;) if(marks[k].k==='purpose') marks.splice(k,1); }
+  return {f,marks:marks.sort((x,y)=>x.a-y.a),miss};
+}
+const TYPE={finance:['New financing request','Financing team'],repay:['Question about repayment','Customer care'],supplier:['Supplier wants to join','Supplier team'],unclear:['Not clear','A person reads it first']};
+const ASK={amount:'المبلغ المطلوب',term:'مدة السداد المناسبة لكم',purpose:'الغرض من التمويل',age:'عمر المنشأة'};
+function answer(r){
+  const t=r.f.type;
+  if(t==='supplier') return 'حياك الله، يسعدنا اهتمامك بالانضمام كمورد. حولنا طلبك لفريق الموردين وبيتواصلون معك.';
+  if(t==='repay') return 'حياك الله، وصلتنا رسالتك بخصوص السداد. حولناها للفريق المختص عشان يراجع وضعك ويرد عليك.';
+  if(t==='unclear') return 'حياك الله، وصلتنا رسالتك. ممكن توضح لنا أكثر كيف نقدر نخدمك؟';
+  if(!r.miss.length) return 'حياك الله، وصلنا طلبك وكل المعلومات الأساسية واضحة. الفريق بيراجعه ويتواصل معك.';
+  return 'حياك الله، وصلنا طلبك. عشان نكمل، نحتاج منك: '+r.miss.map(k=>ASK[k]).join('، و')+'.';
+}
+
+
+const TESTS=[{"m":"مساء الخير، عندي محل عطور من أربع سنوات وأحتاج 50 ألف للبضاعة، أسددها خلال 4 شهور","w":["finance",50000,"4 months","Stock","4 years",0],"g":["finance",50000,"4 months","Stock","4 years",0]},{"m":"نبغى نشتري ثلاجات للمطعم بـ 35 ألف ريال ونقسطها على سنة","w":["finance",35000,"1 year","Equipment",null,0],"g":["finance",35000,"1 year","Equipment",null,0]},{"m":"ودنا بتمويل 120 ألف لشراء مواد خام للمصنع","w":["finance",120000,null,"Materials",null,0],"g":["unclear",120000,null,null,null,0]},{"m":"كم باقي علي؟ أبي أسدد القسط الأخير","w":["repay",null,null,null,null,0],"g":["repay",null,null,null,null,0]},{"m":"عندي مؤسسة مقاولات صار لها 7 سنوات، محتاج نص مليون أشتري معدات حفر","w":["finance",500000,null,"Equipment","7 years",0],"g":["finance",500000,null,"Equipment","7 years",0]},{"m":"نحن شركة توريد أجهزة كهربائية، كيف نسجل عندكم؟","w":["supplier",null,null,null,null,0],"g":["supplier",null,null,null,null,0]},{"m":"أبغى أمول فاتورة المورد 18,500 ريال ضروري قبل نهاية الأسبوع","w":["finance",18500,null,"Supplier invoice",null,1],"g":["finance",18500,null,"Supplier invoice",null,1]},{"m":"السلام عليكم هل عندكم فرع في جدة؟","w":["unclear",null,null,null,null,0],"g":["unclear",null,null,null,null,0]},{"m":"محتاجين مئتين ألف للمخزون قبل رمضان","w":["finance",200000,null,"Stock",null,1],"g":["finance",200000,null,"Stock",null,1]},{"m":"يرجى إفادتي بشروط تمويل منشأة عمرها سنة واحدة","w":["finance",null,null,null,"1 year",0],"g":["finance",null,null,null,"1 year",0]},{"m":"ابغا 30 الف اجدد ديكور الكافيه","w":["finance",30000,null,"Renovation or growth",null,0],"g":["finance",30000,null,null,null,0]},{"m":"تأخرت في السداد أسبوعين، هل فيه غرامة؟","w":["repay",null,null,null,null,0],"g":["unclear",null,"2 weeks",null,null,0]},{"m":"نبي ٢٥٠ ألف لسيارات التوصيل ونسددها على سنتين","w":["finance",250000,"2 years","Vehicles",null,0],"g":["finance",250000,"2 years","Vehicles",null,0]},{"m":"لا أحتاج 80 ألف، فقط 45 ألف ريال لشراء الأثاث","w":["finance",45000,null,"Furniture",null,0],"g":["finance",45000,null,"Furniture",null,0]},{"m":"عندنا طلبية كبيرة من الصين ونحتاج تمويل بسرعة","w":["finance",null,null,"Supplier order",null,1],"g":["finance",null,null,"Supplier order",null,1]},{"m":"أنا مورد مواد بناء وأبغى أبيع للمنشآت عن طريقكم","w":["supplier",null,null,null,null,0],"g":["supplier",null,null,null,null,0]},{"m":"دخلنا الشهري 90 ألف ونبي 150 ألف للبضاعة","w":["finance",150000,null,"Stock",null,0],"g":["finance",150000,null,"Stock",null,0]},{"m":"ممكن أأجل دفعة هذا الشهر؟","w":["repay",null,null,null,null,0],"g":["repay",null,null,null,null,0]},{"m":"ابي سلفه ١٠ الاف للمحل","w":["finance",10000,null,null,null,0],"g":["finance",10000,null,null,null,0]},{"m":"مخبز لنا فيه عشر سنين ونحتاج فرن جديد بحدود ستين ألف","w":["finance",60000,null,"Equipment","10 years",0],"g":["finance",60000,null,"Equipment","10 years",0]},{"m":"ما وصلني رد على طلبي من أسبوع","w":["unclear",null,null,null,null,0],"g":["unclear",null,null,null,null,0]},{"m":"نرغب في الحصول على تمويل بقيمة 400,000 ريال لمدة 12 شهراً","w":["finance",400000,"12 months",null,null,0],"g":["finance",400000,null,null,null,0]},{"m":"احتاج بين 50 و 70 ألف للمخزون","w":["finance",70000,null,"Stock",null,0],"g":["finance",70000,null,"Stock",null,0]},{"m":"الله يعافيكم ابي اشتري جوالات للمحل بـ25 الف والسداد بعد شهرين","w":["finance",25000,"2 months","Stock",null,0],"g":["finance",25000,"2 months",null,null,0]},{"m":"موقعكم معلق وما أقدر أدخل حسابي","w":["unclear",null,null,null,null,0],"g":["unclear",null,null,null,null,0]},{"m":"عندي فواتير متأخرة على العملاء ومحتاج سيولة 60 ألف اليوم","w":["finance",60000,null,null,null,1],"g":["finance",60000,null,"Supplier invoice",null,0]},{"m":"نبي تمويل مو مستعجلين عليه، حدود ميتين وخمسين ألف","w":["finance",250000,null,null,null,0],"g":["finance",250000,null,null,null,0]},{"m":"أبي أزيد الحد من 50 ألف إلى 100 ألف","w":["finance",100000,null,null,null,0],"g":["finance",50000,null,null,null,0]},{"m":"صيدلية افتتحناها قبل 3 سنوات ونحتاج 90 ألف نشتري أدوية على 6 شهور","w":["finance",90000,"6 months","Stock","3 years",0],"g":["finance",90000,"6 months",null,"3 years",0]},{"m":"كيف ألغي الطلب؟","w":["unclear",null,null,null,null,0],"g":["unclear",null,null,null,null,0]},{"m":"ابغى مليون وربع لتوسعة المستودع خلال سنة ونص","w":["finance",1250000,"18 months","Renovation or growth",null,0],"g":["finance",1250000,"1 year",null,null,0]},{"m":"سددت القسط مرتين بالغلط","w":["repay",null,null,null,null,0],"g":["repay",null,null,null,null,0]},{"m":"شركتنا تورد قرطاسية ونود الانضمام للمنصة","w":["supplier",null,null,null,null,0],"g":["unclear",null,null,null,null,0]},{"m":"احتاج تمويلللبضاعه 20الف","w":["finance",20000,null,"Stock",null,0],"g":["finance",20000,null,null,null,0]},{"m":"نحتاج خمسطعش ألف لمكينة قهوة","w":["finance",15000,null,"Equipment",null,0],"g":["finance",1000,null,"Equipment",null,0]},{"m":"لو طلبت 100 ألف كم أدفع بالشهر؟","w":["finance",100000,null,null,null,0],"g":["unclear",100000,null,null,null,0]},{"m":"المحل جديد، فاتحين من 5 شهور، ونبي 15 ألف بضاعة العيد","w":["finance",15000,null,"Stock","5 months",0],"g":["finance",15000,null,"Stock","5 months",0]},{"m":"أبي تمويل أجهزة كاشير لثلاث فروع بـ 12 ألف","w":["finance",12000,null,"Equipment",null,0],"g":["finance",12000,null,"Equipment",null,0]},{"m":"عاجل: المورد وقف التوريد لين نسدد الفاتورة 22 ألف","w":["finance",22000,null,"Supplier invoice",null,1],"g":["unclear",22000,null,null,null,1]},{"m":"شكراً لكم خدمة ممتازة","w":["unclear",null,null,null,null,0],"g":["unclear",null,null,null,null,0]}];
+const C={amount:'var(--amount)',term:'var(--term)',purpose:'var(--purpose)',business:'var(--business)',urgent:'var(--urgent)',no:'var(--no)'};
+const EX=[
+ ['Grocery shop','السلام عليكم، عندنا بقالة بالرياض لنا سنتين، ونبي 80 ألف نشتري بضاعة قبل رمضان ونسددها على 3 شهور'],
+ ['Clothing shop','ما نبي 100 ألف، يكفينا خمسة وسبعين ألف للمخزون ونسدد خلال 6 أشهر'],
+ ['Restaurant','نحتاج تمويل لمعدات المطعم، ضروري'],
+ ['Pharmacy','أبي أرفع الحد من 60 ألف إلى 100 ألف ريال، لنا 4 سنوات'],
+ ['Bakery','ممكن تأجيل القسط؟ مبيعاتنا 40 ألف هذا الشهر وما تغطي'],
+ ['Café','نبي خمسطعش ألف لمكينة قهوة، مو مستعجلين'],
+ ['Food supplier','حنا موردين مواد غذائية ونبي ننضم للمنصة'],
+ ['Unknown sender','متى يفتح التطبيق؟ يعلق معي من أمس']
+];
+const TAG={finance:['Financing','var(--amount)'],repay:['Repayment','var(--term)'],supplier:['Supplier','var(--business)'],unclear:['To a person','var(--no)']};
+const $=id=>document.getElementById(id);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;};
+const money=v=>'SAR '+v.toLocaleString('en-US');
+let text=EX[0][1];
+function explain(m){
+  const w=$('why');w.textContent='';
+  if(!m){w.append(el('b','','Nothing to highlight'),'No amount, date or purpose was found, so the message is sorted by its wording alone.');return;}
+  w.append(el('b','',m.l));
+  m.y.forEach(p=>{if(p[0]==='«'){const s=el('bdi','',p);s.lang='ar';s.style.fontWeight=600;w.append(s);}else w.append(p);});
+}
+function draw(){
+  const r=read(text),f=r.f,box=$('msg');box.textContent='';let p=0;const bs=[];
+  for(const k of r.marks){
+    box.append(text.slice(p,k.a));
+    const b=el('button',k.k==='no'?'no':'',text.slice(k.a,k.b));b.type='button';b.dataset.l=k.l;b.style.setProperty('--c',C[k.k]);
+    b.onclick=()=>{bs.forEach(x=>x.setAttribute('aria-pressed',x===b));explain(k);};
+    bs.push(b);box.append(b);p=k.b;
+  }
+  box.append(text.slice(p));
+  bs.forEach((b,i)=>b.setAttribute('aria-pressed',i===0));explain(r.marks[0]);
+  const rows=[['Request',TYPE[f.type][0]],['Goes to',TYPE[f.type][1]]];
+  if(f.type==='finance')rows.push(['Amount',f.amount?money(f.amount):0],['Repayment',f.term],['Purpose',f.purpose],['Time in business',f.age]);
+  if(f.sales)rows.push(['Sales mentioned',money(f.sales)]);
+  if(f.urgent)rows.push(['Urgent',f.urgent]);
+  $('fields').replaceChildren(...rows.map(([a,b])=>{const d=el('div');d.append(el('dt','',a),el('dd',b?'':'gap',b||'Missing'));return d;}));
+  $('reply').textContent=answer(r);
+  [...$('inbox').children].forEach((b,i)=>b.setAttribute('aria-pressed',EX[i][1]===text));
+}
+EX.forEach(e=>{
+  const t=TAG[read(e[1]).f.type],b=el('button');b.type='button';
+  const h=el('b','',e[0]),g=el('em','',t[0]);g.style.setProperty('--c',t[1]);h.append(g);
+  const s=el('span','',e[1]);s.lang='ar';s.dir='rtl';b.append(h,s);
+  b.onclick=()=>{text=e[1];$('inp').value='';draw();};$('inbox').append(b);
+});
+$('inp').addEventListener('input',e=>{text=e.target.value;draw();});
+draw();
+$('copy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText($('reply').textContent);b.textContent='Copied';}catch{b.textContent='Select the text to copy it';}setTimeout(()=>b.textContent='Copy reply',1800);};
+
+/* Test board. First-run readings are stored. "After fixes" is computed live by the same code as the prototype. */
+const KEYS=['type','amount','term','purpose','age','urgent'],NAME={type:'Request type',amount:'Amount',term:'Repayment',purpose:'Purpose',age:'Time in business',urgent:'Urgent'};
+const pick=f=>KEYS.map(k=>k==='urgent'?(f.urgent?1:0):(f[k]??null));
+const show=(k,v)=>k==='type'?TYPE[v][0]:k==='urgent'?(v?'Yes':'No'):v===null?'Nothing':k==='amount'?money(v):v;
+let run=0,cur=34;
+const got=i=>run?pick(read(TESTS[i].m).f):TESTS[i].g;
+const bad=i=>KEYS.map((k,j)=>j).filter(j=>got(i)[j]!==TESTS[i].w[j]);
+function board(){
+  let ok=0;
+  [...$('dots').children].forEach((b,i)=>{const n=bad(i).length;ok+=!n;b.className=n?'x':'';b.textContent=n?'×':'';b.setAttribute('aria-label','Message '+(i+1)+(n?', failed':', passed'));b.setAttribute('aria-pressed',i===cur);});
+  $('score').textContent=ok+' of 40';
+  $('scoreT').textContent=run?'fully right after fixes. These messages had already been seen, so this is not proof of real accuracy.':'fully right on the first run, with messages the rules had never seen.';
+  $('r1').setAttribute('aria-pressed',!run);$('r2').setAttribute('aria-pressed',!!run);
+  const c=$('case'),t=TESTS[cur],b=bad(cur),m=el('p','ar',t.m);m.lang='ar';m.dir='rtl';
+  const d=el('dl','fields');
+  if(b.length)b.forEach(j=>{const x=el('div');x.append(el('dt','',NAME[KEYS[j]]+': should be '+show(KEYS[j],t.w[j])),el('dd','gap','Read as: '+show(KEYS[j],got(cur)[j])));d.append(x);});
+  c.replaceChildren(m,b.length?d:el('p','soft','All six details are right.'));
+}
+TESTS.forEach((t,i)=>{const b=el('button');b.type='button';b.onclick=()=>{cur=i;board();};$('dots').append(b);});
+$('r1').onclick=()=>{run=0;board();};$('r2').onclick=()=>{run=1;board();};
+board();
+</script></body></html>

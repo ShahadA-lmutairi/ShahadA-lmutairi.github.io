@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shahad Almutairi · Arabic AI · ProBuy Pro-Track</title>
+<meta name="description" content="An interactive portfolio for ProBuy's AI Excellence Unit: a live Arabic AI model in the page, a message that becomes a request as you scroll, and a game against the machine.">
+<meta property="og:title" content="Shahad Almutairi · I help AI understand how Saudi customers write">
+<meta property="og:description" content="Try a live Arabic AI model, follow one message, and play against the machine.">
+<meta property="og:url" content="https://shahada-lmutairi.github.io/probuy/">
+<meta property="og:image" content="https://shahada-lmutairi.github.io/probuy/talab-desk.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0b0826">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%235b43e8'/><text x='16' y='21' font-size='13' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'>SA</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0826;--bg2:#120d3a;--pan:#1a1450;--line:#332a78;--ink:#f4f2ff;--mut:#b9b2e6;--vio:#8f7bff;--act:#6a4dff;
+--amount:#ffd95e;--term:#8fd6ff;--purpose:#ffa9bf;--business:#93e6ad;--urgent:#cdb8ff;--no:#8d88ad;--d:#15103f;
+--ar:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{background:var(--bg);scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:400 17px/1.6 Inter,system-ui,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}img{display:block;max-width:100%}
+button,textarea{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--amount);outline-offset:3px;border-radius:8px}
+.w{width:min(1180px,100% - 44px);margin-inline:auto}
+h1{font-weight:800;font-size:clamp(2.7rem,5.1vw,4.5rem);line-height:1.02;letter-spacing:-.045em}
+h2{font-weight:800;font-size:clamp(2.1rem,5vw,3.9rem);line-height:1.05;letter-spacing:-.04em;max-width:18ch;text-wrap:balance}
+h3{font-weight:700;font-size:1.3rem;line-height:1.3;letter-spacing:-.01em}
+.sub{color:var(--mut);font-size:1.1rem;max-width:58ch;margin-top:18px}
+.ar,[lang=ar]{font-family:var(--ar)}
+section{position:relative}.pad{padding-block:clamp(84px,11vw,150px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:14px;font-weight:700;text-decoration:none;border:1.5px solid #5a4fb0;background:none;transition:transform .2s,background .2s,border-color .2s}
+.btn:hover{border-color:#fff;transform:translateY(-2px)}.btn.p{background:var(--amount);border-color:var(--amount);color:var(--d)}.btn.p:hover{background:#ffe48a}
+.btn:active{transform:scale(.97)}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+/* nav */
+#bar{position:fixed;inset:0 0 auto;height:3px;background:var(--amount);transform:scaleX(0);transform-origin:0 0;z-index:30}
+nav{position:fixed;inset:0 0 auto;z-index:20;background:rgba(11,8,38,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+nav .w{display:flex;align-items:center;gap:4px;height:64px}
+nav b{margin-right:auto;font-weight:800;letter-spacing:-.02em}nav b a{text-decoration:none}
+nav .l{font-size:14px;color:var(--mut);text-decoration:none;padding:9px 10px;border-radius:9px}nav .l:hover{color:#fff;background:#ffffff14}
+nav .cv{font-size:14px;font-weight:700;text-decoration:none;background:#fff;color:var(--d);padding:10px 14px;border-radius:10px;margin-left:6px}
+#mo{width:42px;height:42px;border:1px solid var(--line);border-radius:10px;background:none;display:grid;place-items:center;margin-left:6px}
+#mo svg{width:16px;height:16px;fill:#fff}
+@media(max-width:940px){nav .l{display:none}}
+/* hero */
+.hero{min-height:100svh;display:grid;align-items:center;overflow:hidden;padding-top:64px;background:radial-gradient(60% 70% at 78% 42%,#2b1c8f 0,transparent 70%)}
+#gl{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.hero .w{position:relative;pointer-events:none}.hero a,.hero button{pointer-events:auto}
+.hero .tx{max-width:min(560px,46vw)}.hero .sub{color:#d3cdf8}.hero .row{margin-top:32px}
+.for{display:inline-block;margin-bottom:22px;color:var(--amount);font-weight:600}
+#cap{position:absolute;right:0;bottom:-11vh;width:44%;text-align:center;color:var(--mut);font-size:15px}
+#cap b{display:block;color:#fff;font-size:1.05rem}
+@media(max-width:860px){.hero{align-items:end;padding-bottom:46px}.hero .tx{padding-top:39svh;max-width:none}.hero .sub{font-size:1rem}#cap{position:static;width:auto;text-align:left;margin-bottom:14px}#cap b{display:inline}.for{display:none}h1{font-size:clamp(2.25rem,10.4vw,3.4rem)}}
+/* who */
+.who{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:clamp(36px,7vw,96px);align-items:center}
+.me0{position:relative;border-radius:26px;overflow:hidden;background:linear-gradient(165deg,#5a44e0,#1d1560 75%);aspect-ratio:1/1.02}
+.me0 img{position:absolute;bottom:-1px;left:50%;width:100%;transform:translateX(-50%)}
+.me0 p{position:absolute;inset:auto 0 0;padding:60px 24px 18px;background:linear-gradient(transparent,#0e0a33 70%);font-weight:800;font-size:1.5rem;line-height:1.3}.me0 small{display:block;font:500 1rem/1.5 var(--ar);color:var(--mut)}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.nums div{background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:14px 16px}.nums b{display:block;font-size:1.55rem;font-weight:800;letter-spacing:-.03em;line-height:1.15;color:var(--amount)}.nums span{font-size:14px;color:#d9d4fa;line-height:1.4;display:block;margin-top:3px}
+.who .row{margin-top:30px}
+.big{font-size:clamp(1.35rem,2.5vw,1.95rem);line-height:1.42;letter-spacing:-.015em;font-weight:500}
+.big span{transition:color .4s;color:#6d64a8}.big span.on{color:#fff}
+.mq{overflow:hidden;border-block:1px solid var(--line);padding-block:20px}.mq div{display:flex;width:max-content;animation:mq 45s linear infinite}.mq span{padding-inline:26px;color:var(--mut);font-weight:600;white-space:nowrap}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media(max-width:860px){.who{grid-template-columns:minmax(0,1fr)}.who>div:first-child{max-width:430px;width:100%;margin-inline:auto}}
+/* story */
+.story{background:var(--bg2)}
+.sg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:60px;align-items:center}
+.steps{margin-top:26px}
+.steps button{display:block;width:100%;text-align:left;background:none;border:0;border-left:4px solid var(--line);padding:10px 0 10px 20px;color:var(--mut);transition:border-color .25s,color .25s}
+.steps b{display:block;font-size:1.15rem;color:#a49bd8;transition:color .25s}.steps button.on{border-color:var(--amount)}.steps button.on b,.steps button:hover b{color:#fff}
+.again{margin-top:20px}
+.phone{position:relative;background:#f3f1fc;color:var(--d);border-radius:34px;padding:14px;border:7px solid #352a8c;box-shadow:0 40px 90px #05031a}
+.phone .hd{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14.5px;padding:4px 8px 12px}.phone .hd i{width:32px;height:32px;border-radius:50%;background:var(--act)}
+.phone .hd small{display:block;font-weight:400;color:#68628f;font-size:12px;line-height:1.2}
+.pm{background:#fff;border-radius:18px 18px 4px 18px;padding:13px 16px;font:500 18.5px/2 var(--ar);text-align:right;min-height:88px}
+.pm u{text-decoration:none;border-radius:6px;padding:.1em .25em;background:linear-gradient(var(--c),var(--c)) right/calc(var(--h,0)*100%) 100% no-repeat;white-space:nowrap}
+.tick{background:#fff;border-radius:16px;margin-top:10px;padding:4px 14px}.tick div{display:flex;justify-content:space-between;align-items:center;height:37px;border-bottom:1px solid #ebe8f8;font-size:14px}.tick div:last-child{border:0}.tick span{color:#68628f}.tick b{border-radius:6px;padding:2px 9px;background:var(--c);opacity:var(--o,0)}
+.tick .ms b{background:#ffe1e8;color:#a11d4a}
+.pr{background:var(--act);color:#fff;border-radius:18px 18px 18px 4px;padding:11px 15px;margin-top:10px;font:500 15.5px/1.7 var(--ar);text-align:right;min-height:74px;opacity:var(--o,0)}
+.ok{display:flex;justify-content:center;align-items:center;gap:8px;height:42px;border-radius:13px;margin-top:10px;font-weight:700;font-size:14.5px;background:#e2dff5;color:#68628f;transition:background .3s,color .3s,transform .3s}.ok.on{background:#1f9d55;color:#fff;transform:scale(1.02)}
+.fly{position:absolute;left:0;top:0;z-index:3;border-radius:7px;padding:2px 9px;font:700 15px/1.7 var(--ar);background:var(--c);white-space:nowrap;opacity:0;will-change:transform;box-shadow:0 8px 20px #1d156044}
+@media(max-width:860px){.sg{grid-template-columns:minmax(0,1fr);gap:16px}.sg>div:first-child{display:contents}.sg h2{order:1}.steps{order:2;margin:0;min-height:88px}.steps button{display:none;padding-block:4px}.steps button.on{display:block}.phone{order:3}.again{order:4;margin:6px auto 0}.phone{max-width:390px;width:100%;margin-inline:auto;border-width:5px;border-radius:28px;padding:10px}.phone .hd{padding-bottom:8px}.pm{font-size:16.5px;min-height:78px;padding:9px 13px}.tick div{height:32px}.pr{font-size:14px;min-height:64px;padding:8px 13px}}
+/* lab */
+.lab{background:var(--bg)}
+.box{margin-top:44px;background:var(--pan);border:1px solid var(--line);border-radius:26px;padding:clamp(18px,3vw,36px)}
+.tabs{display:inline-flex;background:var(--bg);border-radius:14px;padding:5px}.tabs button{border:0;background:none;min-height:46px;padding:0 20px;border-radius:10px;font-weight:700;color:var(--mut)}.tabs button[aria-pressed=true]{background:var(--act);color:#fff}
+.what{color:var(--mut);margin:16px 0;max-width:72ch}
+.inp{display:flex;gap:10px;align-items:stretch}.inp textarea{flex:1;min-height:92px;resize:vertical;background:var(--bg);border:1.5px solid #5147a0;border-radius:16px;padding:14px 18px;font:500 20px/1.7 var(--ar);text-align:right}
+#mic{flex:none;width:64px;border-radius:16px;border:1.5px solid #5147a0;background:var(--bg);display:grid;place-items:center}#mic svg{width:24px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round}#mic.on{background:#e23d68;border-color:#e23d68;animation:pu 1.2s infinite}
+@keyframes pu{50%{box-shadow:0 0 0 12px #e23d6833}}
+.try{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 4px;direction:rtl;scrollbar-width:none}.try button{flex:none;border:1px solid var(--line);background:#ffffff0d;border-radius:99px;min-height:44px;padding:0 16px;font:500 15px var(--ar);max-width:290px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.try button:hover{border-color:#fff}
+.net{position:relative;margin-top:22px}.net svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.words{display:flex;flex-wrap:wrap;gap:10px 8px;direction:rtl;min-height:54px;position:relative;padding-bottom:110px}
+.words span{font:500 19px/1.5 var(--ar);border-radius:9px;padding:5px 12px;background:color-mix(in srgb,var(--amount) calc(var(--a)*100%),#2b2270);color:var(--t,#fff);transition:background .35s;height:max-content}
+.teams{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;position:relative}
+.teams div{background:var(--bg);border:1.5px solid var(--line);border-radius:16px;padding:14px;position:relative;overflow:hidden;transition:border-color .3s,transform .3s}.teams div::before{content:"";position:absolute;inset:auto 0 0;height:calc(var(--p)*100%);background:var(--act);opacity:.55;transition:height .5s cubic-bezier(.2,.8,.2,1)}
+.teams div>*{position:relative}.teams b{display:block;font-size:1.5rem;letter-spacing:-.03em;line-height:1.2}.teams small{display:block;color:#d9d4fa;line-height:1.35}.teams .on{border-color:var(--amount);transform:translateY(-5px)}
+.tal{margin-top:22px;display:grid;grid-template-columns:1.25fr 1fr;gap:26px}.tal .m{font:500 clamp(20px,2.6vw,27px)/2.5 var(--ar);text-align:right;overflow-wrap:anywhere}
+.tal .m button{border:0;background:var(--c);color:var(--d);border-radius:8px;padding:0 .3em;line-height:1.6;white-space:nowrap;animation:pop .45s both cubic-bezier(.2,1.5,.4,1)}.tal .m button.no{text-decoration:line-through}.tal .m button[aria-pressed=true]{box-shadow:0 0 0 3px #fff}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.yy{background:var(--bg);border-radius:14px;padding:14px 18px;margin-top:12px;min-height:86px;color:var(--mut);font-size:15.5px}.yy b{color:#fff;display:block}
+.fl div{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15.5px}.fl dt{color:var(--mut)}.fl dd{font-weight:700;text-align:right}.fl .gap{color:var(--purpose);font-weight:500}
+.rp{background:var(--act);border-radius:16px 16px 16px 4px;padding:13px 17px;font:500 16px/1.8 var(--ar);text-align:right;margin-top:14px}
+.fine{font-size:14px;color:var(--mut);margin-top:18px;max-width:90ch}
+@media(max-width:860px){.teams{grid-template-columns:repeat(2,1fr)}.tal{grid-template-columns:minmax(0,1fr)}.words{padding-bottom:70px}.tabs{display:flex}.tabs button{flex:1;padding:0 8px;font-size:15px}.inp textarea{font-size:18px;min-height:112px}#mic{width:56px}}
+/* game */
+.game{background:var(--amount);color:var(--d)}.game .sub{color:#4c4107}
+.arena{margin-top:40px;background:var(--d);color:#fff;border-radius:28px;padding:clamp(22px,4vw,48px);min-height:430px;display:grid;align-content:center;text-align:center}
+.arena .q{font:500 clamp(1.5rem,4vw,2.6rem)/1.7 var(--ar);direction:rtl;margin:18px auto 26px;max-width:24ch}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:760px;width:100%;margin-inline:auto}.opts button{min-height:76px;border-radius:16px;border:2px solid #4c41a6;background:#221a66;font-weight:800;font-size:clamp(1.05rem,2.3vw,1.5rem);transition:transform .15s,border-color .2s}.opts button:hover:not(:disabled){border-color:#fff;transform:translateY(-3px)}.opts .r{background:#1f9d55;border-color:#1f9d55}.opts .x{background:#c22f57;border-color:#c22f57}.opts button:disabled{cursor:default;color:#fff}
+.clock{height:6px;border-radius:9px;background:#2c2379;overflow:hidden;max-width:760px;width:100%;margin-inline:auto}.clock i{display:block;height:100%;background:var(--amount);transform-origin:0 0}
+.say{min-height:56px;margin:20px auto 0;max-width:56ch;color:#d9d4fa}.say b{color:#fff}
+.res{display:flex;justify-content:center;gap:clamp(24px,8vw,90px);margin:14px 0 20px}.res b{display:block;font-size:clamp(3.4rem,10vw,6.4rem);font-weight:800;letter-spacing:-.05em;line-height:1}
+.arena .btn{margin:18px auto 0}
+@media(max-width:560px){.opts{grid-template-columns:minmax(0,1fr)}.opts button{min-height:58px}.arena{min-height:520px}}
+/* light */
+.light{background:#f7f6fd;color:var(--d)}.light .sub{color:#5a5480}
+.ev{margin-top:48px;border-top:2px solid var(--d)}.ev li{display:grid;grid-template-columns:1fr 1.45fr;gap:8px 48px;padding:24px 0;border-bottom:1px solid #d7d3ee;position:relative}.ev li::before{content:"";position:absolute;inset:0 -18px;background:#e9e5ff;border-radius:14px;transform:scaleX(0);transform-origin:0 50%;transition:transform .35s;z-index:0}.ev li:hover::before{transform:none}.ev li>*{position:relative}.ev h3{font-size:1.35rem}.ev p{color:#47416c}
+@media(max-width:760px){.ev li{grid-template-columns:minmax(0,1fr)}}
+/* projects */
+.cf{display:flex;gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:56px max(22px,calc(50vw - 400px)) 40px;perspective:1400px}
+.cf a{flex:0 0 min(800px,84vw);scroll-snap-align:center;text-decoration:none;background:var(--pan);border:1px solid var(--line);border-radius:26px;overflow:hidden;transform:rotateY(calc(var(--o,0)*-26deg)) scale(calc(1 - var(--q,0)*.1));opacity:calc(1 - var(--q,0)*.45);will-change:transform}
+.cf .i{aspect-ratio:16/8.6;overflow:hidden;background:#eee}.cf img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .7s}.cf a:hover img{transform:scale(1.04)}
+.cf .t{padding:24px 28px 28px}.cf .t p{color:var(--mut);margin-top:8px}.cf h3{font-size:1.55rem}.cf .t b{display:inline-block;margin-top:14px;color:var(--amount)}
+.ctl{display:flex;gap:12px;justify-content:center}.ctl button{width:56px;height:56px;border-radius:16px;border:1.5px solid #5147a0;background:none;font-size:20px}.ctl button:hover{background:#fff;color:var(--d)}
+/* market */
+.mk{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,80px);margin-top:52px}.dots{display:grid;grid-template-columns:repeat(20,1fr);gap:5px;margin:18px 0}.dots i{aspect-ratio:1;border-radius:4px;background:#2b2270;transition:background .4s,transform .4s;transition-delay:calc(var(--n)*9ms)}.in .dots i.f{background:var(--c);transform:scale(1.04)}.in .dots i.g{box-shadow:inset 0 0 0 2px var(--c)}
+.mk strong{font-size:clamp(3.6rem,9vw,6.5rem);font-weight:800;letter-spacing:-.05em;line-height:1;color:var(--c)}.mk p{color:var(--mut)}.mk .src{font-size:14px;margin-top:8px}
+@media(max-width:760px){.mk{grid-template-columns:minmax(0,1fr)}}
+/* interview */
+.iv{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(30px,6vw,80px);align-items:start}.qs{display:grid;gap:10px;margin-top:30px}.qs button{text-align:left;border:1.5px solid #cbc5ea;background:#fff;border-radius:14px;min-height:56px;padding:12px 18px;font-weight:600}.qs button:hover,.qs button[aria-pressed=true]{border-color:var(--act);background:#ece8ff}
+.chat{background:#fff;border:1px solid #dcd8f2;border-radius:24px;padding:24px;min-height:400px}.chat .me{display:flex;align-items:center;gap:12px;font-weight:700;border-bottom:1px solid #ebe8f8;padding-bottom:14px}.chat .me img{width:52px;height:52px;border-radius:50%;object-fit:cover;background:#3b2bb0}.chat .me small{display:block;font-weight:400;color:#68628f}
+.ques{background:#ece8ff;border-radius:16px 16px 4px 16px;padding:12px 16px;margin:18px 0 12px auto;width:fit-content;max-width:88%;font-weight:600}.ans{font-size:1.08rem;line-height:1.7;max-width:56ch}
+@media(max-width:860px){.iv{grid-template-columns:minmax(0,1fr)}}
+/* globe + cv */
+.gb{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,80px);align-items:center;margin-top:40px}#globe{aspect-ratio:1;max-width:520px;width:100%;margin:auto;cursor:grab;touch-action:pan-y}#gc{width:100%;height:100%;display:block}
+.pl{display:grid;gap:10px}.pl button{text-align:left;background:var(--pan);border:1.5px solid var(--line);border-radius:16px;padding:16px 20px;transition:border-color .2s}.pl button:hover,.pl button.on{border-color:var(--amount)}.pl b{display:block;font-size:1.1rem}.pl small{color:var(--mut);font-size:.93rem;line-height:1.5;display:block}
+@media(max-width:860px){.gb{grid-template-columns:minmax(0,1fr)}}
+.bc{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:46px}
+.bc article{grid-column:span 2;border-radius:22px;padding:24px;background:var(--pan);border:1px solid var(--line);display:flex;flex-direction:column;min-height:190px;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .2s}
+.bc .xl{grid-column:span 3;min-height:270px;padding:32px;background:var(--c);color:var(--d);border:0}
+.bc p{color:var(--mut);margin-top:6px}.bc .xl p{color:#2c2560}.bc .xl strong{font-size:clamp(2.3rem,5vw,4rem);font-weight:800;letter-spacing:-.045em;line-height:1}.bc .xl h3{margin-top:auto;padding-top:22px;font-size:1.45rem}
+.bc small{margin-top:auto;padding-top:16px;color:var(--amount);font-weight:600;font-size:14px}.bc .xl small{margin-top:14px;padding:0;color:var(--d)}
+@media(max-width:760px){.bc article,.bc .xl{grid-column:span 6;min-height:0}.bc .xl{min-height:210px;padding:26px}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:26px 60px;margin-top:48px}.job{border-top:3px solid var(--act);padding-top:18px}.job small{color:#5a5480;display:block;margin:4px 0 12px}.job li{padding-left:18px;position:relative;color:#47416c;margin-top:7px}.job li::before{content:"";position:absolute;left:0;top:.65em;width:7px;height:7px;border-radius:2px;background:var(--act)}
+.ct{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:56px}.ct div{background:#fff;border:1px solid #dcd8f2;border-radius:18px;padding:20px;transition:transform .25s,box-shadow .25s}.ct div:hover{transform:translateY(-5px);box-shadow:0 16px 34px #2a1c8f22}.ct b{display:block;line-height:1.35}.ct small{color:#5a5480}
+@media(max-width:760px){.two,.ct{grid-template-columns:minmax(0,1fr)}}
+/* plan */
+.pn{display:grid;grid-template-columns:repeat(3,1fr);margin-top:52px;border-radius:26px;overflow:hidden}.pn li{background:var(--c);color:var(--d);padding:30px;min-height:280px;display:flex;flex-direction:column}.pn p{margin-top:10px}.pn p:last-child{margin-top:auto;padding-top:18px;font-weight:600}
+@media(max-width:760px){.pn{grid-template-columns:minmax(0,1fr)}.pn li{min-height:0}}
+.end{background:var(--act);text-align:center}.end h2{margin-inline:auto}.end .sub{margin-inline:auto;color:#eae6ff}.end .row{justify-content:center;margin-top:34px}.end .btn{border-color:#b7a9ff}.end small{display:block;margin-top:70px;color:#dcd5ff;font-size:13.5px}
+[data-r]{transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}.pre{opacity:0;transform:translateY(34px)!important}
+.still *,.still *::before{animation:none!important;transition:none!important}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<nav><div class="w"><b><a href="#top">Shahad Almutairi</a></b><a class="l" href="#story">One message</a><a class="l" href="#lab">Live AI</a><a class="l" href="#game">Beat it</a><a class="l" href="#projects">Projects</a><a class="l" href="#interview">Interview</a><a class="l" href="#bootcamps">Bootcamps</a><a class="l" href="#about">Background</a><button id="mo" type="button" aria-label="Pause motion"><svg viewBox="0 0 16 16"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg></button><a class="cv" href="Shahad_Almutairi_CV_ProBuy.pdf" target="_blank">CV</a></div></nav>
+
+<header class="hero" id="top"><canvas id="gl" aria-hidden="true"></canvas><div class="w"><div class="tx">
+  <p class="for">For ProBuy's AI Excellence Unit</p>
+  <div id="cap"><b></b> <span></span></div>
+  <h1>I help AI understand how Saudi customers write.</h1>
+  <p class="sub">Applied linguistics graduate building Arabic AI. Everything on this page works, so try it.</p>
+  <div class="row"><a class="btn p" href="#lab">Try the live AI</a><a class="btn" href="#game">Beat the machine</a></div>
+</div></div></header>
+
+<div class="mq" aria-hidden="true"><div id="mq"></div></div>
+
+<section class="pad"><div class="w who">
+  <div data-r><div class="me0"><img src="photo.webp" alt="Shahad Almutairi"><p>Shahad Almutairi<small lang="ar">شهد المطيري</small></p></div>
+  <div class="nums">
+    <div><b>4.53 / 5</b><span>Master's in Applied Linguistics</span></div><div><b>97 / 100</b><span>STEP English test</span></div>
+    <div><b>12</b><span>Harvard CS50 AI projects</span></div><div><b>88–90%</b><span>Wasel's accuracy on unseen patterns</span></div>
+    <div><b>5</b><span>professional certifications</span></div><div><b>3</b><span>AI bootcamps and programs with SDAIA and Apple Academy</span></div>
+  </div></div>
+  <div><p class="big" id="big">A customer writes «نبي ٨٠ ألف» and a person understands at once. A machine sees letters. My master's taught me how language carries meaning. Harvard's CS50 AI taught me how machines learn. Project work taught me how to finish. I want to bring all three to a company that helps small businesses grow.</p><div class="row"><a class="btn p" href="Shahad_Almutairi_CV_ProBuy.pdf" target="_blank">Open my CV</a><a class="btn" href="Shahad_Almutairi_CV_ProBuy.docx" download>CV in Word</a></div></div>
+</div></section>
+
+<section class="story pad" id="story"><div class="w sg">
+  <div><h2>One message, read in four seconds</h2>
+  <div class="steps" id="steps" role="group" aria-label="Steps">
+    <button type="button"><b>A message arrives</b>In dialect, with something missing.</button>
+    <button type="button"><b>Every word has a job</b>The word <bdi lang="ar">«لنا»</bdi> shows that <bdi lang="ar">«سنتين»</bdi> is the shop's age.</button>
+    <button type="button"><b>Words become data</b>Each detail lands where a team can use it.</button>
+    <button type="button"><b>It asks only for what's missing</b>One short reply in the customer's style.</button>
+    <button type="button"><b>A person decides</b>Someone checks the reply and sends it.</button>
+  </div><button class="btn again" id="again" type="button">Play again</button></div>
+  <div class="phone" id="phone">
+    <div class="hd"><i></i><span>Grocery shop<small>New message</small></span></div>
+    <p class="pm" id="pm" lang="ar" dir="rtl"></p>
+    <div class="tick" id="tick"></div>
+    <p class="pr" id="pr" lang="ar" dir="rtl"></p>
+    <div class="ok" id="ok">Waiting for a person</div>
+  </div>
+</div></section>
+
+<section class="pad lab" id="lab"><div class="w">
+  <h2 data-r>Two kinds of Arabic AI, live in your browser</h2>
+  <p class="sub" data-r>No server and no recording of what you type. Write in Arabic, or press the microphone and speak.</p>
+  <div class="box" data-r>
+    <div class="tabs" role="group" aria-label="Choose a tool"><button type="button" id="t1">Wasel: it learned</button><button type="button" id="t2">Talab: it follows rules</button></div>
+    <p class="what" id="what"></p>
+    <div class="inp"><textarea id="inp" lang="ar" dir="rtl" maxlength="300" aria-label="Arabic message"></textarea><button id="mic" type="button" aria-label="Speak in Arabic" hidden><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button></div>
+    <div class="try" id="try"></div>
+    <div id="wasel"><div class="net" id="net"><svg id="lines" aria-hidden="true"></svg><div class="words" id="words" lang="ar"></div><div class="teams" id="teams"></div></div></div>
+    <div id="talab" class="tal" hidden><div><p class="m" id="m" lang="ar" dir="rtl"></p><div class="yy" id="yy" aria-live="polite"></div></div><div><dl class="fl" id="fl"></dl><p class="rp" id="rp" lang="ar" dir="rtl"></p></div></div>
+    <p class="fine" id="fine"></p>
+  </div>
+</div></section>
+
+<section class="pad game" id="game"><div class="w">
+  <h2 data-r>Can you read faster than my tool?</h2>
+  <p class="sub" data-r>Five Arabic messages, eight seconds each. How much does the customer want? Talab answers the same five, live.</p>
+  <div class="arena" id="arena" aria-live="polite"></div>
+</div></section>
+
+<section class="pad light"><div class="w">
+  <h2 data-r>What I'd bring to the unit</h2>
+  <p class="sub" data-r>The announcement doesn't list the unit's duties. These are the needs I'd expect in small business financing, with my evidence.</p>
+  <ul class="ev">
+    <li data-r><h3>Understanding Arabic customers</h3><p>MA in Applied Linguistics. Built Talab and Wasel for Saudi dialect and standard Arabic.</p></li>
+    <li data-r><h3>Building and testing models</h3><p>Fine-tuned AraBERT in PyTorch to 88–90% on unseen sentence patterns. The smaller model above scored 84.0% on the same test. Harvard CS50 AI, twelve projects.</p></li>
+    <li data-r><h3>Knowing when a result is wrong</h3><p>Rejected a 100% score after finding that test patterns had leaked into training. Published all 14 of Talab's first-run failures out of 40.</p></li>
+    <li data-r><h3>Keeping AI within limits</h3><p>Certified in governance and in data management. Unclear messages go to a person, and no tool here makes a financing decision.</p></li>
+    <li data-r><h3>Finishing the work</h3><p>PMP certified, with PMO experience on the national census project at GASTAT.</p></li>
+  </ul>
+</div></section>
+
+<section class="pad" id="projects" style="padding-bottom:clamp(70px,9vw,120px)"><div class="w"><h2 data-r>Open any of these and use them</h2></div>
+  <div class="cf" id="cf" tabindex="0" aria-label="Projects">
+    <a href="../talab/"><div class="i"><img src="talab-desk.jpg" alt="Talab workspace"></div><div class="t"><h3>Talab</h3><p>Reads Arabic financing requests and explains every reading. Its full test is published, failures included.</p><b>Open Talab</b></div></a>
+    <a href="../wasel/"><div class="i"><img src="wasel.webp" alt="Wasel case study"></div><div class="t"><h3>Wasel</h3><p>An AraBERT model that sends customer messages to the right team, with the notebook and an error analysis.</p><b>Open Wasel</b></div></a>
+    <a href="../murshid/"><div class="i"><img src="murshid.jpg" alt="Murshid search page"></div><div class="t"><h3>Murshid</h3><p>Searches the Saudi Labor Law in dialect and standard Arabic. In progress: its evaluation is still being written.</p><b>Open Murshid</b></div></a>
+    <a href="../rased/"><div class="i"><img src="rased-kpis.jpg" alt="Rased dashboard"></div><div class="t"><h3>Rased</h3><p>Turns simulated service data into weekly KPIs, a report and a process fix.</p><b>Open Rased</b></div></a>
+    <a href="../sada/"><div class="i"><img src="sada.webp" alt="Sada war room"></div><div class="t"><h3>Sada</h3><p>An interactive war room: a deepfake of a fictional CEO spreads, and you have 24 hours to respond.</p><b>Open Sada</b></div></a>
+    <a href="../masar/"><div class="i"><img src="masar.webp" alt="Masar cockpit"></div><div class="t"><h3>Masar</h3><p>Schedule, budget, risks and a steering committee pack for a fictional project.</p><b>Open Masar</b></div></a>
+  </div>
+  <div class="ctl"><button type="button" id="pv" aria-label="Previous project">←</button><button type="button" id="nx" aria-label="Next project">→</button></div>
+</section>
+
+<section class="pad" style="background:var(--bg2)"><div class="w">
+  <h2 data-r>Payments went digital. Financing has further to go.</h2>
+  <div class="mk">
+    <div data-dots="79" style="--c:var(--term)"><strong data-n="79">79%</strong><div class="dots" role="img" aria-label="79 of 100 squares filled"></div><p>of retail payments in Saudi Arabia were electronic in 2024, past the 70% goal for 2025.</p><p class="src">Source: <a href="https://www.sama.gov.sa/en-US/MediaCenter/News/pages/news-1083.aspx">SAMA</a></p></div>
+    <div data-dots="11" data-goal="20" style="--c:var(--amount)"><strong data-n="11">11%</strong><div class="dots" role="img" aria-label="11 of 100 squares filled, 20 outlined as the goal"></div><p>of bank lending went to small and medium businesses in 2025. The outlined squares show the 20% goal for 2030. This is the gap ProBuy works in.</p><p class="src">Source: <a href="https://www.arabnews.pk/business/pif-launches-tawrid-platform-to-expand-supply-chain-financing-3001794">Arab News, citing the IMF</a></p></div>
+  </div>
+</div></section>
+
+<section class="pad light" id="interview"><div class="w iv">
+  <div><h2 data-r>Interview me now</h2><p class="sub" data-r>Pick a question. These are my own prepared answers, not a chatbot.</p><div class="qs" id="qs"></div></div>
+  <div class="chat" data-r><div class="me"><img src="photo.webp" alt=""><span>Shahad Almutairi<small>Prepared answers</small></span></div><p class="ques" id="ques"></p><p class="ans" id="ans" aria-live="polite"></p></div>
+</div></section>
+
+<section class="pad" id="bootcamps" style="padding-bottom:0"><div class="w"><h2 data-r>Bootcamps and courses</h2><p class="sub" data-r>AI first, then the data, planning and business skills around it.</p>
+  <div class="bc" id="bc">
+    <article class="xl" style="--c:var(--term)" data-r><strong>SDAIA</strong><h3>AI Fundamentals and AI Productivity Bootcamps</h3><p>Saudi Data and AI Authority</p><small>In person, 2026</small></article>
+    <article class="xl" style="--c:var(--amount)" data-r><strong>Apple Academy</strong><h3>AI Foundation Program</h3><small>In person, 2026</small></article>
+    <article data-r><h3>CS50's Introduction to AI with Python</h3><p>Harvard University, twelve projects</p><small>Online, 2026</small></article>
+    <article data-r><h3>Pre-Agentic AI Bootcamp</h3><p>eYouth and IBM SkillsBuild</p><small>Online, 2026</small></article>
+    <article data-r><h3>AI Programs</h3><p>IBM</p><small>2026</small></article>
+    <article data-r><h3>Power BI</h3><p>Tuwaiq Academy</p><small>2025</small></article>
+    <article data-r><h3>Institutional Excellence</h3><p>SIDF Academy</p><small>2026</small></article>
+    <article data-r><h3>Primavera P6</h3><p>Simplilearn SkillUp, with certificate</p><small>Online</small></article>
+  </div></div></section>
+<section class="pad"><div class="w"><h2 data-r>Trained across three continents</h2>
+  <div class="gb"><div id="globe"><canvas id="gc" aria-label="Globe showing Riyadh, the USA, Lancaster and Tokyo. Drag to turn."></canvas></div>
+  <div class="pl" id="pl"><button type="button" class="on"><b>Riyadh</b><small>SPA Academy, GASTAT, and AI bootcamps with SDAIA and Apple Academy</small></button><button type="button"><b>Middlebury Institute, USA</b><small>Game Localization and Technology. Eight weeks, hybrid, 2026</small></button><button type="button"><b>Lancaster University, UK</b><small>Corpus Linguistics. One month, in person, 2026</small></button><button type="button"><b>Tokyo, Japan</b><small>Japan Game Business Bootcamp. Three weeks, in person, 2026</small></button></div></div>
+</div></section>
+
+<section class="pad light" id="about"><div class="w"><h2 data-r>Background</h2>
+  <div class="two">
+    <div class="job" data-r><h3>PMO Specialist, Population Census Project</h3><small>General Authority for Statistics (GASTAT), Riyadh. 2023, four months</small><ul><li>Prepared regular progress reports on status, risks and next steps.</li><li>Tracked tasks, owners and due dates for a census covering 32.2M people.</li><li>Collected, checked and analysed program data for management reports.</li><li>Coordinated daily with government entities and internal teams.</li></ul></div>
+    <div class="job" data-r><h3>Trainee, Tamkeen Program</h3><small>Saudi Press Agency Academy, Riyadh. April 2026 to April 2027, full time</small><ul><li>Strategic and institutional communication: complex subjects made clear.</li><li>Editing and fact-checking in Arabic and English, including AI drafts.</li><li>Diplomatic protocol and government relations.</li></ul></div>
+  </div>
+  <div class="ct" data-r><div><b>Project Management Professional (PMP)</b><small>PMI, 2025</small></div><div><b>Certified Data Management Professional, Associate</b><small>DAMA International, 2026</small></div><div><b>Certified Governance Specialist</b><small>Governance Academy, 2025</small></div><div><b>Fellow (GAFM)</b><small>Global Academy of Finance &amp; Management, 2025</small></div><div><b>Certified Procurement Expert</b><small>CPSCP, 2026</small></div><div><b>CS50's Introduction to AI with Python</b><small>Harvard University, 2026. <a href="https://cs50.harvard.edu/certificates/0a1570ef-a6cb-453d-9079-1a85bfa9f44b">Verify</a></small></div></div>
+</div></section>
+
+<section class="pad" id="plan"><div class="w"><h2 data-r>My first 90 days</h2><p class="sub" data-r>A starting plan. I'd change it once I see how the team works.</p>
+  <ol class="pn" data-r><li style="--c:var(--amount)"><h3>Month 1: listen</h3><p>Sit with the people who answer customers and read real messages with personal details removed.</p><p>You get a ranked list of what takes the most time.</p></li><li style="--c:var(--term)"><h3>Month 2: test one thing</h3><p>Build a test set with the team and compare two approaches with how it's done today.</p><p>You get results, failures included.</p></li><li style="--c:var(--business)"><h3>Month 3: decide</h3><p>Run a small pilot where a person checks every result.</p><p>You get a recommendation to keep it, fix it or stop it.</p></li></ol>
+</div></section>
+
+<section class="pad end" id="contact"><div class="w"><h2>Let's read your customers' messages together</h2><p class="sub">I'd be glad to walk you through any part of this page, including the parts that fail.</p>
+  <div class="row"><a class="btn p" href="mailto:xok.xsh@gmail.com">xok.xsh@gmail.com</a><a class="btn" href="tel:+966505410802">+966 50 541 0802</a><a class="btn" href="https://www.linkedin.com/in/shahad-almutairi-pmp%C2%AE-cgs%C2%AE-cdmp%E2%84%A2-90832518a">LinkedIn</a><a class="btn" href="Shahad_Almutairi_CV_ProBuy.pdf" target="_blank">CV</a></div>
+  <small>A personal portfolio, not affiliated with ProBuy. All customer messages are invented. Built with Claude as a coding partner.</small></div></section>
+
+<script src="model.js"></script>
+<script>
+
+/* Talab: reads a short Arabic message and pulls out what a financing team needs. */
+// One character in, one character out, so highlights line up with the original text.
+function norm(s){
+  return s.replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي')
+          .replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/٫/g,'.').replace(/٬/g,',').toLowerCase();
+}
+const NUM={'واحد':1,'اثنين':2,'ثنتين':2,'ثلاث':3,'ثلاثه':3,'اربع':4,'اربعه':4,'خمس':5,'خمسه':5,'ست':6,'سته':6,'سبع':7,'سبعه':7,'ثمان':8,'ثمانيه':8,'ثماني':8,'تسع':9,'تسعه':9,'عشر':10,'عشره':10,'حدعش':11,'احدعش':11,'اطنعش':12,'اثنعش':12,'ثلطعش':13,'ثلاثطعش':13,'اربعطعش':14,'خمسطعش':15,'خمستعش':15,'ستطعش':16,'سبعطعش':17,'ثمنطعش':18,'تسعطعش':19,
+'عشرين':20,'ثلاثين':30,'اربعين':40,'خمسين':50,'ستين':60,'سبعين':70,'ثمانين':80,'تسعين':90,'عشرون':20,'ثلاثون':30,'اربعون':40,'خمسون':50,'ستون':60,'سبعون':70,'ثمانون':80,'تسعون':90,
+'ميه':100,'مايه':100,'ميتين':200,'مييتين':200,'مايتين':200,'مييه':100,'ثلاثميه':300,'اربعميه':400,'خمسميه':500,'ستميه':600,'سبعميه':700,'ثمانميه':800,'تسعميه':900,'نص':.5,'نصف':.5,'ربع':.25};
+const SCALE={'الف':1e3,'الاف':1e3,'k':1e3,'مليون':1e6,'ملايين':1e6};
+const DUAL={'الفين':2e3,'مليونين':2e6};
+const CUR=/^(ريال|ريالا|ريالات|رس|sar|sr)$/;
+const UNIT={'شهرا':'month','يوما':'day','اسبوعا':'week','شهر':'month','شهور':'month','اشهر':'month','سنه':'year','سنوات':'year','سنين':'year','اسبوع':'week','اسابيع':'week','يوم':'day','ايام':'day'};
+const DUALU={'شهرين':[2,'month'],'سنتين':[2,'year'],'اسبوعين':[2,'week'],'يومين':[2,'day']};
+const GOODS=[['بضاعه|بضايع|بضاعتي|بضاعتنا','Stock'],['مخزون|ادويه|جوالات|منتجات|بضائع|ملابس','Stock'],['معدات|معده','Equipment'],['اجهزه|جهاز|ثلاجات|ثلاجه|فرن|مكاين|مكينه','Equipment'],['مواد|خامات','Materials'],['اثاث','Furniture'],['سياره|سيارات','Vehicles'],['طلبيه','Supplier order'],['ديكور|ترميم|تجديد|توسعه|تجهيز','Renovation or growth'],['ايجار','Rent'],['رواتب','Salaries'],['فاتوره|فواتير','Supplier invoice']];
+const has=(w,l)=>l.split('|').includes(w);
+
+function tokens(n){
+  const out=[],re=/\d+(?:[.,]\d+)*|[a-z]+|[\u0621-\u064A\u0640-\u0652]+|[^\s]/g;let m;
+  while(m=re.exec(n)) out.push({t:m[0].replace(/[\u0640\u064B-\u0652]/g,''),a:m.index,b:m.index+m[0].length,p:/^[^\w\u0621-\u064A]/.test(m[0])});
+  return out;
+}
+function value(t,i){
+  if(/^\d/.test(t)){ const g=/^\d{1,3}(,\d{3})+$/.test(t)||/^\d{1,3}(\.\d{3}){2,}$/.test(t); return parseFloat(g?t.replace(/[.,]/g,''):t.replace(',','.')); }
+  return NUM[t];
+}
+// Reads a number phrase such as "80 ألف", "خمسة وسبعين ألف" or "مليون ونص".
+function number(T,i){
+  let j=i,v=0,hit=false;
+  if(value(T[j]&&T[j].t||'')!==undefined){
+    v=value(T[j].t);hit=true;j++;
+    while(T[j]&&T[j].t[0]==='و'&&NUM[T[j].t.slice(1)]>=1){v+=NUM[T[j].t.slice(1)];j++;}
+  }
+  let scaled=false;
+  if(T[j]&&SCALE[T[j].t]){ v=(hit?v:1)*SCALE[T[j].t]; scaled=hit=true; const s=SCALE[T[j].t]; j++;
+    if(T[j]&&/^ون(ص|صف)$/.test(T[j].t)){v+=s/2;j++;} 
+    else if(T[j]&&T[j].t==='وربع'){v+=s/4;j++;} }
+  else if(!hit&&T[j]&&DUAL[T[j].t]){v=DUAL[T[j].t];scaled=hit=true;j++;}
+  if(!hit) return null;
+  let cur=false; if(T[j]&&CUR.test(T[j].t)){cur=true;j++;}
+  return {v,j,money:scaled||cur};
+}
+const before=(T,i,n)=>{const r=[];for(let k=i-1;k>=0&&r.length<n;k--){if(T[k].p||has(T[k].t,'بس|لكن'))break;r.push(T[k].t.replace(/^و(?=.{3,})/,''));}return r;};
+function negated(T,i){
+  const b=before(T,i,4);
+  if(b.some(w=>has(w,'الا|اكثر|اقل|غير'))) return false;
+  return b.some(w=>has(w,'ما|مو|مب|لا|ليس|مهو|مانبي|مابي'));
+}
+const plural=(n,u)=>n+' '+u+(n===1?'':'s');
+
+function read(text){
+  const n=norm(text),T=tokens(n),marks=[],f={};
+  const add=(i,j,k,l,y)=>marks.push({a:T[i].a,b:T[j-1].b,k,l,y});
+  const q_=w=>'«'+w+'»';
+  for(let i=0;i<T.length;i++){
+    const t=T[i].t;
+    if(T[i].p) continue;
+    let q=number(T,i),u=null,end;
+    if(q&&!q.money&&T[q.j]&&UNIT[T[q.j].t]){u=[q.v,UNIT[T[q.j].t]];end=q.j+1;}
+    else if(DUALU[t]){u=DUALU[t];end=i+1;}
+    else if(has(t,'شهر|سنه')&&!has((T[i-1]||{}).t||'','كل|اخر|هذا|هذي')){u=[1,UNIT[t]];end=i+1;}
+    if(u&&T[end]&&/^ون(ص|صف)$/.test(T[end].t)){ u=u[1]==='year'?[u[0]*12+6,'month']:[u[0]+.5,u[1]]; end++; }
+    if(u){
+      // The same words can mean "how long we've been open" or "how long to repay". The words before decide.
+      let kind='term',cue='';
+      for(const w of before(T,i,4)){
+        if(has(w,'علي|خلال|مده|لمده|بعد|نسدد|اسدد|نسددها|اسددها|اقسط|نقسط|تقسيط')){cue=w;break;}
+        if(has(w,'لنا|لي|صار|صارلنا|صارلي|له|لها|منذ|من|عمر|عمره|عمرها|قبل|فاتحين|شغالين|نشتغل|مفتوح|حوالي')){kind='age';cue=w;break;}
+      }
+      const s=plural(u[0],u[1]);
+      if(kind==='age'){ if(!f.age){f.age=s;add(i,end,'business','Time in business',['A length of time can mean two things. Here ',q_(cue),' comes before it, so it means how long the business has been running.']);} }
+      else if(!f.term){f.term=s;add(i,end,'term','Repayment',cue?['A length of time can mean two things. Here ',q_(cue),' comes before it, so it means how long they need to pay back.']:['A length of time with no clue before it. I read it as the repayment period, and the team should confirm.']);}
+      i=end-1;continue;
+    }
+    if(q&&q.money){
+      const b=before(T,i,4);
+      if(b.some(w=>/^(ال)?(مبيعات|مبيعاتنا|دخل|دخلنا|دخلي|نبيع|ابيع)$/.test(w))){ if(!f.sales){f.sales=q.v;add(i,q.j,'business','Sales',['This number follows a word for sales or income, so it describes the business. It is not the amount they are asking for.']);} }
+      else if((T[i-1]||{}).t==='من'&&T[q.j]&&has(T[q.j].t,'الي|ل|لـ')) add(i,q.j,'no','Current',['The customer is moving from this amount to a higher one. This is today\'s limit, not the request.']);
+      else if(negated(T,i)) add(i,q.j,'no','Not wanted',['A negative word such as ','«ما»',' comes before this amount. The customer is rejecting it, so a simple number search would get this wrong.']);
+      else if(!f.amount){f.amount=q.v;add(i,q.j,'amount','Amount',/\d/.test(n.slice(T[i].a,T[q.j-1].b))?['A number followed by a thousand, million or riyal word, with nothing rejecting it.']:['The amount is written in words, so it has to be added up: SAR '+q.v.toLocaleString('en-US')+'.']);}
+      i=q.j-1;continue;
+    }
+    const bare=t.replace(/^و/,'').replace(/^(لل|بال|ال|ل|ب(?!ض))/,'');
+    const g=GOODS.find(g=>has(bare,g[0])||has(t,g[0]));
+    if(g&&g[1]==='Supplier invoice'&&T.slice(i+1,i+5).some(x=>has(x.t,'العملاء|عملاء|زباين|الزباين'))) continue;
+    if(g&&!negated(T,i)){ if(!f.purpose){f.purpose=g[1];add(i,i+1,'purpose','Purpose',['This tells the team what the money is for. Small attached letters such as ','«لـ»',' or ','«الـ»',' are removed before matching.']);} continue; }
+    if(has(t,'ضروري|مستعجل|مستعجلين|عاجل|بكره|بسرعه|اليوم')&&!negated(T,i)){ if(!f.urgent){f.urgent='Yes';add(i,i+1,'urgent','Urgent',['The customer says it is urgent. If they had written ','«مو مستعجل»',', it would not be flagged.']);} continue; }
+    if(t==='قبل'&&T[i+1]&&has(T[i+1].t,'رمضان|العيد|الموسم')){ f.urgent='Before '+{'رمضان':'Ramadan','العيد':'Eid','الموسم':'the season'}[T[i+1].t];add(i,i+2,'urgent','Deadline',['The word for before, followed by a season. It is a deadline, even though nobody wrote the word urgent.']);i++; }
+  }
+  const w=T.map(x=>x.t.replace(/^و(?=.{3,})/,'')),any=l=>w.some(x=>has(x,l));
+  const supplier=/(انا|حنا|احنا|نحن)\s+(مورد|موردين|شركه توريد)/.test(n)||(any('مورد|موردين|توريد')&&any('انضم|ننضم|اسجل|نسجل|التسجيل'))||(/(شركتنا|شركتي|موسستنا|موسستي)\s+تورد/.test(n)&&any('انضم|ننضم|الانضمام|نسجل|اسجل'));
+  const repay=any('القسط|قسط|قسطي|الاقساط|اقساط|تاجيل|اجل|اوجل|ااجل|ناجل')||(any('السداد|سداد')&&any('تاخرت|تاخرنا|متاخر|متاخرين|غرامه'));
+  const want=any('ابي|ابغي|ابغا|نبي|نبغي|نبغا|احتاج|نحتاج|محتاج|محتاجين|اريد|نريد|ودي|ودنا|يكفينا|يكفيني|اطلب|نطلب|طلبت|طلبنا|تمويل|بتمويل|نسدد');
+  f.type=supplier?'supplier':repay?'repay':(want&&(f.amount||f.purpose||any('تمويل|بتمويل')))?'finance':'unclear';
+  if(f.type==='repay') { for(let k=marks.length;k--;) if(marks[k].l==='Repayment') marks.splice(k,1); delete f.term; }
+  const miss=[];
+  if(f.type==='finance'){ if(!f.amount)miss.push('amount'); if(!f.term)miss.push('term'); if(!f.purpose)miss.push('purpose'); if(!f.age)miss.push('age'); }
+  if(f.type!=='finance'){ delete f.purpose; for(let k=marks.length;k--;) if(marks[k].k==='purpose') marks.splice(k,1); }
+  return {f,marks:marks.sort((x,y)=>x.a-y.a),miss};
+}
+const TYPE={finance:['New financing request','Financing team'],repay:['Question about repayment','Customer care'],supplier:['Supplier wants to join','Supplier team'],unclear:['Not clear','A person reads it first']};
+const ASK={amount:'المبلغ المطلوب',term:'مدة السداد المناسبة لكم',purpose:'الغرض من التمويل',age:'عمر المنشأة'};
+function answer(r){
+  const t=r.f.type;
+  if(t==='supplier') return 'حياك الله، يسعدنا اهتمامك بالانضمام كمورد. حولنا طلبك لفريق الموردين وبيتواصلون معك.';
+  if(t==='repay') return 'حياك الله، وصلتنا رسالتك بخصوص السداد. حولناها للفريق المختص عشان يراجع وضعك ويرد عليك.';
+  if(t==='unclear') return 'حياك الله، وصلتنا رسالتك. ممكن توضح لنا أكثر كيف نقدر نخدمك؟';
+  if(!r.miss.length) return 'حياك الله، وصلنا طلبك وكل المعلومات الأساسية واضحة. الفريق بيراجعه ويتواصل معك.';
+  return 'حياك الله، وصلنا طلبك. عشان نكمل، نحتاج منك: '+r.miss.map(k=>ASK[k]).join('، و')+'.';
+}
+
+
+</script>
+<script>
+"use strict";
+const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e},cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),
+C={amount:'var(--amount)',term:'var(--term)',purpose:'var(--purpose)',business:'var(--business)',urgent:'var(--urgent)',no:'var(--no)'},money=v=>'SAR '+v.toLocaleString('en-US');
+let still=matchMedia('(prefers-reduced-motion: reduce)').matches;const R=document.documentElement;
+/* Arabic inside English text */
+document.querySelectorAll('p,h2').forEach(p=>{if(p.children.length||!p.textContent.includes('«'))return;const s=p.textContent.split(/(«[^»]*»)/);p.textContent='';s.forEach(x=>{if(x[0]==='«'){const b=el('bdi','',x);b.lang='ar';p.append(b)}else p.append(x)})});
+
+/* ---------- hero: particles that turn noise into meaning (WebGL) ---------- */
+const hero=(()=>{
+  const cv=$('gl'),gl=cv.getContext('webgl',{alpha:true,antialias:false,premultipliedAlpha:false});
+  const CAP=[['Noise','is what a machine sees first'],['A message','typed the way people talk'],['A number','a system can use'],['A clear request','ready for a person']];
+  const say=i=>{$('cap').firstElementChild.textContent=CAP[i][0];$('cap').lastElementChild.textContent=CAP[i][1]};say(0);
+  if(!gl){cv.remove();return{set(){}}}
+  const N=innerWidth<860?5200:11000,sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o},P=gl.createProgram();
+  gl.attachShader(P,sh(gl.VERTEX_SHADER,`attribute vec3 a,b,r;uniform float k,t,d;uniform vec2 s,o,m;uniform vec3 ca,cb;varying vec4 v;
+  void main(){float e=smoothstep(r.x*.45,r.x*.45+.55,k);vec3 p=mix(a,b,e);float w=sin(e*3.14159);float g=r.y*6.283+t*.6;
+  p+=vec3(cos(g),sin(g*1.3),sin(g))*(w*.55+.012);float an=m.x*.45+sin(t*.25)*.12,bn=m.y*.25;
+  p=vec3(p.x*cos(an)+p.z*sin(an),p.y,p.z*cos(an)-p.x*sin(an));p=vec3(p.x,p.y*cos(bn)-p.z*sin(bn),p.z*cos(bn)+p.y*sin(bn));
+  float z=1./(1.9-p.z*.6);gl_Position=vec4(p.xy*z*1.9*s+o,0.,1.);gl_PointSize=(1.3+r.z*1.9)*d*z*1.9;v=vec4(mix(ca,cb,e)*(.75+.35*r.z),.55+.45*r.y);}`));
+  gl.attachShader(P,sh(gl.FRAGMENT_SHADER,`precision mediump float;varying vec4 v;void main(){float l=length(gl_PointCoord-.5);if(l>.5)discard;gl_FragColor=vec4(v.rgb,v.a*smoothstep(.5,.2,l));}`));
+  gl.linkProgram(P);if(!gl.getProgramParameter(P,gl.LINK_STATUS)){cv.remove();return{set(){}}}gl.useProgram(P);
+  const U={};for(const n of['k','t','d','s','o','m','ca','cb'])U[n]=gl.getUniformLocation(P,n);
+  const B=n=>{const b=gl.createBuffer(),l=gl.getAttribLocation(P,n);gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,3,gl.FLOAT,false,0,0);return x=>{gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,x,gl.DYNAMIC_DRAW)}};
+  const A=B('a'),Bb=B('b'),Rr=B('r'),rn=new Float32Array(N*3).map(Math.random);Rr(rn);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE);
+  const ball=()=>{const f=new Float32Array(N*3);for(let i=0;i<N;i++){const y=1-2*(i+.5)/N,q=Math.sqrt(1-y*y),h=i*2.39996,z=.72+.2*Math.sin(h*3)*Math.cos(y*7);f.set([Math.cos(h)*q*z,y*z,Math.sin(h)*q*z],i*3)}return f};
+  const draw=fn=>{const c=document.createElement('canvas');c.width=720;c.height=480;const x=c.getContext('2d',{willReadFrequently:true});x.fillStyle=x.strokeStyle='#fff';x.textAlign='center';x.textBaseline='middle';fn(x);const d=x.getImageData(0,0,720,480).data,p=[];for(let j=0;j<480;j+=2)for(let i=0;i<720;i+=2)if(d[(j*720+i)*4+3]>120)p.push(i,j);const f=new Float32Array(N*3),n=p.length/2;for(let i=0;i<N;i++){const q=(Math.random()*n|0)*2;f.set([(p[q]-360+Math.random()*2)/330,(240-p[q+1]+Math.random()*2)/330,(Math.random()-.5)*.16],i*3)}return f};
+  const fit=(x,s,f,w,y)=>{let z=240;do{x.font=f.replace('#',z);z-=6}while(x.measureText(s).width>w&&z>30);x.fillText(s,360,y)};
+  let S,now=0,nxt=0,t0=0,on=true,mx=0,my=0,sx=0,sy=0;const COL=[[.56,.48,1],[.56,.84,1],[1,.85,.37],[.58,.9,.68]];
+  const size=()=>{const d=Math.min(devicePixelRatio||1,innerWidth<860?2:1.6),w=cv.clientWidth,h=cv.clientHeight;cv.width=w*d;cv.height=h*d;gl.viewport(0,0,cv.width,cv.height);const m=w<860,r=m?Math.min(w*.47,h*.24):Math.min(w*.22,h*.42);gl.uniform2f(U.s,r*2/w,r*2/h);gl.uniform2f(U.o,m?0:.5,m?.5:.02);gl.uniform1f(U.d,d);one()};
+  const go=i=>{now=nxt;nxt=i;A(S[now]);Bb(S[nxt]);gl.uniform3fv(U.ca,COL[now]);gl.uniform3fv(U.cb,COL[nxt]);t0=performance.now();say(i)};
+  const one=()=>{if(S)frame(performance.now(),true)};
+  function frame(t,once){if(on||once){sx+=(mx-sx)*.05;sy+=(my-sy)*.05;gl.uniform1f(U.k,still?1:cl((t-t0)/2100));gl.uniform1f(U.t,still?0:t/1000);gl.uniform2f(U.m,sx,sy);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.POINTS,0,N);if(!still&&t-t0>4300)go((nxt+1)%4)}if(!once&&!still)requestAnimationFrame(frame)}
+  const fonts=document.fonts?Promise.race([Promise.all([document.fonts.load('700 80px "IBM Plex Sans Arabic"','نبي ألف'),document.fonts.load('800 80px Inter','80,000')]),new Promise(r=>setTimeout(r,2500))]).catch(()=>{}):Promise.resolve();
+  fonts.then(()=>{S=[ball(),draw(x=>{x.direction='rtl';fit(x,'نبي ٨٠ ألف','700 #px "IBM Plex Sans Arabic",Tahoma,sans-serif',640,240)}),draw(x=>{fit(x,'SAR','800 #px Inter,Arial,sans-serif',190,140);fit(x,'80,000','800 #px Inter,Arial,sans-serif',640,290)}),draw(x=>{x.lineWidth=26;x.beginPath();x.arc(360,240,190,0,7);x.stroke();x.lineWidth=44;x.lineCap='round';x.lineJoin='round';x.beginPath();x.moveTo(270,245);x.lineTo(335,310);x.lineTo(455,180);x.stroke()})];
+    go(still?2:0);new ResizeObserver(size).observe(cv);size();if(!still)requestAnimationFrame(frame)});
+  new IntersectionObserver(e=>on=e[0].isIntersecting).observe(cv);
+  addEventListener('pointermove',e=>{mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1},{passive:true});
+  cv.addEventListener('click',()=>{if(S){go((nxt+1)%4);if(still)one()}});
+  return{set(){if(S){if(still){go(2);one()}else{t0=performance.now();requestAnimationFrame(frame)}}}};
+})();
+
+/* marquee */
+{const s=['Saudi Press Agency','GASTAT','Qassim University','Harvard CS50','Lancaster University','Middlebury Institute','SDAIA','Apple Academy','IBM','PMI','DAMA International','JCCME Tokyo'];for(let k=0;k<2;k++)s.forEach(x=>$('mq').append(el('span','',x)))}
+
+document.querySelectorAll('#bc article').forEach(c=>{c.addEventListener('pointermove',e=>{if(still||e.pointerType==='touch')return;const r=c.getBoundingClientRect();c.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*10+'deg');c.style.setProperty('--rx',(.5-(e.clientY-r.top)/r.height)*10+'deg')});c.addEventListener('pointerleave',()=>{c.style.setProperty('--ry','0deg');c.style.setProperty('--rx','0deg')})});
+/* words light up with scroll */
+const big=$('big'),bw=[];{const ns=[...big.childNodes];big.textContent='';ns.forEach(n=>{if(n.nodeType===1){const s=el('span');s.append(n);big.append(s,' ');bw.push(s)}else n.textContent.split(/\s+/).filter(Boolean).forEach(x=>{const s=el('span','',x);big.append(s,' ');bw.push(s)})})}
+
+/* ---------- story: driven by scroll, read by the real Talab code ---------- */
+const ST='عندنا بقالة لنا سنتين، ونبي 80 ألف نشتري بضاعة',sr=read(ST),full=answer(sr),pm=$('pm'),phone=$('phone'),fl=[];
+{let p=0;const txt=s=>[...s].forEach(()=>0);for(const k of sr.marks){pm.append(ST.slice(p,k.a));const u=el('u','',ST.slice(k.a,k.b));u.style.setProperty('--c',C[k.k]);pm.append(u);fl.push({u,k});p=k.b}pm.append(ST.slice(p));
+ const V={business:['Time in business',sr.f.age],amount:['Amount',money(sr.f.amount)],purpose:['Purpose',sr.f.purpose]};
+ fl.forEach(x=>{const d=el('div'),b=el('b','',V[x.k.k][1]);d.style.setProperty('--c',C[x.k.k]);d.append(el('span','',V[x.k.k][0]),b);$('tick').append(d);x.b=b;x.f=el('span','fly ar',x.u.textContent);x.f.dir='rtl';x.f.style.setProperty('--c',C[x.k.k]);phone.append(x.f)});
+ const d=el('div','ms');d.append(el('span','','Repayment'),el('b','','Missing'));$('tick').append(d);fl.miss=d}
+const steps=[...$('steps').children],story=$('story');let cur=-1,SP=0,sraf=0;
+function scrub(){
+  const p=SP,s=p<.14?0:p<.36?1:p<.64?2:p<.86?3:4;
+  if(s!==cur){cur=s;steps.forEach((d,i)=>d.classList.toggle('on',i===s))}
+  pm.style.clipPath=`inset(0 0 0 0)`;pm.style.opacity=cl(p/.04+.15);
+  const pr=phone.getBoundingClientRect();
+  fl.forEach((x,i)=>{const n=fl.length;x.u.style.setProperty('--h',cl((p-.15-i*.055)/.05));
+    const q=cl((p-.38-i*.07)/.1),e=q<.5?4*q*q*q:1-Math.pow(-2*q+2,3)/2,a=x.u.getBoundingClientRect(),b=x.b.getBoundingClientRect(),X=a.left+(b.left+b.width/2-x.f.offsetWidth/2-a.left)*e-pr.left-phone.clientLeft,Y=a.top+(b.top-a.top)*e-Math.sin(e*Math.PI)*34-pr.top-phone.clientTop;
+    x.f.style.transform=`translate(${X}px,${Y}px) rotate(${Math.sin(e*Math.PI)*-7}deg) scale(${1+Math.sin(e*Math.PI)*.18})`;x.f.style.opacity=q>0&&q<1?1:0;x.b.style.setProperty('--o',q>=1?1:0)});
+  fl.miss.lastChild.style.setProperty('--o',p>.63?1:0);
+  const z=cl((p-.67)/.15),prr=$('pr');prr.style.setProperty('--o',z>0?1:0);const t=full.slice(0,Math.ceil(full.length*z));if(prr.textContent!==t)prr.textContent=t;
+  const ok=p>.9;$('ok').classList.toggle('on',ok);$('ok').textContent=ok?'✓ Checked and sent by a person':'Waiting for a person';
+}
+
+function play(from,to,ms){cancelAnimationFrame(sraf);if(still){SP=to;scrub();return}const t0=performance.now(),f=t=>{const k=cl((t-t0)/ms);SP=from+(to-from)*k;scrub();if(k<1)sraf=requestAnimationFrame(f)};sraf=requestAnimationFrame(f)}
+const SE=[.13,.35,.63,.85,1],SB=[0,.14,.36,.64,.86];steps.forEach((b,i)=>b.onclick=()=>play(SB[i],SE[i],900));$('again').onclick=()=>play(0,1,4000);
+{const o=new IntersectionObserver(e=>{if(e[0].isIntersecting){o.disconnect();play(0,1,4000)}},{threshold:.35});o.observe(phone)}
+
+/* ---------- Wasel baseline: TF-IDF + logistic regression, running here ---------- */
+const W=(()=>{if(!window.WM)return null;const M=WM,bin=s=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u},idf=new Uint16Array(bin(M.i).buffer),w=new Int8Array(bin(M.w).buffer),ix=new Map(M.v.split('\t').map((x,i)=>[x,i])),K=M.c.length;
+  return t=>{const ws=t.toLowerCase().split(/\s+/).filter(Boolean),tf=new Map(),per=ws.map(x=>{const s=Array.from(' '+x+' '),g=[];for(let n=2;n<=5;n++){let o=0;g.push(s.slice(0,n).join(''));while(o+n<s.length){o++;g.push(s.slice(o,o+n).join(''))}if(!o)break}const h=g.map(y=>ix.get(y)).filter(y=>y!==undefined);h.forEach(y=>tf.set(y,(tf.get(y)||0)+1));return h});
+    let nn=0;const v=new Map();tf.forEach((c,i)=>{const z=(1+Math.log(c))*idf[i]/100;v.set(i,z);nn+=z*z});nn=Math.sqrt(nn)||1;
+    const z=M.b.slice(),con=per.map(h=>{const c=new Array(K).fill(0);h.forEach(i=>{for(let k=0;k<K;k++)c[k]+=v.get(i)/nn/tf.get(i)*w[i*K+k]*M.s});c.forEach((x,k)=>z[k]+=x);return c}),mx=Math.max(...z),e=z.map(x=>Math.exp(x-mx)),s=e.reduce((a,b)=>a+b);
+    return{ws,con,p:e.map(x=>x/s),c:M.c}}})();
+const TEAM={delay:'Late delivery',tracking:'Tracking',damaged:'Damaged or missing',address:'Address',return:'Return or refund',courier:'Courier conduct'};
+const SAM={w:['الشحنة متأخرة من أسبوع وما وصلت','الجهاز وصل مكسور والكرتون مفتوح','ابي أغير العنوان قبل يطلع المندوب','المندوب رفع صوته علي وكان أسلوبه سيئ','أبي أرجع الطلب وترجعون لي المبلغ','وين شحنتي؟ رقم التتبع ما يشتغل'],
+t:['ما نبي 100 ألف، يكفينا خمسة وسبعين ألف للمخزون ونسدد خلال 6 أشهر','السلام عليكم، عندنا بقالة لنا سنتين ونبي 80 ألف نشتري بضاعة قبل رمضان','أبي أرفع الحد من 60 ألف إلى 100 ألف ريال','ممكن تأجيل القسط؟ مبيعاتنا 40 ألف هذا الشهر','نبي خمسطعش ألف لمكينة قهوة، مو مستعجلين']};
+const WH={w:'A model trained on Arabic delivery messages. Each line shows how strongly a word pulls toward a team. Change a word and watch the answer move.',t:'Language rules for financing messages. Select a highlighted word to see why it was read that way.'};
+const FI={w:'This is the small baseline from my Wasel project, retrained from the same code: TF-IDF with logistic regression, 4,469 features, 84.0% accurate on 424 test messages with unseen patterns. AraBERT reaches 88–90% but is too large to run here. Training messages are synthetic, and messages about anything except delivery will confuse it.',t:'Talab uses rules, not a trained model. On its first test, 26 of 40 new messages were fully right.'};
+let tab='w';const keep={w:SAM.w[0],t:SAM.t[0]},inp=$('inp');
+$('teams').append(...Object.entries(TEAM).map(([k,v])=>{const d=el('div');d.dataset.k=k;d.append(el('b','','0%'),el('small','',v));return d}));
+function wasel(){if(!W){$('wasel').textContent='The model could not load. Check your connection and reload the page.';return}
+  const r=W(inp.value),box=$('words'),top=r.p.indexOf(Math.max(...r.p)),empty=!r.ws.length;
+  const mx=Math.max(.15,...r.con.map(c=>c[top]));box.replaceChildren(...r.ws.map((x,i)=>{const a=cl(r.con[i][top]/mx),s=el('span','',x);s.style.setProperty('--a',a.toFixed(2));if(a>.5)s.style.setProperty('--t','#15103f');return s}));
+  [...$('teams').children].forEach(d=>{const i=r.c.indexOf(d.dataset.k),p=empty?0:r.p[i];d.style.setProperty('--p',p);d.firstChild.textContent=Math.round(p*100)+'%';d.classList.toggle('on',!empty&&i===top)});
+  const n=$('net').getBoundingClientRect(),sv=$('lines'),ns='http://www.w3.org/2000/svg';sv.setAttribute('viewBox',`0 0 ${n.width} ${n.height}`);sv.textContent='';
+  [...box.children].forEach((s,i)=>{const a=s.getBoundingClientRect();[...$('teams').children].forEach(d=>{const k=r.c.indexOf(d.dataset.k),c=r.con[i][k];if(c<mx*.16)return;const b=d.getBoundingClientRect(),x1=a.left+a.width/2-n.left,y1=a.bottom-n.top,x2=b.left+b.width/2-n.left,y2=b.top-n.top,h=document.createElementNS(ns,'path');h.setAttribute('d',`M${x1} ${y1}C${x1} ${(y1+y2)/2} ${x2} ${(y1+y2)/2} ${x2} ${y2}`);h.setAttribute('fill','none');h.setAttribute('stroke',k===top?'#ffd95e':'#7a6be0');h.setAttribute('stroke-width',(1+c/mx*5).toFixed(1));h.setAttribute('stroke-linecap','round');h.setAttribute('opacity',k===top?.9:.45);sv.append(h);
+    if(!still&&h.animate){const L=h.getTotalLength();h.style.strokeDasharray=L;h.animate([{strokeDashoffset:L},{strokeDashoffset:0}],{duration:520,easing:'ease-out'})}})});
+}
+function why(m){const w=$('yy');w.textContent='';if(!m){w.append(el('b','','Nothing to highlight'),'No amount, date or purpose was found, so the message is sorted by its wording alone.');return}w.append(el('b','',m.l));m.y.forEach(p=>{if(p[0]==='«'){const s=el('bdi','',p);s.lang='ar';w.append(s)}else w.append(p)})}
+function talab(){const s=inp.value,r=read(s),f=r.f,b=$('m'),bs=[];b.textContent='';let p=0;r.marks.forEach((k,i)=>{b.append(s.slice(p,k.a));const e=el('button',k.k==='no'?'no':'',s.slice(k.a,k.b));e.type='button';e.style.setProperty('--c',C[k.k]);e.style.animationDelay=i*70+'ms';e.onclick=()=>{bs.forEach(x=>x.setAttribute('aria-pressed',x===e));why(k)};bs.push(e);b.append(e);p=k.b});b.append(s.slice(p));bs.forEach((e,i)=>e.setAttribute('aria-pressed',!i));why(r.marks[0]);
+  const q=[['Request',TYPE[f.type][0]],['Goes to',TYPE[f.type][1]]];if(f.type==='finance')q.push(['Amount',f.amount?money(f.amount):0],['Repayment',f.term],['Purpose',f.purpose],['Time in business',f.age]);if(f.sales)q.push(['Sales mentioned',money(f.sales)]);if(f.urgent)q.push(['Urgent',f.urgent]);
+  $('fl').replaceChildren(...q.map(([a,c])=>{const d=el('div');d.append(el('dt','',a),el('dd',c?'':'gap',c||'Missing'));return d}));$('rp').textContent=answer(r)}
+const run=()=>tab==='w'?wasel():talab();
+function sw(t){if(inp.value)keep[tab]=inp.value;tab=t;inp.value=keep[t];$('t1').setAttribute('aria-pressed',t==='w');$('t2').setAttribute('aria-pressed',t==='t');$('wasel').hidden=t!=='w';$('talab').hidden=t!=='t';$('what').textContent=WH[t];$('fine').textContent=FI[t]+($('mic').hidden?'':' The microphone uses your browser\'s own speech service, which may process your voice online.');$('try').replaceChildren(...SAM[t].map(x=>{const b=el('button','',x);b.type='button';b.lang='ar';b.onclick=()=>{inp.value=x;run()};return b}));run()}
+{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(SR){const m=$('mic');m.hidden=false;let r=null;m.onclick=()=>{if(r){r.stop();return}r=new SR();r.lang='ar-SA';r.interimResults=true;r.onresult=e=>{inp.value=[...e.results].map(x=>x[0].transcript).join(' ');run()};r.onerror=e=>{$('what').textContent=e.error==='not-allowed'?'The microphone is blocked. Allow it in your browser settings, or type your message.':'No speech was heard. Press the microphone and try again, or type your message.'};r.onend=()=>{m.classList.remove('on');m.setAttribute('aria-label','Speak in Arabic');r=null};try{r.start();m.classList.add('on');m.setAttribute('aria-label','Stop listening')}catch(_){r=null}}}}
+$('t1').onclick=()=>sw('w');$('t2').onclick=()=>sw('t');inp.addEventListener('input',run);
+
+/* ---------- game ---------- */
+{const G=[['ما نبي 100 ألف، يكفينا خمسة وسبعين ألف',75e3,[1e5,75e3,175e3]],['أبي أرفع الحد من 60 ألف إلى 100 ألف',1e5,[6e4,16e4,1e5]],['مبيعاتنا 90 ألف بالشهر ونحتاج نص مليون',5e5,[5e5,9e4,59e4]],['نبي خمسطعش ألف لمكينة قهوة',15e3,[5e4,5e3,15e3]],['كنا نبي 40 ألف، زيدوها 20 ألف',6e4,[4e4,6e4,2e4]]],a=$('arena');let i,me,it,tm,raf;
+ const start=()=>{i=0;me=0;it=0;ask()};
+ const home=()=>{const b=el('button','btn p','Start');b.type='button';b.onclick=start;a.replaceChildren(el('h3','','Ready?'),el('p','say','You need to read Arabic for this one. Some messages mention amounts the customer does not want.'),b)};
+ const ask=()=>{const[g,ans,op]=G[i],ck=el('div','clock'),bar=el('i'),q=el('p','q',g),o=el('div','opts'),s=el('div','say');q.lang='ar';ck.append(bar);let done=false;const t0=performance.now();
+  const end=(v,btn)=>{if(done)return;done=true;cancelAnimationFrame(raf);const tv=read(g).f.amount,good=v===ans,tg=tv===ans;me+=good;it+=tg;[...o.children].forEach(b=>{b.disabled=true;if(+b.dataset.v===ans)b.classList.add('r');else if(b===btn)b.classList.add('x')});
+   s.append(el('b','',good?'Right. ':v===null?'Time is up. ':'Not this time. '),'Talab read '+(tv?money(tv):'nothing')+(tg?', which is right.':', which is wrong.'));const n=el('button','btn p',i<4?'Next message':'See the result');n.type='button';n.onclick=()=>{i++;i<5?ask():fin()};a.append(n);n.focus({preventScroll:true})};
+  op.forEach(v=>{const b=el('button','',money(v));b.type='button';b.dataset.v=v;b.onclick=()=>end(v,b);o.append(b)});a.replaceChildren(el('p','','Message '+(i+1)+' of 5'),ck,q,o,s);
+  const tick=t=>{const k=1-(t-t0)/8000;bar.style.transform=`scaleX(${cl(k)})`;if(k<=0)end(null);else raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick)};
+ const fin=()=>{const r=el('div','res');[['You',me],['Talab',it]].forEach(([n,v])=>{const d=el('div');d.append(el('b','',v+'/5'),n);r.append(d)});const b=el('button','btn p','Play again');b.type='button';b.onclick=start;a.replaceChildren(el('h3','',me>it?'You beat the machine':me===it?'A draw':'The machine wins this round'),r,el('p','say','The last message needs adding two amounts together. People do that without thinking, and Talab doesn\'t do it yet. That is why a person stays in the process.'),b)};home()}
+
+/* projects: 3D carousel */
+const cf=$('cf'),ca=[...cf.children];function flow(){const m=cf.scrollLeft+cf.clientWidth/2;ca.forEach(c=>{const o=cl((c.offsetLeft-cf.offsetLeft+c.offsetWidth/2-m)/c.offsetWidth,-1,1);c.style.setProperty('--o',still?0:o.toFixed(3));c.style.setProperty('--q',still?0:Math.abs(o).toFixed(3))})}
+const ci=()=>{const m=cf.scrollLeft+cf.clientWidth/2;let b=0,d=1e9;ca.forEach((c,i)=>{const x=Math.abs(c.offsetLeft-cf.offsetLeft+c.offsetWidth/2-m);if(x<d){d=x;b=i}});return b},cg=i=>{const c=ca[(i+ca.length)%ca.length];cf.scrollTo({left:c.offsetLeft-cf.offsetLeft-(cf.clientWidth-c.offsetWidth)/2,behavior:still?'auto':'smooth'})};
+$('pv').onclick=()=>cg(ci()-1);$('nx').onclick=()=>cg(ci()+1);cf.addEventListener('scroll',()=>requestAnimationFrame(flow),{passive:true});
+
+/* market squares */
+document.querySelectorAll('[data-dots]').forEach(d=>{const n=+d.dataset.dots,g=+d.dataset.goal||0,b=d.querySelector('.dots');for(let i=0;i<100;i++){const e=el('i',i<n?'f':i<g?'g':'');e.style.setProperty('--n',i);b.append(e)}});
+const seen=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;seen.unobserve(e.target);e.target.classList.add('in');const s=e.target.querySelector('[data-n]'),n=+s.dataset.n,t0=performance.now();if(still)return;const f=t=>{const p=cl((t-t0)/1300);s.textContent=Math.round(n*(1-(1-p)**3))+'%';if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}),{threshold:.35});document.querySelectorAll('[data-dots]').forEach(d=>seen.observe(d));
+
+/* interview */
+{const Q=[['Why ProBuy?','Small businesses explain what they need in their own words, and ProBuy has to understand them quickly. That is a language problem inside a finance problem. I\'ve spent years on the first half, and I want to learn the second half from people who do it every day.'],
+['You studied language. Why AI?','Because Arabic AI still struggles with the way we really talk. I can tell you why a model misread a sentence, not only that it did. Wasel and Talab came from that.'],
+['How do you know an AI result is right?','I try to prove it wrong. My first score on Wasel was 100%, so I went looking for the problem and found that test patterns had leaked into training. The honest score for that model was 84%.'],
+['What can\'t you do yet?','I\'m not a senior machine learning engineer, and I haven\'t worked in credit. I can build a small model, test it properly and explain it. For large systems I\'d work beside engineers and learn from them.'],
+['What would you do first?','Read real customer messages with the team before building anything. The best idea is usually sitting in the question people answer twenty times a day.']];let tk;
+ const pick=i=>{[...$('qs').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i));$('ques').textContent=Q[i][0];clearInterval(tk);const a=$('ans'),t=Q[i][1];if(still){a.textContent=t;return}let n=0;a.textContent='';tk=setInterval(()=>{n+=3;a.textContent=t.slice(0,n);if(n>=t.length)clearInterval(tk)},22)};
+ Q.forEach((q,i)=>{const b=el('button','',q[0]);b.type='button';b.onclick=()=>{pick(i);if(innerWidth<860)document.querySelector('.chat').scrollIntoView({behavior:still?'auto':'smooth',block:'center'})};$('qs').append(b)});pick(0)}
+
+/* globe */
+{const gc=$('gc'),x=gc.getContext('2d'),bx=$('globe'),P=[[24.7,46.7,'Riyadh'],[36.6,-121.9,'USA'],[54.05,-2.8,'Lancaster'],[35.7,139.7,'Tokyo']],D=Math.PI/180;let rot=-46.7,tilt=-18,tgt=null,drag=null,G=0,Rr=0,on=false,act=0;
+ const pr=(la,lo,h=1)=>{const l=(lo+rot)*D,p=la*D,t=tilt*D,X=Math.cos(p)*Math.sin(l),y=Math.sin(p),z=Math.cos(p)*Math.cos(l);return{x:G/2+X*Rr*h,y:G/2-(y*Math.cos(t)+z*Math.sin(t))*Rr*h,z:z*Math.cos(t)-y*Math.sin(t)}};
+ const V=(a,o)=>[Math.cos(a*D)*Math.cos(o*D),Math.cos(a*D)*Math.sin(o*D),Math.sin(a*D)],sl=(a,b,f)=>{const A=V(a[0],a[1]),B=V(b[0],b[1]),w=Math.acos(cl(A[0]*B[0]+A[1]*B[1]+A[2]*B[2],-1,1)),s=Math.sin((1-f)*w)/Math.sin(w),q=Math.sin(f*w)/Math.sin(w),v=A.map((n,i)=>n*s+B[i]*q);return[Math.asin(cl(v[2],-1,1))/D,Math.atan2(v[1],v[0])/D,1+.28*Math.sin(f*Math.PI)]};
+ const paint=t=>{if(!G)return;x.clearRect(0,0,G,G);const g=x.createRadialGradient(G*.38,G*.34,Rr*.1,G/2,G/2,Rr);g.addColorStop(0,'#3a2ba8');g.addColorStop(1,'#130d42');x.fillStyle=g;x.beginPath();x.arc(G/2,G/2,Rr,0,7);x.fill();
+  for(let a=-84;a<=84;a+=7){const st=7/Math.max(.2,Math.cos(a*D));for(let o=-180;o<180;o+=st){const q=pr(a,o);if(q.z>0){x.fillStyle=`rgba(190,180,255,${.1+q.z*.4})`;x.fillRect(q.x-1,q.y-1,2,2)}}}
+  for(let k=1;k<4;k++){x.beginPath();let pen=false;for(let f=0;f<=1.001;f+=.02){const s=sl(P[0],P[k],Math.min(f,1)),q=pr(...s);if(q.z>-.15){pen?x.lineTo(q.x,q.y):x.moveTo(q.x,q.y);pen=true}else pen=false}x.strokeStyle=k===act?'#ffd95e':'rgba(255,217,94,.4)';x.lineWidth=k===act?3:1.5;x.stroke();const s=sl(P[0],P[k],still?.5:(t/2600+k*.3)%1),q=pr(...s);if(q.z>-.1){x.fillStyle='#fff';x.beginPath();x.arc(q.x,q.y,3.4,0,7);x.fill()}}
+  P.forEach((p,i)=>{const q=pr(p[0],p[1]);if(q.z<=0)return;x.fillStyle=i===act?'#ffd95e':'#fff';x.beginPath();x.arc(q.x,q.y,i===act?7:5,0,7);x.fill();x.font='700 14px Inter,sans-serif';x.fillStyle='#fff';x.fillText(p[2],q.x+11,q.y+5)})};
+ const loop=t=>{if(on&&!still){if(tgt!==null){const d=((tgt-rot+540)%360)-180;rot+=d*.07;if(Math.abs(d)<.3)tgt=null}else if(!drag&&act===0)rot+=.07;paint(t)}requestAnimationFrame(loop)};
+ new ResizeObserver(()=>{const d=Math.min(devicePixelRatio||1,2);G=bx.clientWidth;gc.width=gc.height=G*d;x.setTransform(d,0,0,d,0,0);Rr=G*.39;paint(0)}).observe(bx);new IntersectionObserver(e=>on=e[0].isIntersecting).observe(bx);
+ bx.addEventListener('pointerdown',e=>{drag=[e.clientX,rot];tgt=null;bx.setPointerCapture(e.pointerId)});bx.addEventListener('pointermove',e=>{if(drag){rot=drag[1]+(e.clientX-drag[0])*.35;if(still)paint(0)}});['pointerup','pointercancel'].forEach(n=>bx.addEventListener(n,()=>drag=null));
+ [...$('pl').children].forEach((b,i)=>b.onclick=()=>{act=i;[...$('pl').children].forEach((c,k)=>c.classList.toggle('on',k===i));if(still){rot=-P[i][1];paint(0)}else tgt=-P[i][1]});requestAnimationFrame(loop)}
+
+/* reveal, scroll, motion switch */
+const rv=[...document.querySelectorAll('[data-r]')],io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('pre');io.unobserve(e.target)}}),{rootMargin:'0px 0px -7% 0px'});
+if(!still)rv.forEach(e=>{if(e.getBoundingClientRect().top>innerHeight*.95){e.classList.add('pre');io.observe(e)}});
+let q=0;function onS(){q=0;$('bar').style.transform=`scaleX(${R.scrollTop/((R.scrollHeight-innerHeight)||1)})`;const b=big.getBoundingClientRect(),n=still?1:cl((innerHeight*.88-b.top)/(b.height+innerHeight*.3));bw.forEach((w,i)=>w.classList.toggle('on',i/bw.length<n))}
+addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(onS)},{passive:true});
+function motion(){R.classList.toggle('still',still);if(still){cancelAnimationFrame(sraf);SP=1}$('mo').setAttribute('aria-label',still?'Play motion':'Pause motion');$('mo').innerHTML=still?'<svg viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z"/></svg>':'<svg viewBox="0 0 16 16"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg>';if(still)rv.forEach(e=>e.classList.remove('pre'));scrub();flow();onS()}
+$('mo').onclick=()=>{still=!still;motion();hero.set()};
+let rw=innerWidth;addEventListener('resize',()=>{scrub();flow();if(innerWidth!==rw){rw=innerWidth;run()}});
+R.style.scrollBehavior=still?'auto':'smooth';sw('w');motion();if(document.fonts)document.fonts.ready.then(()=>{run();scrub()});
+</script>
+</body></html>
