@@ -1,0 +1,8 @@
+Overweight Loads =
+CALCULATE ( COUNTROWS ( Loads ), Loads[Tonnes] > 45 )
+
+Overweight Rate =
+DIVIDE ( [Overweight Loads], COUNTROWS ( Loads ) )
+
+Overweight Rate 7D =
+CALCULATE ( [Overweight Rate], DATESINPERIOD ( 'Date'[Date], MAX ( 'Date'[Date] ), -7, DAY ) )
