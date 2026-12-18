@@ -87,7 +87,7 @@ section{padding:100px 0 20px}
 .kick::before{content:"";width:26px;height:2px;background:var(--or)}
 h2{font-size:clamp(30px,4vw,46px);line-height:1.1;margin:10px 0 12px;letter-spacing:-1.2px;font-weight:800}
 .intro{color:var(--muted);max-width:680px;margin:0 0 36px;font-size:17px}
-.rv{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .rv.in{opacity:1;transform:none}
 .fitwrap{display:grid;grid-template-columns:300px minmax(0,1fr);gap:26px;align-items:start}
 .gaugebox{position:sticky;top:100px;background:var(--b1);color:#fff;border-radius:24px;padding:28px;text-align:center;overflow:hidden}
@@ -209,6 +209,7 @@ h2{font-size:clamp(30px,4vw,46px);line-height:1.1;margin:10px 0 12px;letter-spac
 footer{color:var(--muted);font-size:13px;text-align:center;padding:34px 20px 50px}
 @media (max-width:960px){nav .links{display:none}.hero .wrap{grid-template-columns:1fr}.seal{max-width:260px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.fitwrap,.cyc,.proj{grid-template-columns:1fr}.gaugebox{position:relative;top:0}.steps,.certs{grid-template-columns:1fr}.steps .line{display:none}.progs{grid-template-columns:1fr 1fr}.edu,.contact{grid-template-columns:1fr}.proj{padding:26px}.req .a p{padding-left:22px}.second{grid-template-columns:1fr}.f2{inset-inline-start:4px}}
 </style>
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 <div id="prog"></div>
