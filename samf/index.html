@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shahad Almutairi | Stakeholder Relations Specialist Application, SAMF</title>
+<meta name="claude:search" content="A personal job-application portfolio page for a stakeholder relations role at a motorsport federation. Visitors scroll through animated sections: role fit, a stakeholder orbit, experience timeline, a featured project, a 90-day plan on a race track and international programs. Dark racing-themed hero with green accents.">
+<meta name="description" content="Portfolio of Shahad Dyieb Almutairi for the Stakeholder Relations Specialist role at the Saudi Automobile & Motorcycle Federation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Lora:wght@500;600;700&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--g1:#085A1F;--g2:#0B6F32;--g3:#29A15A;--g4:#7BD89D;--ink:#231F20;--ink2:#141112;--bg:#F5F6F4;--line:#E3E6E2;--muted:#5E6463;--card:#fff;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,"IBM Plex Sans Arabic",system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:16px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.mono{font-family:"JetBrains Mono",monospace}
+/* progress track */
+#track{position:fixed;top:0;left:0;right:0;height:6px;z-index:60;background:repeating-linear-gradient(90deg,#fff 0 10px,#231F20 10px 20px)}
+#track i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,var(--g1),var(--g3))}
+#car{position:fixed;top:-1px;left:0;z-index:61;width:30px;height:10px;transform:translateX(-50%);transition:left .08s linear}
+/* nav */
+nav{position:fixed;top:6px;left:0;right:0;z-index:50;transition:background .3s,backdrop-filter .3s,transform .4s var(--ease)}
+nav.solid{background:rgba(20,17,18,.82);backdrop-filter:blur(14px)}
+nav .wrap{display:flex;align-items:center;gap:20px;height:62px;color:#fff}
+nav .logo{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none}
+nav .logo span{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,var(--g3),var(--g1));display:grid;place-items:center;font-size:13px}
+nav .links{margin-inline-start:auto;display:flex;gap:4px}
+nav .links a{text-decoration:none;color:#cfd3d1;font-size:14px;font-weight:500;padding:7px 12px;border-radius:999px;transition:.2s}
+nav .links a:hover,nav .links a.on{color:#fff;background:rgba(255,255,255,.08)}
+/* hero */
+.hero{position:relative;min-height:100vh;background:radial-gradient(1200px 600px at 75% 20%,#0d3a1c 0,transparent 60%),var(--ink2);color:#fff;overflow:hidden;display:flex;align-items:center;padding:120px 0 80px}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.pill{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:#bfeccd;background:rgba(41,161,90,.12);border:1px solid rgba(41,161,90,.35);padding:7px 14px;border-radius:999px;backdrop-filter:blur(6px)}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--g3);box-shadow:0 0 0 0 rgba(41,161,90,.7);animation:ping 1.8s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 10px rgba(41,161,90,0)}100%{box-shadow:0 0 0 0 rgba(41,161,90,0)}}
+h1{font-family:Lora,Georgia,serif;font-size:clamp(42px,7vw,88px);line-height:1.08;margin:22px 0 14px;letter-spacing:-.5px;font-weight:600}
+h1 .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.14em;margin-bottom:-.14em}
+h1 .w span{display:inline-block;transform:translateY(105%);animation:up .9s var(--ease) forwards}
+@keyframes up{to{transform:none}}
+h1 em{font-style:normal;color:var(--g3)}
+.role{font-size:clamp(18px,2.2vw,24px);color:#d5dad8;margin:0 0 6px;min-height:1.5em}
+.role b{color:#fff}
+.role .cur{display:inline-block;width:2px;height:1.05em;background:var(--g3);vertical-align:-2px;margin-inline-start:3px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.ar{font-family:"IBM Plex Sans Arabic",sans-serif;color:#9ea6a3;font-size:18px;margin:0 0 22px}
+.lead{max-width:640px;color:#c6ccc9;font-size:17.5px;margin:0}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{position:relative;display:inline-flex;align-items:center;gap:9px;padding:13px 22px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;border:1px solid rgba(255,255,255,.22);color:#fff;transition:background .25s,transform .25s var(--ease);will-change:transform;overflow:hidden}
+.btn.p{background:var(--g3);border-color:var(--g3)}
+.btn.p::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:shine 3.2s infinite}
+@keyframes shine{0%,60%{left:-60%}100%{left:130%}}
+.btn:hover{background:rgba(255,255,255,.08)}
+.btn.p:hover{background:#31b566}
+.btn.dk{color:var(--ink);border-color:var(--line);background:#fff}
+.btn.dk:hover{border-color:var(--g3)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:56px}
+.stat{padding:18px 20px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);backdrop-filter:blur(8px);transition:transform .3s var(--ease),border-color .3s}
+.stat:hover{transform:translateY(-4px);border-color:rgba(41,161,90,.6)}
+.stat b{display:block;font-size:34px;font-weight:900;letter-spacing:-1px;line-height:1.1}
+.stat b small{font-size:18px;font-weight:700;color:var(--g4)}
+.stat>span{color:#aab1ae;font-size:13.5px}
+.scroll{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:2;color:#8c9491;font-size:11px;letter-spacing:3px;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:8px}
+.scroll i{width:22px;height:34px;border:2px solid #555c59;border-radius:12px;position:relative}
+.scroll i::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:7px;margin-left:-2px;border-radius:2px;background:var(--g3);animation:wheel 1.6s infinite}
+@keyframes wheel{to{transform:translateY(12px);opacity:0}}
+/* marquee */
+.marq{background:var(--g1);color:#d9f2e2;overflow:hidden;white-space:nowrap;padding:14px 0;font-weight:700;letter-spacing:.5px;font-size:14px}
+.marq div{display:inline-block;animation:mq 40s linear infinite}
+.marq span{margin:0 26px}
+.marq span::before{content:"◆";color:var(--g4);margin-inline-end:26px;font-size:10px;vertical-align:2px}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* sections */
+section{padding:100px 0 20px}
+.kick{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--g2)}
+.kick::before{content:"";width:26px;height:2px;background:var(--g3)}
+h2{font-size:clamp(30px,4.2vw,48px);line-height:1.08;margin:10px 0 12px;letter-spacing:-1.3px;font-weight:800}
+.intro{color:var(--muted);max-width:680px;margin:0 0 36px;font-size:17px}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+/* fit */
+.fitwrap{display:grid;grid-template-columns:300px 1fr;gap:26px;align-items:start}
+.gaugebox{position:sticky;top:100px;background:var(--ink);color:#fff;border-radius:24px;padding:28px;text-align:center;overflow:hidden}
+.gaugebox::before{content:"";position:absolute;inset:auto -40% -60% -40%;height:80%;background:radial-gradient(circle,rgba(41,161,90,.35),transparent 60%)}
+.gaugebox svg{width:200px;height:200px;position:relative}
+.gaugebox .gv{transition:stroke-dashoffset 1.8s var(--ease)}
+.gaugebox p{margin:8px 0 0;color:#bfc5c2;font-size:14px;position:relative}
+.gaugebox b.big{font-size:15px;display:block;margin-top:4px;position:relative}
+.reqs{display:grid;gap:12px}
+.req{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:border-color .3s,box-shadow .3s}
+.req:hover{border-color:#bfe3cc;box-shadow:0 14px 40px -18px rgba(8,90,31,.35)}
+.req button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;align-items:center;gap:14px;padding:18px 22px}
+.req .n{flex:none;width:34px;height:34px;border-radius:10px;background:#EAF6EE;color:var(--g1);display:grid;place-items:center;font-weight:800;font-size:13px;font-family:"JetBrains Mono",monospace}
+.req .q{font-weight:700;flex:1}
+.req .q small{display:block;color:var(--muted);font-weight:500;font-size:12.5px}
+.req .tg{font-size:12px;font-weight:800;color:var(--g2);background:#EAF6EE;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.req .pl{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:transform .35s var(--ease)}
+.req.open .pl{transform:rotate(45deg);background:var(--g3);color:#fff;border-color:var(--g3)}
+.req .a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ease)}
+.req.open .a{grid-template-rows:1fr}
+.req .a>div{overflow:hidden}
+.req .a p{margin:0;padding:0 22px 20px 70px;color:#353b3a}
+/* orbit */
+.orbitwrap{display:grid;grid-template-columns:1.1fr 1fr;gap:34px;align-items:center}
+#orbit{width:100%;aspect-ratio:1;max-width:560px;display:block;margin:auto}
+#orbit .ring{fill:none;stroke:#d7ddd8;stroke-dasharray:3 6}
+#orbit .on{cursor:pointer}
+.oinfo{background:var(--ink);color:#fff;border-radius:24px;padding:30px;min-height:300px;position:relative;overflow:hidden}
+.oinfo::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;border:30px solid rgba(41,161,90,.12)}
+.oinfo .t{font-size:12px;font-weight:800;letter-spacing:2px;color:var(--g4);text-transform:uppercase}
+.oinfo h3{font-size:26px;margin:8px 0 10px;letter-spacing:-.5px}
+.oinfo p{color:#c8cdca;margin:0 0 14px}
+.oinfo ul{margin:0;padding-inline-start:18px;color:#e4e8e6}
+.oinfo li{margin-bottom:6px}
+.oinfo .fade{animation:fd .45s var(--ease)}
+@keyframes fd{from{opacity:0;transform:translateY(8px)}}
+.olg{display:flex;gap:16px;flex-wrap:wrap;margin-top:16px;font-size:13px;color:var(--muted)}
+.olg span{display:inline-flex;align-items:center;gap:7px}
+.olg i{width:11px;height:11px;border-radius:50%;background:var(--c)}
+/* timeline */
+.tl{position:relative;padding-inline-start:46px}
+.tl::before{content:"";position:absolute;inset-inline-start:14px;top:8px;bottom:8px;width:3px;background:var(--line);border-radius:3px}
+.tl .fill{position:absolute;inset-inline-start:14px;top:8px;width:3px;height:0;background:linear-gradient(var(--g3),var(--g1));border-radius:3px;transition:height .2s linear}
+.job{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 28px;margin-bottom:22px;transition:transform .35s var(--ease),box-shadow .35s}
+.job:hover{transform:translateY(-4px);box-shadow:0 24px 50px -28px rgba(0,0,0,.35)}
+.job::before{content:attr(data-lap);position:absolute;inset-inline-start:-46px;top:24px;width:32px;height:32px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:10.5px;font-weight:800;font-family:"JetBrains Mono",monospace;box-shadow:0 0 0 5px var(--bg)}
+.jh{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:baseline}
+.job h3{margin:0;font-size:21px;letter-spacing:-.3px}
+.job .org{color:var(--g2);font-weight:700;margin:3px 0 12px}
+.when{font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:700;background:#EEF1EE;padding:5px 11px;border-radius:8px;white-space:nowrap}
+.job ul{margin:0;padding-inline-start:18px;color:#343a39}
+.job li{margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.chips span{font-size:12.5px;font-weight:600;padding:5px 11px;border-radius:999px;background:#F1F4F1;border:1px solid var(--line)}
+.bridge{margin-top:16px;padding:14px 16px;border-radius:14px;background:linear-gradient(90deg,#EAF6EE,#F5FBF7);border:1px solid #cfe9d8;font-size:14.5px;display:flex;gap:12px}
+.bridge b{color:var(--g1);white-space:nowrap}
+/* project */
+.proj{position:relative;background:var(--ink);border-radius:30px;padding:40px;color:#fff;overflow:hidden;display:grid;grid-template-columns:1.35fr 1fr;gap:40px;align-items:center}
+.proj::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 300px at 20% 0%,rgba(41,161,90,.28),transparent 60%),radial-gradient(500px 300px at 100% 100%,rgba(8,90,31,.5),transparent 60%)}
+.stage{position:relative;perspective:1200px}
+.browser{transform-style:preserve-3d;transition:transform .2s ease-out;border-radius:16px;background:#2b2627;border:1px solid #3d3536;box-shadow:0 40px 80px -30px rgba(0,0,0,.8);overflow:hidden}
+.browser .bar{display:flex;align-items:center;gap:6px;padding:10px 12px;background:#1b1718}
+.browser .bar i{width:10px;height:10px;border-radius:50%;background:#555}
+.browser .bar i:nth-child(1){background:#ff5f57}.browser .bar i:nth-child(2){background:#febc2e}.browser .bar i:nth-child(3){background:#28c840}
+.browser .bar span{margin-inline-start:10px;flex:1;background:#2b2627;border-radius:6px;font-size:11.5px;color:#9a9294;padding:4px 10px;font-family:"JetBrains Mono",monospace}
+.browser img{display:block;width:100%}
+.float{position:absolute;z-index:3;background:#fff;color:var(--ink);border-radius:14px;padding:10px 14px;font-size:13px;font-weight:700;box-shadow:0 20px 40px -14px rgba(0,0,0,.55);display:flex;align-items:center;gap:9px;animation:bob 5s ease-in-out infinite}
+.float i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.f1{top:-16px;inset-inline-end:8%;--c:#E5303F}.f2{bottom:18%;inset-inline-start:-18px;--c:#29A15A;animation-delay:-1.6s}.f3{bottom:-14px;inset-inline-end:16%;--c:#F2A900;animation-delay:-3.2s}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.pinfo{position:relative}
+.pinfo .kick{color:var(--g4)}
+.pinfo h3{font-size:34px;line-height:1.1;margin:10px 0 10px;letter-spacing:-.8px}
+.pinfo p{color:#c9cecb;margin:0 0 18px}
+.feat{list-style:none;margin:0 0 24px;padding:0;display:grid;gap:10px}
+.feat li{display:flex;gap:12px;align-items:flex-start;color:#e8ebe9;font-size:15px}
+.feat li b{flex:none;width:26px;height:26px;border-radius:8px;background:rgba(41,161,90,.2);color:var(--g4);display:grid;place-items:center;font-size:12px}
+.note{font-size:12.5px;color:#8f9794;margin:16px 0 0}
+/* plan track */
+.trackbox{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:26px;overflow:hidden}
+#circuit{width:100%;height:auto;display:block}
+.sectors{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:10px}
+.sector{border-radius:18px;padding:20px;border:1px solid var(--line);background:#FAFBFA;transition:all .4s var(--ease)}
+.sector.on{background:var(--ink);color:#fff;border-color:var(--ink);transform:translateY(-6px);box-shadow:0 20px 40px -20px rgba(0,0,0,.5)}
+.sector .sl{display:flex;justify-content:space-between;align-items:center}
+.sector .sl b{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--g2)}
+.sector.on .sl b{color:var(--g4)}
+.sector .sl span{font-size:12px;font-weight:700;color:var(--muted)}
+.sector.on .sl span{color:#a9b0ad}
+.sector h3{margin:10px 0 8px;font-size:19px}
+.sector ul{margin:0;padding-inline-start:18px;font-size:14.5px;color:inherit;opacity:.9}
+.sector li{margin-bottom:5px}
+/* global */
+.globe{background:var(--ink);border-radius:26px;padding:24px;color:#fff;position:relative;overflow:hidden}
+#world{width:100%;height:auto;display:block}
+.progs{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:18px}
+.prog{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;transition:transform .3s var(--ease),border-color .3s}
+.prog:hover{transform:translateY(-4px);border-color:var(--g3)}
+.prog .ip{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#fff;background:var(--g2);padding:3px 9px;border-radius:999px}
+.prog .ip::before{content:"";width:6px;height:6px;border-radius:50%;background:#bff0cf}
+.prog b{display:block;margin:10px 0 3px;font-size:15px;line-height:1.3}
+.prog span{color:var(--muted);font-size:13px;display:block}
+.prog .fl{font-size:12px;font-weight:700;color:var(--g2);margin-top:6px}
+/* certs */
+.certs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.cert{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;overflow:hidden;transition:transform .35s var(--ease),box-shadow .35s}
+.cert::after{content:"";position:absolute;top:0;bottom:0;width:50%;left:-70%;background:linear-gradient(100deg,transparent,rgba(41,161,90,.14),transparent);transform:skewX(-18deg);transition:left .7s var(--ease)}
+.cert:hover{transform:translateY(-5px);box-shadow:0 24px 44px -26px rgba(8,90,31,.45)}
+.cert:hover::after{left:130%}
+.cert .ic{width:52px;height:52px;border-radius:15px;background:linear-gradient(135deg,var(--g3),var(--g1));color:#fff;display:grid;place-items:center;font-weight:900;font-size:13px;font-family:"JetBrains Mono",monospace;margin-bottom:14px}
+.cert b{display:block;font-size:16px;line-height:1.3}
+.cert span{color:var(--muted);font-size:13.5px}
+.edu{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.edu div{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.edu b{display:block;font-size:17px}
+.edu span{color:var(--muted);font-size:14px}
+.edu .gpa{font-family:"JetBrains Mono",monospace;color:var(--g2);font-weight:700;font-size:14px;margin-top:6px;display:block}
+/* contact */
+.contact{margin:110px 0 0;background:linear-gradient(120deg,var(--g1),var(--g2) 60%,#118a43);color:#fff;border-radius:30px;padding:44px;display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center;position:relative;overflow:hidden}
+.contact::before{content:"";position:absolute;inset:0;background:repeating-conic-gradient(rgba(255,255,255,.06) 0 25%,transparent 0 50%) 0 0/28px 28px;mask:linear-gradient(90deg,transparent 50%,#000);-webkit-mask:linear-gradient(90deg,transparent 50%,#000)}
+.contact h2{color:#fff;margin:0 0 8px}
+.contact p{color:#d5eedf;margin:0 0 20px}
+.contact .btn{border-color:rgba(255,255,255,.4)}
+.contact .btn.w{background:#fff;color:var(--g1);border-color:#fff}
+.qr{position:relative;background:#fff;border-radius:20px;padding:12px;text-align:center;color:var(--g1);font-size:12px;font-weight:800;box-shadow:0 20px 40px -20px rgba(0,0,0,.5)}
+.qr svg{width:130px;height:130px;display:block}
+footer{color:var(--muted);font-size:13px;text-align:center;padding:34px 20px 50px}
+#glow{position:fixed;width:420px;height:420px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(41,161,90,.12),transparent 65%);transform:translate(-50%,-50%);left:-500px;top:-500px;transition:opacity .3s}
+@media (max-width:960px){nav .links{display:none}.stats{grid-template-columns:repeat(2,1fr)}.fitwrap,.orbitwrap,.proj{grid-template-columns:1fr}.gaugebox{position:relative;top:0}.sectors,.certs{grid-template-columns:1fr}.progs{grid-template-columns:1fr 1fr}.edu{grid-template-columns:1fr}.contact{grid-template-columns:1fr}.proj{padding:26px}.req .a p{padding-left:22px}.f2{inset-inline-start:4px}#glow{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}h1 .w span{transform:none}}
+</style>
+</head>
+<body>
+<div id="track"><i></i></div>
+<svg id="car" viewBox="0 0 30 10"><rect x="2" y="2" width="22" height="6" rx="3" fill="#29A15A"/><path d="M24 3h4v4h-4z" fill="#085A1F"/><circle cx="7" cy="8" r="2" fill="#231F20"/><circle cx="20" cy="8" r="2" fill="#231F20"/></svg>
+<div id="glow"></div>
+<nav id="nav"><div class="wrap"><a class="logo" href="#top"><span>SA</span>Shahad Almutairi</a><div class="links"><a href="#fit">Role fit</a><a href="#approach">Approach</a><a href="#experience">Experience</a><a href="#project">Project</a><a href="#plan">90 days</a><a href="#global">International</a><a href="#contact">Contact</a></div></div></nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <span class="pill"><i></i>Application · Stakeholder Relations Specialist · Saudi Automobile &amp; Motorcycle Federation</span>
+    <h1><span class="w"><span>Shahad Dyieb</span></span><br><span class="w"><span style="animation-delay:.12s"><em>Almutairi</em></span></span></h1>
+    <p class="role">I work on <b id="typed"></b><span class="cur"></span></p>
+    <p class="lead">I build and keep working relationships between government entities, international bodies and partners. Two years coordinating with government entities on the Saudi Population Census at GASTAT, plus a full year of training in international communication and diplomatic protocol at the Saudi Press Agency.</p>
+    <div class="cta">
+      <a class="btn p mag" href="midmar/">Open my project: Midmar →</a>
+      <a class="btn mag" href="cv.html">View CV</a>
+      <a class="btn mag" href="mailto:Xok.xsh@gmail.com">Email me</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b><span data-c="2">0</span><small> yrs</small></b><span>Government coordination &amp; PMO at GASTAT</span></div>
+      <div class="stat"><b><span data-c="1">0</span><small> yr</small></b><span>SPA Tamkeen: international communication &amp; protocol</span></div>
+      <div class="stat"><b><span data-c="5">0</span></b><span>Professional certifications</span></div>
+      <div class="stat"><b><span data-c="97">0</span><small>/100</small></b><span>STEP English · fully bilingual</span></div>
+    </div>
+  </div>
+  <div class="scroll"><i></i>Scroll</div>
+</header>
+
+<div class="marq"><div id="mq"></div></div>
+
+<main class="wrap">
+<section id="fit">
+  <div class="rv"><span class="kick">Role fit</span><h2>Every line of the job description,<br>matched to real experience</h2><p class="intro">Tap any requirement to see where I've already done it.</p></div>
+  <div class="fitwrap">
+    <div class="gaugebox rv">
+      <svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="82" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="14"/><circle class="gv" id="gv" cx="100" cy="100" r="82" fill="none" stroke="url(#gg)" stroke-width="14" stroke-linecap="round" stroke-dasharray="515" stroke-dashoffset="515" transform="rotate(-90 100 100)"/><defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#7BD89D"/><stop offset="1" stop-color="#29A15A"/></linearGradient></defs><text x="100" y="98" text-anchor="middle" fill="#fff" font-size="44" font-weight="900" id="gt">0</text><text x="100" y="124" text-anchor="middle" fill="#a9b0ad" font-size="13">requirements mapped</text></svg>
+      <b class="big">Main tasks · Experience · Qualifications</b>
+      <p>Each one backed by work at GASTAT, training at SPA, or the Midmar project.</p>
+    </div>
+    <div class="reqs" id="reqs"></div>
+  </div>
+</section>
+
+<section id="approach">
+  <div class="rv"><span class="kick">My approach</span><h2>How I see SAMF's stakeholder map</h2><p class="intro">Three circles of relationships around the federation. Hover or tap a node to see how I'd manage it.</p></div>
+  <div class="orbitwrap">
+    <div class="rv"><svg id="orbit" viewBox="0 0 560 560"></svg><div class="olg"><span style="--c:#29A15A"><i></i>Government</span><span style="--c:#3D8BFD"><i></i>International</span><span style="--c:#9B7BFF"><i></i>Events &amp; venues</span><span style="--c:#F2A900"><i></i>Partners, community &amp; media</span></div></div>
+    <div class="oinfo rv d1" id="oinfo"></div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="rv"><span class="kick">Experience</span><h2>Two laps, one skill:<br>keeping many parties aligned</h2><p class="intro">Different organizations, same core work: coordinate, follow up, document, deliver.</p></div>
+  <div class="tl" id="tl"><div class="fill" id="tlf"></div>
+    <div class="job rv" data-lap="L2">
+      <div class="jh"><h3>Trainee, International Communication &amp; Diplomatic Protocol</h3><span class="when">Apr 2026 – Present</span></div>
+      <div class="org">Saudi Press Agency (SPA) · Tamkeen Program · one-year, full-time, in person</div>
+      <ul>
+        <li>Training in government relations, international relations and diplomatic protocol, including official visits, delegations and high-level meetings.</li>
+        <li>Draft English news to SPA newsroom standards, plus press releases and official correspondence in Arabic and English.</li>
+        <li>Strategic and institutional communication, institutional excellence and international communication skills.</li>
+      </ul>
+      <div class="chips"><span>Diplomatic protocol</span><span>Government relations</span><span>Official correspondence</span><span>English news writing</span><span>Institutional excellence</span></div>
+      <div class="bridge"><b>For SAMF →</b><span>The protocol, correspondence and messaging needed when dealing with the Ministry of Sport, FIA, FIM and international promoters.</span></div>
+    </div>
+    <div class="job rv" data-lap="L1">
+      <div class="jh"><h3>PMO &amp; Government Relations Specialist</h3><span class="when">2021 – Jul 2023</span></div>
+      <div class="org">General Authority for Statistics (GASTAT) · Population Census Project · 2 years</div>
+      <ul>
+        <li>Coordinated with government entities and external partners, following up official requests, commitments and deadlines until closure.</li>
+        <li>Supported the PMO: tracked progress across workstreams, prepared status reports and followed up action items with internal teams.</li>
+        <li>Coordinated with suppliers and followed up contracts and purchase orders.</li>
+        <li>Analyzed operational data and built dashboards for management.</li>
+      </ul>
+      <div class="chips"><span>Government coordination</span><span>Commitment tracking</span><span>PMO reporting</span><span>Contract follow-up</span><span>Power BI</span></div>
+      <div class="bridge"><b>For SAMF →</b><span>A national project with many stakeholders, where every commitment needed an owner, a date and follow-up. That's the core of the stakeholder register and MoU follow-up.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="project">
+  <div class="rv"><span class="kick">Featured project</span><h2>I built the platform I'd use in this job</h2><p class="intro">Instead of only describing the role, I built a working version of it.</p></div>
+  <div class="proj rv">
+    <div class="stage" id="stage">
+      <div class="float f1"><i></i>2 overdue MoUs flagged</div>
+      <div class="float f2"><i></i>Brief ready in 1 click</div>
+      <div class="float f3"><i></i>Arabic ↔ English</div>
+      <a class="browser" id="browser" href="midmar/"><div class="bar"><i></i><i></i><i></i><span>shahada-lmutairi.github.io/samf/midmar</span></div><img src="midmar-preview.png" alt="Midmar platform overview"></a>
+    </div>
+    <div class="pinfo">
+      <span class="kick">Midmar · مضمار</span>
+      <h3>Stakeholder Relations Platform for Saudi Motorsport</h3>
+      <p>A bilingual web platform covering the three main tasks in the job description, built with plain JavaScript and no frameworks.</p>
+      <ul class="feat">
+        <li><b>01</b>Live dashboard with alerts, relationship health and a 2027 engagement plan</li>
+        <li><b>02</b>Draggable network of 16 stakeholders: Ministry of Sport, FIA, FIM, promoters, sponsors, clubs, media</li>
+        <li><b>03</b>MoU pipeline with drag &amp; drop stages and automatic overdue alerts</li>
+        <li><b>04</b>Brief studio: one-click meeting briefs and formal letters in Arabic &amp; English</li>
+        <li><b>05</b>Command palette (Ctrl/⌘ K), dark/light mode, CSV export, works on mobile</li>
+      </ul>
+      <a class="btn p mag" href="midmar/">Launch Midmar →</a>
+      <p class="note">Concept demo. Statuses and commitments are illustrative, not official SAMF data.</p>
+    </div>
+  </div>
+</section>
+
+<section id="plan">
+  <div class="rv"><span class="kick">First 90 days</span><h2>Three sectors to a strong start</h2><p class="intro">Scroll to drive the lap: learn fast, earn trust, and leave the register in better shape than I found it.</p></div>
+  <div class="trackbox rv">
+    <svg id="circuit" viewBox="0 0 1000 230"></svg>
+    <div class="sectors" id="sectors">
+      <div class="sector" data-s="0"><div class="sl"><b>S1</b><span>Days 1–30</span></div><h3>Listen &amp; map</h3><ul><li>Meet each department to learn who owns which relationship</li><li>Review the current register, MoUs and open commitments</li><li>Agree one shared format for briefs and meeting minutes</li></ul></div>
+      <div class="sector" data-s="1"><div class="sl"><b>S2</b><span>Days 31–60</span></div><h3>Organize &amp; follow up</h3><ul><li>Update the register with owners, levels and next actions</li><li>Set due-date reminders for every MoU commitment</li><li>Prepare briefs for upcoming meetings with the Ministry and international federations</li></ul></div>
+      <div class="sector" data-s="2"><div class="sl"><b>S3</b><span>Days 61–90</span></div><h3>Report &amp; improve</h3><ul><li>Send a monthly stakeholder status report to management</li><li>Close or reschedule overdue items with the partners concerned</li><li>Propose an engagement plan for next season's major events</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="global">
+  <div class="rv"><span class="kick">International exposure</span><h2>Trained in person, across three continents</h2><p class="intro">Every program below was attended in person, working directly with international institutions and teams.</p></div>
+  <div class="globe rv"><svg id="world" viewBox="0 10 1000 340"></svg></div>
+  <div class="progs">
+    <div class="prog rv"><span class="ip">In person</span><b>Middlebury Institute of International Studies</b><span>Game Localization &amp; Technology · 8 weeks · Jun – Jul 2026</span><div class="fl">USA</div></div>
+    <div class="prog rv d1"><span class="ip">In person</span><b>Lancaster University</b><span>International training program · 1 month · Apr 2026</span><div class="fl">United Kingdom</div></div>
+    <div class="prog rv d2"><span class="ip">In person</span><b>Japan Game Business Bootcamp</b><span>Saudi Digital Academy with JCCME · 3 weeks · 2026</span><div class="fl">Tokyo, Japan</div></div>
+    <div class="prog rv d3"><span class="ip">In person</span><b>Apple Developer Academy</b><span>AI Foundation Program</span><div class="fl">Saudi Arabia</div></div>
+    <div class="prog rv d3"><span class="ip">In person</span><b>SDAIA</b><span>Artificial Intelligence Bootcamps</span><div class="fl">Riyadh, Saudi Arabia</div></div>
+  </div>
+</section>
+
+<section id="certs">
+  <div class="rv"><span class="kick">Certifications &amp; education</span><h2>The structure behind good relationships</h2><p class="intro">Governance, project management, data and procurement, plus a strong language background.</p></div>
+  <div class="certs">
+    <div class="cert rv"><div class="ic">PMP</div><b>Project Management Professional</b><span>PMI · 2025</span></div>
+    <div class="cert rv d1"><div class="ic">CGS</div><b>Certified Governance Specialist</b><span>Governance Academy · 2025</span></div>
+    <div class="cert rv d2"><div class="ic">CDMP</div><b>CDMP Associate</b><span>DAMA International · 2026</span></div>
+    <div class="cert rv"><div class="ic">CPE</div><b>Certified Procurement Expert</b><span>CPSCP · 2026</span></div>
+    <div class="cert rv d1"><div class="ic">GAFM</div><b>Fellow GAFM</b><span>Global Academy of Finance &amp; Management · 2025</span></div>
+    <div class="cert rv d2"><div class="ic">CS50</div><b>CS50 Introduction to AI with Python</b><span>Harvard University · 2026 · <a href="https://cs50.harvard.edu/certificates/0a1570ef-a6cb-453d-9079-1a85bfa9f44b" style="color:var(--g2);font-weight:700">verify</a></span></div>
+  </div>
+  <div class="edu">
+    <div class="rv"><b>M.A. in Applied Linguistics</b><span>Qassim University · 2023 – Mar 2026</span><span class="gpa">GPA 4.53 / 5</span></div>
+    <div class="rv d1"><b>Bachelor of Languages</b><span>Qassim University · 2017 – 2020</span><span class="gpa">GPA 4.78 / 5</span></div>
+  </div>
+</section>
+
+<div class="contact rv" id="contact">
+  <div><h2>Ready for the next lap</h2><p>Riyadh · Available to join · Arabic &amp; English</p>
+    <div class="cta" style="margin:0"><a class="btn w mag" href="mailto:Xok.xsh@gmail.com">Xok.xsh@gmail.com</a><a class="btn mag" href="tel:+966505410802">+966 50 541 0802</a><a class="btn mag" href="https://www.linkedin.com/in/shahad-almutairi-pmp%C2%AE-cgs%C2%AE-cdmp%E2%84%A2-90832518a">LinkedIn</a><a class="btn mag" href="cv.html">CV</a></div></div>
+  <a class="qr" href="midmar/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 41 41" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path d="M4,4h1v1h-1zM5,4h1v1h-1zM6,4h1v1h-1zM7,4h1v1h-1zM8,4h1v1h-1zM9,4h1v1h-1zM10,4h1v1h-1zM12,4h1v1h-1zM13,4h1v1h-1zM14,4h1v1h-1zM15,4h1v1h-1zM16,4h1v1h-1zM18,4h1v1h-1zM20,4h1v1h-1zM22,4h1v1h-1zM23,4h1v1h-1zM24,4h1v1h-1zM25,4h1v1h-1zM27,4h1v1h-1zM30,4h1v1h-1zM31,4h1v1h-1zM32,4h1v1h-1zM33,4h1v1h-1zM34,4h1v1h-1zM35,4h1v1h-1zM36,4h1v1h-1zM4,5h1v1h-1zM10,5h1v1h-1zM12,5h1v1h-1zM13,5h1v1h-1zM14,5h1v1h-1zM18,5h1v1h-1zM21,5h1v1h-1zM27,5h1v1h-1zM28,5h1v1h-1zM30,5h1v1h-1zM36,5h1v1h-1zM4,6h1v1h-1zM6,6h1v1h-1zM7,6h1v1h-1zM8,6h1v1h-1zM10,6h1v1h-1zM13,6h1v1h-1zM15,6h1v1h-1zM16,6h1v1h-1zM17,6h1v1h-1zM18,6h1v1h-1zM20,6h1v1h-1zM22,6h1v1h-1zM23,6h1v1h-1zM30,6h1v1h-1zM32,6h1v1h-1zM33,6h1v1h-1zM34,6h1v1h-1zM36,6h1v1h-1zM4,7h1v1h-1zM6,7h1v1h-1zM7,7h1v1h-1zM8,7h1v1h-1zM10,7h1v1h-1zM12,7h1v1h-1zM13,7h1v1h-1zM16,7h1v1h-1zM22,7h1v1h-1zM26,7h1v1h-1zM28,7h1v1h-1zM30,7h1v1h-1zM32,7h1v1h-1zM33,7h1v1h-1zM34,7h1v1h-1zM36,7h1v1h-1zM4,8h1v1h-1zM6,8h1v1h-1zM7,8h1v1h-1zM8,8h1v1h-1zM10,8h1v1h-1zM13,8h1v1h-1zM15,8h1v1h-1zM20,8h1v1h-1zM22,8h1v1h-1zM26,8h1v1h-1zM28,8h1v1h-1zM30,8h1v1h-1zM32,8h1v1h-1zM33,8h1v1h-1zM34,8h1v1h-1zM36,8h1v1h-1zM4,9h1v1h-1zM10,9h1v1h-1zM13,9h1v1h-1zM17,9h1v1h-1zM18,9h1v1h-1zM19,9h1v1h-1zM20,9h1v1h-1zM28,9h1v1h-1zM30,9h1v1h-1zM36,9h1v1h-1zM4,10h1v1h-1zM5,10h1v1h-1zM6,10h1v1h-1zM7,10h1v1h-1zM8,10h1v1h-1zM9,10h1v1h-1zM10,10h1v1h-1zM12,10h1v1h-1zM14,10h1v1h-1zM16,10h1v1h-1zM18,10h1v1h-1zM20,10h1v1h-1zM22,10h1v1h-1zM24,10h1v1h-1zM26,10h1v1h-1zM28,10h1v1h-1zM30,10h1v1h-1zM31,10h1v1h-1zM32,10h1v1h-1zM33,10h1v1h-1zM34,10h1v1h-1zM35,10h1v1h-1zM36,10h1v1h-1zM12,11h1v1h-1zM14,11h1v1h-1zM19,11h1v1h-1zM20,11h1v1h-1zM21,11h1v1h-1zM22,11h1v1h-1zM23,11h1v1h-1zM27,11h1v1h-1zM28,11h1v1h-1zM4,12h1v1h-1zM6,12h1v1h-1zM7,12h1v1h-1zM9,12h1v1h-1zM10,12h1v1h-1zM11,12h1v1h-1zM15,12h1v1h-1zM16,12h1v1h-1zM18,12h1v1h-1zM19,12h1v1h-1zM20,12h1v1h-1zM21,12h1v1h-1zM22,12h1v1h-1zM25,12h1v1h-1zM27,12h1v1h-1zM30,12h1v1h-1zM33,12h1v1h-1zM35,12h1v1h-1zM36,12h1v1h-1zM4,13h1v1h-1zM6,13h1v1h-1zM8,13h1v1h-1zM9,13h1v1h-1zM11,13h1v1h-1zM12,13h1v1h-1zM14,13h1v1h-1zM15,13h1v1h-1zM16,13h1v1h-1zM17,13h1v1h-1zM20,13h1v1h-1zM21,13h1v1h-1zM23,13h1v1h-1zM24,13h1v1h-1zM25,13h1v1h-1zM27,13h1v1h-1zM30,13h1v1h-1zM31,13h1v1h-1zM33,13h1v1h-1zM34,13h1v1h-1zM36,13h1v1h-1zM5,14h1v1h-1zM7,14h1v1h-1zM9,14h1v1h-1zM10,14h1v1h-1zM11,14h1v1h-1zM16,14h1v1h-1zM17,14h1v1h-1zM22,14h1v1h-1zM24,14h1v1h-1zM25,14h1v1h-1zM27,14h1v1h-1zM29,14h1v1h-1zM30,14h1v1h-1zM31,14h1v1h-1zM32,14h1v1h-1zM33,14h1v1h-1zM35,14h1v1h-1zM36,14h1v1h-1zM5,15h1v1h-1zM9,15h1v1h-1zM11,15h1v1h-1zM12,15h1v1h-1zM21,15h1v1h-1zM23,15h1v1h-1zM24,15h1v1h-1zM26,15h1v1h-1zM29,15h1v1h-1zM30,15h1v1h-1zM31,15h1v1h-1zM33,15h1v1h-1zM4,16h1v1h-1zM5,16h1v1h-1zM6,16h1v1h-1zM9,16h1v1h-1zM10,16h1v1h-1zM12,16h1v1h-1zM15,16h1v1h-1zM18,16h1v1h-1zM19,16h1v1h-1zM20,16h1v1h-1zM24,16h1v1h-1zM27,16h1v1h-1zM28,16h1v1h-1zM31,16h1v1h-1zM32,16h1v1h-1zM33,16h1v1h-1zM36,16h1v1h-1zM4,17h1v1h-1zM6,17h1v1h-1zM7,17h1v1h-1zM11,17h1v1h-1zM12,17h1v1h-1zM14,17h1v1h-1zM16,17h1v1h-1zM17,17h1v1h-1zM18,17h1v1h-1zM21,17h1v1h-1zM24,17h1v1h-1zM28,17h1v1h-1zM31,17h1v1h-1zM34,17h1v1h-1zM35,17h1v1h-1zM4,18h1v1h-1zM5,18h1v1h-1zM7,18h1v1h-1zM8,18h1v1h-1zM9,18h1v1h-1zM10,18h1v1h-1zM15,18h1v1h-1zM16,18h1v1h-1zM18,18h1v1h-1zM21,18h1v1h-1zM23,18h1v1h-1zM24,18h1v1h-1zM26,18h1v1h-1zM30,18h1v1h-1zM31,18h1v1h-1zM32,18h1v1h-1zM33,18h1v1h-1zM34,18h1v1h-1zM6,19h1v1h-1zM8,19h1v1h-1zM11,19h1v1h-1zM12,19h1v1h-1zM14,19h1v1h-1zM15,19h1v1h-1zM16,19h1v1h-1zM17,19h1v1h-1zM18,19h1v1h-1zM19,19h1v1h-1zM22,19h1v1h-1zM25,19h1v1h-1zM26,19h1v1h-1zM29,19h1v1h-1zM30,19h1v1h-1zM32,19h1v1h-1zM34,19h1v1h-1zM5,20h1v1h-1zM6,20h1v1h-1zM7,20h1v1h-1zM10,20h1v1h-1zM12,20h1v1h-1zM14,20h1v1h-1zM20,20h1v1h-1zM22,20h1v1h-1zM25,20h1v1h-1zM27,20h1v1h-1zM29,20h1v1h-1zM30,20h1v1h-1zM32,20h1v1h-1zM33,20h1v1h-1zM34,20h1v1h-1zM5,21h1v1h-1zM7,21h1v1h-1zM8,21h1v1h-1zM9,21h1v1h-1zM12,21h1v1h-1zM14,21h1v1h-1zM15,21h1v1h-1zM17,21h1v1h-1zM19,21h1v1h-1zM24,21h1v1h-1zM25,21h1v1h-1zM26,21h1v1h-1zM27,21h1v1h-1zM28,21h1v1h-1zM30,21h1v1h-1zM32,21h1v1h-1zM33,21h1v1h-1zM35,21h1v1h-1zM36,21h1v1h-1zM4,22h1v1h-1zM6,22h1v1h-1zM8,22h1v1h-1zM10,22h1v1h-1zM13,22h1v1h-1zM14,22h1v1h-1zM15,22h1v1h-1zM17,22h1v1h-1zM19,22h1v1h-1zM20,22h1v1h-1zM22,22h1v1h-1zM24,22h1v1h-1zM26,22h1v1h-1zM29,22h1v1h-1zM30,22h1v1h-1zM31,22h1v1h-1zM32,22h1v1h-1zM34,22h1v1h-1zM35,22h1v1h-1zM4,23h1v1h-1zM6,23h1v1h-1zM12,23h1v1h-1zM13,23h1v1h-1zM15,23h1v1h-1zM16,23h1v1h-1zM17,23h1v1h-1zM18,23h1v1h-1zM21,23h1v1h-1zM22,23h1v1h-1zM26,23h1v1h-1zM27,23h1v1h-1zM29,23h1v1h-1zM32,23h1v1h-1zM6,24h1v1h-1zM7,24h1v1h-1zM8,24h1v1h-1zM9,24h1v1h-1zM10,24h1v1h-1zM11,24h1v1h-1zM12,24h1v1h-1zM14,24h1v1h-1zM16,24h1v1h-1zM17,24h1v1h-1zM19,24h1v1h-1zM20,24h1v1h-1zM23,24h1v1h-1zM26,24h1v1h-1zM33,24h1v1h-1zM34,24h1v1h-1zM36,24h1v1h-1zM4,25h1v1h-1zM5,25h1v1h-1zM7,25h1v1h-1zM8,25h1v1h-1zM11,25h1v1h-1zM13,25h1v1h-1zM14,25h1v1h-1zM15,25h1v1h-1zM16,25h1v1h-1zM17,25h1v1h-1zM19,25h1v1h-1zM20,25h1v1h-1zM21,25h1v1h-1zM24,25h1v1h-1zM27,25h1v1h-1zM30,25h1v1h-1zM33,25h1v1h-1zM36,25h1v1h-1zM7,26h1v1h-1zM10,26h1v1h-1zM12,26h1v1h-1zM13,26h1v1h-1zM16,26h1v1h-1zM17,26h1v1h-1zM19,26h1v1h-1zM21,26h1v1h-1zM23,26h1v1h-1zM24,26h1v1h-1zM26,26h1v1h-1zM27,26h1v1h-1zM28,26h1v1h-1zM30,26h1v1h-1zM31,26h1v1h-1zM34,26h1v1h-1zM35,26h1v1h-1zM36,26h1v1h-1zM5,27h1v1h-1zM7,27h1v1h-1zM9,27h1v1h-1zM12,27h1v1h-1zM13,27h1v1h-1zM14,27h1v1h-1zM15,27h1v1h-1zM17,27h1v1h-1zM18,27h1v1h-1zM19,27h1v1h-1zM22,27h1v1h-1zM24,27h1v1h-1zM30,27h1v1h-1zM32,27h1v1h-1zM33,27h1v1h-1zM36,27h1v1h-1zM4,28h1v1h-1zM7,28h1v1h-1zM10,28h1v1h-1zM11,28h1v1h-1zM15,28h1v1h-1zM16,28h1v1h-1zM21,28h1v1h-1zM22,28h1v1h-1zM23,28h1v1h-1zM24,28h1v1h-1zM26,28h1v1h-1zM27,28h1v1h-1zM28,28h1v1h-1zM29,28h1v1h-1zM30,28h1v1h-1zM31,28h1v1h-1zM32,28h1v1h-1zM33,28h1v1h-1zM35,28h1v1h-1zM36,28h1v1h-1zM12,29h1v1h-1zM13,29h1v1h-1zM16,29h1v1h-1zM17,29h1v1h-1zM19,29h1v1h-1zM20,29h1v1h-1zM23,29h1v1h-1zM25,29h1v1h-1zM27,29h1v1h-1zM28,29h1v1h-1zM32,29h1v1h-1zM33,29h1v1h-1zM4,30h1v1h-1zM5,30h1v1h-1zM6,30h1v1h-1zM7,30h1v1h-1zM8,30h1v1h-1zM9,30h1v1h-1zM10,30h1v1h-1zM12,30h1v1h-1zM13,30h1v1h-1zM14,30h1v1h-1zM15,30h1v1h-1zM17,30h1v1h-1zM18,30h1v1h-1zM21,30h1v1h-1zM22,30h1v1h-1zM23,30h1v1h-1zM24,30h1v1h-1zM25,30h1v1h-1zM27,30h1v1h-1zM28,30h1v1h-1zM30,30h1v1h-1zM32,30h1v1h-1zM35,30h1v1h-1zM4,31h1v1h-1zM10,31h1v1h-1zM12,31h1v1h-1zM15,31h1v1h-1zM16,31h1v1h-1zM18,31h1v1h-1zM20,31h1v1h-1zM21,31h1v1h-1zM22,31h1v1h-1zM24,31h1v1h-1zM27,31h1v1h-1zM28,31h1v1h-1zM32,31h1v1h-1zM33,31h1v1h-1zM34,31h1v1h-1zM36,31h1v1h-1zM4,32h1v1h-1zM6,32h1v1h-1zM7,32h1v1h-1zM8,32h1v1h-1zM10,32h1v1h-1zM13,32h1v1h-1zM14,32h1v1h-1zM15,32h1v1h-1zM16,32h1v1h-1zM20,32h1v1h-1zM21,32h1v1h-1zM22,32h1v1h-1zM23,32h1v1h-1zM26,32h1v1h-1zM27,32h1v1h-1zM28,32h1v1h-1zM29,32h1v1h-1zM30,32h1v1h-1zM31,32h1v1h-1zM32,32h1v1h-1zM34,32h1v1h-1zM36,32h1v1h-1zM4,33h1v1h-1zM6,33h1v1h-1zM7,33h1v1h-1zM8,33h1v1h-1zM10,33h1v1h-1zM12,33h1v1h-1zM13,33h1v1h-1zM14,33h1v1h-1zM17,33h1v1h-1zM20,33h1v1h-1zM21,33h1v1h-1zM23,33h1v1h-1zM25,33h1v1h-1zM26,33h1v1h-1zM31,33h1v1h-1zM35,33h1v1h-1zM36,33h1v1h-1zM4,34h1v1h-1zM6,34h1v1h-1zM7,34h1v1h-1zM8,34h1v1h-1zM10,34h1v1h-1zM12,34h1v1h-1zM13,34h1v1h-1zM14,34h1v1h-1zM16,34h1v1h-1zM19,34h1v1h-1zM20,34h1v1h-1zM21,34h1v1h-1zM24,34h1v1h-1zM25,34h1v1h-1zM26,34h1v1h-1zM30,34h1v1h-1zM31,34h1v1h-1zM33,34h1v1h-1zM4,35h1v1h-1zM10,35h1v1h-1zM17,35h1v1h-1zM21,35h1v1h-1zM24,35h1v1h-1zM27,35h1v1h-1zM28,35h1v1h-1zM29,35h1v1h-1zM31,35h1v1h-1zM32,35h1v1h-1zM36,35h1v1h-1zM4,36h1v1h-1zM5,36h1v1h-1zM6,36h1v1h-1zM7,36h1v1h-1zM8,36h1v1h-1zM9,36h1v1h-1zM10,36h1v1h-1zM12,36h1v1h-1zM13,36h1v1h-1zM14,36h1v1h-1zM20,36h1v1h-1zM21,36h1v1h-1zM22,36h1v1h-1zM23,36h1v1h-1zM25,36h1v1h-1zM27,36h1v1h-1zM32,36h1v1h-1zM34,36h1v1h-1z" fill="#000"/></svg>Scan: Midmar</a>
+</div>
+</main>
+<footer>© 2026 Shahad Dyieb Almutairi · Prepared for the Saudi Automobile &amp; Motorcycle Federation application</footer>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* ---------- typed roles ---------- */
+(function(){const words=["stakeholder relations.","government relations.","diplomatic protocol.","MoU follow-up.","official correspondence."];let w=0,i=0,del=false;const el=$("#typed");
+ (function tick(){const s=words[w];el.textContent=s.slice(0,i);if(!del&&i<s.length){i++;setTimeout(tick,55)}else if(!del){del=true;setTimeout(tick,1500)}else if(i>0){i--;setTimeout(tick,28)}else{del=false;w=(w+1)%words.length;setTimeout(tick,250)}})()})();
+/* ---------- marquee ---------- */
+const MQ=["Stakeholder mapping","Government relations","Diplomatic protocol","MoU & commitment tracking","Meeting briefs","Official correspondence","Arabic ⇄ English","PMO reporting","Governance","Power BI · SQL · Python"];
+$("#mq").innerHTML=[...MQ,...MQ].map(m=>`<span>${m}</span>`).join("");
+/* ---------- reveal + counters ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});$$(".rv").forEach(el=>io.observe(el));
+function count(el,to,d=1400){const st=performance.now();(function f(n){const k=Math.min((n-st)/d,1);el.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(st)}
+setTimeout(()=>$$("[data-c]").forEach(e=>count(e,+e.dataset.c)),700);
+/* ---------- requirements ---------- */
+const REQ=[["Coordinate with the Ministry of Sport, international federations and key partners","Main task","Two years at GASTAT coordinating with government entities and external partners on the Population Census. At SPA, training in international relations, government relations and diplomatic protocol."],
+["Prepare meeting briefs and correspondence, document decisions and follow up","Main task","I write English news, press releases and official correspondence in Arabic and English at SPA. In the census PMO, I prepared status reports for management and followed up action items until they closed."],
+["Update the stakeholder register and follow up partnership commitments and MoUs","Main task","Tracked commitments, deadlines, supplier contracts and orders at GASTAT. I also built Midmar, a working stakeholder register and MoU pipeline for Saudi motorsport."],
+["Experience in stakeholder relations, government relations or institutional partnerships","Experience","Two years at GASTAT (2021 – Jul 2023) in government coordination and PMO, plus a full-time year of applied training in government and international relations at SPA under the Tamkeen Program."],
+["Work with government entities, international organizations or external partners","Experience","Government entities and suppliers at GASTAT, and in-person international programs at Middlebury Institute (USA), Lancaster University (UK) and in Tokyo, plus in-person bootcamps with Apple Developer Academy and SDAIA."],
+["Bachelor's in a related field · Saudi national","Qualification","Saudi national. Bachelor of Languages and M.A. in Applied Linguistics from Qassim University, plus five professional certifications in project management, governance, data and procurement."],
+["Sports or motorsport experience is a plus","Bonus","I studied the Saudi motorsport ecosystem to build Midmar, covering the federation's government, international, event, commercial, community and media stakeholders."]];
+$("#reqs").innerHTML=REQ.map((r,i)=>`<div class="req rv ${i===0?"open":""}" style="transition-delay:${i*.05}s"><button aria-expanded="${i===0}"><span class="n">0${i+1}</span><span class="q">${r[0]}<small>${r[1]}</small></span><span class="tg">✓ Matched</span><span class="pl">+</span></button><div class="a"><div><p>${r[2]}</p></div></div></div>`).join("");
+$$(".req").forEach(r=>{io.observe(r);r.querySelector("button").onclick=()=>{const o=r.classList.toggle("open");r.querySelector("button").setAttribute("aria-expanded",o)}});
+new IntersectionObserver((es,ob)=>es.forEach(e=>{if(e.isIntersecting){$("#gv").style.strokeDashoffset=0;count($("#gt"),REQ.length,1600);ob.disconnect()}}),{threshold:.4}).observe($(".gaugebox"));
+/* ---------- orbit ---------- */
+const ORB=[
+ {r:112,c:"#29A15A",sp:.00018,items:[["Ministry of Sport","Government","Formal, scheduled and documented.",["Monthly coordination with one focal point","Quarterly KPI and governance reporting on time","Official Arabic correspondence, minutes within 2 days"]],["Olympic Committee","Government","Keep data and calendars aligned.",["Share athlete and licence data on schedule","Joint planning for national championships"]],["Traffic safety","Government","Turn shared goals into joint campaigns.",["Road-safety awareness MoU","Coordinate approvals for road-based events"]]]},
+ {r:175,c:"#3D8BFD",sp:-.00012,items:[["FIA","International","Protect membership, calendar and standards.",["Meet every regulatory and safety deadline","Grow licensed Saudi officials and marshals","English correspondence, mindful of CET time zone"]],["FIM","International","Same discipline for two wheels.",["National calendar submitted on time","Officials' training and licensing plan"]]]},
+ {r:175,c:"#9B7BFF",sp:-.00012,off:Math.PI/2,items:[["Event promoters","Events & venues","One action log, one decision maker per side.",["Event-week daily coordination call","Shared approvals tracker before each event","Post-event debrief within a week"]],["Venues & circuits","Events & venues","Long-term frameworks, clear responsibilities.",["Venue-use framework discussions","Safety and homologation follow-up"]]]},
+ {r:240,c:"#F2A900",sp:.00008,items:[["Sponsors","Partners","Clear reporting keeps investment coming back.",["Activation reports with reach and results","Contract obligations tracked with owners"]],["Clubs & karting tracks","Community","The base of the sport, so keep the door open.",["Clubs forum each quarter","Youth karting pathway onboarding"]],["Drivers & riders","Community","Simple, regular, honest updates.",["Licensing FAQs in plain Arabic","Collect and answer feedback"]],["Media","Media","Accurate, timely, consistent.",["Fast accreditation process","Spokespeople and statements shared in advance"]]]}];
+(function(){const svg=$("#orbit"),C=280;let h=`<defs><radialGradient id="hubg"><stop offset="0" stop-color="#29A15A"/><stop offset="1" stop-color="#085A1F"/></radialGradient></defs>`;
+ [112,175,240].forEach(r=>h+=`<circle class="ring" cx="${C}" cy="${C}" r="${r}"/>`);
+ h+=`<g><circle cx="${C}" cy="${C}" r="54" fill="url(#hubg)"/><circle cx="${C}" cy="${C}" r="54" fill="none" stroke="#29A15A" stroke-width="2"><animate attributeName="r" values="54;78;54" dur="3.2s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values=".6;0;.6" dur="3.2s" repeatCount="indefinite"/></circle><text x="${C}" y="${C+2}" text-anchor="middle" fill="#fff" font-weight="900" font-size="20">SAMF</text><text x="${C}" y="${C+20}" text-anchor="middle" fill="#cdeed8" font-size="10.5">Federation</text></g><g id="ons"></g>`;
+ svg.innerHTML=h;const ons=svg.querySelector("#ons");const nodes=[];
+ ORB.forEach((o,oi)=>o.items.forEach((it,i)=>{const a0=(o.off||0)+i/o.items.length*Math.PI*2+(o.off?0:oi*.6);const g=document.createElementNS("http://www.w3.org/2000/svg","g");g.setAttribute("class","on");g.innerHTML=`<circle r="15" fill="${o.c}" fill-opacity=".18"/><circle r="8" fill="${o.c}"/><text y="30" text-anchor="middle" font-size="12" font-weight="700" fill="#231F20" stroke="#F5F6F4" stroke-width="4" paint-order="stroke">${it[0]}</text>`;ons.appendChild(g);nodes.push({g,o,it,a0})}));
+ let paused=false,sel=nodes[0];const info=$("#oinfo");
+ function show(n){sel=n;info.innerHTML=`<div class="fade"><div class="t" style="color:${n.o.c}">${n.it[1]}</div><h3>${n.it[0]}</h3><p>${n.it[2]}</p><ul>${n.it[3].map(l=>`<li>${l}</li>`).join("")}</ul></div>`;nodes.forEach(m=>m.g.querySelector("circle").setAttribute("r",m===n?22:15))}
+ nodes.forEach(n=>{n.g.onmouseenter=()=>{paused=true;show(n)};n.g.onmouseleave=()=>paused=false;n.g.onclick=()=>show(n)});
+ show(nodes[0]);let t0=performance.now(),acc=0,last=t0;
+ (function f(now){if(!paused)acc+=now-last;last=now;nodes.forEach(n=>{const a=n.a0+acc*n.o.sp;n.g.setAttribute("transform",`translate(${(C+Math.cos(a)*n.o.r).toFixed(1)},${(C+Math.sin(a)*n.o.r).toFixed(1)})`)});if(!reduce)requestAnimationFrame(f)})(t0);
+ let k=0;setInterval(()=>{if(!paused){k=(k+1)%nodes.length;show(nodes[k])}},4200)})();
+/* ---------- timeline fill ---------- */
+function tlFill(){const tl=$("#tl"),r=tl.getBoundingClientRect(),p=Math.min(Math.max((innerHeight*.6-r.top)/r.height,0),1);$("#tlf").style.height=(p*(r.height-16))+"px"}
+/* ---------- project tilt ---------- */
+(function(){const st=$("#stage"),b=$("#browser");st.addEventListener("mousemove",e=>{const r=st.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;b.style.transform=`rotateY(${px*10}deg) rotateX(${-py*8}deg) translateZ(0)`});st.addEventListener("mouseleave",()=>b.style.transform="")})();
+/* ---------- circuit (90 days) ---------- */
+let circ,clen,carEl,secEls;
+(function(){const svg=$("#circuit");const d="M60,170 C60,60 200,40 300,90 S460,190 560,120 S720,30 820,70 S960,170 900,195 S700,215 560,200 S200,215 60,170 Z";
+ svg.innerHTML=`<path d="${d}" fill="none" stroke="#231F20" stroke-width="26" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="14 12" opacity=".5"/><path id="cprog" d="${d}" fill="none" stroke="#29A15A" stroke-width="6" stroke-linecap="round"/>
+ <g id="flag" transform="translate(52,150)"><rect width="18" height="12" fill="#fff"/><rect width="6" height="6"/><rect x="12" width="6" height="6"/><rect x="6" y="6" width="6" height="6"/><line x1="0" y1="0" x2="0" y2="30" stroke="#231F20" stroke-width="2"/></g>
+ <g id="cmarks"></g><g id="ccar"><circle r="13" fill="#29A15A" stroke="#fff" stroke-width="3"/><circle r="22" fill="none" stroke="#29A15A" stroke-opacity=".35" stroke-width="2"><animate attributeName="r" values="14;26;14" dur="1.6s" repeatCount="indefinite"/></circle></g>`;
+ circ=svg.querySelector("#cprog");clen=circ.getTotalLength();circ.style.strokeDasharray=clen;circ.style.strokeDashoffset=clen;carEl=svg.querySelector("#ccar");secEls=$$(".sector");
+ const cm=svg.querySelector("#cmarks");[0,1,2].forEach(i=>{const p=circ.getPointAtLength(clen*(i/3+.02));cm.insertAdjacentHTML("beforeend",`<g transform="translate(${p.x},${p.y-30})"><rect x="-17" y="-11" width="34" height="20" rx="6" fill="#231F20"/><text y="4" text-anchor="middle" font-size="11" font-weight="800" fill="#7BD89D" font-family="JetBrains Mono,monospace">S${i+1}</text></g>`)});
+ placeCar(0)})();
+function placeCar(p){const pt=circ.getPointAtLength(clen*p);carEl.setAttribute("transform",`translate(${pt.x},${pt.y})`);circ.style.strokeDashoffset=clen*(1-p);const s=Math.min(2,Math.floor(p*3));secEls.forEach((e,i)=>e.classList.toggle("on",i===s&&p>0.01))}
+function circuitScroll(){const r=$(".trackbox").getBoundingClientRect();const p=Math.min(Math.max((innerHeight*.85-r.top)/(r.height+innerHeight*.35),0),.999);placeCar(p)}
+/* ---------- world arcs ---------- */
+(function(){const svg=$("#world"),W=1000,H=420;const P=(lon,lat)=>[(lon+180)/360*W,(90-lat)/180*H*1.25-40];
+ let dots="";for(let y=12;y<H;y+=14)for(let x=8;x<W;x+=14){const lon=x/W*360-180,lat=90-(y+40)/(H*1.25)*180;const land=(lon>-125&&lon<-65&&lat>25&&lat<50)||(lon>-110&&lon<-60&&lat>50&&lat<62)||(lon>-82&&lon<-35&&lat>-35&&lat<10)||(lon>-10&&lon<40&&lat>36&&lat<60)||(lon>-17&&lon<50&&lat>-34&&lat<35)||(lon>35&&lon<60&&lat>12&&lat<38)||(lon>45&&lon<140&&lat>20&&lat<70)||(lon>68&&lon<90&&lat>8&&lat<25)||(lon>95&&lon<120&&lat>-8&&lat<20)||(lon>113&&lon<153&&lat>-38&&lat<-12)||(lon>129&&lon<146&&lat>31&&lat<45)||(lon>-8&&lon<2&&lat>50&&lat<59);if(land)dots+=`<circle cx="${x}" cy="${y}" r="2" fill="rgba(255,255,255,.16)"/>`}
+ const R=P(46.7,24.7),D=[["USA · Middlebury Institute",P(-121.9,36.6),"middle",0,26],["UK · Lancaster University",P(-2.8,54),"end",-14,5],["Japan · Tokyo",P(139.7,35.7),"middle",0,26]];
+ let h=dots;D.forEach(([n,p,an,lx,ly],i)=>{const mx=(R[0]+p[0])/2,my=Math.min(R[1],p[1])-70-i*8;const d=`M${R[0]},${R[1]} Q${mx},${my} ${p[0]},${p[1]}`;h+=`<path d="${d}" fill="none" stroke="rgba(41,161,90,.25)" stroke-width="2"/><path class="arc" d="${d}" fill="none" stroke="#7BD89D" stroke-width="2.5" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><circle r="4" fill="#fff"><animateMotion dur="${3+i*.6}s" repeatCount="indefinite" path="${d}"/></circle><g transform="translate(${p[0]},${p[1]})"><circle r="7" fill="#29A15A"/><circle r="7" fill="none" stroke="#29A15A"><animate attributeName="r" values="7;18;7" dur="2.2s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values="1;0;1" dur="2.2s" repeatCount="indefinite"/></circle><text x="${lx}" y="${ly}" text-anchor="${an}" fill="#fff" font-size="14" font-weight="700">${n}</text></g>`});
+ h+=`<g transform="translate(${R[0]},${R[1]})"><circle r="10" fill="#fff"/><circle r="5" fill="#085A1F"/><text y="30" text-anchor="middle" fill="#7BD89D" font-size="14" font-weight="800">Riyadh · Apple Developer Academy · SDAIA</text></g>`;
+ svg.innerHTML=h;new IntersectionObserver((es,ob)=>es.forEach(e=>{if(e.isIntersecting){$$("#world .arc").forEach((a,i)=>{a.style.transition=`stroke-dashoffset 1.6s ${i*.3}s cubic-bezier(.2,.8,.2,1)`;a.style.strokeDashoffset=0});ob.disconnect()}}),{threshold:.3}).observe(svg)})();
+/* ---------- scroll handlers ---------- */
+const secs=["fit","approach","experience","project","plan","global","contact"];
+function onScroll(){const y=scrollY,max=document.documentElement.scrollHeight-innerHeight,p=max>0?y/max:0;$("#track i").style.width=p*100+"%";$("#car").style.left=`calc(${p*100}% + ${p<.02?15:0}px)`;$("#nav").classList.toggle("solid",y>40);tlFill();circuitScroll();
+ let cur="";secs.forEach(id=>{const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<innerHeight*.4)cur=id});$$("nav .links a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+cur))}
+addEventListener("scroll",onScroll,{passive:true});onScroll();
+/* ---------- magnetic buttons + glow ---------- */
+if(matchMedia("(pointer:fine)").matches&&!reduce){$$(".mag").forEach(b=>{b.addEventListener("mousemove",e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.25}px)`});b.addEventListener("mouseleave",()=>b.style.transform="")});
+ const g=$("#glow");addEventListener("mousemove",e=>{g.style.left=e.clientX+"px";g.style.top=e.clientY+"px"})}
+</script>
+</body>
+</html>
