@@ -21,6 +21,10 @@ A bilingual Arabic/English 2D flying game for the browser. Sahm the falcon gets 
 - Arabic plural forms (zero, one, two, few, many, other)
 - Arabic-Indic (١٢٣) or Western (123) digits
 
+## Unity project
+
+The same game in C#, with the same rules, text table and art: [`unity/SaqrAlNajd`](unity/SaqrAlNajd). Open the folder in Unity 2022.3 LTS or newer.
+
 ## Built with
 
 HTML, CSS and JavaScript (Canvas), in a single file.

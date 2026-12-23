@@ -1,0 +1,64 @@
+key,ar,en
+title,صقر النجد,Saqr Al-Najd
+tagline,ضاع الصقر سهم عن صاحبه في العاصفة. ساعده يرجع عبر صحراء نجد.,A storm separated Sahm the falcon from his falconer. Help him fly home across the Najd desert.
+story,الحكاية,Story
+endless,طيران حر,Free flight
+settings,الإعدادات,Settings
+back,رجوع,Back
+start,انطلاق,Fly
+resume,متابعة,Resume
+retry,إعادة المحاولة,Try again
+menu,القائمة الرئيسية,Main menu
+next,الفصل التالي,Next chapter
+chapters,الفصول,Chapters
+paused,استراحة,Paused
+hint,المس الشاشة ليرفرف. زر الانقضاض يهجم به على العُقاب.,Tap to flap. The dive button lets him strike the eagle.
+chapterN,الفصل {n},Chapter {n}
+locked,مقفل,Locked
+complete,وصل سهم!,Sahm made it!
+failed,سقط سهم,Sahm went down
+over,انتهت الرحلة,Flight over
+best,أفضل نتيجة: {n},Best: {n}
+newrec,رقم قياسي جديد!,New record!
+theEnd,النهاية,The end
+lang,اللغة,Language
+langV,العربية,English
+langOther,English,عربي
+digits,الأرقام,Numbers
+digArab,١٢٣,١٢٣
+digLatn,123,123
+mirror,الطيران يتبع اللغة,Flight follows language
+on,مفعّل,On
+off,متوقف,Off
+sound,الصوت,Sound
+shield,درع,Shield
+magnet,مغناطيس {n} ث,Magnet {n}s
+meters,{n} م,{n} m
+dive,انقضاض,Dive
+strike,ضربة صقر! +{n},Falcon strike! +{n}
+round,الدورة {n},Round {n}
+stage0,الفجر,Dawn
+stage1,الظهيرة,Noon
+stage2,الغروب,Sunset
+stage3,الليل,Night
+ch0,واحة الفجر,Dawn Oasis
+ch1,رمال الظهيرة,Noon Dunes
+ch2,جبال طويق,Tuwaiq Cliffs
+ch3,ليل النجوم,Night of Stars
+ch0s,هبّت عاصفة في الليل وضاع سهم عن صاحبه. مع أول ضوء، يطلع من الواحة ويبدأ رحلة العودة.,"A storm hit in the night and Sahm lost his falconer. At first light he leaves the oasis and starts the long flight home."
+ch1s,الشمس فوق الرمال، والزوابع تدور بين الأبراج. لازم يكمّل قبل ما يتعب جناحه.,The sun is high and dust devils spin between the towers. He has to keep going before his wings give out.
+ch2s,عند جبال طويق، يحرس العُقاب سماءه وما يرحّب بالغرباء. انقضّ عليه من فوق.,"At the Tuwaiq cliffs an eagle guards the sky, and he does not welcome strangers. Dive on him from above."
+ch3s,نزل الليل. بعيد، تلمع نار صغيرة. يمكن هو المخيّم.,Night falls. Far away a small fire flickers. Maybe it is the camp.
+ending,وصل سهم. مدّ صاحبه يده، ونزل الصقر عليها كأنه ما غاب أبد.,"Sahm made it. His falconer held out his arm, and the falcon landed like he had never been gone."
+date.zero,لا تمر,
+date.one,تمرة واحدة,{n} date
+date.two,تمرتان,
+date.few,{n} تمرات,
+date.many,{n} تمرة,
+date.other,{n} تمرة,{n} dates
+pearl.zero,لا لؤلؤ,
+pearl.one,لؤلؤة واحدة,{n} pearl
+pearl.two,لؤلؤتان,
+pearl.few,{n} لآلئ,
+pearl.many,{n} لؤلؤة,
+pearl.other,{n} لؤلؤة,{n} pearls
