@@ -8,10 +8,11 @@ A bilingual Arabic/English 2D flying game for the browser. Sahm the falcon gets 
 
 - Story mode with four chapters: Dawn Oasis, Noon Dunes, Tuwaiq Cliffs, Night of Stars
 - Endless "Free flight" mode with a saved best score
-- Dates, pearls, shield and magnet pick-ups; rock pillars, dust devils and eagles to avoid
+- Dates, pearls, shield and magnet pick-ups; Najdi mud towers, dust devils and eagles to avoid
+- A dive move that strikes the eagle for 100 points
 - Up to three stars per chapter
 
-**Controls:** tap, or Space / Up arrow to flap. P or Esc to pause.
+**Controls:** tap, or Space / Up arrow to flap. Dive button, Down arrow or S to dive. P or Esc to pause.
 
 ## Localization
 
@@ -22,6 +23,6 @@ A bilingual Arabic/English 2D flying game for the browser. Sahm the falcon gets 
 
 ## Built with
 
-HTML, CSS and JavaScript (Canvas), in a single file. Made with the help of Claude.
+HTML, CSS and JavaScript (Canvas), in a single file.
 
 Shahad Almutairi, 2026
