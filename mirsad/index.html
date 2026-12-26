@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MIRSAD — Arabic Service Intelligence · Shahad Almutairi for Saudi Azm</title>
+<meta property="og:title" content="MIRSAD — Arabic Service Intelligence · Shahad Almutairi">
+<meta property="og:description" content="Arabic service-content clarity scoring, beneficiary-feedback classification and routing, and modelled impact — built by Shahad Almutairi for Saudi Azm's AZEM Internship Program. Demo data is labelled DEMO.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shahada-lmutairi.github.io/mirsad/">
+<meta property="og:image" content="https://shahada-lmutairi.github.io/mirsad/cover.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="MIRSAD — Arabic service intelligence by Shahad Almutairi: clarity scoring, feedback classification and routing, modelled impact.">
+
+<meta name="description" content="Independent interactive prototype by Shahad Almutairi for the Saudi Azm AZEM Internship Program: Arabic service-content clarity analysis, beneficiary feedback classification, and a demo service-intelligence dashboard.">
+<style>
+:root{
+  --navy:#0A1230; --ink:#10142B; --violet:#6D4AFF; --violet-soft:#F1EFFF;
+  --mut:#6E6E7E; --line:#E5E5EC; --panel:#F5F5F7; --bad:#C0392B; --warn:#B7791F;
+  /* legacy aliases so inline styles adopt the new identity */
+  --green:#0A1230; --green2:#0A1230; --gold:#6D4AFF; --mint:#F1EFFF;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI","IBM Plex Sans Arabic","Noto Sans Arabic",Tahoma,Arial,sans-serif;
+  background:#fff;color:var(--ink);line-height:1.8;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:var(--violet);color:#fff}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+@media(max-width:640px){.wrap{padding:0 20px}}
+
+/* nav */
+header{position:sticky;top:0;background:rgba(255,255,255,.82);backdrop-filter:saturate(180%) blur(18px);
+  -webkit-backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid var(--line);z-index:50}
+.nav{display:flex;align-items:center;gap:26px;padding-top:16px;padding-bottom:16px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:21px;color:var(--navy);letter-spacing:-.01em}
+.logo span{color:var(--violet);font-size:14px;font-weight:700;letter-spacing:.22em;margin-inline-start:6px}
+.nav a{color:var(--mut);text-decoration:none;font-size:14px;font-weight:500;transition:color .25s}
+.nav a:hover{color:var(--navy)}
+.spacer{flex:1}
+.langbtn{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:999px;
+  padding:6px 18px;font-weight:600;cursor:pointer;font-size:13.5px;font-family:inherit;transition:all .25s}
+.langbtn:hover{border-color:var(--navy)}
+@media(max-width:760px){.nav{gap:14px}.nav a{display:none}}
+
+/* hero — white, vast, confident type */
+.hero{position:relative;background:#fff;color:var(--navy);padding:88px 0 84px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset-inline-end:-220px;top:-260px;width:640px;height:640px;border-radius:50%;
+  background:radial-gradient(circle,rgba(109,74,255,.14) 0%,rgba(109,74,255,0) 65%);pointer-events:none}
+.hero .wrap{position:relative}
+.hero h1{font-size:clamp(40px,6.4vw,68px);line-height:1.22;font-weight:800;letter-spacing:-.015em;max-width:19ch}
+.hero h1 .g{color:var(--violet)}
+.hero p{max-width:700px;font-size:19.5px;line-height:1.95;color:#3C4059;margin-top:30px;font-weight:400}
+.cta{margin-top:42px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-block;background:var(--navy);color:#fff;font-weight:700;border-radius:999px;
+  padding:15px 34px;text-decoration:none;border:1px solid var(--navy);cursor:pointer;font-size:16px;
+  font-family:inherit;transition:all .3s cubic-bezier(.4,0,.2,1)}
+.btn:hover{background:var(--violet);border-color:var(--violet);transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--navy);border-color:#C9C9D6}
+.btn.ghost:hover{border-color:var(--navy);background:#fff;color:var(--navy)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:84px;border-top:2px solid var(--navy)}
+.stat{padding:26px 22px 4px;border-inline-start:1px solid var(--line)}
+.stat:first-child{border-inline-start:none;padding-inline-start:0}
+.stat b{font-size:clamp(26px,3.4vw,38px);display:block;line-height:1.25;font-weight:800;color:var(--navy);letter-spacing:-.01em}
+.stat small{color:var(--mut);font-size:13.5px;line-height:1.7;display:block;margin-top:6px}
+@media(max-width:820px){.stats{grid-template-columns:1fr 1fr}.stat{border-inline-start:none;padding-inline-start:0;border-top:1px solid var(--line)}
+  .stat:nth-child(-n+2){border-top:none}.hero{padding:76px 0 60px}}
+
+/* sections */
+section{padding:104px 0 0}
+.kicker{color:var(--violet);font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;
+  display:flex;align-items:center;gap:12px}
+.kicker::after{content:"";flex:0 0 44px;height:1px;background:var(--line)}
+h2{font-size:clamp(30px,4.6vw,46px);color:var(--navy);line-height:1.35;font-weight:800;letter-spacing:-.01em;margin:16px 0 18px;max-width:22ch}
+.lead{color:#454963;max-width:780px;font-size:18px;line-height:1.95}
+.card{background:var(--panel);border:none;border-radius:26px;padding:34px;margin-top:30px}
+@media(max-width:640px){.card{padding:24px 20px;border-radius:20px}section{padding:72px 0 0}}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+@media(max-width:880px){.grid2{grid-template-columns:1fr}}
+.chip{display:inline-block;border:1px solid var(--line);color:var(--navy);background:#fff;border-radius:999px;
+  padding:6px 16px;font-size:13.5px;font-weight:600;margin:3px 2px}
+
+/* tools */
+textarea{width:100%;min-height:150px;border:1px solid var(--line);border-radius:18px;padding:18px;
+  font:inherit;font-size:16.5px;line-height:1.9;resize:vertical;background:#fff;color:var(--ink);transition:border-color .25s}
+textarea:focus{outline:none;border-color:var(--violet)}
+.exbtns{display:flex;gap:9px;flex-wrap:wrap;margin:4px 0 18px}
+.exbtn{border:1px solid var(--line);background:#fff;color:#3C4059;border-radius:999px;padding:8px 18px;
+  cursor:pointer;font:inherit;font-size:14px;font-weight:600;transition:all .25s}
+.exbtn:hover{border-color:var(--navy);color:var(--navy)}
+.exbtn.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.scorewrap{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+.ring{width:142px;height:142px;flex:none}
+.ring circle{fill:none;stroke-width:9}
+.ring .bgc{stroke:#E7E4F8}
+.ring .fgc{stroke:var(--violet);stroke-linecap:round;transform:rotate(-90deg);transform-origin:center;
+  transition:stroke-dashoffset .9s cubic-bezier(.4,0,.2,1),stroke .4s}
+.ring text{font-size:34px;font-weight:800;fill:var(--navy)}
+.ring .sub{font-size:11px;fill:var(--mut);font-weight:500}
+.check{display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-bottom:1px solid var(--line)}
+.check:last-child{border-bottom:none;padding-bottom:2px}
+.dot{width:24px;height:24px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;
+  font-size:13px;font-weight:800;margin-top:5px}
+.dot.ok{background:var(--violet)}.dot.mid{background:var(--warn)}.dot.no{background:var(--bad)}
+.check b{display:block;line-height:1.6;color:var(--navy)}
+.check small{color:var(--mut);line-height:1.75}
+.fix{margin-top:9px;border:1px solid var(--violet);color:var(--violet);background:#fff;border-radius:999px;
+  padding:5px 18px;cursor:pointer;font:inherit;font-size:13.5px;font-weight:700;transition:all .25s}
+.fix:hover{background:var(--violet);color:#fff}
+.msg{border:1px solid var(--line);border-radius:18px;padding:17px 20px;cursor:pointer;background:#fff;
+  text-align:start;width:100%;font:inherit;font-size:16px;line-height:1.85;margin-bottom:12px;color:var(--ink);
+  transition:all .25s}
+.msg:hover{border-color:#B9B9CC}
+.msg.on{border-color:var(--violet);background:var(--violet-soft)}
+.msg small{display:block;color:var(--mut);font-size:12.5px;margin-top:5px;font-weight:600}
+.result{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px;margin-top:20px}
+.res{background:#fff;border-radius:18px;padding:20px}
+.res small{color:var(--mut);display:block;font-size:12.5px;font-weight:600;margin-bottom:6px}
+.res b{color:var(--navy);font-size:19px;font-weight:800;line-height:1.5}
+.pri-high{color:var(--bad)!important}.pri-med{color:var(--warn)!important}
+.barrow{display:grid;grid-template-columns:190px 1fr 64px;gap:16px;align-items:center;padding:11px 0;
+  border-bottom:1px solid var(--line);font-size:15.5px}
+.barrow:last-child{border-bottom:none}
+.barrow b{color:var(--navy);font-size:17px}
+@media(max-width:640px){.barrow{grid-template-columns:112px 1fr 52px;gap:10px;font-size:14px}}
+.track{background:#E9E7F5;border-radius:999px;height:10px;overflow:hidden}
+.fill{height:100%;background:linear-gradient(90deg,var(--navy),var(--violet));border-radius:999px;
+  transition:width 1s cubic-bezier(.4,0,.2,1)}
+.demobadge{background:var(--navy);color:#fff;border-radius:999px;padding:3px 14px;font-size:12px;
+  font-weight:800;letter-spacing:.12em;vertical-align:2px}
+
+/* plan */
+.timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:44px;border-top:2px solid var(--navy)}
+.phase{padding:30px 26px 6px;border-inline-start:1px solid var(--line)}
+.phase:first-child{border-inline-start:none;padding-inline-start:0}
+.phase .when{color:var(--violet);font-weight:700;font-size:13px;letter-spacing:.06em}
+.phase h3{color:var(--navy);margin:10px 0 14px;font-size:21px;font-weight:800}
+.phase li{margin-inline-start:18px;color:#454963;font-size:15.5px;line-height:1.9;margin-bottom:8px}
+@media(max-width:880px){.timeline{grid-template-columns:1fr}.phase{border-inline-start:none;padding-inline-start:0;
+  border-top:1px solid var(--line)}.phase:first-child{border-top:none}}
+table{width:100%;border-collapse:collapse;margin-top:20px;font-size:15.5px}
+td,th{padding:15px 14px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top;line-height:1.85}
+th{color:var(--mut);font-size:13px;letter-spacing:.08em;font-weight:700}
+tr:last-child td{border-bottom:none}
+.note{background:var(--violet-soft);border:none;border-radius:26px;padding:32px 34px;margin-top:30px;
+  font-size:16.5px;line-height:1.95;color:#2A2E4A}
+.note b{color:var(--navy)}
+
+/* fit */
+.fit{background:#fff;border:1px solid var(--line)}
+.fit p{color:#454963;font-size:16.5px;line-height:1.95}
+.rank{font-size:12.5px;font-weight:800;color:#fff;background:var(--violet);border-radius:999px;
+  padding:5px 16px;display:inline-block;letter-spacing:.05em}
+.rank.two{background:var(--navy)}
+
+/* footer — the one deep-navy moment */
+footer{margin-top:120px;background:var(--navy);color:#B9BCD4;padding:72px 0 60px;font-size:15px;line-height:2}
+footer b{color:#fff;font-size:20px}
+
+/* calm reveal */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.4,0,.2,1),transform .9s cubic-bezier(.4,0,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+/* hero product console */
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:60px;align-items:start}
+@media(max-width:980px){.hero-grid{grid-template-columns:1fr;gap:44px}}
+.console-wrap{perspective:1200px}
+.console{background:#fff;border:1px solid var(--line);border-radius:28px;padding:28px;
+  box-shadow:0 40px 80px -32px rgba(10,18,48,.22),0 12px 28px -12px rgba(109,74,255,.16);
+  transform-style:preserve-3d;transition:transform .35s cubic-bezier(.4,0,.2,1);position:relative;overflow:hidden}
+.console::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#E3E0F5 1.2px,transparent 1.2px);
+  background-size:22px 22px;opacity:.55;pointer-events:none}
+.console>*{position:relative}
+.con-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.con-head b{color:var(--navy);font-size:15px;letter-spacing:.02em}
+.con-top{display:flex;gap:24px;align-items:center}
+.con-ring{width:118px;height:118px;flex:none}
+.con-ring circle{fill:none;stroke-width:9}
+.con-ring .bgc{stroke:#E7E4F8}
+.con-ring .fgc{stroke:var(--violet);stroke-linecap:round;transform:rotate(-90deg);transform-origin:center;
+  stroke-dasharray:339.3;stroke-dashoffset:44;animation:ringDraw 1.8s cubic-bezier(.4,0,.2,1) .2s both}
+@keyframes ringDraw{from{stroke-dashoffset:339.3}to{stroke-dashoffset:44}}
+.con-ring text{font-size:34px;font-weight:800;fill:var(--navy)}
+.con-ring .sub{font-size:11px;fill:var(--mut);font-weight:500}
+.con-metric small{color:var(--mut);font-size:12.5px;font-weight:600;display:block}
+.con-metric b{color:var(--navy);font-size:21px;font-weight:800;line-height:1.4}
+.spark{width:100%;height:54px;margin-top:10px}
+.spark polyline{fill:none;stroke:var(--violet);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:600;stroke-dashoffset:0;animation:sparkDraw 2.2s cubic-bezier(.4,0,.2,1) .4s both}
+@keyframes sparkDraw{from{stroke-dashoffset:600}to{stroke-dashoffset:0}}
+.spark .area{fill:rgba(109,74,255,.10);stroke:none}
+.console.live .fgc{stroke-dashoffset:44}
+.console.live .spark polyline{stroke-dashoffset:0}
+.mini{margin-top:18px;display:grid;gap:12px}
+.mini .mrow{display:grid;grid-template-columns:150px 1fr 44px;gap:12px;align-items:center;font-size:13.5px;color:#454963}
+.mini .track{height:8px}
+.mini .fill{width:var(--w);animation:growW 1.5s cubic-bezier(.4,0,.2,1) .4s both}
+@keyframes growW{from{width:0}to{width:var(--w)}}
+.route-cards{margin-top:20px;display:grid;gap:10px}
+.rcard{display:flex;justify-content:space-between;align-items:center;gap:14px;background:var(--panel);
+  border-radius:16px;padding:13px 17px;font-size:14px;transition:all .5s}
+.rcard b{color:var(--navy)}
+.rcard .tag{font-size:12px;font-weight:800;color:var(--violet);white-space:nowrap}
+.rcard.hot{background:var(--violet-soft);box-shadow:inset 0 0 0 1px #D9D2FF}
+/* marquee */
+.marquee{border-block:1px solid var(--line);padding:18px 0;overflow:hidden;white-space:nowrap;background:#fff}
+.marquee .track2{display:inline-block;animation:mq 34s linear infinite}
+.marquee span{color:var(--mut);font-weight:700;font-size:14px;letter-spacing:.1em;margin:0 26px;text-transform:uppercase}
+.marquee span i{color:var(--violet);font-style:normal;margin-inline-end:52px}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+[dir=rtl] .marquee .track2{animation-direction:reverse}
+/* checks stagger */
+@keyframes checkIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.check{animation:checkIn .55s cubic-bezier(.4,0,.2,1) both}
+/* before / after slider */
+.ba{position:relative;margin-top:26px;border-radius:26px;overflow:hidden;border:1px solid var(--line);--pos:50%}
+.ba .layer{padding:34px;min-height:210px}
+.ba .before{background:var(--panel)}
+.ba .after{position:absolute;inset:0;background:#fff;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+[dir=rtl] .ba .after{clip-path:inset(0 0 0 calc(100% - var(--pos)))}
+.ba .lbl{font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--violet);margin-bottom:12px}
+.ba .before .lbl{color:var(--mut)}
+.ba p{font-size:18px;line-height:2;color:var(--ink);max-width:62ch}
+.ba .handle{position:absolute;top:0;bottom:0;inset-inline-start:var(--pos);width:2px;background:var(--violet);pointer-events:none}
+.ba .handle::after{content:"⇔";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  background:var(--violet);color:#fff;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:16px}
+.ba input[type=range]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+/* routing pipeline */
+.pipe{display:flex;align-items:flex-start;margin:22px 0 6px}
+.pipe .step{flex:1;text-align:center;position:relative;font-size:12px;font-weight:700;color:var(--mut);transition:color .4s}
+.pipe .step::before{content:"";display:block;width:13px;height:13px;border-radius:50%;background:#DDD9F2;
+  margin:0 auto 8px;transition:all .45s;position:relative;z-index:1}
+.pipe .step::after{content:"";position:absolute;top:6px;inset-inline-start:-50%;width:100%;height:2px;background:#E7E4F8;transition:background .45s}
+.pipe .step:first-child::after{display:none}
+.pipe .step.on{color:var(--navy)}
+.pipe .step.on::before{background:var(--violet);box-shadow:0 0 0 5px var(--violet-soft)}
+.pipe .step.on::after{background:var(--violet)}
+/* tour caption */
+.tourbar{position:fixed;inset-inline:0;bottom:22px;z-index:80;display:none;justify-content:center;pointer-events:none;padding:0 16px}
+.tourbar.show{display:flex}
+.tourbar .in{pointer-events:auto;background:var(--navy);color:#fff;border-radius:999px;padding:13px 14px 13px 26px;
+  display:flex;gap:16px;align-items:center;font-size:15px;font-weight:600;box-shadow:0 24px 48px -16px rgba(10,18,48,.45);max-width:680px}
+[dir=rtl] .tourbar .in{padding:13px 26px 13px 14px}
+.tourbar button{background:var(--violet);color:#fff;border:none;border-radius:999px;padding:8px 18px;
+  font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;flex:none}
+@media(prefers-reduced-motion:reduce){
+  .marquee .track2{animation:none}.check{animation:none}.con-ring .fgc,.spark polyline,.mini .fill{animation:none}
+  .console,.spark polyline,.con-ring .fgc,.mini .fill{transition:none}
+  .console .fgc{stroke-dashoffset:44}.spark polyline{stroke-dashoffset:0}
+}
+
+/* ===== v3 layer: impact, studio, glossary, batch, architecture ===== */
+#readbar{position:fixed;top:0;inset-inline-start:0;height:3px;width:0;background:linear-gradient(90deg,var(--navy),var(--violet));z-index:90;transition:width .12s linear}
+.nav a.active{color:var(--navy);font-weight:800;box-shadow:inset 0 -2px 0 var(--violet)}
+.btn{will-change:transform}
+.toolgrid{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:26px;align-items:start}
+@media(max-width:880px){.toolgrid{grid-template-columns:1fr}}
+.field{width:100%;border:1px solid var(--line);border-radius:14px;padding:12px 16px;font:inherit;font-size:15.5px;background:#fff;color:var(--ink)}
+.field:focus{outline:none;border-color:var(--violet)}
+.glossrow{display:grid;grid-template-columns:1fr auto 1fr auto;gap:10px;align-items:center;margin-top:14px}
+@media(max-width:640px){.glossrow{grid-template-columns:1fr 1fr}.glossrow .eq{display:none}}
+.gchip{display:inline-flex;gap:8px;align-items:center;background:var(--violet-soft);color:var(--navy);border-radius:999px;padding:6px 8px 6px 16px;font-size:13.5px;font-weight:600;margin:4px 3px}
+[dir=rtl] .gchip{padding:6px 16px 6px 8px}
+.gchip button{border:none;background:#fff;color:var(--violet);width:20px;height:20px;border-radius:50%;cursor:pointer;font-weight:800;line-height:1}
+.studio-out{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;min-height:130px;font-size:17px;line-height:2;margin-top:16px}
+.studio-out mark{background:var(--violet-soft);color:var(--navy);border-radius:6px;padding:0 5px;font-weight:700}
+.caret{display:inline-block;width:2px;height:1em;background:var(--violet);vertical-align:-2px;animation:blink .8s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.scorepair{display:flex;gap:12px;align-items:center;margin-top:16px;flex-wrap:wrap}
+.scorepair .sp{background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 20px;text-align:center}
+.scorepair .sp b{font-size:26px;color:var(--navy);display:block;line-height:1.2}
+.scorepair .sp small{color:var(--mut);font-weight:600;font-size:12px}
+.scorepair .arrow{color:var(--violet);font-size:22px;font-weight:800}
+.meter{margin-top:14px}
+.meter .mlab{display:flex;justify-content:space-between;font-size:13.5px;font-weight:700;color:var(--navy);margin-bottom:6px}
+.meter .mlab span:last-child{color:var(--violet)}
+.meter .track{height:9px}
+.meter .fill{transition:width .9s cubic-bezier(.4,0,.2,1)}
+.tonebadge{display:inline-block;margin-top:14px;background:var(--navy);color:#fff;border-radius:999px;padding:5px 16px;font-size:13px;font-weight:700}
+.sliders{display:grid;gap:26px;margin-top:8px}
+.slider label{display:flex;justify-content:space-between;font-weight:700;color:var(--navy);font-size:15.5px;margin-bottom:10px}
+.slider label output{color:var(--violet);font-size:18px;font-weight:800}
+input[type=range].big{width:100%;-webkit-appearance:none;appearance:none;height:8px;border-radius:999px;background:linear-gradient(90deg,var(--violet) var(--fill,50%),#E9E7F5 var(--fill,50%));cursor:pointer}
+input[type=range].big::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid var(--violet);box-shadow:0 6px 16px -4px rgba(109,74,255,.5);cursor:grab}
+input[type=range].big::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid var(--violet);cursor:grab}
+.impactnums{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:6px}
+@media(max-width:640px){.impactnums{grid-template-columns:1fr}}
+.impactnums .res b{font-size:34px;letter-spacing:-.01em}
+.batchwrap{overflow-x:auto;margin-top:8px}
+.batchwrap table{min-width:640px}
+.sbar{display:flex;align-items:center;gap:10px;min-width:150px}
+.sbar .track{flex:1;height:8px}
+.sbar b{color:var(--navy)}
+.pill{display:inline-block;border-radius:999px;padding:2px 12px;font-size:12.5px;font-weight:700;background:var(--panel);color:var(--navy)}
+.pill.low{background:#FBEAE8;color:var(--bad)}.pill.mid{background:#FBF3DF;color:var(--warn)}.pill.high{background:var(--violet-soft);color:var(--violet)}
+.arch{display:flex;align-items:stretch;gap:0;margin-top:34px}
+.anode{flex:1;background:var(--panel);border-radius:22px;padding:26px 20px;text-align:center;position:relative}
+.anode .ic{font-size:26px;display:block;margin-bottom:10px}
+.anode b{color:var(--navy);display:block;font-size:16.5px;line-height:1.5}
+.anode small{color:var(--mut);font-size:13px;line-height:1.7;display:block;margin-top:6px}
+.alink{flex:0 0 64px;position:relative;align-self:center;height:2px;background:linear-gradient(90deg,#D9D2FF,var(--violet),#D9D2FF)}
+.alink::after{content:"";position:absolute;top:50%;left:0;width:11px;height:11px;border-radius:50%;background:var(--violet);transform:translate(-50%,-50%);box-shadow:0 0 0 5px var(--violet-soft);animation:pulse 2.6s cubic-bezier(.4,0,.2,1) infinite}
+.alink.d2::after{animation-delay:.85s}.alink.d3::after{animation-delay:1.7s}
+@keyframes pulse{0%{left:0;opacity:0}18%{opacity:1}82%{opacity:1}100%{left:100%;opacity:0}}
+[dir=rtl] .alink::after{animation-name:pulseR}
+@keyframes pulseR{0%{left:100%;opacity:0}18%{opacity:1}82%{opacity:1}100%{left:0;opacity:0}}
+@media(max-width:820px){.arch{flex-direction:column}.alink{flex:0 0 44px;width:2px;height:44px;margin:0 auto;background:linear-gradient(180deg,#D9D2FF,var(--violet),#D9D2FF)}
+.alink::after{left:50%!important;animation-name:pulseV}
+@keyframes pulseV{0%{top:0;opacity:0}18%{opacity:1}82%{opacity:1}100%{top:100%;opacity:0}}}
+.toast{position:fixed;bottom:26px;inset-inline-start:50%;transform:translate(-50%,80px);background:var(--navy);color:#fff;border-radius:999px;padding:12px 26px;font-weight:700;font-size:14.5px;z-index:95;transition:transform .45s cubic-bezier(.4,0,.2,1);box-shadow:0 24px 48px -16px rgba(10,18,48,.45)}
+.toast.show{transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){.alink::after{animation:none;left:50%}.caret{animation:none}}
+
+/* ===== v4: Built for AZEM, platforms, dark impact, gallery ===== */
+.hero{padding:112px 0 92px}
+.hero h1{font-size:clamp(46px,7vw,82px);line-height:1.12;letter-spacing:-.025em}
+.hero p{font-size:20.5px}
+.stat b{font-size:clamp(30px,4vw,46px)}
+.storyline{display:flex;gap:10px;flex-wrap:wrap;margin-top:34px}
+.storyline span{font-size:12.5px;font-weight:800;letter-spacing:.08em;color:var(--mut);text-transform:uppercase}
+.storyline b{color:var(--violet)}
+.platgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:38px}
+@media(max-width:880px){.platgrid{grid-template-columns:1fr}}
+.plat{border:1px solid var(--line);border-radius:26px;padding:30px;background:#fff;transition:transform .4s cubic-bezier(.4,0,.2,1),box-shadow .4s,border-color .4s;position:relative;overflow:hidden}
+.plat::before{content:"";position:absolute;inset-inline:0;top:0;height:4px;background:linear-gradient(90deg,var(--navy),var(--violet));transform:scaleX(0);transform-origin:left;transition:transform .55s cubic-bezier(.4,0,.2,1)}
+[dir=rtl] .plat::before{transform-origin:right}
+.plat:hover{transform:translateY(-6px);border-color:#D9D2FF;box-shadow:0 32px 56px -28px rgba(10,18,48,.28)}
+.plat:hover::before{transform:scaleX(1)}
+.plat .pname{font-size:26px;font-weight:800;color:var(--navy);letter-spacing:-.01em}
+.plat .pname small{color:var(--violet);font-size:15px;font-weight:700;margin-inline-start:8px}
+.plat p{color:#454963;font-size:15.5px;line-height:1.9;margin-top:12px}
+.plat .use{margin-top:18px;background:var(--violet-soft);border-radius:16px;padding:14px 16px;font-size:14.5px;line-height:1.8;color:#2A2E4A}
+.plat .use b{color:var(--navy)}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:38px}
+@media(max-width:880px){.gallery{grid-template-columns:1fr}}
+.shot{border:1px solid var(--line);border-radius:26px;padding:22px;background:linear-gradient(180deg,#fff,#F8F7FF);transition:transform .45s cubic-bezier(.4,0,.2,1),box-shadow .45s}
+.shot:hover{transform:translateY(-6px) rotate(-.4deg);box-shadow:0 36px 60px -30px rgba(10,18,48,.3)}
+.shot .bar{display:flex;gap:6px;margin-bottom:18px}
+.shot .bar i{width:10px;height:10px;border-radius:50%;background:#DDD9F2}
+.shot .bar i:first-child{background:var(--violet)}
+.shot h3{color:var(--navy);font-size:18px;margin:16px 0 6px}
+.shot p{color:var(--mut);font-size:14.5px;line-height:1.8}
+.mockscore{display:flex;align-items:center;gap:16px}
+.mockscore .big{font-size:52px;font-weight:800;color:var(--navy);line-height:1}
+.mockline{height:10px;border-radius:999px;background:#E9E7F5;margin-top:12px;overflow:hidden}
+.mockline i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--navy),var(--violet))}
+.mockrow{display:flex;justify-content:space-between;gap:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 14px;margin-top:10px;font-size:13.5px}
+.mockrow b{color:var(--navy)} .mockrow span{color:var(--violet);font-weight:800}
+#impact{background:radial-gradient(900px 480px at 85% -10%,rgba(109,74,255,.38),transparent 60%),linear-gradient(160deg,#0D173F,var(--navy) 55%,#070D28);margin-top:110px;padding:104px 0 104px;color:#D7D9EA}
+#impact h2{color:#fff} #impact .lead{color:#B9BCD4} #impact .kicker{color:#B9A8FF}
+#impact .anode{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(8px)}
+#impact .anode b{color:#fff} #impact .anode small{color:#B9BCD4}
+#impact .note{background:rgba(255,255,255,.07);color:#E4E6F2;border:1px solid rgba(255,255,255,.12)}
+#impact .note b{color:#fff}
+.reqwrap{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;margin-top:38px;align-items:start}
+@media(max-width:880px){.reqwrap{grid-template-columns:1fr}}
+.reqlist{display:grid;gap:10px}
+.reqbtn{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;text-align:start;background:#fff;border:1px solid var(--line);border-radius:18px;padding:17px 20px;font:inherit;cursor:pointer;transition:all .3s}
+.reqbtn b{color:var(--navy);font-size:16px;line-height:1.5}
+.reqbtn small{color:var(--mut);display:block;font-size:13px;margin-top:2px}
+.reqbtn:hover{border-color:#B9A8FF;transform:translateX(4px)}
+[dir=rtl] .reqbtn:hover{transform:translateX(-4px)}
+.reqbtn.on{background:var(--navy);border-color:var(--navy)}
+.reqbtn.on b{color:#fff}.reqbtn.on small{color:#B9BCD4}
+.evtag{flex:none;font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--violet);background:var(--violet-soft);border-radius:999px;padding:5px 12px}
+.reqbtn.on .evtag{background:var(--violet);color:#fff}
+.reqpanel{position:sticky;top:96px;background:linear-gradient(165deg,#fff,#F4F2FF);border:1px solid #E1DBFF;border-radius:28px;padding:34px;box-shadow:0 36px 64px -36px rgba(10,18,48,.32)}
+@media(max-width:880px){.reqpanel{position:static}}
+.reqpanel .rnum{font-size:64px;font-weight:800;color:var(--violet);line-height:1;letter-spacing:-.03em}
+.reqpanel h3{color:var(--navy);font-size:24px;margin:14px 0 10px;line-height:1.4}
+.reqpanel p{color:#454963;font-size:16px;line-height:1.95}
+.reqpanel .jump{margin-top:22px}
+@keyframes evFlash{0%{box-shadow:0 0 0 0 rgba(109,74,255,.0)}25%{box-shadow:0 0 0 5px rgba(109,74,255,.45)}100%{box-shadow:0 0 0 0 rgba(109,74,255,0)}}
+.evflash{animation:evFlash 1.6s ease 2;border-radius:26px}
+@media(prefers-reduced-motion:reduce){.plat,.shot,.reqbtn{transition:none}.evflash{animation:none;outline:3px solid var(--violet)}}
+
+/* ===== v6: cleaner hero, live proof, evaluator ===== */
+.hero{padding:88px 0 84px}
+.hero::after{content:"";position:absolute;inset-inline-start:-260px;bottom:-340px;width:620px;height:620px;border-radius:50%;
+  background:radial-gradient(circle,rgba(10,18,48,.07) 0%,rgba(10,18,48,0) 65%);pointer-events:none}
+.hero-grid{align-items:start;gap:72px}.console-wrap{margin-top:14px}
+.hero h1{font-size:clamp(46px,6.2vw,76px);line-height:1.14;letter-spacing:-.025em;max-width:15ch}
+.hero p{font-size:20px;max-width:640px}
+.btn.eval{background:var(--violet);border-color:var(--violet);box-shadow:0 18px 36px -16px rgba(109,74,255,.55)}
+.btn.eval:hover{background:var(--navy);border-color:var(--navy)}
+.btn:focus-visible,.langbtn:focus-visible,.reqbtn:focus-visible,.exbtn:focus-visible,.msg:focus-visible,a:focus-visible{outline:3px solid rgba(109,74,255,.45);outline-offset:3px}
+.console{border-radius:32px;padding:32px;background:linear-gradient(165deg,#fff 55%,#F4F2FF);
+  box-shadow:0 56px 96px -40px rgba(10,18,48,.30),0 16px 36px -14px rgba(109,74,255,.22),inset 0 1px 0 #fff}
+.console-wrap{will-change:transform}
+.proofstrip{background:linear-gradient(120deg,#0D173F,var(--navy) 55%,#131B4D);color:#fff}
+.proofgrid{display:grid;grid-template-columns:repeat(5,1fr)}
+.proof{padding:30px 22px 28px;border-inline-start:1px solid rgba(255,255,255,.13)}
+.proof:first-child{border-inline-start:none;padding-inline-start:0}
+.proof b{display:block;font-size:clamp(26px,3vw,38px);font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.proof b i{font-style:normal;color:#A78BFA;margin:0 4px;font-size:.72em}
+.proof small{display:block;color:#B9BCD4;font-size:13px;line-height:1.65;margin-top:8px}
+@media(max-width:980px){.proofgrid{grid-template-columns:repeat(2,1fr)}.proof{border-inline-start:none;padding-inline-start:0;border-top:1px solid rgba(255,255,255,.13)}.proof:nth-child(-n+2){border-top:none}.proof:last-child{grid-column:1/-1}}
+section{padding:118px 0 0}
+.kicker::before{content:"";width:34px;height:2px;background:var(--violet);border-radius:2px}
+.plat{transition:transform .4s cubic-bezier(.4,0,.2,1),box-shadow .4s}
+.plat:hover{transform:translateY(-6px);box-shadow:0 34px 56px -32px rgba(10,18,48,.30)}
+.card{transition:box-shadow .4s}
+.evalflash{animation:evFlash 1.5s ease 2;border-radius:26px}
+.evalchip{display:inline-block;background:var(--violet);color:#fff;border-radius:999px;padding:2px 12px;font-size:12.5px;font-weight:800;margin-inline-end:10px;vertical-align:2px}
+@media(max-width:640px){.hero{padding:72px 0 64px}.hero h1{font-size:clamp(40px,11vw,54px)}section{padding:80px 0 0}.console{padding:24px}}
+@media(prefers-reduced-motion:reduce){.plat,.card,.btn.eval{transition:none}.evalflash{animation:none;outline:3px solid var(--violet)}}
+</style>
+</head>
+<body>
+<div id="readbar"></div>
+<header><div class="wrap nav">
+<div class="logo">MIRSAD</div>
+<a href="#analyzer" data-ar="محلّل الوضوح" data-en="Clarity Analyzer">Clarity Analyzer</a>
+<a href="#classifier" data-ar="مصنّف الملاحظات" data-en="Feedback Classifier">Feedback Classifier</a>
+<a href="#dashboard" data-ar="لوحة المؤشرات" data-en="Dashboard">Dashboard</a>
+<a href="#impact" data-ar="الأثر والبنية" data-en="Impact">Impact</a>
+<a href="#azem" data-ar="مبني لعازِم" data-en="Built for AZEM">Built for AZEM</a>
+<a href="#plan" data-ar="خطتي في عازِم" data-en="My AZEM Plan">My AZEM Plan</a>
+<a href="#fit" data-ar="الملاءمة" data-en="Role Fit">Role Fit</a>
+<div class="spacer"></div>
+<button class="langbtn" id="langBtn" onclick="toggleLang()">العربية</button>
+</div></header>
+
+<div class="hero"><div class="wrap"><div class="hero-grid"><div>
+<h1 data-ar="ذكاء عربي لخدمات رقمية &lt;span class='g'&gt;يفهمها المستفيد&lt;/span&gt; من أول مرة" data-en="Arabic intelligence for digital services, &lt;span class='g'&gt;understood the first time&lt;/span&gt;">Arabic intelligence for digital services, <span class='g'>understood the first time</span></h1>
+<p data-ar="أنا شهد المطيري. بنيت «مِرساد» لأُريكم كيف أحوّل تخصصي — لغويات تطبيقية بمعالجة لغة طبيعية، واتصال دولي، وبيانات وإدارة مشاريع — إلى منتج يخدم منصات عزم الحكومية والمالية: محتوى خدمة أوضح، وملاحظات مستفيدين مصنّفة وموجّهة، ومؤشرات تُتابع حتى الإغلاق." data-en="I am Shahad Almutairi. I built MIRSAD to show how I turn my background — Applied Linguistics with NLP, international communication, data and project management — into a product for Saudi Azm's government and finance platforms: clearer service content, classified and routed beneficiary feedback, and indicators tracked to closure.">I am Shahad Almutairi. I built MIRSAD to show how I turn my background — Applied Linguistics with NLP, international communication, data and project management — into a product for Saudi Azm's government and finance platforms: clearer service content, classified and routed beneficiary feedback, and indicators tracked to closure.</p>
+<div class="cta">
+<a class="btn" href="#analyzer" data-ar="جرّب المحلّل الحي" data-en="Try the live analyzer">Try the live analyzer</a>
+<button class="btn ghost" id="tourBtn" onclick="startTour()" data-ar="▶ جولة ديمو موجّهة — 60 ثانية" data-en="▶ Guided demo — 60 seconds">▶ Guided demo — 60 seconds</button>
+<button class="btn eval" id="evalBtn" onclick="startEvaluator()" data-ar="وضع المقيّم — 5 أدلة في 30 ثانية" data-en="Evaluator mode — 5 proofs in 30s">Evaluator mode — 5 proofs in 30s</button>
+<a class="btn ghost" href="#plan" data-ar="ماذا سأبني في 6 أشهر؟" data-en="What I will build in 6 months">What I will build in 6 months</a>
+</div>
+<div class="storyline"><span><b>01</b> The problem</span><span><b>02</b> Live product</span><span><b>03</b> Measurable impact</span><span><b>04</b> AZEM fit</span><span><b>05</b> 6-month plan</span></div>
+</div>
+<div class="console-wrap"><div class="console" id="console" aria-label="MIRSAD console preview">
+<div class="con-head"><b data-ar="وحدة تحكم مِرساد" data-en="MIRSAD Console">MIRSAD Console</b><span class="demobadge">DEMO</span></div>
+<div class="con-top">
+<svg class="con-ring" viewBox="0 0 128 128"><circle class="bgc" cx="64" cy="64" r="54"></circle><circle class="fgc" cx="64" cy="64" r="54"></circle><text x="64" y="66" text-anchor="middle" id="heroScore">87</text><text class="sub" x="64" y="86" text-anchor="middle">/ 100</text></svg>
+<div>
+<div class="con-metric"><small data-ar="وضوح محتوى الخدمة" data-en="Service-content clarity">Service-content clarity</small><b data-ar="واضح — جاهز للنشر" data-en="Clear — ready to publish">Clear — ready to publish</b></div>
+<svg class="spark" viewBox="0 0 260 54" preserveAspectRatio="none"><polygon class="area" points="0,44 40,40 80,42 120,30 160,32 200,18 260,8 260,54 0,54"></polygon><polyline points="0,44 40,40 80,42 120,30 160,32 200,18 260,8"></polyline></svg>
+</div></div>
+<div class="mini">
+<div class="mrow"><span data-ar="وضوح المحتوى" data-en="Content clarity">Content clarity</span><div class="track"><div class="fill" style="--w:78%"></div></div><b>78%</b></div>
+<div class="mrow"><span data-ar="تصنيف آلي" data-en="Auto-classified">Auto-classified</span><div class="track"><div class="fill" style="--w:91%"></div></div><b>91%</b></div>
+<div class="mrow"><span data-ar="إغلاق ضمن المهلة" data-en="Closed within SLA">Closed within SLA</span><div class="track"><div class="fill" style="--w:86%"></div></div><b>86%</b></div>
+</div>
+<div class="route-cards">
+<div class="rcard" id="rc1"><span><b data-ar="دفع واسترداد" data-en="Payment &amp; refund">Payment &amp; refund</b> → <span data-ar="المالية" data-en="Finance">Finance</span></span><span class="tag" data-ar="أولوية عالية" data-en="HIGH">HIGH</span></div>
+<div class="rcard" id="rc2"><span><b data-ar="محتوى غامض" data-en="Unclear content">Unclear content</b> → <span data-ar="فريق المحتوى" data-en="Content team">Content team</span></span><span class="tag" data-ar="متوسطة" data-en="MEDIUM">MEDIUM</span></div>
+</div>
+</div></div>
+</div>
+<div class="stats">
+<div class="stat"><b><span data-count="4.53" data-dec="2">4.53</span>/5</b><small data-ar="معدل ماجستير اللغويات التطبيقية (NLP)" data-en="MA Applied Linguistics (NLP) GPA">MA Applied Linguistics (NLP) GPA</small></div>
+<div class="stat"><b data-ar="أربع شهور" data-en="4 months">4 months</b><small data-ar="PMO وتحليل بيانات — تعداد GASTAT 2023" data-en="PMO &amp; data analysis — GASTAT Census 2023">PMO & data analysis — GASTAT Census 2023</small></div>
+<div class="stat"><b>PMP®</b><small data-ar="وشهادات بيانات وحوكمة وذكاء اصطناعي" data-en="Plus data, governance &amp; AI certifications">Plus data, governance & AI certifications</small></div>
+<div class="stat"><b data-ar="منتج منشور" data-en="Shipped product">Shipped product</b><small data-ar="LinguAlyzer — ويب وiOS وديمو تفاعلي" data-en="LinguAlyzer — web, iOS &amp; live demo">LinguAlyzer — web, iOS & live demo</small></div>
+</div>
+</div></div>
+
+<div class="proofstrip"><div class="wrap proofgrid">
+<div class="proof"><b><span data-count="18">18</span><i>→</i><span data-count="87">87</span></b><small data-ar="درجة وضوح بعد إصلاحين بنقرة" data-en="Clarity score after two one-click fixes">Clarity score after two one-click fixes</small></div>
+<div class="proof"><b><span data-count="5">5</span><i>/5</i></b><small data-ar="خطوات توجيه ملاحظة حتى بدء المهلة" data-en="Routing steps, received to SLA started">Routing steps, received to SLA started</small></div>
+<div class="proof"><b><span data-count="433">433</span><i>h</i></b><small data-ar="ساعة شهريًا — أثر مُنمذج بافتراضات معلنة" data-en="Hours/month modelled impact, explicit assumptions">Hours/month modelled impact, explicit assumptions</small></div>
+<div class="proof"><b>3</b><small data-ar="منصات عزم مربوطة بحالات استخدام: عقود · نافذ · أبين" data-en="Azm platforms mapped: Contracts · Nafith · Abyan">Azm platforms mapped: Contracts · Nafith · Abyan</small></div>
+<div class="proof"><b><span data-count="4.53" data-dec="2">4.53</span><i>/5</i></b><small data-ar="معدل ماجستير NLP — مع PMP ومنتج منشور" data-en="MA NLP GPA — with PMP and a shipped product">MA NLP GPA — with PMP and a shipped product</small></div>
+</div></div>
+
+<div class="marquee" aria-hidden="true"><div class="track2"><span>Arabic NLP<i>·</i></span><span>Content Clarity<i>·</i></span><span>AraBERT<i>·</i></span><span>Dialect-Aware<i>·</i></span><span>Product Management<i>·</i></span><span>Data & AI<i>·</i></span><span>PMP®<i>·</i></span><span>Beneficiary Experience<i>·</i></span><span>Tracked to Closure<i>·</i></span><span>Arabic NLP<i>·</i></span><span>Content Clarity<i>·</i></span><span>AraBERT<i>·</i></span><span>Dialect-Aware<i>·</i></span><span>Product Management<i>·</i></span><span>Data & AI<i>·</i></span><span>PMP®<i>·</i></span><span>Beneficiary Experience<i>·</i></span><span>Tracked to Closure<i>·</i></span></div></div>
+<section id="why"><div class="wrap">
+<div class="kicker" data-ar="لماذا مِرساد؟" data-en="WHY MIRSAD?">WHY MIRSAD?</div>
+<h2 data-ar="المنصة تنجح عندما يفهم المستفيد… ويُسمَع صوته" data-en="A platform succeeds when people understand it — and feel heard">A platform succeeds when people understand it — and feel heard</h2>
+<p class="lead" data-ar="عزم تبني منصات رقمية حكومية ومالية يستخدمها ملايين المستفيدين. كل نص خدمة غامض يتحول إلى مكالمة دعم، وكل ملاحظة مستفيد غير مصنّفة تضيع قبل أن تصل لصاحب القرار. مِرساد يعالج الطرفين بثلاث أدوات حية في هذه الصفحة: وضوح المحتوى قبل النشر، وتصنيف الملاحظات وتوجيهها، ولوحة مؤشرات للمتابعة حتى الإغلاق — وهي نفس دورة العمل التي مارستها في مكتب إدارة مشاريع التعداد: تتبّع، تقرير، متابعة حتى الإغلاق." data-en="Saudi Azm builds government and finance platforms used by millions. Every unclear service text becomes a support call, and every unclassified beneficiary note is lost before it reaches a decision-maker. MIRSAD addresses both ends with three live tools on this page: content clarity before publishing, feedback classification and routing, and an indicator dashboard tracked to closure — the same work cycle I practised in the Census PMO: track, report, follow up to closure.">Saudi Azm builds government and finance platforms used by millions. Every unclear service text becomes a support call, and every unclassified beneficiary note is lost before it reaches a decision-maker. MIRSAD addresses both ends with three live tools on this page: content clarity before publishing, feedback classification and routing, and an indicator dashboard tracked to closure — the same work cycle I practised in the Census PMO: track, report, follow up to closure.</p>
+<div style="margin-top:16px">
+<span class="chip" data-ar="NLP عربي" data-en="Arabic NLP">Arabic NLP</span>
+<span class="chip">LinguAlyzer</span>
+<span class="chip" data-ar="واصل — تصنيف AraBERT" data-en="Wasel — AraBERT classifier">Wasel — AraBERT classifier</span>
+<span class="chip" data-ar="Clarity — نمذجة حمل القرار" data-en="Clarity — decision-load modelling">Clarity — decision-load modelling</span>
+<span class="chip">PMP®</span>
+<span class="chip" data-ar="اتصال دولي وبروتوكول — أكاديمية واس" data-en="International Communication &amp; Protocol — SPA Academy">International Communication & Protocol — SPA Academy</span>
+</div>
+</div></section>
+
+
+<section id="platforms"><div class="wrap">
+<div class="kicker" data-ar="لماذا عزم السعودية؟ ولماذا الآن؟" data-en="WHY SAUDI AZM, WHY NOW">WHY SAUDI AZM, WHY NOW</div>
+<h2 data-ar="مصمم لعالم منصاتكم — لا مشروعًا عامًا" data-en="Designed for your platform world — not a generic project">Designed for your platform world — not a generic project</h2>
+<p class="lead" data-ar="عزم تبني وتشغّل منصات حكومية ومالية حساسة للثقة والامتثال وتجربة المستفيد. مِرساد يضيف طبقة ذكاء عربي فوقها: وضوح قبل النشر، وفهم للهجة والنبرة، وتوجيه قابل للقياس. حالات استخدام مقترحة فقط — لا شراكة ولا عمل عميل أدّعيه." data-en="Saudi Azm builds and operates government and finance platforms where trust, compliance and beneficiary experience decide success. MIRSAD adds an Arabic-intelligence layer on top: clarity before publishing, dialect and tone understanding, and measurable routing. Proposed use cases only — no partnership or client work is claimed.">Saudi Azm builds and operates government and finance platforms where trust, compliance and beneficiary experience decide success. MIRSAD adds an Arabic-intelligence layer on top: clarity before publishing, dialect and tone understanding, and measurable routing. Proposed use cases only — no partnership or client work is claimed.</p>
+<div class="platgrid">
+<div class="plat"><div class="pname">Contracts<small>عقود</small></div>
+<p data-ar="عقود وقوالب وتوقيع رقمي: لغة قانونية عربية دقيقة، لكن المستفيد غير القانوني يحتاج أن يفهم التزامه قبل التوقيع." data-en="Contracts, templates and digital signing: precise Arabic legal language that a non-lawyer must still understand before signing.">Contracts, templates and digital signing: precise Arabic legal language that a non-lawyer must still understand before signing.</p>
+<div class="use"><b data-ar="حالة استخدام مِرساد:" data-en="MIRSAD use case:">MIRSAD use case:</b> <span data-ar="درجة وضوح لبنود القوالب وملخصاتها، ومسرد مصطلحات قانونية معتمد يمنع التبسيط المخلّ بالمعنى." data-en="clarity scoring for template clauses and summaries, with an approved legal glossary so simplification never distorts meaning.">clarity scoring for template clauses and summaries, with an approved legal glossary so simplification never distorts meaning.</span></div></div>
+<div class="plat"><div class="pname">Nafith<small>نافذ</small></div>
+<p data-ar="سندات لأمر إلكترونية وسندات تنفيذية: مبالغ ومواعيد وعواقب يجب أن تصل بلا لبس، وأسئلة المستفيدين حساسة زمنيًا." data-en="Electronic promissory notes and enforcement instruments: amounts, deadlines and consequences that must land without ambiguity, with time-sensitive beneficiary questions.">Electronic promissory notes and enforcement instruments: amounts, deadlines and consequences that must land without ambiguity, with time-sensitive beneficiary questions.</p>
+<div class="use"><b data-ar="حالة استخدام مِرساد:" data-en="MIRSAD use case:">MIRSAD use case:</b> <span data-ar="فحص الأرقام والمواعيد والخطوات قبل النشر، وتصنيف الاستفسارات العاجلة وتوجيهها بمهلة رد." data-en="numbers, deadlines and steps checked before publishing; urgent enquiries classified and routed with an SLA.">numbers, deadlines and steps checked before publishing; urgent enquiries classified and routed with an SLA.</span></div></div>
+<div class="plat"><div class="pname">Abyan<small>أبين</small></div>
+<p data-ar="تأهيل رقمي وامتثال مدعوم بالذكاء الاصطناعي للأفراد والشركات: متطلبات كثيرة، ومستفيدون بلهجات ومستويات مختلفة." data-en="AI-supported digital qualification and compliance for individuals and companies: many requirements, beneficiaries across dialects and literacy levels.">AI-supported digital qualification and compliance for individuals and companies: many requirements, beneficiaries across dialects and literacy levels.</p>
+<div class="use"><b data-ar="حالة استخدام مِرساد:" data-en="MIRSAD use case:">MIRSAD use case:</b> <span data-ar="تبسيط متطلبات التأهيل خطوة بخطوة، وفهم ملاحظات اللهجة والنبرة المحبطة ورفع أولويتها قبل أن تتحول لشكوى." data-en="step-by-step simplification of qualification requirements, and dialect/frustration detection that raises priority before a note becomes a complaint.">step-by-step simplification of qualification requirements, and dialect/frustration detection that raises priority before a note becomes a complaint.</span></div></div>
+</div>
+</div></section>
+
+<section id="analyzer"><div class="wrap">
+<div class="kicker" data-ar="الأداة ١ — حيّة" data-en="TOOL 1 — LIVE">TOOL 1 — LIVE</div>
+<h2 data-ar="محلّل وضوح محتوى الخدمة الحكومية" data-en="Service-content clarity analyzer">Service-content clarity analyzer</h2>
+<p class="lead" data-ar="الصق أي نص خدمة عربي، أو اختر مثالًا، وسيحسب مِرساد درجة وضوح ويفحص طول الجمل والمصطلحات المعقدة والأرقام والمواعيد والخطوات والنبرة — مع إصلاحات قابلة للنقر تطبَّق فورًا على النص. امتداد مباشر لمنهجية LinguAlyzer في جودة التعريب." data-en="Paste any Arabic service text, or pick an example, and MIRSAD scores its clarity and checks sentence length, complex terms, numbers and deadlines, steps, and tone — with clickable fixes applied instantly. A direct extension of the LinguAlyzer localization-quality method.">Paste any Arabic service text, or pick an example, and MIRSAD scores its clarity and checks sentence length, complex terms, numbers and deadlines, steps, and tone — with clickable fixes applied instantly. A direct extension of the LinguAlyzer localization-quality method.</p>
+<div class="grid2">
+<div class="card">
+<div class="exbtns">
+<button class="exbtn on" onclick="loadExample(0,this)" data-ar="مثال: نص معقّد" data-en="Example: complex text">Example: complex text</button>
+<button class="exbtn" onclick="loadExample(1,this)" data-ar="مثال: نص واضح" data-en="Example: clear text">Example: clear text</button>
+<button class="exbtn" onclick="loadExample(2,this)" data-ar="مثال: تنبيه موعد" data-en="Example: deadline notice">Example: deadline notice</button>
+</div>
+<textarea id="svcText" oninput="analyze()" dir="rtl"></textarea>
+<button class="btn" style="background:var(--green);color:#fff;margin-top:14px" onclick="analyze()" data-ar="حلّل الوضوح" data-en="Analyze clarity">Analyze clarity</button>
+</div>
+<div class="card">
+<div class="scorewrap">
+<svg class="ring" viewBox="0 0 128 128"><circle class="bgc" cx="64" cy="64" r="54"></circle><circle class="fgc" id="ringFg" cx="64" cy="64" r="54" stroke-dasharray="339.3" stroke-dashoffset="339.3"></circle><text x="64" y="66" text-anchor="middle" id="scoreNum">–</text><text class="sub" x="64" y="86" text-anchor="middle" id="scoreLbl">/ 100</text></svg>
+<div>
+<b id="verdict" style="font-size:19px;color:var(--green2)"></b>
+<p id="verdictSub" style="color:var(--mut);font-size:15px"></p>
+</div>
+</div>
+<div id="checks" style="margin-top:14px"></div>
+</div>
+</div>
+</div>
+
+<div class="toolgrid">
+<div class="card" style="margin-top:0">
+<b style="color:var(--navy);font-size:18px" data-ar="مدير المصطلحات — علّم مِرساد لغتكم" data-en="Terminology glossary — teach MIRSAD your language">Terminology glossary — teach MIRSAD your language</b>
+<p style="color:var(--mut);font-size:14.5px;margin-top:6px" data-ar="أضف مصطلحًا معقدًا وبديله الواضح، وسيؤثر فورًا في درجة المحلّل وإصلاحاته — جرّب: «اللائحة التنفيذية» = «الشروط»." data-en="Add a complex term and its clear alternative; it instantly affects the analyzer score and its fixes — try: «اللائحة التنفيذية» = «الشروط».">Add a complex term and its clear alternative; it instantly affects the analyzer score and its fixes — try: «اللائحة التنفيذية» = «الشروط».</p>
+<div class="glossrow">
+<input class="field" id="gTerm" dir="rtl" placeholder="المصطلح المعقّد" aria-label="Complex term">
+<span class="eq" style="color:var(--violet);font-weight:800">=</span>
+<input class="field" id="gRepl" dir="rtl" placeholder="البديل الواضح" aria-label="Clear alternative">
+<button class="btn" style="padding:12px 24px" onclick="addGlossary()" data-ar="أضف" data-en="Add">Add</button>
+</div>
+<div id="glossList" style="margin-top:14px"></div>
+</div>
+<div class="card" style="margin-top:0">
+<b style="color:var(--navy);font-size:18px" data-ar="استوديو إعادة الصياغة" data-en="AI rewrite studio">AI rewrite studio</b>
+<p style="color:var(--mut);font-size:14.5px;margin-top:6px" data-ar="يحوّل نص الخدمة الحالي إلى نسخة واضحة بكتابة متدفقة، مع إبراز كل مصطلح استُبدل ودرجة قبل/بعد. قواعد شفافة هنا؛ الإنتاجي نموذج لغوي مضبوط بمسردكم." data-en="Turns the current service text into a clear version with streaming typing, every replaced term highlighted, and a before/after score. Transparent rules here; production is a language model tuned to your glossary.">Turns the current service text into a clear version with streaming typing, every replaced term highlighted, and a before/after score. Transparent rules here; production is a language model tuned to your glossary.</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+<button class="btn" style="padding:12px 26px" onclick="rewriteStudio()" data-ar="✦ أعد الصياغة بوضوح" data-en="✦ Rewrite clearly">✦ Rewrite clearly</button>
+<button class="btn ghost" style="padding:12px 24px" onclick="copyStudio()" data-ar="نسخ النتيجة" data-en="Copy result">Copy result</button>
+<button class="btn ghost" style="padding:12px 24px" onclick="copyReport()" data-ar="نسخ تقرير التحليل" data-en="Copy analysis report">Copy analysis report</button>
+</div>
+<div class="studio-out" id="studioOut" dir="rtl" lang="ar" style="text-align:right"><span style="color:var(--mut)" data-ar="اضغط «أعد الصياغة» وستظهر النسخة الواضحة هنا كلمة كلمة…" data-en="Press “Rewrite clearly” and the clear version streams in here, word by word…">Press “Rewrite clearly” and the clear version streams in here, word by word…</span></div>
+<div class="scorepair" id="studioScores" style="display:none">
+<div class="sp"><small data-ar="قبل" data-en="BEFORE">BEFORE</small><b id="scoreBefore">–</b></div>
+<span class="arrow">→</span>
+<div class="sp"><small data-ar="بعد" data-en="AFTER">AFTER</small><b id="scoreAfter" style="color:var(--violet)">–</b></div>
+<div class="sp"><small data-ar="مصطلحات استُبدلت" data-en="TERMS REPLACED">TERMS REPLACED</small><b id="termsCount">0</b></div>
+</div>
+</div>
+</div>
+<div class="ba" id="baSlider">
+<div class="layer before"><div class="lbl" data-ar="قبل — نص معقّد (درجة 18)" data-en="BEFORE — COMPLEX TEXT (SCORE 18)">BEFORE — COMPLEX TEXT (SCORE 18)</div>
+<p dir="rtl" lang="ar" style="text-align:right">يتعين على المستفيدين الراغبين في الاستفادة من الخدمة استيفاء كافة المتطلبات النظامية المنصوص عليها في اللائحة التنفيذية ذات الصلة، وذلك من خلال تعبئة النموذج الإلكتروني المخصص لهذا الغرض وإرفاق المستندات الثبوتية المطلوبة، علمًا بأنه سيتم دراسة الطلبات المقدمة والبت فيها وفقًا للضوابط والمعايير المعتمدة من الجهة المختصة.</p></div>
+<div class="layer after"><div class="lbl" data-ar="بعد — واضح (درجة 87)" data-en="AFTER — CLEAR (SCORE 87)">AFTER — CLEAR (SCORE 87)</div>
+<p dir="rtl" lang="ar" style="text-align:right">يمكنك التقديم في 3 خطوات: 1. عبّئ النموذج الإلكتروني. 2. أرفق المستندات المطلوبة. 3. سندرس طلبك ونرد عليك خلال 5 أيام عمل. آخر موعد للتقديم: 30 يونيو 2027. الرسوم: 200 ريال.</p></div>
+<div class="handle"></div>
+<input type="range" min="0" max="100" value="50" aria-label="Before and after comparison slider" oninput="document.getElementById('baSlider').style.setProperty('--pos',this.value+'%')">
+</div>
+<p style="color:var(--mut);font-size:13.5px;margin-top:10px" data-ar="اسحب المنزلق لمقارنة النص قبل إصلاحات مِرساد وبعدها." data-en="Drag the slider to compare the text before and after MIRSAD fixes.">Drag the slider to compare the text before and after MIRSAD fixes.</p>
+</div></section>
+
+<section id="classifier"><div class="wrap">
+<div class="kicker" data-ar="الأداة ٢ — حيّة" data-en="TOOL 2 — LIVE">TOOL 2 — LIVE</div>
+<h2 data-ar="مصنّف ملاحظات المستفيدين" data-en="Beneficiary feedback classifier">Beneficiary feedback classifier</h2>
+<p class="lead" data-ar="رسائل مستفيدين بالفصحى واللهجة — كما تصل فعليًا — تُصنَّف فورًا إلى موضوع وأولوية وجهة توجيه ومهلة معالجة. النموذج الأولي هنا قواعدي وشفاف؛ النسخة الإنتاجية التي سأبنيها في عازِم تستخدم نموذج AraBERT كما في مشروعي «واصل» مع مجموعة تقييم باللهجة. الأمثلة توضيحية." data-en="Beneficiary messages in formal Arabic and dialect — as they actually arrive — classified instantly into topic, priority, routing owner, and SLA. This prototype is rule-based and transparent; the production version I would build in AZEM uses an AraBERT model as in my Wasel project, with a dialect-rich evaluation set. Examples are illustrative.">Beneficiary messages in formal Arabic and dialect — as they actually arrive — classified instantly into topic, priority, routing owner, and SLA. This prototype is rule-based and transparent; the production version I would build in AZEM uses an AraBERT model as in my Wasel project, with a dialect-rich evaluation set. Examples are illustrative.</p>
+<div class="grid2">
+<div class="card" id="msgList"></div>
+<div class="card">
+<b data-ar="نتيجة التصنيف" data-en="Classification result" style="color:var(--green2);font-size:18px">Classification result</b>
+<div class="result">
+<div class="res"><small data-ar="الموضوع" data-en="Topic">Topic</small><b id="rTopic">–</b></div>
+<div class="res"><small data-ar="الأولوية" data-en="Priority">Priority</small><b id="rPri">–</b></div>
+<div class="res"><small data-ar="التوجيه إلى" data-en="Routed to">Routed to</small><b id="rRoute">–</b></div>
+<div class="res"><small data-ar="مهلة المعالجة" data-en="SLA">SLA</small><b id="rSla">–</b></div>
+</div>
+
+<div class="pipe" id="pipe">
+<div class="step" data-ar="استقبال" data-en="Received">Received</div>
+<div class="step" data-ar="تصنيف" data-en="Classified">Classified</div>
+<div class="step" data-ar="أولوية" data-en="Priority">Priority</div>
+<div class="step" data-ar="توجيه" data-en="Routed">Routed</div>
+<div class="step" data-ar="مهلة SLA" data-en="SLA started">SLA started</div>
+</div>
+
+<div style="margin-top:22px;border-top:1px solid var(--line);padding-top:18px">
+<b style="color:var(--navy);font-size:16px" data-ar="كاشف اللهجة والنبرة" data-en="Dialect &amp; tone detector">Dialect &amp; tone detector</b>
+<div class="meter"><div class="mlab"><span data-ar="لهجة سعودية" data-en="Saudi dialect">Saudi dialect</span><span id="dialectPct">0%</span></div><div class="track"><div class="fill" id="dialectBar" style="width:0%"></div></div></div>
+<div class="meter"><div class="mlab"><span data-ar="فصحى" data-en="Formal Arabic">Formal Arabic</span><span id="formalPct">0%</span></div><div class="track"><div class="fill" id="formalBar" style="width:0%"></div></div></div>
+<div class="meter"><div class="mlab"><span data-ar="حدة النبرة" data-en="Tone intensity">Tone intensity</span><span id="tonePct">0%</span></div><div class="track"><div class="fill" id="toneBar" style="width:0%"></div></div></div>
+<span class="tonebadge" id="toneBadge">—</span>
+</div>
+<p id="rWhy" style="color:var(--mut);margin-top:16px;font-size:15px"></p>
+</div>
+</div>
+</div></section>
+
+<section id="dashboard"><div class="wrap">
+<div class="kicker" data-ar="الأداة ٣ — لوحة مؤشرات" data-en="TOOL 3 — DASHBOARD">TOOL 3 — DASHBOARD</div>
+<h2 data-ar="من الملاحظة إلى الإغلاق: مؤشرات تُتابع" data-en="From feedback to closure, every indicator tracked">From feedback to closure, every indicator tracked</h2>
+<p class="lead"><span class="demobadge">DEMO</span> <span data-ar="بيانات تجريبية توضيحية بالكامل — ليست بيانات عزم ولا أي جهة. الفكرة: نفس انضباط لوحات التقدم والمخاطر التي بنيتها في تعداد GASTAT، مطبقًا على وضوح المحتوى وملاحظات المستفيدين. جرّب الفلاتر." data-en="Fully illustrative demo data — not Saudi Azm or any entity's data. The idea: the same progress-and-risk dashboard discipline I built for the GASTAT Census, applied to content clarity and beneficiary feedback. Try the filters.">Fully illustrative demo data — not Saudi Azm or any entity's data. The idea: the same progress-and-risk dashboard discipline I built for the GASTAT Census, applied to content clarity and beneficiary feedback. Try the filters.</span></p>
+<div class="card">
+<div class="exbtns" id="dashFilters">
+<button class="exbtn on" onclick="setDash('all',this)" data-ar="كل المنصات" data-en="All platforms">All platforms</button>
+<button class="exbtn" onclick="setDash('contracts',this)" data-ar="منصة عقود" data-en="Contracts platform">Contracts platform</button>
+<button class="exbtn" onclick="setDash('finance',this)" data-ar="منصات مالية" data-en="Finance platforms">Finance platforms</button>
+<button class="exbtn" id="sortBtn" onclick="toggleSort()" data-ar="فرز: الأعلى أولًا" data-en="Sort: highest first">Sort: highest first</button>
+<button class="exbtn" onclick="setDash('gov',this)" data-ar="خدمات حكومية" data-en="Government services">Government services</button>
+</div>
+<div class="result" style="margin:6px 0 18px">
+<div class="res"><small data-ar="متوسط وضوح المحتوى" data-en="Avg. content clarity">Avg. content clarity</small><b id="kClarity">–</b></div>
+<div class="res"><small data-ar="ملاحظات مصنّفة آليًا" data-en="Auto-classified feedback">Auto-classified feedback</small><b id="kClass">–</b></div>
+<div class="res"><small data-ar="إغلاق ضمن المهلة" data-en="Closed within SLA">Closed within SLA</small><b id="kSla">–</b></div>
+<div class="res"><small data-ar="انخفاض مكالمات «كيف؟»" data-en="Drop in 'how-to' calls">Drop in 'how-to' calls</small><b id="kCalls">–</b></div>
+</div>
+<div class="bars" id="bars"></div>
+<p style="color:var(--mut);font-size:13.5px;margin-top:12px" data-ar="كل الأرقام في هذه اللوحة DEMO توضيحية لعرض شكل المنتج، وليست نتائج حقيقية." data-en="All figures on this dashboard are illustrative DEMO numbers showing the product shape, not real results.">All figures on this dashboard are illustrative DEMO numbers showing the product shape, not real results.</p>
+</div>
+
+<div class="card">
+<b style="color:var(--navy);font-size:18px" data-ar="تدقيق جماعي لصفحات الخدمات" data-en="Batch audit — service pages">Batch audit — service pages</b>
+<span class="demobadge" style="margin-inline-start:8px">DEMO</span>
+<p style="color:var(--mut);font-size:14.5px;margin-top:6px" data-ar="ثماني صفحات خدمة تجريبية بدرجات وضوحها وأهم مشكلة ومالك الإصلاح. صفِّ حسب الدرجة أو المنصة، ورتّب بالنقر على رأس الدرجة." data-en="Eight demo service pages with clarity scores, top issue, and fix owner. Filter by score or platform, and sort by clicking the score header.">Eight demo service pages with clarity scores, top issue, and fix owner. Filter by score or platform, and sort by clicking the score header.</p>
+<div class="exbtns" style="margin-top:16px" id="batchFilters">
+<button class="exbtn on" onclick="setBatch('all',this)" data-ar="الكل" data-en="All">All</button>
+<button class="exbtn" onclick="setBatch('low',this)" data-ar="أقل من 60 — عاجل" data-en="Under 60 — urgent">Under 60 — urgent</button>
+<button class="exbtn" onclick="setBatch('mid',this)" data-ar="60–79" data-en="60–79">60–79</button>
+<button class="exbtn" onclick="setBatch('high',this)" data-ar="80+" data-en="80+">80+</button>
+<select class="field" id="batchPlatform" style="width:auto;padding:8px 16px;border-radius:999px" onchange="renderBatch()" aria-label="Platform filter">
+<option value="all">All platforms</option><option value="Contracts">Contracts</option><option value="Finance">Finance</option><option value="Government">Government</option>
+</select>
+</div>
+<div class="batchwrap"><table>
+<thead><tr><th data-ar="صفحة الخدمة" data-en="Service page">Service page</th><th data-ar="المنصة" data-en="Platform">Platform</th>
+<th style="cursor:pointer" onclick="toggleBatchSort()" data-ar="الدرجة ⇅" data-en="Score ⇅">Score ⇅</th>
+<th data-ar="أهم مشكلة" data-en="Top issue">Top issue</th><th data-ar="مالك الإصلاح" data-en="Fix owner">Fix owner</th></tr></thead>
+<tbody id="batchBody"></tbody></table></div>
+<p style="color:var(--mut);font-size:13.5px;margin-top:10px" id="batchCount"></p>
+</div>
+<div class="note">
+<b data-ar="دليل منهجي حقيقي — مشروع Clarity:" data-en="Real method evidence — the Clarity project:">Real method evidence — the Clarity project:</b>
+<span data-ar="نمذجتُ حمل القرار في جهة حكومية افتراضية: 2,596 ساعة موافقات سنويًا، واختبرت إعادة تصميم تحرّر 1,153 ساعة (44%) بافتراضات صريحة واختبار حساسية. هذه أرقام نموذج معلنة الافتراضات، وهي الطريقة نفسها التي سأقيس بها أثر مِرساد: افتراض صريح، قياس قبل/بعد، لا ادعاءات." data-en="I modelled decision load in a hypothetical government entity: 2,596 approval hours a year, testing a redesign releasing 1,153 hours (44%) with explicit assumptions and sensitivity testing. These are model figures with stated assumptions — the same way I would measure MIRSAD's impact: explicit assumptions, before/after measurement, no claims.">I modelled decision load in a hypothetical government entity: 2,596 approval hours a year, testing a redesign releasing 1,153 hours (44%) with explicit assumptions and sensitivity testing. These are model figures with stated assumptions — the same way I would measure MIRSAD's impact: explicit assumptions, before/after measurement, no claims.</span>
+</div>
+</div></section>
+
+
+
+<section id="gallery"><div class="wrap">
+<div class="kicker" data-ar="المنتج في ثلاث لقطات" data-en="THE PRODUCT IN THREE FRAMES">THE PRODUCT IN THREE FRAMES</div>
+<h2 data-ar="من نص غامض إلى قرار مُقاس" data-en="From unclear text to a measured decision">From unclear text to a measured decision</h2>
+<div class="gallery">
+<div class="shot"><div class="bar"><i></i><i></i><i></i></div>
+<div class="mockscore"><span class="big">18→87</span><span class="pill high" data-ar="وضوح" data-en="CLARITY">CLARITY</span></div>
+<div class="mockline"><i style="width:87%"></i></div><div class="mockline"><i style="width:64%"></i></div><div class="mockline"><i style="width:42%"></i></div>
+<h3 data-ar="محلّل الوضوح" data-en="Clarity analyzer">Clarity analyzer</h3>
+<p data-ar="خمسة فحوص وإصلاحات بنقرة واستوديو إعادة صياغة متدفق." data-en="Five checks, one-click fixes and a streaming rewrite studio.">Five checks, one-click fixes and a streaming rewrite studio.</p></div>
+<div class="shot"><div class="bar"><i></i><i></i><i></i></div>
+<div class="mockrow"><b data-ar="دفع واسترداد" data-en="Payment &amp; refund">Payment &amp; refund</b><span>HIGH</span></div>
+<div class="mockrow"><b data-ar="لهجة + نبرة محبطة" data-en="Dialect + frustrated tone">Dialect + frustrated tone</b><span>SLA</span></div>
+<div class="mockrow"><b data-ar="شكر — فصحى" data-en="Thanks — formal Arabic">Thanks — formal Arabic</b><span>LOW</span></div>
+<h3 data-ar="مصنّف الملاحظات" data-en="Feedback classifier">Feedback classifier</h3>
+<p data-ar="موضوع وأولوية وتوجيه ومهلة، مع كشف لهجة ونبرة." data-en="Topic, priority, routing and SLA — with dialect and tone detection.">Topic, priority, routing and SLA — with dialect and tone detection.</p></div>
+<div class="shot"><div class="bar"><i></i><i></i><i></i></div>
+<div class="mockscore"><span class="big">433</span><span class="pill" data-ar="ساعة / شهر" data-en="HRS / MONTH">HRS / MONTH</span></div>
+<div class="mockline"><i style="width:91%"></i></div><div class="mockline"><i style="width:86%"></i></div><div class="mockline"><i style="width:78%"></i></div>
+<h3 data-ar="لوحة الأثر" data-en="Impact dashboard">Impact dashboard</h3>
+<p data-ar="حاسبة افتراضات شفافة ومؤشرات تُتابع حتى الإغلاق." data-en="Transparent-assumptions calculator and indicators tracked to closure.">Transparent-assumptions calculator and indicators tracked to closure.</p></div>
+</div>
+</div></section>
+
+<section id="impact"><div class="wrap">
+<div class="kicker" data-ar="الأثر والبنية" data-en="IMPACT &amp; ARCHITECTURE">IMPACT &amp; ARCHITECTURE</div>
+<h2 data-ar="كم ساعة يحرّر مِرساد؟ احسبها بنفسك" data-en="How many hours does MIRSAD release? Run the numbers">How many hours does MIRSAD release? Run the numbers</h2>
+<p class="lead" data-ar="نموذج افتراضات شفاف على طريقة Clarity: حرّك المنزلقات وستتغير الساعات الموفرة فورًا. لا أرقام مخفية — كل افتراض أمامك، والنتيجة تقدير نموذج لا وعد." data-en="A transparent-assumptions model in the Clarity style: move the sliders and released hours update instantly. Nothing hidden — every assumption is in front of you, and the result is a model estimate, not a promise.">A transparent-assumptions model in the Clarity style: move the sliders and released hours update instantly. Nothing hidden — every assumption is in front of you, and the result is a model estimate, not a promise.</p>
+<div class="grid2">
+<div class="card" style="margin-top:30px">
+<div class="sliders">
+<div class="slider"><label><span data-ar="ملاحظات مستفيدين شهريًا" data-en="Beneficiary messages / month">Beneficiary messages / month</span><output id="oMsgs">5,000</output></label>
+<input type="range" class="big" id="inMsgs" min="500" max="20000" step="250" value="5000" oninput="calcImpact()"></div>
+<div class="slider"><label><span data-ar="دقائق معالجة يدوية لكل ملاحظة" data-en="Manual handling minutes each">Manual handling minutes each</span><output id="oMins">8</output></label>
+<input type="range" class="big" id="inMins" min="2" max="20" step="1" value="8" oninput="calcImpact()"></div>
+<div class="slider"><label><span data-ar="نسبة تصنيف وتوجيه آلي" data-en="Auto-classified &amp; routed">Auto-classified &amp; routed</span><output id="oAuto">65%</output></label>
+<input type="range" class="big" id="inAuto" min="10" max="90" step="5" value="65" oninput="calcImpact()"></div>
+</div>
+<p style="color:var(--mut);font-size:13.5px;margin-top:20px" data-ar="الافتراض: الأتمتة تلغي دقائق الفرز والتوجيه فقط، وتبقى المعالجة البشرية للحالات المصعّدة. المعادل الوظيفي = 160 ساعة شهريًا." data-en="Assumption: automation removes triage-and-routing minutes only; humans still handle escalations. One FTE = 160 hours/month.">Assumption: automation removes triage-and-routing minutes only; humans still handle escalations. One FTE = 160 hours/month.</p>
+</div>
+<div class="card" style="margin-top:30px">
+<div class="impactnums">
+<div class="res"><small data-ar="ساعات موفرة شهريًا" data-en="Hours released / month">Hours released / month</small><b id="impMonth">0</b></div>
+<div class="res"><small data-ar="ساعات موفرة سنويًا" data-en="Hours released / year">Hours released / year</small><b id="impYear">0</b></div>
+<div class="res"><small data-ar="معادل وظيفي كامل" data-en="Full-time equivalent">Full-time equivalent</small><b id="impFte">0</b></div>
+</div>
+<p style="color:#454963;font-size:15.5px;margin-top:18px" id="impNote"></p>
+</div>
+</div>
+<h2 style="margin-top:84px" data-ar="كيف يتدفق مِرساد داخل منصة؟" data-en="How MIRSAD flows inside a platform">How MIRSAD flows inside a platform</h2>
+<p class="lead" data-ar="أربع طبقات، ونبض واحد: كل ملاحظة ونص خدمة يمر بالمسار نفسه حتى يُقاس أثره ويُغلق." data-en="Four layers, one pulse: every message and service text travels the same path until its impact is measured and closed.">Four layers, one pulse: every message and service text travels the same path until its impact is measured and closed.</p>
+<div class="arch" id="archFlow">
+<div class="anode"><span class="ic">◈</span><b data-ar="المصادر" data-en="Sources">Sources</b><small data-ar="منصات عزم، ملاحظات المستفيدين، نصوص الخدمات" data-en="Azm platforms, beneficiary feedback, service texts">Azm platforms, beneficiary feedback, service texts</small></div>
+<div class="alink"></div>
+<div class="anode"><span class="ic">✦</span><b data-ar="NLP عربي" data-en="Arabic NLP">Arabic NLP</b><small data-ar="وضوح، لهجة، نبرة، مصطلحات — AraBERT ومسردكم" data-en="Clarity, dialect, tone, terminology — AraBERT + your glossary">Clarity, dialect, tone, terminology — AraBERT + your glossary</small></div>
+<div class="alink d2"></div>
+<div class="anode"><span class="ic">➤</span><b data-ar="قرار وتوجيه" data-en="Decide &amp; route">Decide &amp; route</b><small data-ar="أولوية، مالك، مهلة SLA، تصعيد بشري عند الحاجة" data-en="Priority, owner, SLA, human escalation when needed">Priority, owner, SLA, human escalation when needed</small></div>
+<div class="alink d3"></div>
+<div class="anode"><span class="ic">◎</span><b data-ar="لوحة قياس" data-en="Measure">Measure</b><small data-ar="مؤشرات قبل/بعد حتى الإغلاق — بافتراضات صريحة" data-en="Before/after indicators tracked to closure — explicit assumptions">Before/after indicators tracked to closure — explicit assumptions</small></div>
+</div>
+</div></section>
+
+
+<section id="azem"><div class="wrap">
+<div class="kicker" data-ar="مبني لعازِم" data-en="BUILT FOR AZEM">BUILT FOR AZEM</div>
+<h2 data-ar="كل متطلب رسمي… ودليله الحي في هذه الصفحة" data-en="Every official requirement — with live evidence on this page">Every official requirement — with live evidence on this page</h2>
+<p class="lead" data-ar="انقر أي متطلب من وصف برنامج عازِم (6) الرسمي، وسيظهر الدليل، ثم اقفز إليه مضيئًا داخل الصفحة. لا ادعاءات عامة: أدلة قابلة للتجربة." data-en="Tap any requirement from the official AZEM (6) description to see the evidence, then jump to it highlighted live on this page. No generic claims — evidence you can try.">Tap any requirement from the official AZEM (6) description to see the evidence, then jump to it highlighted live on this page. No generic claims — evidence you can try.</p>
+<div class="reqwrap">
+<div class="reqlist" id="reqList"></div>
+<div class="reqpanel" id="reqPanel"></div>
+</div>
+</div></section>
+
+<section id="plan"><div class="wrap">
+<div class="kicker" data-ar="خطتي داخل عازِم" data-en="MY PLAN INSIDE AZEM">MY PLAN INSIDE AZEM</div>
+<h2 data-ar="ماذا سأبني فعليًا في 6 أشهر؟" data-en="What I will actually build in 6 months">What I will actually build in 6 months</h2>
+<p class="lead" data-ar="متاحة من يناير 2027 بنمط هجين بجانب دبلوم أكاديمية واس، وتفرغ كامل من مايو 2027. هذه خطة بناء حقيقية لا وعود عامة — كل مرحلة لها مخرج قابل للعرض والقياس." data-en="Available from January 2027 on a hybrid basis alongside my SPA Academy diploma, full-time from May 2027. This is a real build plan, not generic promises — every phase has a demonstrable, measurable output.">Available from January 2027 on a hybrid basis alongside my SPA Academy diploma, full-time from May 2027. This is a real build plan, not generic promises — every phase has a demonstrable, measurable output.</p>
+<div class="timeline">
+<div class="phase"><div class="when" data-ar="الشهر ١–٢ · اكتشاف وقياس" data-en="Months 1–2 · Discover &amp; measure">Months 1–2 · Discover & measure</div><h3 data-ar="خط أساس للوضوح" data-en="Clarity baseline">Clarity baseline</h3><ul>
+<li data-ar="تدقيق وضوح عيّنة من نصوص خدمة حقيقية بمنهجية مِرساد" data-en="Clarity audit of a sample of real service texts with the MIRSAD method">Clarity audit of a sample of real service texts with the MIRSAD method</li>
+<li data-ar="مقابلات مع فرق المحتوى والدعم: أين يتكرر سؤال «كيف؟»" data-en="Interviews with content &amp; support teams: where does 'how?' repeat?">Interviews with content & support teams: where does 'how?' repeat?</li>
+<li data-ar="مخرج: تقرير خط أساس بأرقام وافتراضات صريحة" data-en="Output: baseline report with explicit assumptions">Output: baseline report with explicit assumptions</li></ul></div>
+<div class="phase"><div class="when" data-ar="الشهر ٣–٤ · بناء النموذج" data-en="Months 3–4 · Build the model">Months 3–4 · Build the model</div><h3 data-ar="مصنّف AraBERT باللهجة" data-en="Dialect-aware AraBERT classifier">Dialect-aware AraBERT classifier</h3><ul>
+<li data-ar="مجموعة تقييم ملاحظات عربية/لهجة موسومة قبل اختيار النموذج" data-en="Labelled Arabic/dialect feedback evaluation set before model choice">Labelled Arabic/dialect feedback evaluation set before model choice</li>
+<li data-ar="تصنيف موضوع/أولوية/توجيه مع قياس دقة معلن" data-en="Topic/priority/routing classification with reported accuracy">Topic/priority/routing classification with reported accuracy</li>
+<li data-ar="مخرج: نموذج أولي يعمل على بيانات حقيقية بإشراف مرشد" data-en="Output: working prototype on real data, mentor-supervised">Output: working prototype on real data, mentor-supervised</li></ul></div>
+<div class="phase"><div class="when" data-ar="الشهر ٥–٦ · منتج وقياس أثر" data-en="Months 5–6 · Product &amp; impact">Months 5–6 · Product & impact</div><h3 data-ar="لوحة متابعة حتى الإغلاق" data-en="Tracked-to-closure dashboard">Tracked-to-closure dashboard</h3><ul>
+<li data-ar="لوحة مؤشرات وضوح وملاحظات ومهل معالجة للفريق" data-en="Team dashboard: clarity, feedback, SLA indicators">Team dashboard: clarity, feedback, SLA indicators</li>
+<li data-ar="قياس قبل/بعد: وضوح، مكالمات «كيف؟»، زمن الإغلاق" data-en="Before/after: clarity, 'how-to' calls, closure time">Before/after: clarity, 'how-to' calls, closure time</li>
+<li data-ar="مخرج: عرض ختامي وتوصية توسّع مبنية على أرقام" data-en="Output: closing demo &amp; evidence-based scale-up recommendation">Output: closing demo & evidence-based scale-up recommendation</li></ul></div>
+</div>
+<div class="card">
+<b style="color:var(--green2);font-size:18px" data-ar="أول 90 يومًا بالتفصيل" data-en="First 90 days in detail">First 90 days in detail</b>
+<table>
+<tr><th data-ar="الفترة" data-en="Period">Period</th><th data-ar="العمل" data-en="Work">Work</th><th data-ar="المخرج" data-en="Output">Output</th></tr>
+<tr><td data-ar="يوم ١–٣٠" data-en="Days 1–30">Days 1–30</td><td data-ar="فهم المنصة والفريق، تدقيق وضوح أولي، خريطة أصحاب مصلحة" data-en="Learn the platform &amp; team, first clarity audit, stakeholder map">Learn the platform & team, first clarity audit, stakeholder map</td><td data-ar="تقرير خط أساس" data-en="Baseline report">Baseline report</td></tr>
+<tr><td data-ar="يوم ٣١–٦٠" data-en="Days 31–60">Days 31–60</td><td data-ar="بناء مجموعة التقييم باللهجة، أول نموذج تصنيف، اختبار مع مستخدمين داخليين" data-en="Dialect evaluation set, first classifier, internal user testing">Dialect evaluation set, first classifier, internal user testing</td><td data-ar="نموذج أولي + دقة مقاسة" data-en="Prototype + measured accuracy">Prototype + measured accuracy</td></tr>
+<tr><td data-ar="يوم ٦١–٩٠" data-en="Days 61–90">Days 61–90</td><td data-ar="دمج المحلّل في سير عمل المحتوى، لوحة مؤشرات، قياس أولي للأثر" data-en="Analyzer in the content workflow, dashboard, first impact read">Analyzer in the content workflow, dashboard, first impact read</td><td data-ar="عرض مرحلي بأرقام" data-en="Milestone demo with numbers">Milestone demo with numbers</td></tr>
+</table>
+</div>
+</div></section>
+
+<section id="fit"><div class="wrap">
+<div class="kicker" data-ar="ملاءمة صريحة" data-en="HONEST ROLE FIT">HONEST ROLE FIT</div>
+<h2 data-ar="المجالان اللذان اخترتهما — ولماذا" data-en="The two areas I chose — and why">The two areas I chose — and why</h2>
+<div class="grid2">
+<div class="card fit">
+<span class="rank" data-ar="الاختيار الأول" data-en="FIRST CHOICE">FIRST CHOICE</span>
+<h2 style="font-size:24px;margin-top:10px">Data &amp; AI</h2>
+<p data-ar="ماجستير لغويات تطبيقية متخصص في NLP (4.53/5)، مشروعا LinguAlyzer وواصل (AraBERT) منشوران، CDMP وHarvard CS50 AI، وتحليل بيانات تشغيلية ولوحات في تعداد GASTAT أربع شهور 2023. ندرتي: NLP عربي يفهم اللهجة والمحتوى الحكومي، لا نماذج عامة فقط." data-en="MA in Applied Linguistics specialized in NLP (4.53/5), shipped LinguAlyzer and Wasel (AraBERT) projects, CDMP and Harvard CS50 AI, and operational data analysis with dashboards in the GASTAT Census for 4 months in 2023. My edge: Arabic NLP that understands dialect and government content, not just generic models.">MA in Applied Linguistics specialized in NLP (4.53/5), shipped LinguAlyzer and Wasel (AraBERT) projects, CDMP and Harvard CS50 AI, and operational data analysis with dashboards in the GASTAT Census for 4 months in 2023. My edge: Arabic NLP that understands dialect and government content, not just generic models.</p>
+</div>
+<div class="card fit second">
+<span class="rank two" data-ar="الاختيار الثاني" data-en="SECOND CHOICE">SECOND CHOICE</span>
+<h2 style="font-size:24px;margin-top:10px">Product Management</h2>
+<p data-ar="بنيت منتجًا حقيقيًا من الفكرة إلى النشر (LinguAlyzer: ويب وiOS وديمو تفاعلي واختبارات وCI)، وPMP وخبرة PMO بتتبّع وتقارير ومتابعة حتى الإغلاق، وClarity لهيكلة المشكلات ونمذجة الأثر. أعرف كيف يتحول احتياج مستخدم إلى متطلبات قابلة للقياس." data-en="I built a real product from idea to launch (LinguAlyzer: web, iOS, interactive demo, tests and CI), with PMP and PMO experience in tracking, reporting and follow-up to closure, plus Clarity for problem structuring and impact modelling. I know how a user need becomes measurable requirements.">I built a real product from idea to launch (LinguAlyzer: web, iOS, interactive demo, tests and CI), with PMP and PMO experience in tracking, reporting and follow-up to closure, plus Clarity for problem structuring and impact modelling. I know how a user need becomes measurable requirements.</p>
+</div>
+</div>
+<div class="card">
+<b style="color:var(--green2);font-size:18px" data-ar="بصراحة: ما الذي لا أدّعيه؟" data-en="Honestly: what I do not claim">Honestly: what I do not claim</b>
+<p style="margin-top:8px" data-ar="لست مهندسة برمجيات بخبرة سنوات، وخبرتي الوظيفية في PMO والبيانات أربع شهور في تعداد GASTAT عام 2023 — لا أكثر. قوتي الموثقة هي تقاطع نادر: لغة عربية وNLP، منتج منشور، بيانات وشهادات مهنية، واتصال دولي وبروتوكول من أكاديمية واس. مِرساد نفسه نموذج أولي مستقل بنيته لهذا التقديم، وبيانات لوحته DEMO موسومة بوضوح — لا عمل عميل ولا نتائج مدّعاة." data-en="I am not a software engineer with years of experience, and my PMO/data employment is 4 months in the 2023 GASTAT Census — no more. My documented strength is a rare intersection: Arabic language and NLP, a shipped product, data and professional certifications, and international communication and protocol from SPA Academy. MIRSAD itself is an independent prototype I built for this application, and its dashboard data is clearly labelled DEMO — not client work or claimed results.">I am not a software engineer with years of experience, and my PMO/data employment is 4 months in the 2023 GASTAT Census — no more. My documented strength is a rare intersection: Arabic language and NLP, a shipped product, data and professional certifications, and international communication and protocol from SPA Academy. MIRSAD itself is an independent prototype I built for this application, and its dashboard data is clearly labelled DEMO — not client work or claimed results.</p>
+</div>
+</div></section>
+
+<div class="tourbar" id="tourBar"><div class="in"><span id="tourCap"></span><button onclick="stopAll()" data-ar="إيقاف" data-en="Stop">Stop</button></div></div>
+<footer><div class="wrap">
+<b data-ar="شهد المطيري — الرياض" data-en="Shahad Almutairi — Riyadh">Shahad Almutairi — Riyadh</b><br>
+<span data-ar="متدربة دبلوم اتصال دولي وبروتوكول دبلوماسي، أكاديمية واس (2026–2027) · ماجستير لغويات تطبيقية NLP · PMP" data-en="International Communication &amp; Diplomatic Protocol diploma trainee, SPA Academy (2026–2027) · MA Applied Linguistics (NLP) · PMP">International Communication & Diplomatic Protocol diploma trainee, SPA Academy (2026–2027) · MA Applied Linguistics (NLP) · PMP</span><br>
+<span data-ar="مِرساد نموذج أولي مستقل أُعدّ لتقديم برنامج عازِم التدريبي (6) — ليس منتجًا من عزم السعودية ولا يمثلها، وكل بيانات اللوحة DEMO توضيحية." data-en="MIRSAD is an independent prototype prepared for the AZEM Internship Program (6) application — not a Saudi Azm product and does not represent the company; all dashboard data is illustrative DEMO data.">MIRSAD is an independent prototype prepared for the AZEM Internship Program (6) application — not a Saudi Azm product and does not represent the company; all dashboard data is illustrative DEMO data.</span>
+</div></footer>
+
+<script>
+var LANG='en';
+function toggleLang(){
+  LANG = LANG==='ar' ? 'en' : 'ar';
+  document.documentElement.lang = LANG;
+  document.documentElement.dir = LANG==='ar' ? 'rtl' : 'ltr';
+  document.getElementById('langBtn').textContent = LANG==='ar' ? 'English' : 'العربية';
+  document.querySelectorAll('[data-ar]').forEach(function(el){
+    el.innerHTML = el.getAttribute('data-'+LANG);
+  });
+  analyze(); renderMsgs(); renderReq(); classify(curMsg); setDash(curDash,null,true); renderBatch(); calcImpact(true); renderGlossary();
+}
+function t(ar,en){return LANG==='ar'?ar:en;}
+
+/* ---------- Analyzer ---------- */
+var EXAMPLES=[
+"يتعين على المستفيدين الراغبين في الاستفادة من الخدمة استيفاء كافة المتطلبات النظامية المنصوص عليها في اللائحة التنفيذية ذات الصلة، وذلك من خلال تعبئة النموذج الإلكتروني المخصص لهذا الغرض وإرفاق المستندات الثبوتية المطلوبة، علمًا بأنه سيتم دراسة الطلبات المقدمة والبت فيها وفقًا للضوابط والمعايير المعتمدة من الجهة المختصة دون إخلال بما تقضي به الأنظمة واللوائح المعمول بها في هذا الشأن.",
+"يمكنك تجديد رخصتك في 3 خطوات:\n1. سجّل الدخول بحسابك.\n2. اختر «تجديد رخصة» وادفع الرسوم 200 ريال.\n3. ستصلك الرخصة الجديدة خلال يومي عمل.\nآخر موعد للتجديد دون غرامة: 30 يونيو 2027. تحتاج مساعدة؟ اتصل بنا على 920000000.",
+"تنبيه: سيتم إيقاف استقبال طلبات الدعم اعتبارًا من تاريخه، وعلى جميع المتقدمين الذين لم يستكملوا بياناتهم سرعة المبادرة إلى تحديثها، حيث إن عدم الاستكمال قد يترتب عليه استبعاد الطلب نهائيًا من المعالجة دون إشعار مسبق."
+];
+var COMPLEX=['يتعين','استيفاء','المنصوص','الثبوتية','البت فيها','دون إخلال','المختصة','اعتبارًا من تاريخه','يترتب عليه','المبادرة إلى','ذات الصلة','وفقًا للضوابط','المخصص لهذا الغرض','استكمال بياناتهم'];
+var SIMPLE={'يتعين على':'يمكن لـ','يتعين':'يجب','استيفاء كافة':'إكمال كل','المنصوص عليها في اللائحة التنفيذية ذات الصلة':'المطلوبة','المستندات الثبوتية المطلوبة':'المستندات المطلوبة','علمًا بأنه سيتم دراسة الطلبات المقدمة والبت فيها':'وسندرس طلبك ونرد عليك','وفقًا للضوابط والمعايير المعتمدة من الجهة المختصة':'حسب الشروط المعتمدة','دون إخلال بما تقضي به الأنظمة واللوائح المعمول بها في هذا الشأن':'','اعتبارًا من تاريخه':'من اليوم','سرعة المبادرة إلى تحديثها':'تحديثها بسرعة','قد يترتب عليه استبعاد الطلب نهائيًا من المعالجة دون إشعار مسبق':'قد يُستبعد طلبك نهائيًا','الذين لم يستكملوا بياناتهم':'الذين لم يكملوا بياناتهم','ذات الصلة':'','المخصص لهذا الغرض':''};
+function loadExample(i,btn){
+  document.querySelectorAll('#analyzer .exbtn').forEach(function(b){b.classList.remove('on')});
+  if(btn)btn.classList.add('on');
+  document.getElementById('svcText').value=EXAMPLES[i];
+  analyze();
+}
+function analyze(){
+  var text=document.getElementById('svcText').value.trim();
+  var checksEl=document.getElementById('checks');
+  if(!text){document.getElementById('scoreNum').textContent='–';checksEl.innerHTML='';return;}
+  var words=text.split(/\s+/).filter(Boolean);
+  var sentences=text.split(/[.!؟\n]+/).map(function(s){return s.trim()}).filter(function(s){return s.length>2});
+  var avgLen=sentences.length?words.length/sentences.length:words.length;
+  var complexFound=COMPLEX.concat(Object.keys(USER_GLOSSARY)).filter(function(w){return text.indexOf(w)>-1});
+  var hasNumber=/[0-9٠-٩]/.test(text);
+  var hasDeadline=/(موعد|خلال|قبل|يوم|أيام|تاريخ|202[0-9]|يونيو|يناير|فبراير|مارس|أبريل|مايو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر)/.test(text);
+  var hasSteps=/(\n\s*[0-9١-٩][.)]|الخطوة|أولًا|ثانيًا|ثم )/.test(text)||sentences.length>=3;
+  var formalHits=(text.match(/(يتعين|علمًا|حيث إن|دون إخلال|المختصة|اعتبارًا)/g)||[]).length;
+  var directHits=(text.match(/(يمكنك|اختر|سجّل|ادفع|اتصل|ستصلك|تحتاج)/g)||[]).length;
+  var score=100, items=[];
+  function item(state,title,sub,fixLabel,fixFn){
+    items.push({state:state,title:title,sub:sub,fixLabel:fixLabel,fixFn:fixFn});
+  }
+  if(avgLen<=14){item('ok',t('طول الجمل مناسب','Sentence length is good'),t('متوسط '+avgLen.toFixed(0)+' كلمة للجملة — سهل المتابعة.','Average '+avgLen.toFixed(0)+' words per sentence — easy to follow.'));}
+  else if(avgLen<=22){score-=12;item('mid',t('جمل طويلة نسبيًا','Sentences are fairly long'),t('متوسط '+avgLen.toFixed(0)+' كلمة للجملة؛ المستفيد يفقد الخيط بعد 20 كلمة تقريبًا.','Average '+avgLen.toFixed(0)+' words; readers lose the thread beyond ~20.'),t('قسّم الجمل الطويلة','Split long sentences'),'split');}
+  else{score-=26;item('no',t('جمل طويلة جدًا','Sentences far too long'),t('متوسط '+avgLen.toFixed(0)+' كلمة للجملة — هذا وحده يرفع مكالمات الاستفسار.','Average '+avgLen.toFixed(0)+' words per sentence — this alone drives enquiry calls.'),t('قسّم الجمل الطويلة','Split long sentences'),'split');}
+  if(complexFound.length===0){item('ok',t('لا مصطلحات معقدة','No complex terms'),t('اللغة مباشرة ومفهومة لغير المختص.','Direct language a non-specialist understands.'));}
+  else if(complexFound.length<=2){score-=10;item('mid',t('مصطلحات معقدة: '+complexFound.join('، '),'Complex terms: '+complexFound.join(', ')),t('استبدلها بلغة يومية دون فقدان المعنى النظامي.','Replace with everyday language without losing legal meaning.'),t('بسّط المصطلحات','Simplify terms'),'simplify');}
+  else{score-=24;item('no',t('مصطلحات معقدة كثيرة ('+complexFound.length+')','Many complex terms ('+complexFound.length+')'),t(complexFound.slice(0,4).join('، ')+'… لغة لوائح لا لغة مستفيد.','Regulation language, not beneficiary language.'),t('بسّط المصطلحات','Simplify terms'),'simplify');}
+  if(hasNumber&&hasDeadline){item('ok',t('أرقام ومواعيد واضحة','Clear numbers & deadlines'),t('المستفيد يعرف كم ومتى دون تخمين.','The beneficiary knows how much and by when.'));}
+  else if(hasNumber||hasDeadline){score-=8;item('mid',t('أرقام أو مواعيد ناقصة','Numbers or deadlines incomplete'),t('أضف المبلغ/المدة وتاريخًا محددًا بدل عبارات عامة.','Add the amount/duration and a specific date.'));}
+  else{score-=16;item('no',t('لا أرقام ولا مواعيد','No numbers or deadlines'),t('أهم سؤالين عند المستفيد — كم؟ ومتى؟ — بلا إجابة.','The two key questions — how much? by when? — unanswered.'),t('أضف سطر موعد ومبلغ','Add deadline & amount line'),'addmeta');}
+  if(hasSteps){item('ok',t('خطوات أو بنية واضحة','Clear steps / structure'),t('النص يقود المستفيد خطوة بخطوة.','The text guides the beneficiary step by step.'));}
+  else{score-=12;item('no',t('لا خطوات واضحة','No clear steps'),t('حوّل الإجراء إلى خطوات مرقمة قصيرة.','Turn the procedure into short numbered steps.'),t('رقّم الجمل كخطوات','Number as steps'),'steps');}
+  if(directHits>=2&&formalHits===0){item('ok',t('نبرة مباشرة تخاطب المستفيد','Direct, beneficiary-facing tone'),t('«يمكنك، اختر، ستصلك» — فعل واضح لكل خطوة.','Clear action verbs for every step.'));}
+  else if(formalHits>=2){score-=12;item('no',t('نبرة رسمية ثقيلة','Heavy formal tone'),t('صيغ مثل «يتعين، علمًا، دون إخلال» تُبعد المستفيد.','Formal legal phrasing pushes beneficiaries away.'),t('بسّط النبرة','Simplify tone'),'simplify');}
+  else{score-=5;item('mid',t('نبرة محايدة','Neutral tone'),t('خاطب المستفيد مباشرة: «يمكنك…» بدل المبني للمجهول.','Address the beneficiary directly.'));}
+  score-=Math.min(12,4*Object.keys(USER_GLOSSARY).filter(function(w){return text.indexOf(w)>-1}).length);
+  score=Math.max(5,Math.min(100,Math.round(score)));LAST_SCORE=score;LAST_CHECKS=items;
+  var ring=document.getElementById('ringFg');
+  ring.style.strokeDashoffset=(339.3*(1-score/100)).toFixed(1);
+  ring.style.stroke=score>=75?'#6D4AFF':(score>=50?'#B7791F':'#C0392B');
+  animateScore(score);
+  document.getElementById('verdict').textContent=score>=75?t('واضح — جاهز للنشر','Clear — ready to publish'):score>=50?t('مفهوم بصعوبة — يحتاج تحسينًا','Understandable with effort — needs work'):t('غامض — سيولّد استفسارات','Unclear — will generate enquiries');
+  document.getElementById('verdictSub').textContent=t('درجة وضوح مِرساد من 5 فحوص موزونة. انقر أي إصلاح وسيُطبق على النص فورًا وتُعاد الدرجة.','MIRSAD clarity score from 5 weighted checks. Click any fix and it applies instantly, then rescores.');
+  checksEl.innerHTML=items.map(function(it,idx){
+    var icon=it.state==='ok'?'✓':it.state==='mid'?'!':'✕';
+    var fix=it.fixFn?'<br><button class="fix" onclick="applyFix(\''+it.fixFn+'\')">'+it.fixLabel+'</button>':'';
+    return '<div class="check" style="animation-delay:'+(idx*110)+'ms"><div class="dot '+it.state+'">'+icon+'</div><div><b>'+it.title+'</b><small>'+it.sub+'</small>'+fix+'</div></div>';
+  }).join('');
+}
+var prevScore=null;
+function animateScore(target){
+  var el=document.getElementById('scoreNum');
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=target;prevScore=target;return;}
+  if(prevScore===null){el.textContent=target;prevScore=target;return;}
+  var from=prevScore,start=null;
+  function frame(ts){if(!start)start=ts;var p=Math.min(1,(ts-start)/750);
+    el.textContent=Math.round(from+(target-from)*(1-Math.pow(1-p,3)));
+    if(p<1)requestAnimationFrame(frame);else prevScore=target;}
+  requestAnimationFrame(frame);
+  setTimeout(function(){el.textContent=target;prevScore=target;},900);
+}
+function applyFix(kind){
+  var el=document.getElementById('svcText');var text=el.value;
+  if(kind==='simplify'){
+    Object.keys(Object.assign({},SIMPLE,USER_GLOSSARY)).sort(function(a,b){return b.length-a.length}).forEach(function(k){
+      text=text.split(k).join(Object.assign({},SIMPLE,USER_GLOSSARY)[k]);
+    });
+    text=text.replace(/\s+/g,' ').replace(/\s+([.،])/g,'$1').replace(/،\s*\./g,'.').trim();
+  }else if(kind==='split'){
+    text=text.replace(/،\s*(وذلك|علمًا|حيث|وذلك من خلال|من خلال)/g,'. $1')
+             .replace(/،\s+و(?=[\u0600-\u06FF]{3,})/g,'. و');
+    var parts=text.split(/(?<=[.؟])\s+/).map(function(s){
+      var w=s.split(/\s+/);
+      if(w.length>24){var mid=Math.floor(w.length/2);return w.slice(0,mid).join(' ')+'.\n'+w.slice(mid).join(' ');}
+      return s;
+    });
+    text=parts.join('\n');
+  }else if(kind==='addmeta'){
+    text=text.trim()+'\nآخر موعد: [حدّد التاريخ]. الرسوم: [حدّد المبلغ] ريال. المدة المتوقعة: [عدد] أيام عمل.';
+  }else if(kind==='steps'){
+    var s=text.split(/(?<=[.؟])\s+/).map(function(x){return x.trim()}).filter(Boolean);
+    text=s.map(function(x,i){return (i+1)+'. '+x.replace(/[.؟]$/,'')+'.';}).join('\n');
+  }
+  el.value=text;analyze();
+}
+
+/* ---------- Classifier ---------- */
+var MSGS=[
+{text:'المنصة تعلّق كل ما أرفع المرفقات، جرّبت ثلاث مرات ولسا ما مشي الحال!',tagAr:'لهجة · عطل تقني محتمل',tagEn:'Dialect · likely technical fault'},
+{text:'تم خصم مبلغ الرسوم مرتين من حسابي ولم يصدر الإيصال حتى الآن، أرجو الاسترداد.',tagAr:'فصحى · دفع',tagEn:'Formal Arabic · payment'},
+{text:'وش المستندات المطلوبة لتجديد العقد؟ الصفحة ما توضح شي أبد.',tagAr:'لهجة · غموض محتوى',tagEn:'Dialect · unclear content'},
+{text:'أقترح إضافة تنبيه قبل انتهاء العقد بشهر، فاتني التجديد السنة الماضية.',tagAr:'فصحى · اقتراح',tagEn:'Formal Arabic · suggestion'},
+{text:'طلبي له أسبوعين تحت الدراسة وما جاني أي رد، متى بيخلص؟',tagAr:'لهجة · تأخر معالجة',tagEn:'Dialect · processing delay'},
+{text:'شكرًا لكم، أنهيت الخدمة في خمس دقائق من الجوال، تجربة ممتازة.',tagAr:'فصحى · رضا',tagEn:'Formal Arabic · satisfaction'}
+];
+var curMsg=0;
+function renderMsgs(){
+  document.getElementById('msgList').innerHTML=MSGS.map(function(m,i){
+    return '<button class="msg'+(i===curMsg?' on':'')+'" onclick="classify('+i+')"><span dir="rtl" lang="ar" style="display:block;text-align:right">'+m.text+'</span><small>'+(LANG==='ar'?m.tagAr:m.tagEn)+'</small></button>';
+  }).join('');
+}
+function classify(i){
+  curMsg=i;renderMsgs();
+  var s=MSGS[i].text,topic,pri,route,sla,why;
+  if(/(تعلّق|تعليق|عطل|ما مشي|خطأ|لا يعمل)/.test(s)){topic=t('عطل تقني','Technical fault');pri=t('عالية','High');route=t('الدعم الفني','Technical support');sla=t('4 ساعات','4 hours');why=t('إشارة عطل متكرر («ثلاث مرات») ترفع الأولوية وتوجّه للدعم الفني مباشرة.','Repeated-failure signal raises priority and routes straight to technical support.');}
+  else if(/(خصم|استرداد|إيصال|رسوم|دفع)/.test(s)){topic=t('دفع واسترداد','Payment & refund');pri=t('عالية','High');route=t('المالية والمدفوعات','Finance & payments');sla=t('يوم عمل','1 business day');why=t('أثر مالي مباشر على المستفيد — أولوية عالية وتوجيه مالي مع تتبع حتى الاسترداد.','Direct financial impact — high priority, finance routing, tracked to refund.');}
+  else if(/(مستندات|وش المطلوب|ما توضح|كيف|وش)/.test(s)){topic=t('غموض محتوى خدمة','Service-content clarity');pri=t('متوسطة','Medium');route=t('فريق المحتوى وتجربة المستفيد','Content & beneficiary experience');sla=t('3 أيام عمل','3 business days');why=t('هذا سؤال «كيف؟» الذي كان يجب أن تجيب عنه صفحة الخدمة — يُغذّي محلّل الوضوح لإصلاح النص من المصدر.','A "how?" question the service page should have answered — feeds the clarity analyzer to fix the text at source.');}
+  else if(/(أقترح|اقتراح|إضافة)/.test(s)){topic=t('اقتراح تحسين','Improvement suggestion');pri=t('منخفضة','Low');route=t('إدارة المنتج','Product management');sla=t('مراجعة أسبوعية','Weekly review');why=t('اقتراح قابل للقياس (تنبيه قبل شهر) يذهب لخارطة طريق المنتج لا لقائمة الانتظار.','A measurable suggestion (one-month reminder) goes to the product roadmap, not a queue.');}
+  else if(/(أسبوعين|تأخر|تحت الدراسة|متى بيخلص|ما جاني رد)/.test(s)){topic=t('تأخر معالجة طلب','Processing delay');pri=t('عالية','High');route=t('عمليات المعالجة','Processing operations');sla=t('يوم عمل','1 business day');why=t('مدة انتظار مذكورة صراحة تتجاوز التوقع — تصعيد مع تحديث حالة فوري للمستفيد.','Stated wait exceeds expectation — escalate with an immediate status update.');}
+  else{topic=t('رضا وإشادة','Satisfaction');pri=t('منخفضة','Low');route=t('تجربة المستفيد','Beneficiary experience');sla=t('توثيق وقياس','Log & measure');why=t('إشارة رضا تُوثّق كمؤشر إيجابي وترتبط بالخدمة والقناة (الجوال).','Positive signal logged as an indicator, linked to service and channel (mobile).');}
+  document.getElementById('rTopic').textContent=topic;
+  var p=document.getElementById('rPri');p.textContent=pri;
+  p.className=(pri==='عالية'||pri==='High')?'pri-high':(pri==='متوسطة'||pri==='Medium')?'pri-med':'';
+  document.getElementById('rRoute').textContent=route;
+  document.getElementById('rSla').textContent=sla;
+  document.getElementById('rWhy').textContent=why;
+  var steps=document.querySelectorAll('#pipe .step');
+  steps.forEach(function(st){st.classList.remove('on')});
+  steps.forEach(function(st,k){setTimeout(function(){st.classList.add('on')},140*(k+1));});
+  applyTone(s);
+}
+
+/* ---------- Dashboard (DEMO) ---------- */
+var DASH={
+ all:{k:['78','91%','86%','−18%'],bars:[78,91,86,84]},
+ contracts:{k:['74','89%','82%','−15%'],bars:[74,89,82,81]},
+ finance:{k:['81','93%','90%','−21%'],bars:[81,93,90,87]},
+ gov:{k:['76','90%','84%','−17%'],bars:[76,90,84,83]}
+};
+var curDash='all';var sortDesc=false;
+function toggleSort(){sortDesc=!sortDesc;document.getElementById('sortBtn').classList.toggle('on',sortDesc);setDash(curDash,null,true);}
+function setDash(key,btn,keep){
+  curDash=key;
+  if(btn){document.querySelectorAll('#dashFilters .exbtn').forEach(function(b){b.classList.remove('on')});btn.classList.add('on');}
+  var d=DASH[key];
+  document.getElementById('kClarity').textContent=d.k[0]+' / 100';
+  document.getElementById('kClass').textContent=d.k[1];
+  document.getElementById('kSla').textContent=d.k[2];
+  document.getElementById('kCalls').textContent=d.k[3];
+  var bl=[t('وضوح صفحات الخدمة','Service-page clarity'),t('تصنيف آلي صحيح','Correct auto-classification'),t('إغلاق ضمن المهلة','Closed within SLA'),t('رضا المستفيدين','Beneficiary satisfaction')];
+  var pairs=d.bars.map(function(v,i){return [bl[i],v]});
+  if(sortDesc)pairs.sort(function(a,b){return b[1]-a[1]});
+  document.getElementById('bars').innerHTML=pairs.map(function(pr){
+    return '<div class="barrow"><span>'+pr[0]+'</span><div class="track"><div class="fill" style="width:0%" data-w="'+pr[1]+'"></div></div><b>'+pr[1]+'%</b></div>';
+  }).join('');
+  requestAnimationFrame(function(){setTimeout(function(){
+    document.querySelectorAll('.fill').forEach(function(f){f.style.width=f.getAttribute('data-w')+'%';});
+  },40);});
+}
+
+/* console, counters, tilt, tour */
+function countUp(el,target,dec,dur){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=target.toFixed(dec);return;}
+  var start=null;
+  function frame(ts){if(!start)start=ts;var p=Math.min(1,(ts-start)/dur);
+    el.textContent=(target*(1-Math.pow(1-p,3))).toFixed(dec);
+    if(p<1)requestAnimationFrame(frame);}
+  requestAnimationFrame(frame);
+}
+setTimeout(function(){
+  var c=document.getElementById('console');c.classList.add('live');
+  
+  
+  var hot=0;setInterval(function(){
+    document.getElementById('rc1').classList.toggle('hot',hot%2===0);
+    document.getElementById('rc2').classList.toggle('hot',hot%2===1);hot++;
+  },2600);
+},350);
+(function(){
+  var wrap=document.querySelector('.console-wrap'),card=document.getElementById('console');
+  if(!window.matchMedia('(pointer:fine)').matches)return;
+  wrap.addEventListener('mousemove',function(e){
+    if(window.innerWidth<980)return;
+    var r=wrap.getBoundingClientRect();
+    var x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+    card.style.transform='rotateY('+(x*7)+'deg) rotateX('+(-y*7)+'deg)';
+  });
+  wrap.addEventListener('mouseleave',function(){card.style.transform='';});
+})();
+(function(){
+  var els=document.querySelectorAll('[data-count]');
+  function run(el){countUp(el,parseFloat(el.getAttribute('data-count')),parseInt(el.getAttribute('data-dec')||'0'),1500);}
+  if(!('IntersectionObserver' in window)){els.forEach(run);return;}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting){run(e.target);io.unobserve(e.target);}})},{threshold:.4});
+  els.forEach(function(el){io.observe(el)});
+})();
+var tourTimers=[],tourOn=false;
+function tourCaption(ar,en){document.getElementById('tourCap').textContent=t(ar,en);}
+function stopTour(){
+  tourTimers.forEach(clearTimeout);tourTimers=[];tourOn=false;
+  document.getElementById('tourBar').classList.remove('show');
+}
+function startTour(){
+  if(tourOn){stopTour();return;}
+  tourOn=true;
+  var speed=window.__tourSpeed||1;
+  document.getElementById('tourBar').classList.add('show');
+  var steps=[
+    [0,'analyzer','أولًا: محلّل الوضوح — نص خدمة معقّد حقيقي الأسلوب.','First: the clarity analyzer — a realistically complex service text.',function(){loadExample(0,document.querySelector('#analyzer .exbtn'));}],
+    [5200,null,'الدرجة 18 من 100. كل فحص يشرح لماذا، مع إصلاح بنقرة.','Score: 18 out of 100. Every check explains why, with a one-click fix.',null],
+    [10400,null,'أبسّط المصطلحات…','Simplifying the complex terms…',function(){applyFix('simplify');}],
+    [15600,null,'وأقسّم الجمل الطويلة. الدرجة الآن 87 — واضح وجاهز للنشر.','And splitting the long sentences. Now 87 — clear, ready to publish.',function(){applyFix('split');}],
+    [20800,'classifier','ثانيًا: مصنّف الملاحظات — رسالة دفع تُوجَّه للمالية بأولوية عالية.','Second: the feedback classifier — a payment message routed to Finance, high priority.',function(){classify(1);}],
+    [26000,null,'ورسالة لهجة عن محتوى غامض تذهب لفريق المحتوى لإصلاح النص من المصدر.','A dialect message about unclear content goes to the content team to fix the source text.',function(){classify(2);}],
+    [31200,'dashboard','ثالثًا: لوحة المؤشرات — بيانات DEMO، فلترة حسب المنصة.','Third: the dashboard — DEMO data, filterable by platform.',function(){setDash('finance',null);}],
+    [36400,null,'وفرز المؤشرات من الأعلى. نفس انضباط لوحات تعداد GASTAT.','And indicators sorted highest-first. The same discipline as my GASTAT Census dashboards.',function(){if(!sortDesc)toggleSort();}],
+    [41600,'plan','هذه خطتي لبناء مِرساد فعليًا داخل عازِم خلال 6 أشهر.','This is my plan to build MIRSAD for real inside AZEM over 6 months.',null],
+    [46800,'fit','Data & AI أولًا، Product Management ثانيًا. شكرًا لوقتكم.','Data & AI first, Product Management second. Thank you for your time.',null],
+    [53000,null,'انتهت الجولة — جرّب الأدوات بنفسك.','Tour complete — try the tools yourself.',function(){setTimeout(stopTour,2500*speed);}]
+  ];
+  steps.forEach(function(st){
+    tourTimers.push(setTimeout(function(){
+      if(!tourOn)return;
+      if(st[1])document.getElementById(st[1]).scrollIntoView({behavior:'smooth',block:'start'});
+      tourCaption(st[2],st[3]);
+      if(st[4])st[4]();
+    },st[0]*speed));
+  });
+}
+
+
+/* ===== v3 layer logic ===== */
+var USER_GLOSSARY={}, LAST_SCORE=null, LAST_CHECKS=[], STUDIO_TEXT='';
+function toast(msg){var el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');
+  clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove('show')},2600);}
+function copyText(txt,msg){
+  function done(){toast(msg);}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){fallback();});}
+  else fallback();
+  function fallback(){var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);
+    ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);done();}
+}
+function scoreText(text){
+  var words=text.split(/\s+/).filter(Boolean);
+  var sentences=text.split(/[.!؟\n]+/).map(function(x){return x.trim()}).filter(function(x){return x.length>2});
+  var avg=sentences.length?words.length/sentences.length:words.length;
+  var cx=COMPLEX.concat(Object.keys(USER_GLOSSARY)).filter(function(w){return text.indexOf(w)>-1}).length;
+  var hasN=/[0-9٠-٩]/.test(text), hasD=/(موعد|خلال|قبل|يوم|أيام|تاريخ|202[0-9])/.test(text);
+  var hasS=/(\n\s*[0-9١-٩][.)]|الخطوة|أولًا|ثانيًا|ثم )/.test(text)||sentences.length>=3;
+  var fh=(text.match(/(يتعين|علمًا|حيث إن|دون إخلال|المختصة|اعتبارًا)/g)||[]).length;
+  var dh=(text.match(/(يمكنك|اختر|سجّل|ادفع|اتصل|ستصلك|تحتاج)/g)||[]).length;
+  var sc=100;
+  sc-=avg<=14?0:avg<=22?12:26;
+  sc-=cx===0?0:cx<=2?10:24;
+  sc-=(hasN&&hasD)?0:(hasN||hasD)?8:16;
+  sc-=hasS?0:12;
+  sc-=(dh>=2&&fh===0)?0:fh>=2?12:5;
+  sc-=Math.min(12,4*Object.keys(USER_GLOSSARY).filter(function(w){return text.indexOf(w)>-1}).length);
+  return Math.max(5,Math.min(100,Math.round(sc)));
+}
+/* glossary */
+function addGlossary(){
+  var term=document.getElementById('gTerm').value.trim(), repl=document.getElementById('gRepl').value.trim();
+  if(!term||!repl){toast(t('أدخل المصطلح وبديله أولًا','Enter a term and its alternative first'));return;}
+  USER_GLOSSARY[term]=repl;
+  document.getElementById('gTerm').value='';document.getElementById('gRepl').value='';
+  renderGlossary();analyze();
+  toast(t('أُضيف «'+term+'» — أعيد حساب الدرجة فورًا','Added “'+term+'” — score recalculated instantly'));
+}
+function removeGlossary(term){delete USER_GLOSSARY[term];renderGlossary();analyze();}
+function renderGlossary(){
+  var keys=Object.keys(USER_GLOSSARY), el=document.getElementById('glossList');
+  if(!keys.length){el.innerHTML='<span style="color:var(--mut);font-size:13.5px">'+t('لا مصطلحات مخصصة بعد — المسرد الأساسي فيه '+Object.keys(SIMPLE).length+' استبدالًا.','No custom terms yet — the base glossary holds '+Object.keys(SIMPLE).length+' replacements.')+'</span>';return;}
+  el.innerHTML=keys.map(function(k){
+    return '<span class="gchip"><span dir="rtl" lang="ar">'+k+' ← '+USER_GLOSSARY[k]+'</span><button aria-label="Remove" onclick="removeGlossary(\''+k.replace(/'/g,"")+'\')">×</button></span>';
+  }).join('');
+}
+/* rewrite studio */
+var studioTimer=null;
+function rewriteStudio(){
+  var src=document.getElementById('svcText').value.trim();if(!src)return;
+  var before=scoreText(src), dict=Object.assign({},SIMPLE,USER_GLOSSARY), replaced=[];
+  var out=src;
+  Object.keys(dict).sort(function(a,b){return b.length-a.length}).forEach(function(k){
+    if(out.indexOf(k)>-1){out=out.split(k).join(dict[k]);if(dict[k])replaced.push(dict[k]);}
+  });
+  out=out.replace(/،\s*(وذلك|علمًا|حيث)/g,'. $1').replace(/\s+/g,' ').replace(/\s+([.،])/g,'$1').replace(/،\s*\./g,'.').trim();
+  out=out.split(/(?<=[.؟])\s+/).map(function(sen){
+    var w=sen.split(/\s+/);
+    if(w.length>24){var mid=Math.floor(w.length/2);return w.slice(0,mid).join(' ')+'. '+w.slice(mid).join(' ');}
+    return sen;
+  }).join(' ');
+  if(!/[0-9٠-٩]/.test(out))out+=' آخر موعد: [حدّد التاريخ]. الرسوم: [حدّد المبلغ] ريال.';
+  STUDIO_TEXT=out;
+  var after=scoreText(out);
+  document.getElementById('studioScores').style.display='flex';
+  document.getElementById('scoreBefore').textContent=before;
+  document.getElementById('scoreAfter').textContent=after;
+  document.getElementById('termsCount').textContent=replaced.length;
+  var box=document.getElementById('studioOut');
+  var words=out.split(/\s+/), i=0;
+  clearInterval(studioTimer);
+  function renderFinal(){
+    var html=out;
+    replaced.slice().sort(function(a,b){return b.length-a.length}).forEach(function(r){
+      if(r.length>2)html=html.split(r).join('<mark>'+r+'</mark>');
+    });
+    box.innerHTML=html;
+  }
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){renderFinal();return;}
+  box.innerHTML='<span class="caret"></span>';
+  studioTimer=setInterval(function(){
+    i+=2;
+    box.innerHTML=words.slice(0,i).join(' ')+' <span class="caret"></span>';
+    if(i>=words.length){clearInterval(studioTimer);renderFinal();}
+  },45);
+}
+function copyStudio(){
+  if(!STUDIO_TEXT){toast(t('أعد الصياغة أولًا','Rewrite first'));return;}
+  copyText(STUDIO_TEXT,t('نُسخت النسخة الواضحة ✓','Clear version copied ✓'));
+}
+function copyReport(){
+  var txt=document.getElementById('svcText').value.trim();
+  var lines=['MIRSAD — Service-content clarity report','Score: '+(LAST_SCORE===null?scoreText(txt):LAST_SCORE)+' / 100',''];
+  LAST_CHECKS.forEach(function(c){lines.push((c.state==='ok'?'✓ ':c.state==='mid'?'! ':'✕ ')+c.title+' — '+c.sub);});
+  lines.push('','Text analyzed:',''+txt,'','Independent prototype by Shahad Almutairi — DEMO method, explicit assumptions.');
+  copyText(lines.join('\n'),t('نُسخ تقرير التحليل ✓','Analysis report copied ✓'));
+}
+/* dialect & tone */
+function applyTone(s){
+  var dialectHits=(s.match(/(وش|لسا|ما مشي|بيخلص|جاني|أبد|جرّبت|له أسبوعين|ما توضح)/g)||[]).length;
+  var formalHits=(s.match(/(أرجو|حتى الآن|أقترح|شكرًا|لم يصدر|تجربة ممتازة|السنة الماضية)/g)||[]).length;
+  var angryHits=(s.match(/(!|ثلاث مرات|لم يصدر|أسبوعين|ما جاني|أبد|حتى الآن|ما توضح|ما مشي)/g)||[]).length;
+  var posHits=(s.match(/(شكرًا|ممتازة|خمس دقائق)/g)||[]).length;
+  var total=Math.max(1,dialectHits+formalHits);
+  var dPct=Math.round(100*dialectHits/total), fPct=100-dPct;
+  var tonePct=posHits?12:Math.min(96,34+angryHits*24);
+  var tone=posHits?t('إيجابي','Positive'):angryHits>=2?t('غاضب / محبط','Frustrated'):angryHits===1?t('منزعج','Annoyed'):t('محايد','Neutral');
+  var register=dPct>=50?t('لهجة سعودية','Saudi dialect'):t('فصحى','Formal Arabic');
+  document.getElementById('dialectPct').textContent=dPct+'%';
+  document.getElementById('formalPct').textContent=fPct+'%';
+  document.getElementById('tonePct').textContent=tonePct+'%';
+  requestAnimationFrame(function(){
+    document.getElementById('dialectBar').style.width=dPct+'%';
+    document.getElementById('formalBar').style.width=fPct+'%';
+    document.getElementById('toneBar').style.width=tonePct+'%';
+  });
+  var badge=document.getElementById('toneBadge'), p=document.getElementById('rPri'), adjusted='';
+  if(angryHits>=2&&(p.textContent==='Medium'||p.textContent==='متوسطة')){
+    p.textContent=t('عالية','High');p.className='pri-high';
+    adjusted=t(' · رُفعت الأولوية بسبب النبرة ↑',' · priority raised by tone ↑');
+  }
+  badge.textContent=register+' · '+tone+adjusted;
+  return {dialect:dPct,formal:fPct,tone:tone,tonePct:tonePct};
+}
+/* batch audit */
+var BATCH=[
+ {page:'Renew a contract',platform:'Contracts',score:46,issue:'Legal terms, no steps',owner:'Content team'},
+ {page:'Sign with Nafath',platform:'Contracts',score:63,issue:'No deadline stated',owner:'Content team'},
+ {page:'Refund a payment',platform:'Finance',score:58,issue:'No amount or timeline',owner:'Finance ops'},
+ {page:'Issue a promissory note',platform:'Finance',score:71,issue:'Long sentences',owner:'Content team'},
+ {page:'Update beneficiary data',platform:'Government',score:84,issue:'Minor: tone',owner:'—'},
+ {page:'Apply for support',platform:'Government',score:39,issue:'No steps, no deadline',owner:'Service owner'},
+ {page:'Track a request',platform:'Government',score:88,issue:'—',owner:'—'},
+ {page:'Pay an invoice',platform:'Finance',score:92,issue:'—',owner:'—'}
+];
+var batchFilter='all', batchAsc=true;
+function setBatch(f,btn){batchFilter=f;
+  document.querySelectorAll('#batchFilters .exbtn').forEach(function(b){b.classList.remove('on')});
+  if(btn)btn.classList.add('on');renderBatch();}
+function toggleBatchSort(){batchAsc=!batchAsc;renderBatch();}
+function renderBatch(){
+  var plat=document.getElementById('batchPlatform').value;
+  var rows=BATCH.filter(function(r){
+    if(plat!=='all'&&r.platform!==plat)return false;
+    if(batchFilter==='low')return r.score<60;
+    if(batchFilter==='mid')return r.score>=60&&r.score<80;
+    if(batchFilter==='high')return r.score>=80;
+    return true;
+  }).slice().sort(function(a,b){return batchAsc?a.score-b.score:b.score-a.score});
+  document.getElementById('batchBody').innerHTML=rows.map(function(r){
+    var cls=r.score<60?'low':r.score<80?'mid':'high';
+    return '<tr><td><b style="color:var(--navy)">'+r.page+'</b></td><td><span class="pill">'+r.platform+'</span></td>'+
+    '<td><div class="sbar"><div class="track"><div class="fill" style="width:'+r.score+'%"></div></div><b>'+r.score+'</b></div></td>'+
+    '<td>'+r.issue+'</td><td>'+r.owner+'</td></tr>';
+  }).join('')||'<tr><td colspan="5" style="color:var(--mut)">'+t('لا صفحات مطابقة لهذا الفلتر.','No pages match this filter.')+'</td></tr>';
+  var avg=rows.length?Math.round(rows.reduce(function(a,r){return a+r.score},0)/rows.length):0;
+  document.getElementById('batchCount').textContent=t(
+    'عرض '+rows.length+' من '+BATCH.length+' صفحات · متوسط الدرجة '+avg+' · بيانات DEMO',
+    'Showing '+rows.length+' of '+BATCH.length+' pages · average score '+avg+' · DEMO data');
+}
+/* impact calculator */
+var impPrev={m:0,y:0,f:0};
+function animateNum(id,from,to,dec){
+  var el=document.getElementById(id);
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=to.toLocaleString('en-US',{maximumFractionDigits:dec,minimumFractionDigits:dec});return;}
+  var start=null;
+  function frame(ts){if(!start)start=ts;var p=Math.min(1,(ts-start)/650);
+    var v=from+(to-from)*(1-Math.pow(1-p,3));
+    el.textContent=v.toLocaleString('en-US',{maximumFractionDigits:dec,minimumFractionDigits:dec});
+    if(p<1)requestAnimationFrame(frame);}
+  requestAnimationFrame(frame);
+  setTimeout(function(){el.textContent=to.toLocaleString('en-US',{maximumFractionDigits:dec,minimumFractionDigits:dec});},760);
+}
+function calcImpact(instant){
+  var msgs=+document.getElementById('inMsgs').value,
+      mins=+document.getElementById('inMins').value,
+      auto=+document.getElementById('inAuto').value;
+  [['inMsgs',msgs,500,20000],['inMins',mins,2,20],['inAuto',auto,10,90]].forEach(function(x){
+    document.getElementById(x[0]).style.setProperty('--fill',((x[1]-x[2])/(x[3]-x[2])*100)+'%');
+  });
+  document.getElementById('oMsgs').textContent=msgs.toLocaleString('en-US');
+  document.getElementById('oMins').textContent=mins;
+  document.getElementById('oAuto').textContent=auto+'%';
+  var month=msgs*mins*(auto/100)/60, year=month*12, fte=month/160;
+  if(instant){impPrev={m:month,y:year,f:fte};}
+  animateNum('impMonth',impPrev.m,month,0);
+  animateNum('impYear',impPrev.y,year,0);
+  animateNum('impFte',impPrev.f,fte,1);
+  impPrev={m:month,y:year,f:fte};
+  document.getElementById('impNote').textContent=t(
+    'عند '+msgs.toLocaleString('en-US')+' ملاحظة شهريًا و'+mins+' دقائق فرز يدوي وأتمتة '+auto+'٪، يحرّر مِرساد نحو '+Math.round(month).toLocaleString('en-US')+' ساعة شهريًا ليعيد الفريق توجيهها للحالات التي تحتاج إنسانًا فعلًا.',
+    'At '+msgs.toLocaleString('en-US')+' messages a month, '+mins+' manual triage minutes each and '+auto+'% automation, MIRSAD releases about '+Math.round(month).toLocaleString('en-US')+' hours a month for the team to spend on cases that truly need a human.');
+  return {month:month,year:year,fte:fte};
+}
+/* reading progress + active nav + magnetic buttons */
+(function(){
+  var bar=document.getElementById('readbar');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    bar.style.width=(max>0?(h.scrollTop/max*100):0)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  var links={};
+  document.querySelectorAll('.nav a[href^="#"]').forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting){
+        Object.keys(links).forEach(function(k){links[k].classList.toggle('active',k===e.target.id);});
+      }});},{rootMargin:'-38% 0px -55% 0px'});
+    Object.keys(links).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
+  }
+  if(window.matchMedia('(pointer:fine)').matches&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    document.querySelectorAll('.btn').forEach(function(btn){
+      btn.addEventListener('mousemove',function(e){
+        var r=btn.getBoundingClientRect();
+        btn.style.transform='translate('+((e.clientX-r.left-r.width/2)*.14)+'px,'+((e.clientY-r.top-r.height/2)*.22-2)+'px)';
+      });
+      btn.addEventListener('mouseleave',function(){btn.style.transform='';});
+    });
+  }
+})();
+renderGlossary();renderBatch();calcImpact(true);
+
+/* init */
+document.getElementById('svcText').value=EXAMPLES[0];
+analyze();renderMsgs();classify(0);setDash('all',null);
+
+/* ---------- Built for AZEM: requirement -> live evidence ---------- */
+var REQS=[
+{ar:'طالب في مجال ذي صلة',en:'Student in a related field',subAr:'علاقات عامة أو مجال ذي صلة',subEn:'Public Relations or a related field',
+ evAr:'متدربة حالية في دبلوم دراسات عليا بالاتصال الدولي والبروتوكول الدبلوماسي في أكاديمية واس (2026–2027)، فوق ماجستير لغويات تطبيقية متخصص في NLP بمعدل 4.53/5 — مجال ذو صلة مباشرة بالعلاقات العامة والاتصال، مع عمق تقني نادر.',evEn:'Current postgraduate diploma trainee in International Communication & Diplomatic Protocol at SPA Academy (2026–2027), on top of an MA in Applied Linguistics specialized in NLP (4.53/5) — directly related to Public Relations and communication, with rare technical depth.',target:'fit',jumpAr:'شاهد ملف الملاءمة',jumpEn:'See the fit profile'},
+{ar:'تحليل وحل مشكلات',en:'Analytical & problem-solving skills',subAr:'هيكلة المشكلة قبل الحل',subEn:'Structure the problem before the solution',
+ evAr:'المحلّل يفكك وضوح النص إلى خمسة فحوص موزونة وإصلاحات قابلة للقياس (18→87)، وحاسبة الأثر نموذج افتراضات شفاف على طريقة Clarity: 2,596 ساعة نموذجًا وإعادة تصميم تحرّر 1,153 ساعة (44%).',evEn:'The analyzer decomposes text clarity into five weighted checks with measurable fixes (18→87), and the impact calculator is a transparent-assumptions model in the Clarity style: 2,596 modelled hours, a redesign releasing 1,153 (44%).',target:'analyzer',jumpAr:'جرّب المحلّل',jumpEn:'Try the analyzer'},
+{ar:'تواصل وتعاون',en:'Communication & collaboration',subAr:'يفهم المستفيد ويُسمَع صوته',subEn:'Beneficiaries understand — and are heard',
+ evAr:'مصنّف يفهم الفصحى واللهجة السعودية والنبرة المحبطة ويرفع الأولوية قبل أن تتحول الملاحظة لشكوى، وخبرة صياغة رسمية عربي/إنجليزي وبروتوكول أصحاب مصلحة كبار في أكاديمية واس.',evEn:'A classifier that understands formal Arabic, Saudi dialect and frustrated tone — raising priority before a note becomes a complaint — plus formal Arabic/English drafting and senior-stakeholder protocol at SPA Academy.',target:'classifier',jumpAr:'جرّب المصنّف',jumpEn:'Try the classifier'},
+{ar:'قيادة ومبادرة',en:'Leadership potential & initiative',subAr:'بنيت الحل قبل أن يُطلب',subEn:'Built the solution before being asked',
+ evAr:'مِرساد نفسه هو الدليل: نموذج أولي مستقل بنيته خصيصًا لهذا التقديم، وقبله LinguAlyzer من الفكرة إلى النشر (ويب وiOS وديمو واختبارات وCI) دون أن يكون مسؤوليتي.',evEn:'MIRSAD itself is the evidence: an independent prototype built specifically for this application — and before it, LinguAlyzer from idea to launch (web, iOS, demo, tests, CI) without it being my assigned job.',target:'gallery',jumpAr:'شاهد المنتج',jumpEn:'See the product'},
+{ar:'خبرة ومشاريع ذات صلة',en:'Relevant experience & projects',subAr:'مشاريع منشورة لا وصف فقط',subEn:'Shipped projects, not just descriptions',
+ evAr:'LinguAlyzer وواصل (AraBERT) وClarity ومِرساد، وPMO وتحليل بيانات على مشروع التعداد السكاني السعودي في GASTAT أربع شهور 2023: تتبّع وتقارير ولوحات ومتابعة حتى الإغلاق.',evEn:'LinguAlyzer, Wasel (AraBERT), Clarity and MIRSAD — plus PMO & data analysis on the Saudi Population Census Project at GASTAT for 4 months in 2023: tracking, reporting, dashboards, follow-up to closure.',target:'dashboard',jumpAr:'شاهد لوحة المؤشرات',jumpEn:'See the dashboard'},
+{ar:'سجل إنجاز أكاديمي ومهني',en:'Outstanding academic & professional record',subAr:'معدلات وشهادات موثقة',subEn:'Documented grades & certifications',
+ evAr:'ماجستير 4.53/5 وبكالوريوس لغات 4.78/5، تدريب في Middlebury بأمريكا وLancaster ببريطانيا، وPMP وCDMP وHarvard CS50 AI وحوكمة ومشتريات.',evEn:'MA 4.53/5 and Bachelor of Languages 4.78/5, training at Middlebury (USA) and Lancaster (UK), plus PMP, CDMP, Harvard CS50 AI, governance and procurement certifications.',target:'fit',jumpAr:'شاهد السجل',jumpEn:'See the record'},
+{ar:'شغف ابتكار وأثر ملموس',en:'Passion for innovation & meaningful impact',subAr:'أثر يُقاس لا يُدّعى',subEn:'Impact measured, not claimed',
+ evAr:'حاسبة أثر بافتراضات معلنة (433 ساعة شهريًا عند افتراضات الأساس) وخطة قياس قبل/بعد: وضوح، مكالمات «كيف؟»، زمن إغلاق — وكل بيانات اللوحة موسومة DEMO بصدق.',evEn:'An impact calculator with declared assumptions (433 hours/month at base assumptions) and a before/after measurement plan: clarity, “how-to” calls, closure time — with all dashboard data honestly labelled DEMO.',target:'impact',jumpAr:'احسب الأثر',jumpEn:'Run the impact model'},
+{ar:'مرونة وعمل جماعي ومستقل',en:'Resilience, teamwork & independence',subAr:'بيئة سريعة، مخرجات مرحلية',subEn:'Fast-paced, milestone outputs',
+ evAr:'خطة 6 أشهر بثلاث مراحل ومخرج قابل للعرض في كل مرحلة، وتفصيل أول 90 يومًا، وتوفر هجين من يناير 2027 بجانب الدبلوم وتفرغ كامل من مايو 2027 — استقلال في البناء وتعاون مع مرشد وفريق.',evEn:'A 6-month plan in three phases, each with a demonstrable output, a detailed first 90 days, and hybrid availability from January 2027 alongside the diploma, full-time from May 2027 — independent building, collaborative delivery with mentor and team.',target:'plan',jumpAr:'شاهد خطة 6 أشهر',jumpEn:'See the 6-month plan'}
+];
+var curReq=0;
+function renderReq(){
+  var list=document.getElementById('reqList'); if(!list)return;
+  list.innerHTML=REQS.map(function(r,i){
+    return '<button class="reqbtn'+(i===curReq?' on':'')+'" onclick="selectReq('+i+')" aria-pressed="'+(i===curReq)+'"><span><b>'+t(r.ar,r.en)+'</b><small>'+t(r.subAr,r.subEn)+'</small></span><span class="evtag">EVIDENCE</span></button>';
+  }).join('');
+  var r=REQS[curReq];
+  document.getElementById('reqPanel').innerHTML=
+    '<div class="rnum">0'+(curReq+1)+'</div><h3>'+t(r.ar,r.en)+'</h3><p>'+t(r.evAr,r.evEn)+'</p>'+
+    '<button class="btn jump" onclick="jumpEvidence(\''+r.target+'\')">'+t(r.jumpAr,r.jumpEn)+' ↓</button>';
+}
+function selectReq(i){curReq=i;renderReq();}
+function jumpEvidence(id){
+  var el=document.getElementById(id); if(!el)return;
+  el.scrollIntoView({behavior:'smooth',block:'start'});
+  setTimeout(function(){el.classList.remove('evflash');void el.offsetWidth;el.classList.add('evflash');},650);
+}
+renderReq();
+
+/* ===== Evaluator mode: 5 proofs in 30 seconds ===== */
+var evalTimers=[],evalOn=false;
+function stopEvaluator(){evalTimers.forEach(clearTimeout);evalTimers=[];evalOn=false;
+  if(!tourOn)document.getElementById('tourBar').classList.remove('show');}
+function stopAll(){stopTour();stopEvaluator();document.getElementById('tourBar').classList.remove('show');}
+function evalCaption(n,ar,en){document.getElementById('tourCap').innerHTML='<span class="evalchip">'+n+'/5</span>'+t(ar,en);}
+function flashEl(id){var el=document.getElementById(id);if(!el)return;
+  el.scrollIntoView({behavior:'smooth',block:'start'});
+  setTimeout(function(){el.classList.remove('evalflash');void el.offsetWidth;el.classList.add('evalflash');},650);}
+function startEvaluator(){
+  if(evalOn){stopAll();return;}
+  stopTour();evalOn=true;
+  var speed=window.__tourSpeed||1;
+  document.getElementById('tourBar').classList.add('show');
+  var steps=[
+    [0,'analyzer','تحليل وحل مشكلات: نص معقّد 18/100، إصلاحان بنقرة…','Analytical problem-solving: complex text at 18/100, two one-click fixes…',function(){loadExample(0,document.querySelector('#analyzer .exbtn'));setTimeout(function(){applyFix('simplify');},1400*speed);setTimeout(function(){applyFix('split');},2800*speed);}],
+    [6000,'classifier','تواصل وتعاون: ملاحظة مستفيد تُصنَّف وتُوجَّه بخمس خطوات حتى المهلة.','Communication: beneficiary feedback classified and routed in five steps to SLA.',function(){classify(1);}],
+    [12000,'impact','أثر قابل للقياس: حاسبة ساعات موفرة بافتراضات معلنة، لا ادعاءات.','Measurable impact: hours-saved calculator with explicit assumptions, no claims.',function(){calcImpact(false);}],
+    [18000,'azem','ملاءمة عازِم: كل متطلب رسمي مربوط بدليل حي داخل هذه الصفحة.','AZEM fit: every official requirement mapped to live evidence on this page.',function(){selectReq(6);}],
+    [24000,'fit','المجالان: Data & AI أولًا، Product Management ثانيًا — بملف صريح.','The two areas: Data & AI first, Product Management second — honestly framed.',null],
+    [29500,null,'انتهى وضع المقيّم — الأدوات كلها أمامك للتجربة.','Evaluator mode complete — every tool is yours to try.',function(){setTimeout(stopAll,2600*speed);}]
+  ];
+  steps.forEach(function(st,i){
+    evalTimers.push(setTimeout(function(){
+      if(!evalOn)return;
+      if(st[1])flashEl(st[1]);
+      evalCaption(Math.min(i+1,5),st[2],st[3]);
+      if(st[4])st[4]();
+    },st[0]*speed));
+  });
+}
+/* gentle console parallax on scroll (desktop, motion-safe) */
+(function(){
+  var wrap=document.querySelector('.console-wrap');
+  if(!wrap||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var ticking=false;
+  window.addEventListener('scroll',function(){
+    if(ticking||window.innerWidth<980)return;ticking=true;
+    requestAnimationFrame(function(){
+      var y=Math.min(window.scrollY,700);
+      wrap.style.transform='translateY('+(y*0.045)+'px)';
+      ticking=false;
+    });
+  },{passive:true});
+})();
+</script>
+
+<script>
+(function(){
+  var els=document.querySelectorAll('section .wrap > *, .phase, .card');
+  els.forEach(function(el){el.classList.add('reveal')});
+  if(!('IntersectionObserver' in window)){els.forEach(function(el){el.classList.add('in')});return;}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}
+  })},{threshold:.08,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(function(el){io.observe(el)});
+})();
+</script>
+<div class="toast" id="toast"></div>
+</body>
+</html>
