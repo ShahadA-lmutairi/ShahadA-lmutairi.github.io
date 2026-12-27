@@ -55,12 +55,12 @@ nav{display:flex;gap:4px 22px;overflow-x:auto;margin-bottom:26px}nav a{color:var
 
 <style>
 #log{list-style:none;margin:0;padding:0}#log li{display:grid;grid-template-columns:130px minmax(0,1fr);gap:16px;padding:14px 0;border-top:1.5px solid var(--line)}
-#log b{color:var(--teal);font-variant-numeric:tabular-nums}#log span{font-size:21px;overflow-wrap:anywhere}
+#log b{color:var(--teal);font-variant-numeric:tabular-nums}#log span{font-size:21px;overflow-wrap:anywhere;direction:rtl;text-align:right;color:var(--soft)}#log em{font-style:normal;font-weight:600;color:var(--teal)}#log small{display:block;font-size:14px;font-weight:400;color:var(--ink)}#live,#out,#seed,#corpus{direction:rtl;text-align:right}
 @media(max-width:560px){#log li{grid-template-columns:1fr;gap:0}}
 </style>
 <section class="band" id="stages"><div class="in">
-<h2>From random letters to word-like shapes</h2>
-<p class="lead">A sample of what the model wrote at each stage. It was given no dictionary and no grammar rules, only the text.</p>
+<h2>From random letters toward real words</h2>
+<p class="lead">A sample of what the model wrote at each stage. It was given no dictionary and no grammar rules, only the text. Highlighted words are real words of three letters or more from the training text, and the percentage is measured on a longer sample of 2,500 letters.</p>
 <ol id="log"></ol>
 </div></section>
 
@@ -207,7 +207,10 @@ const TEXT=`في الصحراء يبدأ الصباح هادئا، ثم ترتف
 {
 const $=i=>document.getElementById(i),MAX=3000,MARKS=[0,50,200,600,1500,MAX],num=n=>n.toLocaleString('en-US');
 let M,bi,run,ema,hist,live,last=0,src=TEXT;
-const mark=()=>{const li=document.createElement('li'),b=document.createElement('b'),s=document.createElement('span');b.textContent='Step '+num(M.t);s.className='naskh';s.lang='ar';s.dir='rtl';s.textContent=M.write(' ',110,.6).trim();li.append(b,s);$('log').append(li)};
+const mark=()=>{const li=document.createElement('li'),b=document.createElement('b'),s=document.createElement('span');b.textContent='Step '+num(M.t);s.className='naskh';s.lang='ar';s.dir='rtl';const o=M.write(' ',110,.4).trim();
+  const words=new Set(M.text.split(/[ ،.؟]+/)),long=M.write(' ',2500,.4).split(/[ ،.؟]+/).slice(0,-1).filter(w=>w.length>2),ok=long.filter(w=>words.has(w)).length;
+  for(const w of o.split(/([ ،.؟]+)/)){if(w.length>2&&words.has(w)){const e=document.createElement('em');e.textContent=w;s.append(e)}else s.append(w)}
+  const p=document.createElement('small');p.textContent=(long.length?Math.round(ok/long.length*100):0)+'% real words';b.append(p);li.append(b,s);$('log').append(li)};
 const probs=()=>{const T=+$('temp').value,d=M.enc($('seed').value),p=[...M.forward(d,d.length,T)].map((v,i)=>[v,M.chars[i]]).sort((a,b)=>b[0]-a[0]).slice(0,6);
   $('probs').innerHTML=p.map(([v,c])=>`<div class="p"><b>${c===' '?'space':c}</b><div><i style="width:${(v*100).toFixed(1)}%"></i></div><span>${Math.round(v*100)}%</span></div>`).join('');$('tv').textContent=T.toFixed(1)};
 const chart=()=>{const s=$('chart'),w=s.clientWidth||300,h=290,L=34,b=h-34,top=Math.max(3.8,...hist.map(a=>a[2])),X=t=>L+t/MAX*(w-L-10),Y=v=>b-v/top*(b-14);
