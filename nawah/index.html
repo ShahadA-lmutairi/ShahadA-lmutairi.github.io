@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nawah, a small Arabic language model</title>
+<meta name="description" content="Nawah is a small Arabic language model that trains live in your browser, one letter at a time.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700&family=Noto+Naskh+Arabic:wght@500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a0b0f);--ink:light-dark(#2a0d14,#fbe9e1);--soft:light-dark(#74505a,#cba8a8);--line:light-dark(#ead9d6,#46232c);--date:#4f1322;--cream:#ffe9dc;--teal:light-dark(#0b7d71,#45d0be)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 Alexandria,Tahoma,sans-serif;overflow-x:clip}
+.band{padding:clamp(32px,5vw,68px) max(5vw,16px)}.in{max-width:1160px;margin:auto}
+h1,h2,p{margin:0}h2{font-size:clamp(25px,3.6vw,36px);line-height:1.35;margin-bottom:8px}
+.lead{color:var(--soft);max-width:62ch;margin-bottom:26px}
+.naskh{font-family:"Noto Naskh Arabic",Amiri,serif}
+button{font:600 16px Alexandria,Tahoma,sans-serif;min-height:46px;padding:8px 22px;border-radius:8px;border:1.5px solid currentColor;background:none;color:inherit;cursor:pointer}
+input,textarea{font:16px/1.8 "Noto Naskh Arabic",serif;width:100%;padding:10px 14px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+:focus-visible{outline:3px solid #45d0be;outline-offset:3px}
+label{font-weight:600;display:block;margin-bottom:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hero{background:var(--date);color:var(--cream)}
+.hero h1{font-size:clamp(38px,6vw,52px);line-height:1.2}
+.hero .sub{max-width:56ch;margin:4px 0 22px;color:#f3cfc4}
+#live{font-size:clamp(25px,4.6vw,44px);line-height:1.8;min-height:9em;overflow-wrap:anywhere;border-block:1.5px solid #8b4150;padding:16px 0}
+.hero .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:20px}
+#go{background:#45d0be;color:#24070f;border-color:#45d0be}
+.stats{display:flex;flex-wrap:wrap;gap:8px 34px;margin-inline-start:auto}
+.stats b{font-size:25px;font-variant-numeric:tabular-nums;display:block;line-height:1.3}.stats span{font-size:14px;color:#f3cfc4}
+.prog{height:6px;background:#752b3b;margin-top:20px}.prog i{display:block;height:100%;width:0;background:#45d0be}
+</style>
+<style>
+nav{display:flex;gap:4px 22px;overflow-x:auto;margin-bottom:26px}nav a{color:var(--cream);text-decoration:none;font-size:15px;white-space:nowrap;padding:10px 0;flex:none}nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.stage{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:stretch}@media(max-width:820px){.stage{grid-template-columns:minmax(0,1fr)}}
+.net{background:#390c18;border-radius:12px;padding:18px;display:grid;gap:12px;align-content:center}.net p{font-size:14px;color:#f3cfc4}
+.ctx{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}.ctx b{background:#6b2434;border-radius:5px;text-align:center;font:600 21px/42px "Noto Naskh Arabic",serif;height:42px}
+.cells{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:3px}.cells i{aspect-ratio:1;border-radius:3px;background:#45d0be}
+.nx{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;align-items:end;height:92px}.nx div{text-align:center;font:600 17px/1.5 "Noto Naskh Arabic",serif}.nx i{display:block;background:#45d0be;border-radius:3px 3px 0 0}
+</style>
+<header class="band hero"><div class="in">
+<nav aria-label="Page sections"><a href="#stages">Stages</a><a href="#results">Results</a><a href="#try">Try it</a><a href="#data">Your text</a><a href="#method">Method</a></nav>
+<h1>Nawah <span lang="ar" class="naskh">نواة</span></h1>
+<p class="sub">A small Arabic language model that starts from zero and learns to write in your browser. It is writing the text below right now, one letter at a time. Nawah means “seed” or “core”.</p>
+<div class="stage"><div id="live" class="naskh" lang="ar" dir="rtl"></div>
+<div class="net" role="img" aria-label="Network state while writing"><p>Last eight letters</p><div class="ctx" id="ctx" dir="rtl"></div><p>Activity of 96 hidden units</p><div class="cells" id="cells"></div><p>Top five predictions</p><div class="nx" id="nx"></div></div></div>
+<div class="prog"><i id="bar"></i></div>
+<div class="row"><button id="go">Pause</button><button id="reset">Start over</button>
+<div class="stats"><div><b id="sStep">0</b><span>training steps</span></div><div><b id="sLoss">–</b><span>loss</span></div><div><b id="sPar">–</b><span>trainable weights</span></div></div></div>
+</div></header>
+
+<style>
+#log{list-style:none;margin:0;padding:0}#log li{display:grid;grid-template-columns:130px minmax(0,1fr);gap:16px;padding:14px 0;border-top:1.5px solid var(--line)}
+#log b{color:var(--teal);font-variant-numeric:tabular-nums}#log span{font-size:21px;overflow-wrap:anywhere}
+@media(max-width:560px){#log li{grid-template-columns:1fr;gap:0}}
+</style>
+<section class="band" id="stages"><div class="in">
+<h2>From random letters to word-like shapes</h2>
+<p class="lead">A sample of what the model wrote at each stage. It was given no dictionary and no grammar rules, only the text.</p>
+<ol id="log"></ol>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,72px)}@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.tint{background:light-dark(#fff0e8,#2a1118)}
+.p{display:grid;grid-template-columns:58px minmax(0,1fr) 50px;gap:10px;align-items:center;min-height:36px}
+.p b{font:600 21px "Noto Naskh Arabic",serif}.p i{display:block;height:18px;background:var(--teal);border-radius:3px}.p span{font-size:14px;font-variant-numeric:tabular-nums}
+#chart{display:block;width:100%;height:290px}#chart text{font:13px Alexandria,Tahoma,sans-serif;fill:var(--ink)}
+input[type=range]{padding:0;height:44px;accent-color:var(--teal);border:0;background:none}
+</style>
+<style>
+.res .p{grid-template-columns:minmax(0,150px) minmax(0,1fr) 52px;min-height:52px}.res .p b{font:600 15px/1.4 Alexandria,Tahoma,sans-serif}.res .p i{height:26px}
+.sw{display:flex;gap:12px;align-items:center;min-height:48px;margin-top:18px}.sw input{width:24px;height:24px;flex:none;accent-color:var(--teal)}.sw label{margin:0}
+</style>
+<section class="band" id="results" style="background:light-dark(#fff0e8,#2a1118)"><div class="in">
+<h2>Is it learning or memorizing?</h2>
+<p class="lead">One tenth of the text is hidden from the model. Cross-entropy loss is measured on that part, and lower is better.</p>
+<div class="two res"><div><svg id="chart" role="img" aria-label="Training and test loss curves"></svg></div>
+<div><h3 style="margin:0 0 10px;font-size:19px">Loss on the hidden text</h3><div id="base"></div>
+<p style="margin-top:16px"><b id="nov" style="font-size:30px;color:var(--teal)">–</b> of its 10-letter sequences are new, meaning they never appear in the source text. They can contain misspellings.</p>
+<div class="sw"><input type="checkbox" id="reg" checked><label for="reg">Reduce memorizing (dropout and weight decay)</label></div>
+<p style="font-size:15px;color:var(--soft)">Changing this restarts training, so you can compare both results.</p></div></div>
+</div></section>
+<section class="band" id="try"><div class="in">
+<h2>Which letter comes next?</h2>
+<p class="lead">Type the start of an Arabic phrase and see how likely the model thinks each next letter is.</p>
+<div class="two"><div><label for="seed">Opening text</label><input id="seed" lang="ar" dir="rtl" value="في الصح" maxlength="60" autocomplete="off">
+
+<label for="temp">Temperature: <span id="tv">0.6</span></label><input id="temp" type="range" min="0.2" max="1.4" step="0.1" value="0.6">
+<button id="gen">Continue the text</button></div><div><div id="probs" style="margin-bottom:16px"></div><p id="out" class="naskh" lang="ar" dir="rtl" style="font-size:21px;margin-top:14px;overflow-wrap:anywhere" aria-live="polite"></p></div></div>
+</div></section>
+
+<section class="band" id="data" style="background:light-dark(#fff0e8,#2a1118)"><div class="in">
+<h2>Train it on your own text</h2>
+<p class="lead">Paste at least 400 characters of Arabic. The text stays in your browser and is not sent to any server.</p>
+<label for="corpus">Training text</label>
+<textarea id="corpus" lang="ar" dir="rtl" rows="9"></textarea>
+<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:12px"><button id="use">Train on this text</button><span id="msg" role="status"></span></div>
+</div></section>
+
+<style>
+.flow{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px}@media(max-width:860px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.flow{grid-template-columns:minmax(0,1fr)}}
+.flow b{display:block;font-size:30px;line-height:1.4}.flow li{border-top:3px solid #45d0be;padding-top:12px}
+.dark{background:var(--date);color:var(--cream)}
+</style>
+<footer class="band dark" id="method"><div class="in">
+<h2>Method</h2>
+<p style="max-width:62ch">A neural network written in plain JavaScript with no AI libraries, including the backpropagation and the optimizer.</p>
+<ol class="flow">
+<li><b>8 letters</b>The model only sees the last eight letters.</li>
+<li><b>16 numbers</b>Each letter becomes a vector that is learned during training.</li>
+<li><b>96 units</b>One hidden layer picks up patterns in letter order.</li>
+<li><b>32 examples</b>Each step measures the loss on a batch and updates the weights with Adam.</li>
+</ol>
+<style>.gc{border-collapse:collapse;width:100%;margin-top:14px;font-size:15px}.gc td,.gc th{padding:9px 0;border-bottom:1px solid #8b4150;text-align:start}.gc td+td{direction:ltr;text-align:start;font-variant-numeric:tabular-nums}</style>
+<div class="two" style="margin-top:40px"><div><h3 style="margin:0;font-size:21px">Gradient check</h3><p>Compares the gradients from the code with separate numerical estimates. When they match, backpropagation is working correctly.</p><button id="gc" style="margin-top:14px">Run the check</button><div id="gcOut" aria-live="polite"></div></div>
+<div><h3 style="margin:0;font-size:21px">Limits</h3><p>It learns what words look like, not what they mean. Many of its words are misspelled and its sentences carry no intended meaning. The training text is short and was written for this demo, so the results are illustrative and not comparable to large models.</p></div></div>
+<p style="margin-top:18px">A project by Shahad Almutairi</p>
+</div></footer>
+
+<script>
+/*MODEL*/
+const N=8,E=16,H=96,B=32;
+class Model{
+  constructor(text,reg=true){
+    this.reg=reg;this.text=text;this.best=Infinity;this.bestAt=0;
+    this.chars=[...new Set(text)].sort();this.V=this.chars.length;
+    this.ix=Object.fromEntries(this.chars.map((c,i)=>[c,i]));
+    const data=this.enc(text),cut=Math.floor(data.length*.9);
+    this.train=data.slice(0,cut);this.val=data.slice(cut);
+    const V=this.V,D=N*E;
+    this.oW=V*E;this.ob=this.oW+H*D;this.oU=this.ob+H;this.oc=this.oU+V*H;this.size=this.oc+V;
+    this.P=new Float32Array(this.size);this.G=new Float32Array(this.size);
+    this.m=new Float32Array(this.size);this.v=new Float32Array(this.size);this.t=0;
+    const r=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(6.2832*Math.random());
+    for(let i=0;i<this.oW;i++)this.P[i]=r()*.5;
+    for(let i=this.oW;i<this.ob;i++)this.P[i]=r()/Math.sqrt(D);
+    for(let i=this.oU;i<this.oc;i++)this.P[i]=r()*.02;
+    this.x=new Float32Array(D);this.h=new Float32Array(H);this.raw=new Float32Array(H);this.mask=new Float32Array(H).fill(1);this.p=new Float32Array(V);
+    this.dh=new Float32Array(H);this.dx=new Float32Array(D);
+  }
+  enc(s){return Array.from(s).map(c=>this.ix[c]).filter(i=>i!==undefined)}
+  // probabilities of the letter at position i
+  forward(d,i,T=1,drop=0){
+    const {P,x,h,p,V,raw,mask}=this,D=N*E,sp=this.ix[' ']??0;
+    for(let k=0;k<N;k++){const c=d[i-N+k]??sp;for(let e=0;e<E;e++)x[k*E+e]=P[c*E+e]}
+    for(let j=0;j<H;j++){let s=P[this.ob+j],o=this.oW+j*D;for(let k=0;k<D;k++)s+=P[o+k]*x[k];raw[j]=Math.tanh(s);mask[j]=drop?(Math.random()<drop?0:1/(1-drop)):1;h[j]=raw[j]*mask[j]}
+    let mx=-1e9,z=0;
+    for(let c=0;c<V;c++){let s=P[this.oc+c],o=this.oU+c*H;for(let j=0;j<H;j++)s+=P[o+j]*h[j];p[c]=s/T;if(p[c]>mx)mx=p[c]}
+    for(let c=0;c<V;c++)z+=p[c]=Math.exp(p[c]-mx);
+    for(let c=0;c<V;c++)p[c]/=z;
+    return p;
+  }
+  // backpropagation for one example
+  backward(d,i,w){
+    const {P,G,x,h,p,dh,dx,V,raw,mask}=this,D=N*E,y=d[i],sp=this.ix[' ']??0;
+    dh.fill(0);dx.fill(0);
+    for(let c=0;c<V;c++){const g=(p[c]-(c===y?1:0))*w,o=this.oU+c*H;G[this.oc+c]+=g;for(let j=0;j<H;j++){G[o+j]+=g*h[j];dh[j]+=g*P[o+j]}}
+    for(let j=0;j<H;j++){const g=dh[j]*mask[j]*(1-raw[j]*raw[j]),o=this.oW+j*D;G[this.ob+j]+=g;for(let k=0;k<D;k++){G[o+k]+=g*x[k];dx[k]+=g*P[o+k]}}
+    for(let k=0;k<N;k++){const c=d[i-N+k]??sp;for(let e=0;e<E;e++)G[c*E+e]+=dx[k*E+e]}
+  }
+  step(){
+    const {P,G,m,v}=this;G.fill(0);let L=0;
+    for(let b=0;b<B;b++){const i=Math.floor(Math.random()*this.train.length);L-=Math.log(this.forward(this.train,i,1,this.reg?.3:0)[this.train[i]]+1e-9);this.backward(this.train,i,1/B)}
+    const t=++this.t,lr=t<1200?.003:.001,wd=this.reg?lr*.05:0,a=1-.9**t,b=1-.999**t;
+    for(let i=0;i<this.size;i++){const g=G[i];m[i]=.9*m[i]+.1*g;v[i]=.999*v[i]+.001*g*g;P[i]-=wd*P[i]+lr*(m[i]/a)/(Math.sqrt(v[i]/b)+1e-8)}
+    return L/B;
+  }
+  loss(d,n=150){let L=0,c=0;const s=Math.max(1,Math.floor(d.length/n));for(let i=0;i<d.length;i+=s,c++)L-=Math.log(this.forward(d,i)[d[i]]+1e-9);return L/c}
+  // test loss, remembering the best result
+  evaluate(){const v=this.loss(this.val,400);if(v<this.best){this.best=v;this.bestAt=this.t}return v}
+  // baseline: predict from the previous letter only
+  bigram(){const V=this.V,c=new Float32Array(V*V).fill(.1),n=new Float32Array(V).fill(.1*V),a=this.train,b=this.val;let L=0;
+    for(let i=1;i<a.length;i++){c[a[i-1]*V+a[i]]++;n[a[i-1]]++}
+    for(let i=1;i<b.length;i++)L-=Math.log(c[b[i-1]*V+b[i]]/n[b[i-1]]);return L/(b.length-1)}
+  // share of 10-letter sequences not found in the source text
+  novelty(T=.6){const t=this.write(' ',500,T);let n=0,k=0;for(let i=20;i+10<=t.length;i++,k++)if(!this.text.includes(t.slice(i,i+10)))n++;return n/k}
+  // analytic against numerical gradients
+  gradcheck(){const d=this.train,i=60,V=this.V,D=N*E,out=[],f=()=>-Math.log(this.forward(d,i)[d[i]]);
+    this.G.fill(0);this.forward(d,i);this.backward(d,i,1);
+    for(const [name,k] of [['Letter vector',d[i-1]*E+3],['Hidden weights',this.oW+5*D+20],['Hidden bias',this.ob+4],['Output weights',this.oU+d[i]*H+7],['Output bias',this.oc+d[i]]]){
+      const o=this.P[k],e=.01;this.P[k]=o+e;const a=f();this.P[k]=o-e;const b=f();this.P[k]=o;out.push([name,this.G[k],(a-b)/(2*e)])}
+    return out}
+  next(ids,T){const p=this.forward(ids,ids.length,T);let r=Math.random();for(let c=0;c<this.V;c++)if((r-=p[c])<=0)return c;return this.V-1}
+  write(seed,n,T){const d=this.enc(seed);for(let i=0;i<n;i++)d.push(this.next(d,T));return d.map(i=>this.chars[i]).join('')}
+}
+const clean=s=>s.replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[^\u0621-\u064A،.؟ \n]/g,' ').replace(/\s+/g,' ').trim();
+const TEXT=`في الصحراء يبدأ الصباح هادئا، ثم ترتفع الشمس فوق الرمال وتلمع الكثبان مثل الذهب. كان الناس يعرفون الطريق من النجوم، ويعرفون الماء من لون الأرض، ويعرفون الضيف قبل أن يصل إلى باب البيت. وفي المساء كانوا يجتمعون حول النار، يشربون القهوة ويتبادلون الحديث والشعر.
+النخلة رفيقة الإنسان في هذه الأرض. تعطي التمر في الصيف، وتعطي الظل في وقت الحر، ومن سعفها صنع الناس البيوت والسلال. كل نخلة كبيرة كانت في يوم من الأيام نواة صغيرة في التراب، سقاها أحد الناس وصبر عليها حتى كبرت.
+واليوم كبرت المدينة. ارتفعت الأبراج في الرياض، وامتلأت الشوارع بالناس والضوء، وصار الشباب يكتبون البرامج كما كان الأجداد يكتبون الرسائل. في كل صباح يفتح طالب كتابه، وتفتح مهندسة جهازها، ويبدأ العمل من جديد.
+اللغة العربية بيت كبير له أبواب كثيرة. في كل كلمة جذر، ومن كل جذر تخرج كلمات جديدة. من كتب جاءت الكتابة والكتاب والمكتبة والكاتب، ومن علم جاء العلم والعالم والتعليم والمعلم. من يعرف الجذر يعرف الطريق إلى المعنى.
+والآلة لا تعرف المعنى في البداية. ترى الحروف مثل الرمال، كثيرة ومتشابهة. ثم تقرأ وتخطئ، وتقرأ وتصحح، حتى تعرف أن بعض الحروف يحب بعضا، وأن الكلمة لها بداية ولها نهاية. هكذا يتعلم الإنسان أيضا، يخطئ في الصباح ويصحح في المساء، ويكبر العلم في قلبه مثل النخلة.
+من أراد أن يتعلم فليبدأ بخطوة صغيرة. الخطوة الصغيرة في كل يوم تصنع الطريق الطويل. والصبر على العلم مثل الصبر على الأرض، من زرع في الشتاء أكل من الثمر في الصيف. ومن سأل عرف الطريق، ومن عرف الطريق وصل إلى البيت.
+في البحر أيضا حكاية. كان أهل الساحل يخرجون في السفن قبل الشمس، يبحثون عن اللؤلؤ في الماء العميق، ثم يعودون إلى البيت ومعهم الحديث والتعب والرزق. وكانت المدينة القديمة تنتظر السفن، والأطفال ينتظرون الهدايا، والبحر ينتظر الجميع في صباح جديد.
+وفي السوق القديم أصوات كثيرة. هذا يبيع التمر، وهذا يبيع القماش، وتلك تبيع العطر والبخور. يسأل المشتري عن السعر، ويبتسم البائع ويقول كلمة طيبة، ثم يتفقان. السوق مدرسة صغيرة، فيها يتعلم الصغير الحساب والكلام والصدق في المعاملة.
+والجبل في الجنوب يلبس الغيم في الشتاء. تصعد الطريق بين الأشجار، ويسمع المسافر صوت الماء والطيور. في القرى العالية بيوت من الحجر، بناها الأجداد بأيديهم وزينوها بالألوان، وما زالت تقف أمام الريح والمطر.
+أما الرسالة الأولى فكانت على الحجر. مر المسافرون من هنا قبل آلاف السنين، وتركوا أسماءهم ورسومهم على الصخور. كتبوا عن الجمال والسفر والمطر. واليوم نقرأ ما كتبوا ونفهم أن الإنسان يحب أن يترك أثرا، وأن الكلمة تعيش أطول من صاحبها.
+كانت الجدة تجلس قرب النافذة وتحكي للصغار. تقول إن القمر يسمع، وإن الصبر مفتاح كل باب. يسألها الصغير عن البحر فتحكي عن السفن، وتسألها الصغيرة عن النجوم فتحكي عن المسافرين. وحين ينام الجميع يبقى صوتها في البيت مثل ضوء خفيف.
+يقول المهندس إن البرنامج الجيد مثل البيت الجيد. يبدأ بأساس قوي، ثم تأتي الجدران والأبواب والنوافذ. ومن بنى بسرعة على أساس ضعيف هدم البيت وبدأ من جديد. لذلك يكتب المبرمج قليلا، ويختبر كثيرا، ويسأل زملاءه، ثم يكتب من جديد.
+والمطر في الصحراء عيد. حين ينزل المطر تخرج الأسر إلى البر، وتلبس الأرض ثوبا أخضر، وتعود الطيور إلى الوادي. يشعل الرجال النار، وتعد النساء الطعام، ويركض الأطفال خلف الماء. وبعد أيام قليلة تعود الرمال كما كانت، لكن الذكرى تبقى في القلب.
+الكتاب صديق لا يغيب. تفتحه في الليل فيحدثك عن مدن بعيدة وعن ناس لم ترهم، وتغلقه في الصباح وقد كبر عقلك قليلا. ومن قرأ كثيرا كتب جيدا، ومن كتب جيدا وصل كلامه إلى الناس.`;
+/*END*/
+{
+const $=i=>document.getElementById(i),MAX=3000,MARKS=[0,50,200,600,1500,MAX],num=n=>n.toLocaleString('en-US');
+let M,bi,run,ema,hist,live,last=0,src=TEXT;
+const mark=()=>{const li=document.createElement('li'),b=document.createElement('b'),s=document.createElement('span');b.textContent='Step '+num(M.t);s.className='naskh';s.lang='ar';s.dir='rtl';s.textContent=M.write(' ',110,.6).trim();li.append(b,s);$('log').append(li)};
+const probs=()=>{const T=+$('temp').value,d=M.enc($('seed').value),p=[...M.forward(d,d.length,T)].map((v,i)=>[v,M.chars[i]]).sort((a,b)=>b[0]-a[0]).slice(0,6);
+  $('probs').innerHTML=p.map(([v,c])=>`<div class="p"><b>${c===' '?'space':c}</b><div><i style="width:${(v*100).toFixed(1)}%"></i></div><span>${Math.round(v*100)}%</span></div>`).join('');$('tv').textContent=T.toFixed(1)};
+const chart=()=>{const s=$('chart'),w=s.clientWidth||300,h=290,L=34,b=h-34,top=Math.max(3.8,...hist.map(a=>a[2])),X=t=>L+t/MAX*(w-L-10),Y=v=>b-v/top*(b-14);
+  const line=k=>hist.map((a,i)=>(i?'L':'M')+X(a[0]).toFixed(1)+' '+Y(a[k]).toFixed(1)).join(''),z=hist.at(-1);
+  s.setAttribute('viewBox',`0 0 ${w} ${h}`);
+  s.innerHTML=[0,1,2,3].map(v=>`<path d="M${L} ${Y(v)}H${w-10}" stroke="var(--line)"/><text x="${L-12}" y="${Y(v)+5}" text-anchor="middle">${v}</text>`).join('')+[0,1500,3000].map((t,i)=>`<text direction="ltr" x="${X(t)}" y="${h-10}" text-anchor="${['start','middle','end'][i]}">${num(t)}</text>`).join('')+
+  (z?`<path d="${line(1)}" fill="none" stroke="var(--teal)" stroke-width="3"/><path d="${line(2)}" fill="none" stroke="light-dark(#a3223f,#ff9aa8)" stroke-width="3"/>
+  <text x="${w-14}" y="${Y(top)+14}" direction="ltr" text-anchor="end" style="fill:light-dark(#a3223f,#ff9aa8);font-weight:600">Test ${z[2].toFixed(2)}</text><text x="${w-14}" y="${b-8}" direction="ltr" text-anchor="end" style="fill:var(--teal);font-weight:600">Training ${z[1].toFixed(2)}</text>`:'')};
+const res=()=>{const u=Math.log(M.V);$('base').innerHTML=[['Random guess',u],['Previous letter only (bigram)',bi],['Nawah, best result',M.best]].map(([n,v],i)=>`<div class="p"><b>${n}</b><div><i style="width:${Math.min(100,v/u*100)}%;${i<2?'opacity:.4':''}"></i></div><span>${v.toFixed(2)}</span></div>`).join('')};
+$('cells').innerHTML='<i></i>'.repeat(H);const cells=[...$('cells').children];
+const net=()=>{const c=live.slice(-N-1,-1).map(i=>M.chars[i]);while(c.length<N)c.unshift(' ');$('ctx').innerHTML=c.map(x=>`<b>${x===' '?'&nbsp;':x}</b>`).join('');
+  cells.forEach((e,j)=>e.style.opacity=(.08+.92*Math.abs(M.raw[j])).toFixed(2));
+  $('nx').innerHTML=[...M.p].map((v,i)=>[v,M.chars[i]]).sort((a,b)=>b[0]-a[0]).slice(0,5).map(([v,c])=>`<div><i style="height:${Math.max(2,v*62).toFixed(0)}px"></i>${c===' '?'space':c}</div>`).join('')};
+const stats=()=>{$('sStep').textContent=num(M.t);$('sLoss').textContent=ema?ema.toFixed(2):'–';$('bar').style.width=M.t/MAX*100+'%'};
+const btn=()=>{$('go').textContent=M.t>=MAX?'Training complete':run?'Pause':'Resume training';$('go').disabled=M.t>=MAX};
+const start=t=>{src=t;M=new Model(t,$('reg').checked);bi=M.bigram();run=true;ema=0;live=[];hist=[];$('log').textContent='';$('sPar').textContent=num(M.size);hist.push([0,M.loss(M.train),M.evaluate()]);mark();stats();btn();chart();res();probs();$('nov').textContent='–'};
+const tick=now=>{
+  if(run){const end=performance.now()+11;
+    while(performance.now()<end&&M.t<MAX){const l=M.step();ema=ema?ema*.98+l*.02:l;
+      if(M.t%40===0)hist.push([M.t,M.loss(M.train),M.evaluate()]);
+      if(MARKS.includes(M.t))mark()}
+    if(M.t>=MAX){run=false;btn();chart();res();probs();$('nov').textContent=Math.round(M.novelty()*100)+'%'}stats()}
+  if(now-last>110){last=now;
+    if(live.length>150)live=[];
+    live.push(M.next(live,.6));net();$('live').textContent=live.map(i=>M.chars[i]).join('');
+    if(run&&live.length%8===0){chart();res();probs()}}
+  requestAnimationFrame(tick)};
+$('corpus').value=TEXT;
+$('go').onclick=()=>{run=!run;btn()};
+$('reg').onchange=()=>start(src);
+$('gc').onclick=()=>{$('gcOut').innerHTML='<table class="gc"><tr><th>Weight</th><th>Code</th><th>Numerical</th></tr>'+M.gradcheck().map(([n,a,b])=>`<tr><td>${n}</td><td>${a.toFixed(4)}</td><td>${b.toFixed(4)}</td></tr>`).join('')+'</table>'};
+$('reset').onclick=()=>start(src);
+$('seed').oninput=$('temp').oninput=probs;
+$('gen').onclick=()=>{$('out').textContent=M.write($('seed').value,130,+$('temp').value)};
+$('use').onclick=()=>{const t=clean($('corpus').value);if(t.length<400){$('msg').textContent=`Too short: ${t.length} of 400 characters.`;return}$('msg').textContent='Training on your text has started.';start(t);scrollTo({top:0,behavior:'smooth'})};
+const ro=new ResizeObserver(()=>M&&chart());ro.observe($('chart'));
+start(clean(TEXT));requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>
