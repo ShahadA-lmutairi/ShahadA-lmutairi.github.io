@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BAYAN — Arabic Investor Communication Intelligence</title>
+<meta name="description" content="BAYAN measures clarity, terminology consistency and disclosure readiness in English and Arabic investor communication. Independent prototype by Shahad Almutairi.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shahada-lmutairi.github.io/bayan/">
+<meta property="og:title" content="BAYAN — Arabic Investor Communication Intelligence">
+<meta property="og:description" content="Investor communication, measured in both languages. Clarity, terminology and disclosure scores for English and Arabic client text — independent prototype by Shahad Almutairi.">
+<meta property="og:image" content="https://shahada-lmutairi.github.io/bayan/cover.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="BAYAN — Arabic Investor Communication Intelligence">
+<meta name="twitter:description" content="Investor communication, measured in both languages. Independent prototype by Shahad Almutairi.">
+<meta name="twitter:image" content="https://shahada-lmutairi.github.io/bayan/cover.svg">
+<style>
+:root{
+  --ink:#0a0a0a; --paper:#ffffff; --soft:#f6f4ef; --line:#e3ded2;
+  --gold:#b08d4f; --gold-soft:#f3ead9; --muted:#5c5c58; --good:#1e7a4f; --warn:#b26a00; --bad:#b3261e;
+  --serif:Georgia,'Times New Roman',serif;
+  --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+[dir="rtl"]{font-family:var(--sans)}
+/* ---------- nav ---------- */
+nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;gap:18px;height:58px}
+.logo{font-family:var(--serif);font-size:21px;letter-spacing:.22em;font-weight:700}
+.logo span{color:var(--gold)}
+.nav-links{margin-left:auto;display:flex;gap:16px;font-size:13px;color:var(--muted)}
+.nav-links a{text-decoration:none}
+.nav-links a:hover{color:var(--ink)}
+.btn{display:inline-block;border:1px solid var(--ink);background:var(--ink);color:#fff;padding:10px 18px;font-size:13.5px;font-weight:600;cursor:pointer;text-decoration:none;transition:background .2s,color .2s}
+.btn:hover{background:var(--gold);border-color:var(--gold)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+.btn.small{padding:7px 13px;font-size:12.5px}
+/* ---------- hero ---------- */
+.hero{background:var(--ink);color:#fff;padding:64px 0 52px}
+.eyebrow{font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(30px,5.2vw,50px);line-height:1.14;max-width:780px}
+h1 em{font-style:italic;color:var(--gold)}
+.hero p.lede{margin-top:20px;font-size:16.5px;color:#d8d5cc;max-width:660px}
+.hero-cta{margin-top:30px;display:flex;gap:12px;flex-wrap:wrap}
+.hero .btn{border-color:#fff;background:#fff;color:var(--ink)}
+.hero .btn:hover{background:var(--gold);border-color:var(--gold);color:#fff}
+.hero .btn.ghost{background:transparent;color:#fff}
+.hero .btn.ghost:hover{background:#fff;color:var(--ink)}
+.proof{margin-top:42px;border-top:1px solid #2c2c2c;padding-top:20px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.proof b{display:block;font-family:var(--serif);font-size:24px;font-weight:400;color:#fff}
+.proof span{font-size:12px;color:#a9a69c;letter-spacing:.04em}
+.quiet{margin-top:26px;font-size:12px;color:#8f8c82;max-width:640px}
+/* ---------- sections ---------- */
+section{padding:58px 0}
+section.alt{background:var(--soft)}
+.sec-head{max-width:720px;margin-bottom:30px}
+.sec-head .eyebrow{color:var(--gold)}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(24px,3.6vw,34px);line-height:1.2}
+.sec-head p{margin-top:12px;color:var(--muted);font-size:15px}
+.demo-tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.14em;border:1px solid var(--gold);color:var(--gold);padding:2px 8px;border-radius:20px;vertical-align:middle;margin-left:8px}
+/* analyzer */
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip{border:1px solid var(--line);background:#fff;padding:8px 14px;font-size:13px;cursor:pointer;border-radius:20px;transition:all .15s}
+.chip:hover{border-color:var(--ink)}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ana-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+textarea{width:100%;min-height:190px;border:1px solid var(--line);padding:16px;font-family:var(--sans);font-size:15px;line-height:1.65;resize:vertical;background:#fff}
+textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+.ana-actions{margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.ana-meta{font-size:12.5px;color:var(--muted)}
+.card{background:#fff;border:1px solid var(--line);padding:22px}
+.score-top{display:flex;align-items:baseline;gap:14px;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:16px}
+.score-top .big{font-family:var(--serif);font-size:52px;line-height:1}
+.score-top .lbl{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.score-top .verdict{margin-left:auto;text-align:right;font-size:13.5px;font-weight:600}
+.metric{margin-bottom:13px}
+.metric .m-row{display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px}
+.metric .m-row b{font-weight:600}
+.bar{height:6px;background:var(--soft);border:1px solid var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .7s cubic-bezier(.22,1,.36,1)}
+.bar i.good{background:var(--good)} .bar i.warn{background:var(--warn)} .bar i.bad{background:var(--bad)}
+.issues{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
+.issues h4,.rewrite h4{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.issue{display:flex;gap:10px;font-size:13.5px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.issue:last-child{border-bottom:none}
+.dot{flex:0 0 8px;width:8px;height:8px;border-radius:50%;margin-top:7px}
+.dot.bad{background:var(--bad)} .dot.warn{background:var(--warn)} .dot.good{background:var(--good)}
+.highlight{margin-top:16px;background:var(--soft);border:1px solid var(--line);padding:16px;font-size:14.5px;line-height:1.75}
+mark.j{background:var(--gold-soft);border-bottom:2px solid var(--gold);padding:0 2px}
+mark.r{background:#fbe9e7;border-bottom:2px solid var(--bad);padding:0 2px}
+.rewrite{margin-top:16px;background:var(--ink);color:#f2efe6;padding:20px}
+.rewrite h4{color:var(--gold)}
+.rewrite p{font-size:14.5px;line-height:1.7}
+.rewrite .why{margin-top:12px;font-size:12.5px;color:#b9b5a8}
+/* terminology */
+.term-tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.term-tools input{flex:1;min-width:200px;border:1px solid var(--line);padding:11px 14px;font-size:14px;font-family:var(--sans)}
+.term-tools input:focus{outline:2px solid var(--gold)}
+.term-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.term{background:#fff;border:1px solid var(--line);padding:18px;cursor:pointer;text-align:left;font-family:var(--sans);transition:border-color .15s,transform .15s}
+.term:hover{border-color:var(--gold);transform:translateY(-2px)}
+.term .en{font-family:var(--serif);font-size:17px}
+.term .ar{font-size:16px;margin-top:6px;color:var(--ink)}
+.term .flag{margin-top:10px;font-size:12px;color:var(--muted)}
+.term .flag s{color:var(--bad);text-decoration-color:var(--bad)}
+.term-detail{margin-top:18px;background:var(--ink);color:#f2efe6;padding:22px;display:none}
+.term-detail.show{display:block}
+.term-detail h3{font-family:var(--serif);font-weight:400;font-size:22px}
+.term-detail p{font-size:14px;color:#cfccc0;margin-top:8px;max-width:720px}
+.term-detail .pref{color:var(--gold);font-weight:600}
+/* segments */
+.seg-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.seg-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:22px;align-items:start}
+.seg-msg{background:#fff;border:1px solid var(--line);padding:26px}
+.seg-msg .kicker{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.seg-msg h3{font-family:var(--serif);font-weight:400;font-size:23px;line-height:1.3}
+.seg-msg p{margin-top:12px;font-size:15px;color:#333}
+.seg-msg .ar-line{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);font-size:15.5px}
+.seg-notes{background:var(--soft);border:1px solid var(--line);padding:22px}
+.seg-notes h4{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.seg-notes li{font-size:13.5px;margin:0 0 9px 18px;color:#333}
+/* signals */
+.sig-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:start}
+.headline{display:block;width:100%;text-align:right;background:#fff;border:1px solid var(--line);padding:14px 16px;margin-bottom:10px;cursor:pointer;font-family:var(--sans);transition:border-color .15s}
+.headline:hover{border-color:var(--gold)}
+.headline.on{border-color:var(--ink);box-shadow:inset 3px 0 0 var(--gold)}
+.headline .h-ar{font-size:15.5px;line-height:1.7}
+.headline .h-meta{font-size:11.5px;color:var(--muted);margin-top:5px;text-align:left;direction:ltr}
+.sig-result{background:var(--ink);color:#f2efe6;padding:22px}
+.sig-result h4{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.sig-result .row{display:flex;justify-content:space-between;font-size:14px;padding:7px 0;border-bottom:1px solid #2c2c2c}
+.sig-result .row:last-child{border-bottom:none}
+.dash{margin-top:22px;background:#fff;border:1px solid var(--line);padding:22px}
+.dash h4{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+/* fit */
+.fit-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.fit{background:#fff;border:1px solid var(--line);padding:26px}
+.fit .rank{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.fit h3{font-family:var(--serif);font-weight:400;font-size:24px;margin:8px 0 14px}
+.fit li{font-size:14px;margin:0 0 10px 18px;color:#333}
+.fit li b{color:var(--ink)}
+/* footer */
+footer{background:var(--ink);color:#cfccc0;padding:52px 0 40px}
+footer .logo{color:#fff}
+footer p{font-size:13.5px;max-width:680px;margin-top:14px;color:#a9a69c}
+.foot-links{margin-top:20px;display:flex;gap:18px;font-size:13.5px;flex-wrap:wrap}
+.foot-links a{color:#fff;text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:2px}
+/* guided demo */
+.demo-bar{position:fixed;left:50%;transform:translate(-50%,140%);bottom:18px;z-index:80;width:min(560px,calc(100vw - 28px));background:var(--ink);color:#fff;padding:18px 20px;box-shadow:0 18px 50px rgba(0,0,0,.35);transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.demo-bar.show{transform:translate(-50%,0)}
+.demo-bar .step{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.demo-bar p{font-size:14.5px;margin:8px 0 14px;line-height:1.55}
+.demo-bar .row{display:flex;gap:8px;align-items:center}
+.demo-bar .prog{flex:1;height:4px;background:#333;overflow:hidden}
+.demo-bar .prog i{display:block;height:100%;background:var(--gold);width:0;transition:width .4s}
+.demo-bar button{border:1px solid #555;background:transparent;color:#fff;padding:7px 14px;font-size:13px;cursor:pointer;font-family:var(--sans)}
+.demo-bar button.primary{background:#fff;color:var(--ink);border-color:#fff;font-weight:600}
+section.spot{outline:2px solid var(--gold);outline-offset:-2px}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
+
+/* ===== v2 elevation ===== */
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button{font-family:var(--sans)}
+/* hero morph */
+.morph{margin-top:34px;border:1px solid #2c2c2c;padding:20px 22px;max-width:760px;background:linear-gradient(135deg,#111,#0a0a0a)}
+.morph .m-label{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:#8f8c82;display:flex;justify-content:space-between;gap:12px}
+.morph .m-label b{color:var(--gold);font-weight:700}
+.morph-line{font-family:var(--serif);font-size:clamp(16px,2.4vw,20px);line-height:1.5;margin-top:10px;min-height:60px;transition:opacity .45s,transform .45s}
+.morph-line.fade{opacity:0;transform:translateY(6px)}
+.morph-line .dim{color:#8f8c82;text-decoration:line-through;text-decoration-color:rgba(176,141,79,.7)}
+.morph-sweep{height:2px;background:#2c2c2c;margin-top:14px;overflow:hidden}
+.morph-sweep i{display:block;height:100%;width:38%;background:var(--gold);animation:sweep 3.6s ease-in-out infinite}
+@keyframes sweep{0%{transform:translateX(-110%)}55%,100%{transform:translateX(280%)}}
+.morph-score{font-size:12.5px;color:#a9a69c;margin-top:10px}
+.morph-score b{color:#fff}
+/* gauge */
+.gauge-wrap{position:relative;width:104px;height:104px;flex:0 0 104px}
+.gauge-wrap svg{transform:rotate(-90deg)}
+.gauge-bg{fill:none;stroke:var(--soft);stroke-width:8}
+.gauge-ring{fill:none;stroke:var(--gold);stroke-width:8;stroke-linecap:round;transition:stroke-dashoffset .9s cubic-bezier(.22,1,.36,1),stroke .3s}
+.gauge-num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:36px}
+/* analyzer bottom: rewrite + checklist */
+.ana-bottom{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;margin-top:22px;align-items:stretch}
+.ana-bottom .rewrite{margin-top:0}
+.check-card{background:#fff;border:1px solid var(--line);padding:20px}
+.check-card h4{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.check-card .sub{font-size:12.5px;color:var(--muted);margin-bottom:12px}
+.check-item{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;padding:8px 0;border-bottom:1px dashed var(--line);cursor:pointer}
+.check-item:last-of-type{border-bottom:none}
+.check-item input{margin-top:3px;accent-color:var(--gold);width:16px;height:16px;flex:0 0 16px}
+.check-item .auto{margin-left:auto;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);white-space:nowrap;padding-top:3px}
+.meter{height:8px;background:var(--soft);border:1px solid var(--line);overflow:hidden;margin-top:14px}
+.meter i{display:block;height:100%;width:0;background:var(--gold);transition:width .6s cubic-bezier(.22,1,.36,1)}
+.meter-lbl{font-size:12.5px;color:var(--muted);margin-top:7px}
+.meter-lbl b{color:var(--ink)}
+/* before / after */
+.ba-head{display:flex;align-items:baseline;gap:12px;margin:36px 0 14px;flex-wrap:wrap}
+.ba-head h3{font-family:var(--serif);font-weight:400;font-size:22px}
+.ba-head span{font-size:13px;color:var(--muted)}
+.ba{position:relative;border:1px solid var(--line);overflow:hidden;background:#fff}
+.ba-panel{padding:24px;min-height:190px}
+.ba-panel .tag{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:10px}
+.ba-panel p{font-size:15px;line-height:1.75;max-width:640px}
+.ba-before{background:var(--soft)}
+.ba-before .tag{color:var(--bad)}
+.ba-after{position:absolute;inset:0;background:var(--ink);color:#f2efe6;clip-path:inset(0 0 0 50%)}
+.ba-after .tag{color:var(--gold)}
+.ba-score{font-family:var(--serif);font-size:30px;margin-top:14px}
+.ba-score small{font-family:var(--sans);font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+.ba-line{position:absolute;top:0;bottom:0;left:50%;width:2px;background:var(--gold);pointer-events:none}
+.ba-line::after{content:"‹ ›";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--gold);color:#fff;font-size:13px;padding:5px 9px;border-radius:20px;white-space:nowrap}
+.ba-range{width:100%;margin-top:12px;accent-color:var(--gold);height:28px;cursor:ew-resize}
+/* architecture */
+.arch{background:var(--soft);border-bottom:1px solid var(--line);padding:34px 0}
+.arch-flow{display:flex;align-items:stretch;gap:0;flex-wrap:wrap}
+.arch-step{flex:1;min-width:150px;background:#fff;border:1px solid var(--line);padding:16px}
+.arch-step .n{font-size:10.5px;letter-spacing:.2em;color:var(--gold);font-weight:700}
+.arch-step b{display:block;font-family:var(--serif);font-weight:400;font-size:17px;margin:5px 0 4px}
+.arch-step span{font-size:12.5px;color:var(--muted);line-height:1.45;display:block}
+.arch-arrow{align-self:center;padding:0 7px;color:var(--gold);font-size:17px}
+/* batch audit */
+.batch-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.batch-tools select{border:1px solid var(--line);background:#fff;padding:8px 12px;font-size:13px;font-family:var(--sans);margin-left:auto}
+.batch-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}
+.batch-stats .stat{background:#fff;border:1px solid var(--line);padding:16px}
+.batch-stats .stat b{font-family:var(--serif);font-weight:400;font-size:28px;display:block}
+.batch-stats .stat span{font-size:12px;color:var(--muted);letter-spacing:.04em}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);background:#fff}
+table.batch{width:100%;border-collapse:collapse;font-size:13.5px;min-width:620px}
+table.batch caption{text-align:left;padding:12px 16px;font-size:12px;color:var(--muted)}
+table.batch th{text-align:left;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:10px 16px;border-bottom:1px solid var(--line)}
+table.batch td{padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:middle}
+table.batch tr:last-child td{border-bottom:none}
+table.batch .doc b{display:block;font-size:14px}
+table.batch .doc span{font-size:12px;color:var(--muted)}
+.pill{display:inline-block;min-width:38px;text-align:center;padding:3px 9px;border-radius:20px;font-weight:700;font-size:12.5px}
+.pill.good{background:#e6f2ea;color:var(--good)} .pill.warn{background:#fbf0dd;color:var(--warn)} .pill.bad{background:#fbe9e7;color:var(--bad)}
+/* evaluator */
+.eval-panel{position:fixed;right:18px;bottom:18px;z-index:85;width:min(380px,calc(100vw - 28px));background:#fff;border:1px solid var(--ink);box-shadow:0 22px 55px rgba(0,0,0,.28);padding:20px;transform:translateY(140%);transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.eval-panel.show{transform:none}
+.eval-panel h3{font-family:var(--serif);font-weight:400;font-size:20px}
+.eval-panel .sub{font-size:12.5px;color:var(--muted);margin:5px 0 12px}
+.eval-item{display:flex;gap:11px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);padding:11px 13px;margin-bottom:8px;cursor:pointer;font-size:13.5px;align-items:flex-start;transition:border-color .15s}
+.eval-item:hover{border-color:var(--gold)}
+.eval-item .tick{flex:0 0 20px;width:20px;height:20px;border:1px solid var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff;margin-top:1px}
+.eval-item.done .tick{background:var(--good);border-color:var(--good)}
+.eval-item b{display:block}
+.eval-item span{color:var(--muted);font-size:12.5px}
+.eval-foot{display:flex;align-items:center;gap:10px;margin-top:12px}
+.eval-foot .meter{flex:1;margin-top:0}
+/* segment fade */
+.seg-msg{transition:opacity .3s,transform .3s}
+.seg-msg.swap{opacity:0;transform:translateY(5px)}
+/* print brief */
+#printBrief{display:none}
+@media print{
+  body>*{display:none!important}
+  #printBrief{display:block!important;font-family:Georgia,serif;color:#111;padding:36px;max-width:760px}
+  #printBrief h1{font-size:26px;letter-spacing:.18em}
+  #printBrief h2{font-size:17px;margin:22px 0 8px}
+  #printBrief p,#printBrief li{font-size:13.5px;line-height:1.65;font-family:Helvetica,Arial,sans-serif}
+  #printBrief .gold{color:#b08d4f}
+  #printBrief table{width:100%;border-collapse:collapse;font-family:Helvetica,Arial,sans-serif;font-size:13px}
+  #printBrief td{padding:7px 0;border-bottom:1px solid #ddd}
+}
+
+/* ===== v3 editorial elevation ===== */
+.hero{background:radial-gradient(900px 420px at 85% -10%,rgba(176,141,79,.22),transparent 60%),linear-gradient(180deg,#0d0d0c,#0a0a0a)}
+.logo{display:flex;align-items:center;gap:10px}
+.mark{display:inline-flex;flex-direction:column;gap:3px}
+.mark i{display:block;height:3px;background:var(--ink)}
+.mark i:nth-child(1){width:22px}.mark i:nth-child(2){width:15px;background:var(--gold)}
+.mark i:nth-child(3){width:22px}
+footer .mark i{background:#fff}footer .mark i:nth-child(2){background:var(--gold)}
+.sec-head .eyebrow{display:flex;align-items:center;gap:12px}
+.sec-head .eyebrow::after{content:"";height:1px;width:44px;background:var(--gold)}
+section{position:relative}
+.card,.fit,.seg-msg,.check-card{box-shadow:0 1px 0 rgba(10,10,10,.03),0 14px 34px -26px rgba(10,10,10,.35)}
+.term{border-top:3px solid transparent}
+.term:hover{border-top-color:var(--gold)}
+.metric .bar{height:7px;border-radius:4px}
+.metric .bar i{border-radius:4px}
+.morph .m-label{flex-wrap:nowrap;white-space:nowrap;font-size:10px}
+.proof b{border-left:2px solid var(--gold);padding-left:12px}
+.proof span{padding-left:14px;display:block}
+h1{letter-spacing:-.01em}
+.fit li::marker{color:var(--gold)}
+/* insight */
+.insight{background:var(--ink);color:#f2efe6}
+.insight h2{color:#fff}
+.insight .sec-head p{color:#b9b5a8}
+.insight-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.insight-card{border-top:2px solid var(--gold);padding-top:18px}
+.insight-card .k{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.insight-card h3{font-family:var(--serif);font-weight:400;font-size:21px;margin:9px 0 9px;line-height:1.3}
+.insight-card p{font-size:14px;color:#cfccc0;line-height:1.65}
+.insight-note{margin-top:26px;font-size:12.5px;color:#8f8c82;max-width:760px}
+/* parity checker */
+.parity-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.parity-grid label{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:8px}
+.parity-grid textarea{min-height:150px}
+.parity-result{margin-top:22px;background:var(--ink);color:#f2efe6;padding:22px;display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center}
+.parity-score{font-family:var(--serif);font-size:54px;line-height:1;color:#fff}
+.parity-score small{display:block;font-family:var(--sans);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-top:7px}
+.drift li{font-size:13.5px;margin:0 0 8px 18px;color:#e6e2d6}
+.drift li.ok{color:#9fd3b4}
+@media(max-width:820px){
+  .insight-grid{grid-template-columns:1fr}
+  .parity-grid{grid-template-columns:1fr}
+  .parity-result{grid-template-columns:1fr;gap:14px}
+  .morph .m-label{font-size:9.5px;letter-spacing:.14em}
+}
+
+@media(max-width:820px){
+  .ana-bottom{grid-template-columns:1fr}
+  .batch-stats{grid-template-columns:1fr 1fr 1fr;gap:9px}
+  .batch-stats .stat{padding:12px}.batch-stats .stat b{font-size:21px}
+  .arch-flow{flex-direction:column}
+  .arch-arrow{transform:rotate(90deg);padding:4px 0;align-self:flex-start;margin-left:22px}
+  .gauge-wrap{width:88px;height:88px;flex-basis:88px}
+  .gauge-num{font-size:30px}
+  .morph-line{min-height:74px}
+  .ba-panel{padding:19px;min-height:230px}
+}
+
+/* v3 fixes */
+.gauge-wrap svg{width:100%;height:100%;display:block}
+.score-top .lbl{min-width:118px;line-height:1.5}
+.nav-links a{white-space:nowrap}
+@media(max-width:820px){
+  .logo{font-size:18px;letter-spacing:.14em;gap:7px}
+  .nav-links{gap:12px;font-size:12.5px}
+  .score-top{gap:16px}
+  .score-top .verdict{margin-left:0;text-align:left}
+}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  .reveal{opacity:1;transform:none}
+}
+
+@media(max-width:820px){
+  .nav-links a:not(.keep){display:none}
+  .ana-grid,.seg-grid,.sig-grid,.fit-grid{grid-template-columns:1fr}
+  .term-grid{grid-template-columns:1fr 1fr}
+  .proof{grid-template-columns:1fr 1fr}
+  section{padding:44px 0}
+  .hero{padding:48px 0 40px}
+}
+@media(max-width:480px){.term-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap nav-in">
+  <div class="logo"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>BAYAN<span>.</span></div>
+  <div class="nav-links">
+    <a href="#analyzer">Analyzer</a>
+    <a href="#terminology">Terminology</a>
+    <a href="#segments">Segments</a>
+    <a href="#signals">Signals</a>
+    <a href="#fit">Why it fits</a>
+    <a href="#" class="keep" id="navDemo" style="color:var(--gold);font-weight:700">60-sec demo</a>
+    <a href="#" class="keep" id="navEval" aria-expanded="false" aria-controls="evalPanel">Evaluator mode</a>
+  </div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="eyebrow">Arabic Investor Communication Intelligence</div>
+  <h1>Investor communication, <em>measured</em> in both languages.</h1>
+  <p class="lede">BAYAN scores English and Arabic investor text for clarity, jargon, terminology consistency and disclosure readiness — so a Riyadh client message reads with the same precision in Arabic as it does in English.</p>
+  <div class="hero-cta">
+    <a class="btn" href="#analyzer">Try the live analyzer</a>
+    <button class="btn ghost" id="heroDemo">▶ 60-second guided demo</button>
+  </div>
+  <div class="morph" aria-label="Example: jargon sentence rewritten clearly">
+    <div class="m-label"><span id="morphLabel">Before · jargon</span><b>EN ↔ AR · LIVE</b></div>
+    <div class="morph-line" id="morphLine"></div>
+    <div class="morph-sweep" aria-hidden="true"><i></i></div>
+    <div class="morph-score" id="morphScore"></div>
+  </div>
+  <div class="proof">
+    <div><b>6</b><span>live computed checks per text</span></div>
+    <div><b>14</b><span>finance terms held to one Arabic standard</span></div>
+    <div><b>3</b><span>client segments, one message reframed</span></div>
+    <div><b>4</b><span>Saudi market themes classified live</span></div>
+  </div>
+  <p class="quiet">Independent prototype designed and built by Shahad Almutairi for her BlackRock 2027 Full-Time Analyst Programme application (Riyadh). Not a BlackRock product; all sample content is labelled DEMO.</p>
+</div></header>
+
+<!-- ============ HOW IT WORKS ============ -->
+<div class="arch"><div class="wrap">
+  <div class="eyebrow" style="margin-bottom:16px">How BAYAN works</div>
+  <div class="arch-flow">
+    <div class="arch-step"><span class="n">STEP 1</span><b>Input</b><span>English or Arabic investor text, pasted or in batch.</span></div>
+    <div class="arch-arrow" aria-hidden="true">→</div>
+    <div class="arch-step"><span class="n">STEP 2</span><b>NLP checks</b><span>Sentence length, jargon density, tone and promise language.</span></div>
+    <div class="arch-arrow" aria-hidden="true">→</div>
+    <div class="arch-step"><span class="n">STEP 3</span><b>Terminology</b><span>One preferred Arabic rendering per term; variants flagged.</span></div>
+    <div class="arch-arrow" aria-hidden="true">→</div>
+    <div class="arch-step"><span class="n">STEP 4</span><b>Disclosure</b><span>Past-performance, risk and source readiness, checked live.</span></div>
+    <div class="arch-arrow" aria-hidden="true">→</div>
+    <div class="arch-step"><span class="n">STEP 5</span><b>Client-ready brief</b><span>Score, evidence, rewrite — exportable as a one-page brief.</span></div>
+  </div>
+</div></div>
+
+<!-- ============ ANALYZER ============ -->
+<section id="analyzer"><div class="wrap">
+  <div class="sec-head reveal">
+    <div class="eyebrow">01 · Live analyzer</div>
+    <h2>Paste investor text. Get evidence, not opinion.</h2>
+    <p>Every score below is computed in your browser from the text itself — sentence length, jargon density, terminology variants, disclosure language and tone. Edit the text and watch the scores move.</p>
+  </div>
+  <div class="presets" id="presets">
+    <button class="chip on" data-preset="0">Fund commentary (EN) · DEMO</button>
+    <button class="chip" data-preset="1">Client update (AR) · DEMO</button>
+    <button class="chip" data-preset="2">Clear update + disclosure (EN) · DEMO</button>
+    <button class="chip" data-preset="3">Family-office note (EN) · DEMO</button>
+    <button class="chip" data-preset="custom">Write your own</button>
+  </div>
+  <div class="ana-grid">
+    <div>
+      <textarea id="anaText" aria-label="Investor text to analyse"></textarea>
+      <div class="ana-actions">
+        <button class="btn small" id="anaBtn">Analyse</button>
+        <button class="btn small ghost" id="exportBtn" aria-label="Export one-page brief of current result">Export one-page brief</button>
+        <span class="ana-meta" id="anaMeta"></span>
+      </div>
+      <div class="highlight" id="anaHighlight" aria-label="Highlighted text"></div>
+    </div>
+    <div class="card">
+      <div class="score-top">
+        <div class="gauge-wrap" role="img" aria-label="BAYAN clarity score gauge">
+          <svg width="104" height="104" viewBox="0 0 104 104" aria-hidden="true">
+            <circle class="gauge-bg" cx="52" cy="52" r="45"></circle>
+            <circle class="gauge-ring" id="gaugeRing" cx="52" cy="52" r="45"></circle>
+          </svg>
+          <div class="gauge-num" id="scoreBig">–</div>
+        </div>
+        <div class="lbl">BAYAN<br>clarity score<br><span style="letter-spacing:0;text-transform:none">80+ = client-ready</span></div>
+        <div class="verdict" id="scoreVerdict"></div>
+      </div>
+      <div id="metrics"></div>
+      <div class="issues"><h4>What BAYAN found</h4><div id="issues"></div></div>
+    </div>
+  </div>
+  <div class="ana-bottom">
+    <div class="rewrite" id="rewriteBox">
+      <h4>Suggested rewrite</h4>
+      <p id="rewriteText"></p>
+      <p class="why" id="rewriteWhy"></p>
+    </div>
+    <fieldset class="check-card" style="border:1px solid var(--line)">
+      <legend style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);padding:0 6px">Disclosure-readiness checklist</legend>
+      <p class="sub">Auto-detected from the text above — tap any item to override. The meter updates live.</p>
+      <label class="check-item"><input type="checkbox" id="ckPast"><span>Past-performance language present</span><span class="auto">auto</span></label>
+      <label class="check-item"><input type="checkbox" id="ckRisk"><span>Risk statement stated plainly</span><span class="auto">auto</span></label>
+      <label class="check-item"><input type="checkbox" id="ckPromise"><span>No promise or guarantee language</span><span class="auto">auto</span></label>
+      <label class="check-item"><input type="checkbox" id="ckSource"><span>Figure carries source or period</span><span class="auto">auto</span></label>
+      <label class="check-item"><input type="checkbox" id="ckParity"><span>Arabic / English versions carry identical meaning</span><span class="auto">manual</span></label>
+      <div class="meter" aria-hidden="true"><i id="ckMeter"></i></div>
+      <div class="meter-lbl" id="ckLabel" aria-live="polite"></div>
+    </fieldset>
+  </div>
+
+  <div class="ba-head reveal">
+    <h3>Drag: original → BAYAN rewrite</h3><span>Same meaning. Measured difference. DEMO text.</span>
+  </div>
+  <div class="ba" id="baBox">
+    <div class="ba-panel ba-before">
+      <div class="tag">Original · jargon-heavy</div>
+      <p id="baBeforeText"></p>
+      <div class="ba-score"><span id="baBeforeScore">–</span> <small>clarity</small></div>
+    </div>
+    <div class="ba-panel ba-after" id="baAfter">
+      <div class="tag">BAYAN rewrite · disclosure added</div>
+      <p id="baAfterText"></p>
+      <div class="ba-score"><span id="baAfterScore">–</span> <small>clarity</small></div>
+    </div>
+    <div class="ba-line" id="baLine" aria-hidden="true"></div>
+  </div>
+  <input class="ba-range" id="baRange" type="range" min="0" max="100" value="50" aria-label="Reveal BAYAN rewrite">
+</div></section>
+
+<!-- ============ TERMINOLOGY ============ -->
+<section id="terminology" class="alt"><div class="wrap">
+  <div class="sec-head reveal">
+    <div class="eyebrow">02 · Terminology consistency</div>
+    <h2>One term. One Arabic rendering. Every document.</h2>
+    <p>Inconsistent Arabic renderings of the same English term quietly erode client trust. BAYAN holds a preferred rendering for each finance term and flags the variants that drift. Search or tap a term.</p>
+  </div>
+  <div class="term-tools">
+    <input id="termSearch" type="search" placeholder="Search terms — e.g. private, السيولة, benchmark…" aria-label="Search terminology">
+    <button class="chip" id="termReset">Show all</button>
+  </div>
+  <div class="term-grid" id="termGrid"></div>
+  <div class="term-detail" id="termDetail"></div>
+</div></section>
+
+<!-- ============ PARITY CHECKER ============ -->
+<section id="parity"><div class="wrap">
+  <div class="sec-head reveal">
+    <div class="eyebrow">03 · EN ↔ AR parity checker</div>
+    <h2>Does the Arabic say what the English says?<span class="demo-tag">DEMO PAIRS</span></h2>
+    <p>The riskiest sentence in bilingual client communication is the one that quietly changes meaning in translation — a dropped risk line, a softened disclosure, a number that moves. BAYAN compares both versions for figures, terminology, disclosure and promise language, live.</p>
+  </div>
+  <div class="presets" id="parityPresets">
+    <button class="chip on" data-parity="aligned">Aligned pair · DEMO</button>
+    <button class="chip" data-parity="drifted">Drifted pair · DEMO</button>
+  </div>
+  <div class="parity-grid">
+    <div>
+      <label for="parityEn">English version</label>
+      <textarea id="parityEn" aria-label="English version for parity check"></textarea>
+    </div>
+    <div>
+      <label for="parityAr">Arabic version · النسخة العربية</label>
+      <textarea id="parityAr" dir="rtl" lang="ar" style="text-align:right" aria-label="Arabic version for parity check"></textarea>
+    </div>
+  </div>
+  <div class="parity-result" aria-live="polite">
+    <div class="parity-score"><span id="parityScore">–</span><small>Parity score</small></div>
+    <ul class="drift" id="parityDrift"></ul>
+  </div>
+</div></section>
+
+<!-- ============ SEGMENTS ============ -->
+<section id="segments" class="alt"><div class="wrap">
+  <div class="sec-head reveal">
+    <div class="eyebrow">04 · Client-segment adapter</div>
+    <h2>Same market message. Three audiences.<span class="demo-tag">DEMO CONTENT</span></h2>
+    <p>A sovereign institution, a family office and a retail investor should not receive the same paragraph. BAYAN reframes one message by segment — structure, evidence and tone — in English with the Arabic headline held to the same standard.</p>
+  </div>
+  <div class="seg-tabs" id="segTabs">
+    <button class="chip on" data-seg="inst">Institutional</button>
+    <button class="chip" data-seg="family">Family Office</button>
+    <button class="chip" data-seg="retail">Retail</button>
+  </div>
+  <div class="seg-grid">
+    <div class="seg-msg">
+      <div class="kicker" id="segKicker"></div>
+      <h3 id="segHead"></h3>
+      <p id="segBody"></p>
+      <div class="ar-line" dir="rtl" lang="ar" id="segAr"></div>
+    </div>
+    <div class="seg-notes">
+      <h4>What changed — and why</h4>
+      <ul id="segNotes"></ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- ============ BATCH AUDIT ============ -->
+<section id="batch"><div class="wrap">
+  <div class="sec-head reveal">
+    <div class="eyebrow">05 · Batch audit</div>
+    <h2>A whole document set, audited at once.<span class="demo-tag">DEMO DOCUMENTS</span></h2>
+    <p>Client communication rarely fails one paragraph at a time — it drifts across factsheets, commentaries and updates. BAYAN scores a set together so the weakest document is impossible to miss. Every score below is computed from the DEMO text in your browser.</p>
+  </div>
+  <div class="batch-stats" id="batchStats"></div>
+  <div class="batch-tools" id="batchFilters" role="group" aria-label="Filter batch audit">
+    <button class="chip on" data-bf="all">All documents</button>
+    <button class="chip" data-bf="en">English</button>
+    <button class="chip" data-bf="ar">Arabic</button>
+    <button class="chip" data-bf="weak">Needs rewrite (&lt;60)</button>
+    <select id="batchSort" aria-label="Sort batch audit">
+      <option value="clarity">Sort: clarity, weakest first</option>
+      <option value="terminology">Sort: terminology, weakest first</option>
+      <option value="disclosure">Sort: disclosure, weakest first</option>
+      <option value="name">Sort: document name</option>
+    </select>
+  </div>
+  <div class="table-wrap">
+    <table class="batch">
+      <caption>DEMO client documents scored live by the same checks as the analyzer above.</caption>
+      <thead><tr><th scope="col">Document</th><th scope="col">Clarity</th><th scope="col">Terminology</th><th scope="col">Disclosure</th><th scope="col">Verdict</th></tr></thead>
+      <tbody id="batchBody"></tbody>
+    </table>
+  </div>
+</div></section>
+
+<!-- ============ SIGNALS ============ -->
+<section id="signals" class="alt"><div class="wrap">
+  <div class="sec-head reveal">
+    <div class="eyebrow">06 · Saudi signals classifier</div>
+    <h2>Arabic headlines, classified into themes.<span class="demo-tag">DEMO HEADLINES</span></h2>
+    <p>Tap a headline: BAYAN assigns a market theme, sentiment and confidence from keyword evidence — the first step toward a bilingual morning brief for a Riyadh desk. All headlines are illustrative DEMO content.</p>
+  </div>
+  <div class="presets" id="sigFilters">
+    <button class="chip on" data-filter="all">All themes</button>
+    <button class="chip" data-filter="Private Capital">Private Capital</button>
+    <button class="chip" data-filter="Vision 2030">Vision 2030</button>
+    <button class="chip" data-filter="Rates & Liquidity">Rates &amp; Liquidity</button>
+    <button class="chip" data-filter="Energy">Energy</button>
+  </div>
+  <div class="sig-grid">
+    <div id="headlineList"></div>
+    <div>
+      <div class="sig-result" id="sigResult"></div>
+      <div class="dash">
+        <h4>Theme mix across DEMO headlines</h4>
+        <div id="themeDash"></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ============ INSIGHT ============ -->
+<section id="insight" class="insight"><div class="wrap">
+  <div class="sec-head">
+    <div class="eyebrow">The insight</div>
+    <h2>Why Arabic clarity is a Saudi-market edge, now.</h2>
+    <p>My perspective as an applicant — grounded in public market direction, not in any firm's internal data.</p>
+  </div>
+  <div class="insight-grid">
+    <div class="insight-card">
+      <div class="k">Capital is moving</div>
+      <h3>Private capital needs explaining, not just selling</h3>
+      <p>Saudi sovereign and family-office capital is allocating more to private markets — BlackRock's own Aladdin research on the Middle East (September 2026) describes the region's private-capital momentum. Illiquid, long-horizon products live or die on how clearly lock-ins, risks and reporting are explained before signature.</p>
+    </div>
+    <div class="insight-card">
+      <div class="k">Two languages, one promise</div>
+      <h3>The Arabic version is the one that gets signed</h3>
+      <p>Institutional decisions in Riyadh are discussed in Arabic even when materials arrive in English. If the Arabic rendering drifts — a softened risk line, a variant term — trust and compliance drift with it. Parity is not translation quality; it is the same promise in both languages.</p>
+    </div>
+    <div class="insight-card">
+      <div class="k">Measurable, therefore improvable</div>
+      <h3>Clarity can be scored like performance</h3>
+      <p>Sentence length, jargon density, terminology consistency and disclosure presence are all countable. A desk that scores its client text the way it scores a portfolio can set a threshold — BAYAN uses 80 — and prove, document by document, that communication meets it.</p>
+    </div>
+  </div>
+  <p class="insight-note">Perspective by Shahad Almutairi. Market direction referenced from BlackRock Aladdin, “Market Evolution: The Middle East” (22 September 2026), a public publication; no BlackRock figures are reproduced or invented here, and all BAYAN sample content remains DEMO.</p>
+</div></section>
+
+<!-- ============ FIT ============ -->
+<section id="fit"><div class="wrap">
+  <div class="sec-head reveal">
+    <div class="eyebrow">07 · Why this fits BlackRock Riyadh</div>
+    <h2>Built for the two functions I am applying to.</h2>
+    <p>BAYAN is not a generic portfolio piece. Each module maps to work in the functions I selected — and to evidence from my own training.</p>
+  </div>
+  <div class="fit-grid">
+    <div class="fit reveal">
+      <div class="rank">First choice</div>
+      <h3>Client &amp; Product</h3>
+      <ul>
+        <li><b>Analyzer + terminology:</b> product materials clients can understand and trust, in Arabic and English — the same discipline behind my LinguAlyzer quality checks.</li>
+        <li><b>Segment adapter:</b> one investment message reframed for institutional, family-office and retail readers — evidence first for committees, preservation first for families, definitions first for retail.</li>
+        <li><b>Parity checker:</b> the Arabic factsheet says exactly what the English one promises — figures, terms and disclosure verified side by side.</li>
+        <li><b>Evidence:</b> MA in Applied Linguistics (NLP), graduated June 2026; CDMP Associate; data dashboards from the Saudi Population Census Project.</li>
+      </ul>
+    </div>
+    <div class="fit reveal">
+      <div class="rank">Second choice</div>
+      <h3>Corporate &amp; Strategic</h3>
+      <ul>
+        <li><b>Disclosure flags + tone:</b> consistent, compliance-ready messaging across documents and languages.</li>
+        <li><b>Signals classifier:</b> structured monitoring of Arabic market themes for briefings and stakeholder updates — the seed of a bilingual morning brief.</li>
+        <li><b>Batch audit:</b> a whole document set scored together, weakest document surfaced first — governance applied to communication itself.</li>
+        <li><b>Evidence:</b> SPA News Academy postgraduate diploma in International Communication &amp; Diplomatic Protocol (to April 2027); PMP; Certified Governance Specialist.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="logo"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>BAYAN<span style="color:var(--gold)">.</span></div>
+  <p>Designed and built by <b style="color:#fff">Shahad Almutairi</b> — MA Applied Linguistics (NLP), Qassim University, graduated June 2026 · SPA News Academy trainee, International Communication &amp; Diplomatic Protocol · PMP · CDMP Associate · Riyadh.</p>
+  <p>Independent prototype created for the BlackRock 2027 Full-Time Analyst Programme application. It is not affiliated with or endorsed by BlackRock, and every sample text, headline and figure shown is DEMO content.</p>
+  <div class="foot-links">
+    <a href="https://www.linkedin.com/in/shahad-almutairi-sa/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/ShahadA-lmutairi" target="_blank" rel="noopener">GitHub</a>
+    <a href="#analyzer">Run the analyzer again</a>
+  </div>
+</div></footer>
+
+<div class="eval-panel" id="evalPanel" role="dialog" aria-label="Evaluator mode: five proofs">
+  <h3>Evaluator mode</h3>
+  <p class="sub">Five proofs, in order, for a BlackRock reviewer. Tap each to jump to the live evidence.</p>
+  <div id="evalList"></div>
+  <div class="eval-foot">
+    <div class="meter" aria-hidden="true"><i id="evalMeter"></i></div>
+    <span style="font-size:12.5px;color:var(--muted)" id="evalCount" aria-live="polite">0 of 5 reviewed</span>
+    <button class="btn small ghost" id="evalClose">Close</button>
+  </div>
+</div>
+
+<div id="printBrief" aria-hidden="true"></div>
+
+<div class="demo-bar" id="demoBar" role="dialog" aria-label="Guided demo">
+  <div class="step" id="demoStep"></div>
+  <p id="demoText"></p>
+  <div class="row">
+    <div class="prog"><i id="demoProg"></i></div>
+    <button id="demoBack">Back</button>
+    <button id="demoNext" class="primary">Next</button>
+    <button id="demoExit">Exit</button>
+  </div>
+</div>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+
+/* ================= ANALYZER ================= */
+const PRESETS=[
+ {lang:"en",dir:"ltr",
+  text:"The fund leveraged a dynamic asset allocation framework to optimise risk-adjusted alpha generation across diversified private capital exposures, whilst duration positioning and convexity hedging were calibrated to mitigate downside volatility amid evolving macro headwinds. Performance will continue to outperform the benchmark as our proprietary models guarantee superior returns for institutional allocators seeking synergistic portfolio solutions.",
+  rewrite:"The fund adjusted its asset allocation to improve returns for the level of risk taken, with diversified exposure to private capital. We also positioned the portfolio to reduce losses if markets fall. Past performance is not a reliable indicator of future results, and returns are not guaranteed.",
+  why:"Why: jargon replaced with plain equivalents, one idea per sentence, the guarantee removed, and a past-performance disclosure added."},
+ {lang:"ar",dir:"rtl",
+  text:"واصل الصندوق تحقيق أداء متميز بفضل استراتيجية توزيع الأصول الديناميكية والتعرض المتنوع لرأس المال الخاص، حيث تمت معايرة مراكز المدة والتحوط ضد التقلبات لتخفيف المخاطر الهبوطية في ظل الرياح المعاكسة للاقتصاد الكلي، وسيستمر الصندوق في التفوق على المؤشر المرجعي مع ضمان عوائد متفوقة للمستثمرين المؤسسيين.",
+  rewrite:"واصل الصندوق أداءه بدعم من توزيع أصوله على فئات متنوعة، منها رأس المال الخاص، مع إجراءات للحد من أثر تقلبات السوق. الأداء السابق لا يُعد مؤشرًا موثوقًا على النتائج المستقبلية، والعوائد غير مضمونة.",
+  why:"Why: one long sentence split, literal renderings (الرياح المعاكسة) removed, guarantee deleted, disclosure added — same meaning, institutional Arabic."},
+ {lang:"en",dir:"ltr",
+  text:"This quarter the fund returned 2.1% (DEMO figure), ahead of its benchmark. We increased exposure to private capital, where Saudi family offices are allocating more, and kept liquidity high so clients can access their money when needed. Risks remain: interest rates may stay higher for longer, which can reduce bond values. Past performance is not a reliable indicator of future results.",
+  rewrite:"This version is already client-ready. One refinement: name the benchmark and the period in the first sentence, and add the Arabic headline using the preferred rendering — رأس المال الخاص — so both language versions carry identical meaning.",
+  why:"Why: short sentences, defined terms, risks stated plainly, disclosure present. BAYAN confirms quality as well as flagging problems."},
+ {lang:"en",dir:"ltr",
+  text:"Dear family office partners, our private capital programme continues to deliver exceptional, synergistic outcomes across diversified exposures. We remain confident the strategy will outperform over time, and reporting packs will follow shortly. Please reach out to discuss next steps for your allocation.",
+  rewrite:"Dear partners, this quarter's private capital report is attached (DEMO). It shows performance against the benchmark, current liquidity, and the dates capital can be accessed. Values can fall as well as rise, and past performance is not a reliable indicator of future results. We would welcome a call to walk through the allocation together.",
+  why:"Why: warmth kept, but 'exceptional outcomes' and 'will outperform' removed, the report's contents named, liquidity and access dates promised explicitly, disclosure added — the three things a family office actually asks about."}
+];
+const JARGON_EN=["leveraged","alpha","convexity","duration positioning","headwinds","synergistic","proprietary","allocators","exposures","calibrated","mitigate","optimise","optimize","dynamic","framework","whilst","utilise","utilize","holistic","paradigm","ecosystem"];
+const JARGON_AR=["الرياح المعاكسة","معايرة","مراكز المدة","التعرض","ديناميكية","متميز","متفوقة"];
+const RISKY=["guarantee","guaranteed","will outperform","will continue to outperform","ضمان","مضمونة","سيستمر","التفوق"];
+const DISCLOSURE=["past performance","not guaranteed","risks remain","الأداء السابق","غير مضمونة","المخاطر"];
+const TERM_VARIANTS=[["رأس المال الخاص","رؤوس الأموال الخاصة"],["توزيع الأصول","تخصيص الأصول"],["المؤشر المرجعي","المؤشر القياسي"],["السيولة","السيولة النقدية"],["العائد المعدّل بالمخاطر","العائد المعدل حسب المخاطرة"]];
+const HEDGE=["may","might","could","remain","قد","يمكن"];
+const PROMO=["superior","exceptional","outstanding","متميز","متفوق"];
+
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function countHits(text,list){const t=text.toLowerCase();let n=0;const found=[];list.forEach(w=>{let i=0;while((i=t.indexOf(w.toLowerCase(),i))>-1){n++;if(!found.includes(w))found.push(w);i+=w.length}});return{n,found}}
+function clamp(v){return Math.max(4,Math.min(98,Math.round(v)))}
+let currentPreset=0;
+
+function analyse(){
+  const text=$("#anaText").value.trim();
+  const words=text.split(/\s+/).filter(Boolean);
+  const sentences=text.split(/[.!؟?؛\n]+/).map(s=>s.trim()).filter(s=>s.length>2);
+  const avgLen=sentences.length?words.length/sentences.length:words.length;
+  const longSent=sentences.filter(s=>s.split(/\s+/).length>28).length;
+  const jargon=countHits(text,[...JARGON_EN,...JARGON_AR]);
+  const risky=countHits(text,RISKY);
+  const disclosure=countHits(text,DISCLOSURE);
+  const hedge=countHits(text,HEDGE), promo=countHits(text,PROMO);
+  let variantHits=0;const variantFound=[];
+  TERM_VARIANTS.forEach(([pref,variant])=>{if(text.includes(variant)){variantHits++;variantFound.push(variant+" → "+pref)}});
+
+  const readability=clamp(100-(avgLen-12)*3.2-longSent*9);
+  const jargonScore=clamp(100-(words.length?jargon.n/words.length*100:0)*7);
+  const termScore=clamp(96-variantHits*22-(jargon.found.includes("التعرض")?10:0));
+  const disclosureScore=disclosure.n>=2?94:disclosure.n===1?68:18;
+  const toneScore=clamp(88-promo.n*14-risky.n*12+hedge.n*3);
+  const clarity=clamp(readability*.34+jargonScore*.26+termScore*.14+disclosureScore*.16+toneScore*.10);
+
+  $("#scoreBig").textContent=words.length?clarity:"–";
+  updateGauge(words.length?clarity:0);
+  lastResult={text,clarity,readability,jargonScore,termScore,disclosureScore,toneScore,words:words.length,sentences:sentences.length,verdict:clarity>=80?"Client-ready":clarity>=60?"Needs light editing":clarity>=40?"Needs a rewrite":"Not client-ready"};
+  syncChecklist(text,risky);
+  $("#scoreVerdict").textContent=!words.length?"":clarity>=80?"Client-ready":clarity>=60?"Needs light editing":clarity>=40?"Needs a rewrite":"Not client-ready";
+  $("#scoreVerdict").style.color=clarity>=80?"var(--good)":clarity>=60?"var(--warn)":"var(--bad)";
+  $("#anaMeta").textContent=words.length?`${words.length} words · ${sentences.length} sentence${sentences.length===1?"":"s"} · avg ${avgLen.toFixed(1)} words/sentence`:"";
+
+  const metrics=[
+    ["Readability (sentence length)",readability,avgLen.toFixed(1)+" words avg"],
+    ["Jargon density",jargonScore,jargon.n+" flagged term"+(jargon.n===1?"":"s")],
+    ["Terminology consistency",termScore,variantHits?variantHits+" variant(s)":"no variants"],
+    ["Disclosure readiness",disclosureScore,disclosure.n?"disclosure found":"no disclosure"],
+    ["Tone balance",toneScore,promo.n+" promotional word"+(promo.n===1?"":"s")]
+  ];
+  $("#metrics").innerHTML=metrics.map(([name,v,note])=>
+    `<div class="metric"><div class="m-row"><b>${name}</b><span>${note} · ${v}</span></div>
+     <div class="bar"><i class="${v>=75?"good":v>=50?"warn":"bad"}" data-w="${v}"></i></div></div>`).join("");
+  requestAnimationFrame(()=>$$("#metrics .bar i").forEach(b=>b.style.width=b.dataset.w+"%"));
+
+  const issues=[];
+  if(risky.n)issues.push(["bad",`Risky promise language: “${risky.found.join("”, “")}” — returns can never be guaranteed.`]);
+  if(!disclosure.n)issues.push(["bad","No past-performance or risk disclosure detected."]);
+  else issues.push(["good","Disclosure language present."]);
+  if(longSent)issues.push(["warn",`${longSent} sentence(s) over 28 words — split for client readers.`]);
+  if(jargon.n>=4)issues.push(["warn",`Jargon cluster: ${jargon.found.slice(0,6).join(", ")}.`]);
+  else if(jargon.n)issues.push(["warn",`Jargon to simplify: ${jargon.found.join(", ")}.`]);
+  else issues.push(["good","No jargon from the BAYAN watchlist."]);
+  variantFound.forEach(v=>issues.push(["warn","Terminology variant flagged: "+v]));
+  if(!issues.some(i=>i[0]==="bad")&&clarity>=80)issues.push(["good","Meets the BAYAN client-ready threshold (80+)."]);
+  $("#issues").innerHTML=issues.map(([k,t])=>`<div class="issue"><span class="dot ${k}"></span><span>${esc(t)}</span></div>`).join("");
+
+  let html=esc(text);
+  [...RISKY].sort((a,b)=>b.length-a.length).forEach(w=>{html=html.split(esc(w)).join(`<mark class="r">${esc(w)}</mark>`)});
+  [...JARGON_EN,...JARGON_AR].sort((a,b)=>b.length-a.length).forEach(w=>{
+    if(html.toLowerCase().includes(w.toLowerCase())&&!html.includes(`>${esc(w)}<`)){
+      const re=new RegExp("(?<!<mark[^>]*>)"+w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"gi");
+      html=html.replace(re,m=>`<mark class="j">${m}</mark>`);
+    }});
+  const isAr=/[\u0600-\u06FF]/.test(text)&&text.replace(/[^\u0600-\u06FF]/g,"").length>text.replace(/[^A-Za-z]/g,"").length;
+  const hl=$("#anaHighlight");hl.innerHTML=html||"<span style='color:var(--muted)'>Highlighted text will appear here.</span>";
+  hl.dir=isAr?"rtl":"ltr";hl.lang=isAr?"ar":"en";hl.style.textAlign=isAr?"right":"left";
+
+  if(currentPreset!=="custom"){
+    $("#rewriteText").textContent=PRESETS[currentPreset].rewrite;
+    $("#rewriteText").dir=PRESETS[currentPreset].dir;
+    $("#rewriteWhy").textContent=PRESETS[currentPreset].why;
+  }else{
+    $("#rewriteText").textContent="Custom text: apply the fixes listed above — split long sentences, replace flagged jargon, remove any promise language, and close with a past-performance disclosure.";
+    $("#rewriteText").dir="ltr";
+    $("#rewriteWhy").textContent="Why: BAYAN rewrites presets to show the standard; for your own text it gives the exact edits instead of inventing your meaning.";
+  }
+}
+function setPreset(i){
+  currentPreset=i;
+  $$("#presets .chip").forEach(c=>c.classList.toggle("on",String(c.dataset.preset)===String(i)));
+  const ta=$("#anaText");
+  if(i==="custom"){ta.value="";ta.dir="ltr";ta.placeholder="Paste English or Arabic investor text here…";ta.focus();}
+  else{ta.value=PRESETS[i].text;ta.dir=PRESETS[i].dir;ta.lang=PRESETS[i].lang;ta.style.textAlign=PRESETS[i].dir==="rtl"?"right":"left";}
+  analyse();
+}
+$("#presets").addEventListener("click",e=>{const b=e.target.closest("[data-preset]");if(b)setPreset(b.dataset.preset==="custom"?"custom":+b.dataset.preset)});
+$("#anaBtn").addEventListener("click",analyse);
+let anaTimer;$("#anaText").addEventListener("input",()=>{clearTimeout(anaTimer);anaTimer=setTimeout(analyse,350)});
+
+/* ================= TERMINOLOGY ================= */
+const TERMS=[
+ {en:"Asset allocation",ar:"توزيع الأصول",flag:"تخصيص الأصول",note:"Preferred in Saudi institutional usage for how a portfolio is divided across asset classes. Flag تخصيص الأصول when it appears for the same concept in the same document set."},
+ {en:"Private capital",ar:"رأس المال الخاص",flag:"رؤوس الأموال الخاصة",note:"Singular collective form reads as the asset class; the plural drifts toward individual pools of money. One form across commentary, factsheets and headlines."},
+ {en:"Risk-adjusted return",ar:"العائد المعدّل بالمخاطر",flag:"العائد المعدل حسب المخاطرة",note:"Keep the shadda and the بالمخاطر construction so the term matches across Arabic materials and search indexes identically."},
+ {en:"Benchmark",ar:"المؤشر المرجعي",flag:"المؤشر القياسي",note:"المرجعي signals the reference index a fund is measured against; القياسي suggests a standard or norm. Precision matters in performance reporting."},
+ {en:"Liquidity",ar:"السيولة",flag:"السيولة النقدية",note:"السيولة alone is the market concept; adding النقدية narrows it to cash and can misstate how quickly holdings can be sold."},
+ {en:"Diversification",ar:"التنويع",flag:"توزيع المخاطر",note:"التنويع names the strategy; توزيع المخاطر describes an effect. Use the strategy term in headings, the effect only in explanation."},
+ {en:"Sovereign wealth fund",ar:"صندوق الثروة السيادي",flag:"الصندوق السيادي للثروة",note:"Established word order in Saudi official usage. Consistency here signals institutional fluency to exactly the clients who read it most closely."},
+ {en:"Family office",ar:"المكتب العائلي",flag:"مكتب العائلة",note:"المكتب العائلي is the recognised segment label; the possessive form reads literally and weakens a client-segment heading."},
+ {en:"Disclosure",ar:"الإفصاح",flag:"الكشف",note:"الإفصاح is the regulated-communication term; الكشف is generic revealing. In compliance-ready text the distinction is the point."},
+ {en:"Private equity",ar:"الأسهم الخاصة",flag:"الملكية الخاصة",note:"الأسهم الخاصة is the recognised Saudi market term for unlisted equity; الملكية الخاصة reads as private ownership in general and blurs the asset class."},
+ {en:"Asset class",ar:"فئة الأصول",flag:"نوع الأصول",note:"فئة الأصول is the classification term used in allocation documents; نوع الأصول is descriptive and drifts between documents."},
+ {en:"Due diligence",ar:"العناية الواجبة",flag:"الفحص النافي للجهالة",note:"العناية الواجبة is concise institutional Arabic; the literal legalistic rendering is heavy in client text and signals translation, not authorship."},
+ {en:"Sukuk",ar:"الصكوك",flag:"السندات الإسلامية",note:"الصكوك is the instrument's own name in Saudi markets; paraphrasing it as 'Islamic bonds' in Arabic text is both imprecise and unnecessary."},
+ {en:"Wealth management",ar:"إدارة الثروات",flag:"إدارة الأموال",note:"إدارة الثروات names the client segment and service; إدارة الأموال is generic money management and undersells the proposition."}
+];
+function renderTerms(q=""){
+  const list=TERMS.filter(t=>(t.en+t.ar+t.flag).toLowerCase().includes(q.toLowerCase()));
+  $("#termGrid").innerHTML=list.length?list.map(t=>{
+    const i=TERMS.indexOf(t);
+    return `<button class="term" data-term="${i}"><div class="en">${t.en}</div><div class="ar" dir="rtl" lang="ar" style="text-align:right">${t.ar}</div><div class="flag">Flag variant: <s dir="rtl" lang="ar">${t.flag}</s></div></button>`;
+  }).join(""):`<p style="color:var(--muted);font-size:14px">No term matches “${esc(q)}”. Try “private” or “السيولة”.</p>`;
+}
+$("#termGrid").addEventListener("click",e=>{
+  const b=e.target.closest("[data-term]");if(!b)return;
+  const t=TERMS[+b.dataset.term],d=$("#termDetail");
+  d.innerHTML=`<h3>${t.en} — <span dir="rtl" lang="ar">${t.ar}</span></h3>
+    <p><span class="pref">Preferred:</span> <span dir="rtl" lang="ar">${t.ar}</span> &nbsp;·&nbsp; Flag: <s dir="rtl" lang="ar">${t.flag}</s></p><p>${t.note}</p>`;
+  d.classList.add("show");d.scrollIntoView({behavior:"smooth",block:"nearest"});
+});
+$("#termSearch").addEventListener("input",e=>renderTerms(e.target.value.trim()));
+$("#termReset").addEventListener("click",()=>{$("#termSearch").value="";renderTerms()});
+renderTerms();
+
+/* ================= SEGMENTS ================= */
+const SEGMENTS={
+ inst:{kicker:"Institutional · DEMO",head:"Private capital allocation: evidence before narrative",
+  body:"Saudi institutional allocators are increasing private capital exposure (DEMO). For mandate discussions we lead with allocation rationale, liquidity budget and benchmark-relative risk — the three questions an investment committee asks first — supported by the underlying data pack.",
+  ar:"رأس المال الخاص: الأدلة قبل السرد — منطق التوزيع وميزانية السيولة والمخاطر مقارنة بالمؤشر المرجعي.",
+  notes:["Leads with rationale and risk, not returns.","Uses committee vocabulary: mandate, liquidity budget, benchmark-relative.","Arabic headline mirrors the English structure exactly — same claims, same order."]},
+ family:{kicker:"Family Office · DEMO",head:"Preserving and growing family wealth across generations",
+  body:"For family offices, private capital is a long-horizon decision about control, liquidity and succession (DEMO). We frame the same allocation around what it protects, when capital can be accessed, and how reporting keeps every generation informed.",
+  ar:"الحفاظ على ثروة العائلة وتنميتها عبر الأجيال — السيولة والتقارير الواضحة في المقدمة.",
+  notes:["Leads with preservation and succession, the family's actual objective.","Liquidity and reporting answered before performance.","Warmer register, shorter sentences — trust before technicality."]},
+ retail:{kicker:"Retail · DEMO",head:"What private capital means for your savings",
+  body:"Private capital means investing in companies that are not listed on the stock market (DEMO). It can grow savings over the long term, but your money may be locked in for years and values can fall. Past performance is not a reliable indicator of future results.",
+  ar:"ماذا يعني رأس المال الخاص لمدخراتك؟ نمو محتمل على المدى الطويل، مع مخاطر يجب فهمها أولًا.",
+  notes:["Defines the term in the first sentence — no assumed knowledge.","Lock-in and loss stated plainly, disclosure included.","Arabic version keeps the risk sentence, never softens it in translation."]}
+};
+function setSegment(key){
+  const s=SEGMENTS[key];
+  const box=$(".seg-msg");box.classList.add("swap");
+  setTimeout(()=>box.classList.remove("swap"),60);
+  $$("#segTabs .chip").forEach(c=>c.classList.toggle("on",c.dataset.seg===key));
+  $("#segKicker").textContent=s.kicker;$("#segHead").textContent=s.head;
+  $("#segBody").textContent=s.body;$("#segAr").textContent=s.ar;
+  $("#segNotes").innerHTML=s.notes.map(n=>`<li>${n}</li>`).join("");
+}
+$("#segTabs").addEventListener("click",e=>{const b=e.target.closest("[data-seg]");if(b)setSegment(b.dataset.seg)});
+setSegment("inst");
+
+/* ================= SIGNALS ================= */
+const HEADLINES=[
+ {ar:"صناديق الثروة السيادية ترفع مخصصات رأس المال الخاص في السوق السعودية",theme:"Private Capital",sent:"Positive",conf:92,why:"Keywords: صناديق الثروة السيادية · رأس المال الخاص"},
+ {ar:"المكاتب العائلية توسع استثماراتها في الأسهم الخاصة والبنية التحتية",theme:"Private Capital",sent:"Positive",conf:88,why:"Keywords: المكاتب العائلية · الأسهم الخاصة"},
+ {ar:"مشاريع رؤية 2030 تجذب استثمارات أجنبية جديدة في قطاعات التقنية والسياحة",theme:"Vision 2030",sent:"Positive",conf:90,why:"Keywords: رؤية 2030 · استثمارات أجنبية"},
+ {ar:"تسارع وتيرة الخصخصة يعيد تشكيل دور القطاع الخاص في الاقتصاد",theme:"Vision 2030",sent:"Neutral",conf:81,why:"Keywords: الخصخصة · القطاع الخاص"},
+ {ar:"البنك المركزي يبقي أسعار الفائدة دون تغيير مع تراجع التضخم",theme:"Rates & Liquidity",sent:"Neutral",conf:94,why:"Keywords: أسعار الفائدة · التضخم"},
+ {ar:"ارتفاع السيولة في السوق المصرفية يدعم إصدارات الصكوك",theme:"Rates & Liquidity",sent:"Positive",conf:86,why:"Keywords: السيولة · الصكوك"},
+ {ar:"أسعار النفط تتراجع مع مخاوف تباطؤ الطلب العالمي",theme:"Energy",sent:"Negative",conf:93,why:"Keywords: أسعار النفط · الطلب العالمي"},
+ {ar:"استثمارات الطاقة المتجددة تتسارع ضمن مستهدفات التحول في مزيج الطاقة",theme:"Energy",sent:"Positive",conf:84,why:"Keywords: الطاقة المتجددة · مزيج الطاقة"}
+];
+let sigFilter="all",sigSel=0;
+function renderHeadlines(){
+  const list=HEADLINES.map((h,i)=>({...h,i})).filter(h=>sigFilter==="all"||h.theme===sigFilter);
+  $("#headlineList").innerHTML=list.map(h=>
+    `<button class="headline ${h.i===sigSel?"on":""}" data-h="${h.i}" dir="rtl" lang="ar">
+       <div class="h-ar">${h.ar}</div><div class="h-meta">DEMO headline · tap to classify</div></button>`).join("");
+  const counts={};HEADLINES.forEach(h=>counts[h.theme]=(counts[h.theme]||0)+1);
+  $("#themeDash").innerHTML=Object.entries(counts).map(([t,n])=>
+    `<div class="metric"><div class="m-row"><b>${t}</b><span>${n} of ${HEADLINES.length} · ${Math.round(n/HEADLINES.length*100)}%</span></div>
+     <div class="bar"><i data-w="${n/HEADLINES.length*100}"></i></div></div>`).join("");
+  requestAnimationFrame(()=>$$("#themeDash .bar i").forEach(b=>b.style.width=b.dataset.w+"%"));
+  const h=HEADLINES[sigSel];
+  $("#sigResult").innerHTML=`<h4>Classification · DEMO</h4>
+    <div class="row"><span>Theme</span><b>${h.theme}</b></div>
+    <div class="row"><span>Sentiment</span><b>${h.sent}</b></div>
+    <div class="row"><span>Confidence</span><b>${h.conf}%</b></div>
+    <div class="row"><span>Evidence</span><span style="text-align:right">${h.why}</span></div>`;
+}
+$("#headlineList").addEventListener("click",e=>{const b=e.target.closest("[data-h]");if(b){sigSel=+b.dataset.h;renderHeadlines()}});
+$("#sigFilters").addEventListener("click",e=>{
+  const b=e.target.closest("[data-filter]");if(!b)return;
+  sigFilter=b.dataset.filter;
+  $$("#sigFilters .chip").forEach(c=>c.classList.toggle("on",c===b));
+  const first=HEADLINES.findIndex(h=>sigFilter==="all"||h.theme===sigFilter);
+  if(first>-1)sigSel=first;
+  renderHeadlines();
+});
+renderHeadlines();
+
+/* ================= GUIDED DEMO ================= */
+const STEPS=[
+ {sel:"header.hero",t:"BAYAN in one line: investor communication measured in English and Arabic — clarity, terminology and disclosure, scored from the text itself."},
+ {sel:"#analyzer",t:"The analyzer: this fund commentary scores low — jargon, a guarantee, no disclosure. Switch presets to see a client-ready version score 80+."},
+ {sel:"#terminology",t:"Terminology: one preferred Arabic rendering per finance term, variants flagged — so every document speaks the same institutional Arabic."},
+ {sel:"#parity",t:"Parity checker: does the Arabic say what the English says? Switch to the drifted pair — disclosure dropped, figures gone, promise added — and watch the score fall."},
+ {sel:"#segments",t:"Segment adapter: the same private-capital message reframed for institutional, family-office and retail readers, Arabic headline included."},
+ {sel:"#signals",t:"Signals: Arabic DEMO headlines classified into Saudi market themes with sentiment and evidence — the seed of a bilingual morning brief."},
+ {sel:"#fit",t:"Why it fits: Client & Product first, Corporate & Strategic second — each module mapped to the function and to my verified evidence."}
+];
+let step=-1;
+function showStep(i){
+  step=Math.max(0,Math.min(STEPS.length-1,i));
+  $$("section,header.hero").forEach(s=>s.classList.remove("spot"));
+  const el=$(STEPS[step].sel);el.classList.add("spot");
+  el.scrollIntoView({behavior:"smooth",block:"start"});
+  $("#demoStep").textContent=`Guided demo · ${step+1} of ${STEPS.length}`;
+  $("#demoText").textContent=STEPS[step].t;
+  $("#demoProg").style.width=((step+1)/STEPS.length*100)+"%";
+  $("#demoNext").textContent=step===STEPS.length-1?"Finish":"Next";
+  $("#demoBack").style.visibility=step===0?"hidden":"visible";
+}
+function startDemo(e){if(e)e.preventDefault();$("#demoBar").classList.add("show");showStep(0)}
+function endDemo(){$("#demoBar").classList.remove("show");$$("section,header.hero").forEach(s=>s.classList.remove("spot"))}
+$("#heroDemo").addEventListener("click",startDemo);
+$("#navDemo").addEventListener("click",startDemo);
+$("#demoNext").addEventListener("click",()=>step===STEPS.length-1?endDemo():showStep(step+1));
+$("#demoBack").addEventListener("click",()=>showStep(step-1));
+$("#demoExit").addEventListener("click",endDemo);
+
+
+/* ================= V2: shared scoring ================= */
+let lastResult=null;
+function computeScores(text){
+  const words=text.split(/\s+/).filter(Boolean);
+  const sentences=text.split(/[.!؟?؛\n]+/).map(x=>x.trim()).filter(x=>x.length>2);
+  const avgLen=sentences.length?words.length/sentences.length:words.length;
+  const longSent=sentences.filter(x=>x.split(/\s+/).length>28).length;
+  const jargon=countHits(text,[...JARGON_EN,...JARGON_AR]);
+  const risky=countHits(text,RISKY), disclosure=countHits(text,DISCLOSURE);
+  const hedge=countHits(text,HEDGE), promo=countHits(text,PROMO);
+  let variantHits=0;TERM_VARIANTS.forEach(([p,v])=>{if(text.includes(v))variantHits++});
+  const readability=clamp(100-(avgLen-12)*3.2-longSent*9);
+  const jargonScore=clamp(100-(words.length?jargon.n/words.length*100:0)*7);
+  const termScore=clamp(96-variantHits*22-(jargon.found.includes("التعرض")?10:0));
+  const disclosureScore=disclosure.n>=2?94:disclosure.n===1?68:18;
+  const toneScore=clamp(88-promo.n*14-risky.n*12+hedge.n*3);
+  const clarity=clamp(readability*.34+jargonScore*.26+termScore*.14+disclosureScore*.16+toneScore*.10);
+  return {clarity,readability,jargonScore,termScore,disclosureScore,toneScore};
+}
+
+/* ================= V2: gauge ================= */
+const GAUGE_C=2*Math.PI*45;
+function updateGauge(v){
+  const ring=$("#gaugeRing");if(!ring)return;
+  ring.style.strokeDasharray=GAUGE_C;
+  ring.style.strokeDashoffset=GAUGE_C*(1-v/100);
+  ring.style.stroke=v>=80?"var(--good)":v>=60?"var(--gold)":"var(--bad)";
+}
+
+/* ================= V2: disclosure checklist ================= */
+const CK=["ckPast","ckRisk","ckPromise","ckSource","ckParity"];
+function ckMeterUpdate(){
+  const n=CK.filter(id=>$("#"+id).checked).length;
+  $("#ckMeter").style.width=(n/CK.length*100)+"%";
+  $("#ckMeter").style.background=n===CK.length?"var(--good)":n>=3?"var(--gold)":"var(--bad)";
+  $("#ckLabel").innerHTML=`<b>${n} of ${CK.length}</b> disclosure checks met${n===CK.length?" — disclosure-ready.":n>=3?" — close; close the gaps before sending.":" — not ready to send."}`;
+}
+function syncChecklist(text,risky){
+  $("#ckPast").checked=/past performance|الأداء السابق/i.test(text);
+  $("#ckRisk").checked=/risks remain|values can fall|can reduce|risk statement|المخاطر|تنخفض القيم/i.test(text);
+  $("#ckPromise").checked=risky.n===0;
+  $("#ckSource").checked=/(20\d\d|quarter|Q[1-4]\b|%|as of|source|الربع|مصدر)/i.test(text);
+  /* parity stays manual: one text cannot prove its twin */
+  ckMeterUpdate();
+}
+CK.forEach(id=>$("#"+id).addEventListener("change",ckMeterUpdate));
+
+/* ================= V2: hero morph ================= */
+const MORPHS=[
+ {label:"Before · jargon",line:'“We leveraged a dynamic framework to optimise <span class="dim">risk-adjusted alpha</span> amid macro headwinds.”',score:"Clarity <b>36</b> · guarantee language · no disclosure"},
+ {label:"After · BAYAN rewrite",line:'“We adjusted the portfolio to improve returns for the risk taken. Past performance is not a reliable indicator of future results.”',score:"Clarity <b>90+</b> · plain terms · disclosure present"},
+ {label:"Arabic · same standard",line:'<span dir="rtl" lang="ar">«الأداء السابق لا يُعد مؤشرًا موثوقًا على النتائج المستقبلية، والعوائد غير مضمونة.»</span>',score:"Identical meaning in Arabic — <b>الإفصاح</b>, never softened in translation"}
+];
+let morphI=0;
+function showMorph(i){
+  const line=$("#morphLine");if(!line)return;
+  line.classList.add("fade");
+  setTimeout(()=>{
+    $("#morphLabel").textContent=MORPHS[i].label;
+    line.innerHTML=MORPHS[i].line;
+    $("#morphScore").innerHTML=MORPHS[i].score;
+    line.classList.remove("fade");
+  },window.matchMedia("(prefers-reduced-motion: reduce)").matches?0:380);
+}
+$("#morphLine").innerHTML=MORPHS[0].line;
+$("#morphScore").innerHTML=MORPHS[0].score;
+if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+  setInterval(()=>{morphI=(morphI+1)%MORPHS.length;showMorph(morphI)},3600);
+}
+
+/* ================= V2: before / after slider ================= */
+function initSlider(){
+  $("#baBeforeText").textContent=PRESETS[0].text;
+  $("#baAfterText").textContent=PRESETS[0].rewrite;
+  $("#baBeforeScore").textContent=computeScores(PRESETS[0].text).clarity;
+  $("#baAfterScore").textContent=computeScores(PRESETS[0].rewrite).clarity;
+  const range=$("#baRange");
+  const apply=()=>{const v=+range.value;
+    $("#baAfter").style.clipPath=`inset(0 0 0 ${v}%)`;
+    $("#baLine").style.left=v+"%";
+    range.setAttribute("aria-valuetext",v+"% rewrite revealed");};
+  range.addEventListener("input",apply);apply();
+}
+initSlider();
+
+/* ================= V2: batch audit ================= */
+const BATCH_DOCS=[
+ {name:"Fund commentary — Q3",type:"Client commentary · EN · DEMO",lang:"en",text:PRESETS[0].text},
+ {name:"Client update — Arabic",type:"Client update · AR · DEMO",lang:"ar",text:PRESETS[1].text},
+ {name:"Quarterly update + disclosure",type:"Client update · EN · DEMO",lang:"en",text:PRESETS[2].text},
+ {name:"Factsheet — private capital",type:"Factsheet · EN · DEMO",lang:"en",text:"This factsheet summarises the private capital strategy as of Q3 2026 (DEMO). The portfolio holds diversified exposures across buyout and infrastructure, with liquidity managed to a defined budget. Values can fall as well as rise, and past performance is not a reliable indicator of future results."},
+ {name:"نشرة تعريفية — رأس المال الخاص",type:"Factsheet · AR · DEMO",lang:"ar",text:"تلخص هذه النشرة استراتيجية رؤوس الأموال الخاصة كما في الربع الثالث 2026 (DEMO)، مع توزيع متنوع على فئات الأصول وسيولة مدارة ضمن ميزانية محددة. الأداء السابق لا يُعد مؤشرًا موثوقًا على النتائج المستقبلية."},
+ {name:"Retail savings explainer",type:"Explainer · EN · DEMO",lang:"en",text:"Private capital means investing in companies that are not listed on the stock market (DEMO, 2026). It may grow savings over the long term, but money can be locked in for years and values can fall. Past performance is not a reliable indicator of future results, and returns are not guaranteed."}
+];
+let batchFilter="all";
+function pill(v){return `<span class="pill ${v>=75?"good":v>=50?"warn":"bad"}">${v}</span>`}
+function renderBatch(){
+  const rows=BATCH_DOCS.map(d=>({...d,...computeScores(d.text)}));
+  const ready=rows.filter(r=>r.clarity>=80).length;
+  const avg=Math.round(rows.reduce((a,r)=>a+r.clarity,0)/rows.length);
+  const weakest=[...rows].sort((a,b)=>a.clarity-b.clarity)[0];
+  $("#batchStats").innerHTML=
+    `<div class="stat"><b>${avg}</b><span>average clarity across ${rows.length} DEMO documents</span></div>
+     <div class="stat"><b>${ready} of ${rows.length}</b><span>client-ready at 80+</span></div>
+     <div class="stat"><b>${weakest.clarity}</b><span>weakest: ${weakest.name}</span></div>`;
+  let list=rows.filter(r=>batchFilter==="all"||(batchFilter==="weak"?r.clarity<60:r.lang===batchFilter));
+  const key=$("#batchSort").value;
+  list.sort((a,b)=>key==="name"?a.name.localeCompare(b.name):a[key==="terminology"?"termScore":key==="disclosure"?"disclosureScore":"clarity"]-b[key==="terminology"?"termScore":key==="disclosure"?"disclosureScore":"clarity"]);
+  $("#batchBody").innerHTML=list.length?list.map(r=>
+    `<tr><td class="doc"><b>${r.name}</b><span>${r.type}</span></td>
+     <td>${pill(r.clarity)}</td><td>${pill(r.termScore)}</td><td>${pill(r.disclosureScore)}</td>
+     <td>${r.clarity>=80?"Client-ready":r.clarity>=60?"Light editing":"Rewrite"}</td></tr>`).join("")
+    :`<tr><td colspan="5" style="color:var(--muted)">No DEMO document matches this filter.</td></tr>`;
+}
+$("#batchFilters").addEventListener("click",e=>{
+  const b=e.target.closest("[data-bf]");if(!b)return;
+  batchFilter=b.dataset.bf;
+  $$("#batchFilters .chip").forEach(c=>c.classList.toggle("on",c===b));
+  renderBatch();
+});
+$("#batchSort").addEventListener("change",renderBatch);
+renderBatch();
+
+/* ================= V2: evaluator mode ================= */
+const PROOFS=[
+ {sel:"#analyzer",t:"Proof 1 · Live analyzer",d:"Scores computed from the text itself — try the Arabic preset."},
+ {sel:"#terminology",t:"Proof 2 · Terminology + parity",d:"One preferred Arabic rendering per term, variants flagged — then the parity checker below it."},
+ {sel:"#segments",t:"Proof 3 · Segment adapter",d:"One message reframed for institutional, family-office and retail readers."},
+ {sel:"#batch",t:"Proof 4 · Batch audit + signals",d:"A document set scored together; Arabic headlines classified below it."},
+ {sel:"#fit",t:"Proof 5 · Fit mapping",d:"Each module mapped to Client & Product and Corporate & Strategic."}
+];
+const evalDone=new Set();
+function renderEval(){
+  $("#evalList").innerHTML=PROOFS.map((p,i)=>
+    `<button class="eval-item ${evalDone.has(i)?"done":""}" data-proof="${i}" aria-label="${p.t}">
+       <span class="tick">${evalDone.has(i)?"✓":""}</span>
+       <span><b>${p.t}</b><span>${p.d}</span></span></button>`).join("");
+  $("#evalMeter").style.width=(evalDone.size/PROOFS.length*100)+"%";
+  $("#evalMeter").style.background=evalDone.size===PROOFS.length?"var(--good)":"var(--gold)";
+  $("#evalCount").textContent=`${evalDone.size} of ${PROOFS.length} reviewed`;
+}
+function toggleEval(open){
+  const panel=$("#evalPanel");
+  panel.classList.toggle("show",open);
+  $("#navEval").setAttribute("aria-expanded",String(open));
+}
+$("#navEval").addEventListener("click",e=>{e.preventDefault();toggleEval(!$("#evalPanel").classList.contains("show"))});
+$("#evalClose").addEventListener("click",()=>toggleEval(false));
+$("#evalList").addEventListener("click",e=>{
+  const b=e.target.closest("[data-proof]");if(!b)return;
+  const i=+b.dataset.proof;evalDone.add(i);renderEval();
+  $(PROOFS[i].sel).scrollIntoView({behavior:"smooth",block:"start"});
+});
+renderEval();
+
+/* ================= V2: export brief ================= */
+$("#exportBtn").addEventListener("click",()=>{
+  const r=lastResult;if(!r)return;
+  const checks=[["Past-performance language","ckPast"],["Risk statement","ckRisk"],["No promise language","ckPromise"],["Source or period","ckSource"],["Arabic/English parity","ckParity"]]
+    .map(([label,id])=>`<li>${$("#"+id).checked?"✓":"○"} ${label}</li>`).join("");
+  $("#printBrief").innerHTML=`
+    <h1>BAYAN<span class="gold">.</span></h1>
+    <p><b>Arabic Investor Communication Intelligence</b> — one-page analysis brief (DEMO)</p>
+    <h2>Verdict: ${r.verdict} · clarity ${r.clarity}/100</h2>
+    <table>
+      <tr><td>Readability</td><td>${r.readability}</td></tr>
+      <tr><td>Jargon density</td><td>${r.jargonScore}</td></tr>
+      <tr><td>Terminology consistency</td><td>${r.termScore}</td></tr>
+      <tr><td>Disclosure readiness</td><td>${r.disclosureScore}</td></tr>
+      <tr><td>Tone balance</td><td>${r.toneScore}</td></tr>
+      <tr><td>Length</td><td>${r.words} words · ${r.sentences} sentences</td></tr>
+    </table>
+    <h2>Disclosure checklist</h2><ul>${checks}</ul>
+    <h2>Text analysed</h2><p>${esc(r.text)}</p>
+    <h2>Suggested rewrite</h2><p>${esc($("#rewriteText").textContent)}</p>
+    <p style="margin-top:26px;color:#666">Independent prototype by Shahad Almutairi for the BlackRock 2027 Full-Time Analyst Programme application (Riyadh). Not a BlackRock product; sample content is DEMO.</p>`;
+  window.print();
+});
+
+
+/* ================= V3: EN-AR parity checker ================= */
+const PARITY_PAIRS={
+ aligned:{
+  en:"This quarter the fund returned 2.1% (DEMO figure), ahead of its benchmark. We increased exposure to private capital and kept liquidity high. Values can fall as well as rise, and past performance is not a reliable indicator of future results.",
+  ar:"حقق الصندوق هذا الربع عائدًا قدره 2.1% (رقم تجريبي)، متفوقًا على المؤشر المرجعي. زدنا التعرض لرأس المال الخاص وحافظنا على السيولة مرتفعة. قد تنخفض القيم كما قد ترتفع، والأداء السابق لا يُعد مؤشرًا موثوقًا على النتائج المستقبلية."},
+ drifted:{
+  en:"This quarter the fund returned 2.1% (DEMO figure), ahead of its benchmark. We increased exposure to private capital and kept liquidity high. Values can fall as well as rise, and past performance is not a reliable indicator of future results.",
+  ar:"حقق الصندوق هذا الربع أداءً متميزًا وتفوق على المؤشر القياسي، مع تعرض متنوع لرؤوس الأموال الخاصة وسيولة نقدية قوية، وسيستمر في تحقيق عوائد متفوقة للمستثمرين."}
+};
+const PARITY_TERMS=[["private capital","رأس المال الخاص"],["benchmark","المؤشر المرجعي"],["liquidity","السيولة"],["past performance","الأداء السابق"]];
+function checkParity(){
+  const en=$("#parityEn").value, ar=$("#parityAr").value;
+  const drift=[];let score=100;
+  const nums=t=>(t.match(/\d+(?:\.\d+)?%?/g)||[]).sort().join(",");
+  if(nums(en)!==nums(ar)){score-=22;drift.push(`Figures differ — EN: ${nums(en)||"none"} · AR: ${nums(ar)||"none"}. A moved number is a broken promise.`)}
+  else if(nums(en))drift.push("ok|Figures match exactly in both versions ("+nums(en)+").");
+  PARITY_TERMS.forEach(([e,a])=>{
+    const inEn=en.toLowerCase().includes(e), inAr=ar.includes(a);
+    if(inEn&&!inAr){score-=13;drift.push(`“${e}” is in the English but the preferred Arabic “${a}” is missing — variant or omission.`)}
+    else if(inEn&&inAr)drift.push(`ok|“${e}” ↔ “${a}” present in both.`);
+  });
+  const discEn=/past performance/i.test(en), discAr=ar.includes("الأداء السابق");
+  if(discEn&&!discAr){score-=24;drift.push("Disclosure dropped in Arabic — the highest-risk drift in bilingual client text.")}
+  else if(discEn&&discAr)drift.push("ok|Past-performance disclosure present in both languages.");
+  const promEn=countHits(en,RISKY).n, promAr=countHits(ar,RISKY).n;
+  if(promAr>promEn){score-=18;drift.push("Promise language appears in Arabic but not English — translation has strengthened the claim.")}
+  const sEn=en.split(/[.!?]+/).filter(x=>x.trim().length>2).length;
+  const sAr=ar.split(/[.!؟]+/).filter(x=>x.trim().length>2).length;
+  if(Math.abs(sEn-sAr)>=2){score-=8;drift.push(`Structure drift: ${sEn} English sentences vs ${sAr} Arabic — content may have merged or vanished.`)}
+  score=Math.max(4,Math.min(98,score));
+  $("#parityScore").textContent=score;
+  $("#parityScore").style.color=score>=80?"#9fd3b4":score>=60?"var(--gold)":"#f0a49e";
+  $("#parityDrift").innerHTML=drift.length?drift.map(d=>d.startsWith("ok|")
+    ?`<li class="ok">✓ ${esc(d.slice(3))}</li>`:`<li>⚠ ${esc(d)}</li>`).join("")
+    :`<li class="ok">✓ No drift detected.</li>`;
+}
+function setParity(key){
+  $$("#parityPresets .chip").forEach(c=>c.classList.toggle("on",c.dataset.parity===key));
+  $("#parityEn").value=PARITY_PAIRS[key].en;
+  $("#parityAr").value=PARITY_PAIRS[key].ar;
+  checkParity();
+}
+$("#parityPresets").addEventListener("click",e=>{const b=e.target.closest("[data-parity]");if(b)setParity(b.dataset.parity)});
+let parTimer;["#parityEn","#parityAr"].forEach(id=>$(id).addEventListener("input",()=>{clearTimeout(parTimer);parTimer=setTimeout(checkParity,300)}));
+setParity("aligned");
+
+/* reveal on scroll */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("in")}),{threshold:.12});
+$$(".reveal").forEach(el=>io.observe(el));
+
+setPreset(0);
+</script>
+</body>
+</html>
